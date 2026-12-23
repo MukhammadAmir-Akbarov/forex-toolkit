@@ -1,6 +1,6 @@
 ---
 verified: 2026-12-23
-widgets: [chapter-quiz]
+widgets: [_share-card, mentor-check, chapter-quiz]
 ---
 
 # Firibgarlikdan himoya: O'zbekistonda «treyding»da pulni qanday yo'qotmaslik
@@ -24,6 +24,15 @@ widgets: [chapter-quiz]
 O'zbekistonda foreksga yangi kelganlar oqimi savodxonlikdan tez o'smoqda —
 firibgarlar shundan foydalanadi. Quyida — pul o'tkazishdan **oldin** sxemani
 qanday tanib olish kerakligi.
+
+## 🧭 Ustozni tekshiring {#mentor-check}
+
+Sizga ta'lim, signallar yoki pulingizni «boshqarish»ni taklif qilishyaptimi?
+Ko'rganlaringizning hammasini belgilang. Xulosa darhol chiqadi.
+
+<div id="mentor-check-widget"></div>
+
+Ustoz tavsiya qilgan brokerni [broker tekshiruvi](../tools/broker-check.md) orqali qidiring.
 
 ## 🚩 7 ta qizil bayroq
 
@@ -90,7 +99,7 @@ qanday tanib olish kerakligi.
     5. **Boshqalarni ogohlantir** — [loyiha Discussions](https://github.com/MukhammadAmir-Akbarov/forex-toolkit/discussions)da
        yoz, yangi kelganlar sxemani ko'rsin.
 
-    Muhim: pulni qaytarish har doim ham imkonsiz. Shuning uchun asosiy himoya —
+    Muhim: pulni qaytarish har doim ham mumkin emas. Shuning uchun asosiy himoya —
     yuqoridagi qizil bayroqlar bosqichida **pul o'tkazmaslik**.
 
 ## Bog'liq materiallar

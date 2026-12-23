@@ -1,6 +1,6 @@
 ---
 verified: 2026-12-23
-widgets: [chapter-quiz]
+widgets: [_share-card, mentor-check, chapter-quiz]
 ---
 
 # Scam Protection: How Not to Lose Money on "Trading" in Uzbekistan
@@ -24,6 +24,15 @@ widgets: [chapter-quiz]
 In Uzbekistan the flow of beginners into forex is growing faster than financial
 literacy — and scammers exploit this. Below is how to spot a scam **before**
 you send any money.
+
+## 🧭 Check the mentor {#mentor-check}
+
+Is someone offering you training, signals or "management" of your money? Tick
+everything you have already seen. The result appears at once.
+
+<div id="mentor-check-widget"></div>
+
+Look up the broker they send you to with the [broker check](../tools/broker-check.md).
 
 ## 🚩 7 Red Flags
 

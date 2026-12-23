@@ -12,6 +12,9 @@
 .fx-tool { background:var(--md-code-bg-color);border:1px solid var(--md-default-fg-color--lightest);border-radius:14px;padding:1.2rem;margin:1.3rem 0 }
 .fx-tool-grid,.fx-position-row,.fx-metrics { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem }
 .fx-tool label { display:flex;flex-direction:column;gap:.3rem;font-size:.82rem;font-weight:700 }
+/* Строка с галочкой: общее правило выше ставило галочку над текстом. */
+.fx-tool .risk-profile__option { flex-direction:row;gap:.6rem;font-size:.85rem;font-weight:500 }
+.fx-tool .risk-profile__option input { flex:none;margin-top:.35rem }
 .fx-tool input,.fx-tool select,.fx-tool textarea { padding:.58rem .65rem;border:1px solid var(--md-default-fg-color--lighter);border-radius:7px;background:var(--md-default-bg-color);color:var(--md-default-fg-color);font:inherit }
 .fx-position-row { grid-template-columns:1.1fr 1fr .8fr 1fr auto;align-items:end;margin:.9rem 0;padding:.8rem;border:1px solid var(--md-default-fg-color--lightest);border-radius:10px }
 .fx-tool-actions { display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem }
@@ -22,6 +25,18 @@
 .fx-metrics span,.fx-metrics strong { display:block }.fx-metrics span,.fx-tool-note { color:var(--md-default-fg-color--light);font-size:.8rem }.fx-metrics strong { margin-top:.2rem }
 .fx-warning { padding:.7rem;border-left:3px solid #dc2626;background:rgba(220,38,38,.1) }
 .fx-checks { display:grid;gap:.55rem }.fx-checks label { flex-direction:row;align-items:flex-start;font-size:.9rem;font-weight:500 }.fx-checks input { margin-top:.18rem }
+.fx-share-img { display:block;max-width:100%;height:auto;margin-top:.8rem;border-radius:10px }
+.fx-result.is-check { border-left-color:#f59e0b }
+.fx-result.is-stop { border-left-color:#dc2626;background:linear-gradient(rgba(220,38,38,.12),rgba(220,38,38,.12)),var(--md-default-bg-color) }
+/* Список признаков длиннее экрана телефона: без «липкого» вывода отметка наверху
+   ничего не меняла бы на виду. На узбекской странице внизу висит переключатель
+   «Lotin / Кирил», поэтому там вывод останавливается выше. */
+#mc-verdict.is-check,#mc-verdict.is-stop { position:sticky;bottom:.6rem;z-index:1;padding:.7rem .9rem;font-size:.82rem;line-height:1.4;box-shadow:0 0 0 1px var(--md-default-fg-color--lightest),0 4px 14px rgba(0,0,0,.35) }
+[lang="uz"] #mc-verdict.is-check,[lang="uz"] #mc-verdict.is-stop { bottom:5.9rem }
+/* С клавиатуры галочка не должна прятаться под выводом и под шапкой. Только
+   :focus-visible — иначе страница прыгала бы от нажатия пальцем. */
+#mentor-check-widget input:focus-visible { scroll-margin-block:7.5rem 14rem }
+@media(max-height:560px){#mc-verdict.is-check,#mc-verdict.is-stop{position:static}#mentor-check-widget input:focus-visible{scroll-margin-block:7.5rem 2rem}}
 .fx-chart { display:block;width:100%;height:auto;margin-top:1rem;border:1px solid var(--md-default-fg-color--lightest);border-radius:8px }
 @media(max-width:700px){.fx-tool-grid,.fx-position-row,.fx-metrics{grid-template-columns:1fr}.fx-position-row .fx-remove{width:100%}}
 

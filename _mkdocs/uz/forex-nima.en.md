@@ -86,6 +86,9 @@ this. Before paying anyone — read [Scam Protection](scam-protection.md):
 - A "mentor" with screenshots of profits and a Lamborghini — almost always
   an affiliate deal or an outright scam.
 
+Already talking to one? [Check the promises](scam-protection.md#mentor-check):
+tick what they said and see the result at once.
+
 ---
 
 **Where to start right now:**

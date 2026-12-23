@@ -115,10 +115,10 @@
     },
     "extras/dashboard.md": {
       "locales": {
-        "en": "7e47e0591d3e1f9e6f7e89fecd8e73986e5d501323351f5f7c11e9fac603168c",
-        "uz": "7e47e0591d3e1f9e6f7e89fecd8e73986e5d501323351f5f7c11e9fac603168c"
+        "en": "4da55183296c7b7d350ae992c26ea4a27ac82981172176eeb7bfd558479c78cc",
+        "uz": "4da55183296c7b7d350ae992c26ea4a27ac82981172176eeb7bfd558479c78cc"
       },
-      "ru_sha256": "7e47e0591d3e1f9e6f7e89fecd8e73986e5d501323351f5f7c11e9fac603168c"
+      "ru_sha256": "4da55183296c7b7d350ae992c26ea4a27ac82981172176eeb7bfd558479c78cc"
     },
     "extras/emergency-card.md": {
       "locales": {
@@ -626,10 +626,10 @@
     },
     "uz/forex-nima.md": {
       "locales": {
-        "en": "c10dd8adbd178f8dc26ff190ba7f29ae7e92183b6f702b7630e5cd725444aec2",
-        "uz": "c10dd8adbd178f8dc26ff190ba7f29ae7e92183b6f702b7630e5cd725444aec2"
+        "en": "73499ca49e761fef9fa68f5fbdbd42c9d0138c205cd32820f6e08d435d1bd92f",
+        "uz": "73499ca49e761fef9fa68f5fbdbd42c9d0138c205cd32820f6e08d435d1bd92f"
       },
-      "ru_sha256": "c10dd8adbd178f8dc26ff190ba7f29ae7e92183b6f702b7630e5cd725444aec2"
+      "ru_sha256": "73499ca49e761fef9fa68f5fbdbd42c9d0138c205cd32820f6e08d435d1bd92f"
     },
     "uz/law-faq.md": {
       "locales": {
@@ -640,10 +640,10 @@
     },
     "uz/scam-protection.md": {
       "locales": {
-        "en": "3f09be375c064701191dc0cf7795a8b3cbaa21d1e167069f448699bafd6d72bc",
-        "uz": "3f09be375c064701191dc0cf7795a8b3cbaa21d1e167069f448699bafd6d72bc"
+        "en": "469cfa9c5aa93aa76e1fc2f29e77a1add3162743b5089a0d0a6148c43a827d32",
+        "uz": "469cfa9c5aa93aa76e1fc2f29e77a1add3162743b5089a0d0a6148c43a827d32"
       },
-      "ru_sha256": "3f09be375c064701191dc0cf7795a8b3cbaa21d1e167069f448699bafd6d72bc"
+      "ru_sha256": "469cfa9c5aa93aa76e1fc2f29e77a1add3162743b5089a0d0a6148c43a827d32"
     },
     "uz/swap-free.md": {
       "locales": {

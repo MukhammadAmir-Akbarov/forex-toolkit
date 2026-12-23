@@ -33,9 +33,10 @@
   var MAX_TOTAL = 15; // не больше стольких подсветок на всю страницу
 
   // Узлы, где матчить нельзя: ссылки, код, заголовки, квизы, чужие тултипы.
+  // .fx-tool — виджеты: термин внутри подписи перехватывал бы нажатие на галочку.
   var SKIP =
     "a, abbr, code, pre, kbd, samp, script, style, noscript," +
-    " h1, h2, h3, form, .chapter-quiz, .fx-term";
+    " h1, h2, h3, form, .fx-tool, .chapter-quiz, .fx-term";
 
   /* Путь вида /forex-toolkit/en/practice/lot-discipline/ → раздел practice.
      Префикс локали снимаем, только если он совпадает с языком страницы:

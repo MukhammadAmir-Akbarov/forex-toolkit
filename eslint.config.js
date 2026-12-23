@@ -44,6 +44,7 @@ const BROWSER_GLOBALS = {
   self: "readonly",
   performance: "readonly",
   IntersectionObserver: "readonly",
+  MutationObserver: "readonly",
   NodeFilter: "readonly",
   CSS: "readonly",
   // Material for MkDocs отдаёт наблюдаемую смену страницы при instant loading —
