@@ -10,7 +10,7 @@ widgets: [strategy-ranking]
     ko'chadimi. Bu yerda: **strategiyalarning o'z reytingi turadimi**.
 
     Repozitoriydagi oltita strategiya, haqiqiy EUR/USD H1 shamlari. Faqat
-    tarixning birinchi yarmi ko'rsatilgan. Ikkinchisida kim birinchi bo'lishini
+    tarixning birinchi 60% qismi ko'rsatilgan. Qolgan 40% da kim birinchi bo'lishini
     tanlang.
 
 <div id="strategy-ranking" data-src="../../../data/strategies.json"></div>
@@ -21,20 +21,15 @@ widgets: [strategy-ranking]
 
 | Strategiya | O'tmish | Kelajak | O'rin |
 |---|---|---|---|
-| EMA50 Pullback | **+22.7R** | −6.6R | 1 → 4 |
-| Three Soldiers | +17.1R | +6.0R | 2 → 3 |
-| Breakout | +7.9R | −13.0R | 3 → 6 |
-| Mean Reversion | +5.2R | −12.5R | 4 → 5 |
-| Breakout v2 | −9.2R | +10.1R | 5 → 2 |
-| London Open Range | **−40.1R** | **+12.3R** | 6 → 1 |
+{{strategies.rows}}
 
 Sirpanish hisobga olingan: narx stopdan narida ochilsa (gep), chiqish stop bo'yicha
 emas, ochilish narxi bo'yicha hisoblanadi. Spred va komissiya ayirilmagan — ular
 bilan barcha qatorlar yomonroq bo'ladi.
 
-O'tmishdagi eng yaxshisi **oltitadan to'rtinchi** bo'ldi. O'tmishdagi eng yomoni
+O'tmishdagi eng yaxshisi kelajakda **{{strategies.count}} tadan {{strategies.best_past_rank}}-o'rinni** oldi. O'tmishdagi eng yomoni
 **birinchi** bo'ldi. Hech bir strategiya o'z o'rnini saqlamadi. Tartib mosligi —
-**−0.54**.
+**{{strategies.correlation}}**.
 
 ## Bu nimani anglatadi va nimani anglatmaydi
 
@@ -60,12 +55,12 @@ esa oshkora ko'rsatilgan.
 
 ## Men chop etishimga oz qolgan xato
 
-Birinchi hisob London Open Range uchun ikkala yarmida ham **nol savdo** berdi.
+Birinchi hisob London Open Range uchun ikkala qismda ham **nol savdo** berdi.
 Bu uning xossasiga o'xshardi: «strategiya signal topmaydi».
 
 Aslida `london_open.detect` avval ma'lumot indeksi vaqt indeksimi degan
 tekshiruvni qiladi va aks holda jimgina bo'sh ro'yxat qaytaradi. Xato yo'q,
-shunchaki «signal topilmadi». Tuzatishdan keyin strategiya 256 va 174 ta savdo
+shunchaki «signal topilmadi». Tuzatishdan keyin strategiya {{strategies.london_past}} va {{strategies.london_future}} ta savdo
 berdi — va o'tmishda eng yomon, kelajakda eng yaxshi bo'lib chiqdi, ya'ni aynan
 shu sahifa mavjud bo'lgan holat.
 

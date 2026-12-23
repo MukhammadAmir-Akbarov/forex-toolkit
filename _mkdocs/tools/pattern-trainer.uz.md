@@ -23,15 +23,16 @@ widgets: [pattern-trainer]
 
 ## Bizning arxivda nima chiqdi
 
-80 epizod, 3600 ta haqiqiy sham (EURUSD, GBPUSD, USDJPY, EURJPY, H1 va D1).
+{{archive.episodes}} epizod, {{archive.candles}} ta haqiqiy sham, H1 va D1.
+Juftliklar: {{archive.pairs}}.
 Natija figuradan 5 ta shamdan keyin o'qiladi.
 
 | Figura | Topilgan | Ishlagan | Ulush |
 |---|---|---|---|
-| Bolg'a | 106 | 40 | **38.8%** |
-| Uchayotgan yulduz | 91 | 37 | 41.1% |
-| Buqa yutishi | 35 | 15 | 45.5% |
-| Ayiq yutishi | 38 | 19 | 52.8% |
+| Bolg'a | {{archive.hammer.found}} | {{archive.hammer.worked}} | **{{archive.hammer.rate}}** |
+| Uchayotgan yulduz | {{archive.shooting_star.found}} | {{archive.shooting_star.worked}} | {{archive.shooting_star.rate}} |
+| Buqa yutishi | {{archive.bullish_engulfing.found}} | {{archive.bullish_engulfing.worked}} | {{archive.bullish_engulfing.rate}} |
+| Ayiq yutishi | {{archive.bearish_engulfing.found}} | {{archive.bearish_engulfing.worked}} | {{archive.bearish_engulfing.rate}} |
 
 Bolg'a — eng mashhur burilish figurasi — bu tanlanmada **tangadan ham kamroq**
 ishladi. Bu figuralar foydasiz degani emas: bu ular **yo'nalishni bashorat
@@ -39,8 +40,8 @@ qilmaydi** degani.
 
 ## Yana bitta halol raqam
 
-Standart qoida bo'yicha (tanasi sham diapazonining 10% idan kam) doji **3600
-shamdan 1739 martasida** topildi — deyarli har ikkinchisida.
+Standart qoida bo'yicha (tanasi sham diapazonining 10% idan kam) doji **{{archive.candles}}
+shamdan {{archive.doji.found}} martasida** topildi — deyarli har ikkinchisida.
 
 Yarim holatda uchraydigan figura hech narsani ajratmaydi. Shuning uchun doji
 trenajyor savollariga kirmaydi: u tanlanmani bosib ketardi. Statistikada esa
@@ -74,5 +75,5 @@ Loyihada signallar ham, «robotlar» ham yo'qligining sababi aynan shu:
 - [Yakuniy imtihon](exam.md) — 45 tadan 20 ta savol, yarmidan ko'pi hisobga.
 
 !!! danger "Moliyaviy maslahat emas"
-    Yuqoridagi ulushlar to'rtta juftlikning 3600 shamida o'lchangan. Boshqa
+    Yuqoridagi ulushlar {{archive.pairs_count}} ta juftlikning {{archive.candles}} shamida o'lchangan. Boshqa
     tanlanmada ular boshqacha bo'ladi — bu ham darsning bir qismi.

@@ -208,7 +208,7 @@ Open **0.02 lots** (mini × 0.02 = micro 0.02).
 
 ### Pip Value by Currency Pair (approximate, for USD accounts)
 
-| Pair | Pip value per 1 lot |
+| Pair | Value of 1 pip per 1 lot |
 |---|---|
 | EUR/USD | $10 |
 | GBP/USD | $10 |

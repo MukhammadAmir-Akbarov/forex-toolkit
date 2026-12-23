@@ -21,31 +21,33 @@ widgets: [market-analytics]
 
 ## What the first map shows
 
-**All eight pairs peak at the same hour: 14:00 UTC (19:00 in Tashkent).**
+**Almost every pair peaks between 13:00 and 15:00 UTC (18:00–20:00 in Tashkent).**
 That is the London–New York overlap: the two largest markets are open at
-once, and the average hourly candle covers two to three times more ground
-than at night. The full session schedule is on the
+once, and the peak hourly candle is {{analytics.night_min}}–{{analytics.night_max}} times larger than the
+average night one. The full session schedule is on the
 [Trading sessions](../practice/trading-sessions.md) page.
 
-**Yen pairs move twice as far.** GBP/JPY covers 48 pips per candle at the
-peak, versus 20 for EUR/USD. The same stop in pips on a yen pair is a much
-smaller stop in price terms — and ordinary noise takes it out. Position
+**Yen pairs move much further.** GBP/JPY covers {{analytics.peak.GBPJPY}} pips per candle at the
+peak, versus {{analytics.peak.EURUSD}} for EUR/USD. The same stop in pips on a yen pair is a
+smaller part of its usual move — and ordinary noise takes it out. Position
 size is derived from the stop, so the
 [position calculator](position-calculator.md) is not a formality here.
 
-**The night (22:00–06:00 UTC) is quiet across the board.** Not "bad" —
-just a fact: breakout strategies trading those hours are fighting the
-sample itself.
+**The night (22:00–06:00 UTC) is not quiet for everyone.** EUR/USD and GBP/USD
+are quiet at night. For yen pairs Tokyo is open: USD/JPY covers
+{{analytics.midnight.USDJPY}} pips at 00:00 UTC, almost as much as at its peak
+({{analytics.peak.USDJPY}}). "The market sleeps at night" does not hold for every pair:
+check the row of yours.
 
 ## What the second map shows
 
-**AUD/USD and NZD/USD move together at 0.87. EUR/JPY and GBP/JPY — at 0.87.**
-A 0.87 correlation means: opening both pairs is not two positions but one
-position with double the lot. If each trade risks 1%, the real risk on that
+**AUD/USD and NZD/USD move together at {{analytics.corr.AUDUSD.NZDUSD}}. EUR/JPY and GBP/JPY — at {{analytics.corr.EURJPY.GBPJPY}}.**
+Such a correlation means: opening both pairs is not two positions but almost
+one position with double the lot. If each trade risks 1%, the real risk on that
 one idea is nearly 2%.
 
-**Negative correlations with CAD (down to −0.67).** Being long AUD/USD and
-USDCAD at the same time partly cancels itself out: profit on one leg shows
+**Negative correlation of AUD/USD and USD/CAD ({{analytics.corr.AUDUSD.USDCAD}}).** Being long AUD/USD and
+USD/CAD at the same time partly cancels itself out: profit on one leg shows
 up as a loss on the other, while spread and swap are paid on both.
 
 The total risk across all open trades, counting shared currencies, is what
@@ -57,10 +59,10 @@ exactly its job.
 1. **Trade your strategy's hours.** Breakout systems belong to the session
    overlap; pullback systems can live in the quiet hours. The map shows
    which is which.
-2. **Count correlated positions as one.** EUR/USD + GBP/USD (0.79) is not
+2. **Count correlated positions as one.** EUR/USD + GBP/USD ({{analytics.corr.EURUSD.GBPUSD}}) is not
    diversification — it is doubling up.
-3. **Re-check the map every six months.** The data is recomputed from fresh
-   quotes by a script — the matrix drifts, and that is normal.
+3. **Come back to the map.** A script recomputes the data and the numbers on
+   this page from fresh quotes every week — the matrix drifts, and that is normal.
 
 ## Further reading
 
@@ -70,6 +72,6 @@ exactly its job.
 
 !!! danger "Not financial advice"
     Correlations and volatility are statistics for a specific period
-    (May 2024 → May 2026). Around crises and rate shifts the matrix
+    ({{analytics.from}} → {{analytics.to}}). Around crises and rate shifts the matrix
     changes: pairs that moved together can drift apart. This is a map of
     the terrain, not a weather forecast.

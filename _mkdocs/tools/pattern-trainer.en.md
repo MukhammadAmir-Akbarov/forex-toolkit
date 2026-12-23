@@ -23,15 +23,16 @@ widgets: [pattern-trainer]
 
 ## What came out of our archive
 
-80 episodes, 3600 real candles (EURUSD, GBPUSD, USDJPY, EURJPY on H1 and D1).
+{{archive.episodes}} episodes, {{archive.candles}} real candles on H1 and D1.
+Pairs: {{archive.pairs}}.
 The outcome is read 5 candles after the pattern.
 
 | Pattern | Found | Worked | Rate |
 |---|---|---|---|
-| Hammer | 106 | 40 | **38.8%** |
-| Shooting star | 91 | 37 | 41.1% |
-| Bullish engulfing | 35 | 15 | 45.5% |
-| Bearish engulfing | 38 | 19 | 52.8% |
+| Hammer | {{archive.hammer.found}} | {{archive.hammer.worked}} | **{{archive.hammer.rate}}** |
+| Shooting star | {{archive.shooting_star.found}} | {{archive.shooting_star.worked}} | {{archive.shooting_star.rate}} |
+| Bullish engulfing | {{archive.bullish_engulfing.found}} | {{archive.bullish_engulfing.worked}} | {{archive.bullish_engulfing.rate}} |
+| Bearish engulfing | {{archive.bearish_engulfing.found}} | {{archive.bearish_engulfing.worked}} | {{archive.bearish_engulfing.rate}} |
 
 The hammer — the best-known reversal shape — worked **less often than a coin
 flip** on this sample. That does not make patterns useless: it means they do
@@ -40,7 +41,7 @@ flip** on this sample. That does not make patterns useless: it means they do
 ## One more honest number
 
 By the standard rule (body under 10% of the candle range) a doji was found
-**1739 times out of 3600 candles** — in almost every other one.
+**{{archive.doji.found}} times out of {{archive.candles}} candles** — in almost every other one.
 
 A shape that shows up half the time singles nothing out. That is why doji is
 not among the trainer's questions: it would swamp the sample. It stays in the
@@ -74,5 +75,5 @@ This is exactly why the project ships no signals and no "robots": see
   calculations.
 
 !!! danger "Not financial advice"
-    The rates above are measured on 3600 candles of four pairs. On another
+    The rates above are measured on {{archive.candles}} candles of {{archive.pairs_count}} pairs. On another
     sample they will differ — and that is part of the lesson too.

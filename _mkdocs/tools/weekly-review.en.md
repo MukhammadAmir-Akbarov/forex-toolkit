@@ -17,8 +17,8 @@ widgets: [weekly-review]
 
 ## How to read the review
 
-**The move in ATR matters more than the move in pips.** −266 pips on GBP/USD
-and −112 on NZD/USD sound different, but in volatility units (−2.96 and
+**The move in ATR matters more than the move in pips.** An example from one
+past week: −266 pips on GBP/USD and −112 on NZD/USD sound different, but in volatility units (−2.96 and
 −2.10 ATR) you can see: both pairs travelled nearly three of their “usual
 days”. A move beyond 2 ATR in a week is always an event with a cause, not
 noise.

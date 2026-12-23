@@ -21,30 +21,32 @@ widgets: [market-analytics]
 
 ## Birinchi xaritada nima ko'rinadi
 
-**Sakkiz juftlikning barchasida cho'qqi bir xil: 14:00 UTC (Toshkentda 19:00).**
-Bu London va Nyu-York kesishmasi: ikki yirik bozor bir vaqtda ochiq, o'rtacha
-soatlik sham tunnagiga qaraganda ikki-uch baravar ko'proq yo'l yuradi.
+**Deyarli barcha juftliklarda cho'qqi 13:00–15:00 UTC ga to'g'ri keladi (Toshkentda 18:00–20:00).**
+Bu London va Nyu-York kesishmasi: ikki yirik bozor bir vaqtda ochiq, cho'qqidagi
+soatlik sham o'rtacha tungi shamdan {{analytics.night_min}}–{{analytics.night_max}} baravar katta.
 Sessiyalarning to'liq jadvali — [Savdo sessiyalari](../practice/trading-sessions.md)
 sahifasida.
 
-**Iyena juftliklari ikki baravar keng yuradi.** GBP/JPY cho'qqida bir shamda
-48 pips, EUR/USD da esa 20. Iyena juftligida pipsdagi xuddi shu stop narx
-bo'yicha ancha kichik — va uni oddiy shovqin urib tashlaydi. Pozitsiya
+**Iyena juftliklari ancha keng yuradi.** GBP/JPY cho'qqida bir shamda
+{{analytics.peak.GBPJPY}} pips, EUR/USD da esa {{analytics.peak.EURUSD}}. Iyena juftligida pipsdagi xuddi shu stop
+odatiy harakatning kichikroq qismi — va uni oddiy shovqin urib tashlaydi. Pozitsiya
 hajmi stopdan hisoblanadi, shuning uchun
 [pozitsiya kalkulyatori](position-calculator.md) bu yerda formalitas emas.
 
-**Tun (22:00–06:00 UTC) hammasida tinch.** Bu «yomon» emas — bu fakt:
-proboy strategiyalari bu soatlarda tanlanmaning o'ziga qarshi ishlaydi.
+**Tun (22:00–06:00 UTC) hammasida ham tinch emas.** EUR/USD va GBP/USD tunda
+tinch. Iyena juftliklari uchun esa bu paytda Tokio ochiq: USD/JPY 00:00 UTC da
+{{analytics.midnight.USDJPY}} pips yuradi, bu deyarli cho'qqidagidek ({{analytics.peak.USDJPY}}). «Tunda bozor
+uxlaydi» qoidasi har bir juftlikka to'g'ri kelmaydi: o'zingiznikining qatoriga qarang.
 
 ## Ikkinchi xaritada nima ko'rinadi
 
-**AUD/USD va NZD/USD 0.87 bilan birga yuradi. EUR/JPY va GBP/JPY — 0.87.**
-0.87 korrelyatsiya shuni anglatadiki, ikkala juftlikni ochsangiz, bu ikki
-pozitsiya emas — ikki baravar lotli bitta pozitsiya. Har bir bitimda risk
+**AUD/USD va NZD/USD {{analytics.corr.AUDUSD.NZDUSD}} bilan birga yuradi. EUR/JPY va GBP/JPY — {{analytics.corr.EURJPY.GBPJPY}}.**
+Bunday korrelyatsiya shuni anglatadiki, ikkala juftlikni ochsangiz, bu ikki
+pozitsiya emas — ikki baravar lotli deyarli bitta pozitsiya. Har bir bitimda risk
 1% bo'lsa, bitta g'oyadagi haqiqiy risk deyarli 2%.
 
-**CAD bilan salbiy korrelyatsiyalar (−0.67 gacha).** AUD/USD long va USDCAD
-bir vaqtda bir-birini qisman o'chiradi: bitta instrumentdagi foyda
+**AUD/USD va USD/CAD ning salbiy korrelyatsiyasi ({{analytics.corr.AUDUSD.USDCAD}}).** AUD/USD long va
+USD/CAD long bir vaqtda bir-birini qisman o'chiradi: bitta instrumentdagi foyda
 ikkinchisida zarar bo'lib tug'iladi, spred esa ikkalasiga ham to'lanadi.
 
 Ochiq bitimlarning umumiy riskini umumiy valyutalarni hisobga olgan holda
@@ -57,10 +59,9 @@ aynan shu haqda.
    kesishmasida, otkat sokin soatlarda ham yashay oladi. Xarita qaysi
    qayerda ekanini ko'rsatadi.
 2. **Korrelyatsiyalashgan pozitsiyalarni bitta deb hisoblang.** EUR/USD +
-   GBP/USD (0.79) — bu diversifikatsiya emas, ko'paytirish.
-3. **Xaritani har olti oyda qayta tekshiring.** Ma'lumotlar yangi
-   kotirovkalardan skript bilan qayta hisoblanadi — matritsa suzadi va bu
-   normal.
+   GBP/USD ({{analytics.corr.EURUSD.GBPUSD}}) — bu diversifikatsiya emas, ko'paytirish.
+3. **Xaritaga qaytib turing.** Bu sahifadagi ma'lumot va raqamlarni skript har
+   hafta yangi kotirovkalardan qayta hisoblaydi — matritsa suzadi va bu normal.
 
 ## Keyingi o'qish
 
@@ -69,7 +70,7 @@ aynan shu haqda.
 - [Juftliklar orasida ko'chirish](multipair.md) — nega «hammaga bitta sozlama» ishlamaydi.
 
 !!! danger "Moliyaviy maslahat emas"
-    Korrelyatsiya va volatillik — aniq davr (2024-yil may → 2026-yil may)
+    Korrelyatsiya va volatillik — aniq davr ({{analytics.from}} → {{analytics.to}})
     statistikasi. Inqirozlar va stavka o'zgarishlari atrofida matritsa
     o'zgaradi: birga yurgan juftliklar tarqalib ketishi mumkin. Bu mahalliy
     xarita, ob-havo bashorati emas.

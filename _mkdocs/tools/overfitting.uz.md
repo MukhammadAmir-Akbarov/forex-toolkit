@@ -6,10 +6,10 @@ widgets: [overfitting]
 
 !!! abstract "Bu shior emas, o'lchov"
     Quyida bitta strategiyaning 54 ta parametr birikmasi **haqiqiy** EUR/USD H1
-    shamlarida hisoblangan: ikki yil ichidagi 12 346 ta soatlik sham. Tarix
-    vaqt bo'yicha ikkiga bo'lingan: parametrlar birinchi qismda tanlanadi,
-    ikkinchisida tekshiriladi. «Robot» sotuvchisi ham xuddi shunday qiladi —
-    faqat u birinchi yarmini ko'rsatadi va ikkinchisi haqida jim turadi.
+    shamlarida hisoblangan: ikki yil ichidagi {{overfitting.bars}} ta soatlik sham. Tarix
+    vaqt bo'yicha bo'lingan: parametrlar birinchi 60% da tanlanadi, qolgan
+    40% da tekshiriladi. «Robot» sotuvchisi ham xuddi shunday qiladi —
+    faqat u birinchi qismini ko'rsatadi va ikkinchisi haqida jim turadi.
 
     Avval qatorni o'zingiz tanlang. Keyin nima bo'lganini ko'ring.
 
@@ -21,22 +21,22 @@ widgets: [overfitting]
 
 | Savol | Javob |
 |---|---|
-| O'tmishdagi eng yaxshi birikma | **+31.1R**, 93 savdo |
-| O'sha birikma kelajakda | **−9.7R**, 64 savdo |
-| Uning kelajakdagi o'rni | **54 tadan 34-chi** |
-| Barcha birikmalarning kelajakdagi medianasi | −6.7R |
-| O'tmish va kelajak bog'liqligi | **+0.12** |
+| O'tmishdagi eng yaxshi birikma | **{{overfitting.past_r}}**, {{overfitting.past_trades}} savdo |
+| O'sha birikma kelajakda | **{{overfitting.future_r}}**, {{overfitting.future_trades}} savdo |
+| Uning kelajakdagi o'rni | **{{overfitting.count}} tadan {{overfitting.rank}}-o'rin** |
+| Barcha birikmalarning kelajakdagi medianasi | {{overfitting.median}} |
+| O'tmish va kelajak bog'liqligi | **{{overfitting.correlation}}** |
 
 Oxirgi qator eng muhimi. Nolga yaqin bog'liqlik shuni bildiradi: tarixdagi
 natija kelajakdagi natija haqida **hech narsa** aytmaydi. «Kam» emas — bu
 tanlanma doirasida umuman hech narsa.
 
-Eng yaxshi ko'ringan birikma o'ttiz uchtasidan yomonroq chiqdi. «Bektest bo'yicha»
+Eng yaxshi ko'ringan birikma boshqa {{overfitting.worse_than}} tasidan yomonroq chiqdi. «Bektest bo'yicha»
 tanlash bu yerda tasodifiy tanlashdan ham **yomonroq** ishladi.
 
 ## Halol izoh
 
-Kelajakdagi mediana ham manfiy: −6.7R. Ya'ni bu davrda strategiya faqat «eng
+Kelajakdagi mediana ham manfiy: {{overfitting.median}}. Ya'ni bu davrda strategiya faqat «eng
 yaxshi» emas, deyarli har qanday parametrda zarar keltirgan. Bundan strategiya
 yomon degan xulosa **chiqmaydi**, yaxshi degan ham chiqmaydi — davr qisqa,
 juftlik bitta.

@@ -5,8 +5,8 @@ widgets: [replay]
 # 🎮 Replay Mashqi — tarixiy bozorda savdo qiling
 
 !!! abstract "Bu nima"
-    Mashqchi **EURUSD, GBPUSD, USDJPY va EURJPY** uchun **H1 va D1** arxiv
-    shamlarini ko'rsatadi. Bozor va yo'nalishni tanlab, **Entry / SL / TP ni
+    Mashqchi **H1 va D1** arxiv shamlarini ko'rsatadi. Juftliklar:
+    **{{archive.pairs}}**. Bozor va yo'nalishni tanlab, **Entry / SL / TP ni
     grafikning o'zida** belgilang. Keyin vidjet kelajak shamlarini ijro etadi
     va natijani **R-ko'paytmada** ko'rsatadi.
 
@@ -63,18 +63,18 @@ mashqlardan keyin progressni oshiradi.
 ## Epizodlar to'plamini qayta yaratish
 
 Epizodlar [`tools/replay_cutter.py`](https://github.com/MukhammadAmir-Akbarov/forex-toolkit/blob/main/tools/replay_cutter.py)
-skripti yordamida `data/EURUSD_1h.csv` arxividan yaratilgan:
+skripti yordamida `data/` kotirovkalar arxividan yaratilgan:
 
 ```bash
 python tools/replay_cutter.py \
-  --pairs EURUSD,GBPUSD,USDJPY,EURJPY \
+  --pairs EURUSD,GBPUSD,USDJPY,EURJPY,AUDUSD,GBPJPY,NZDUSD,USDCAD \
   --timeframes 1h,1d \
   --episodes 10 --context 30 --outcome 15 \
   --output _mkdocs/data/replay-episodes.json
 ```
 
 `--episodes` har bir bozor va taymfreym uchun epizodlar sonini belgilaydi:
-hozir 10 ta, ya'ni sakkizta bog'lanish bo'yicha jami 80 ta. Skript tanlovni
+hozir {{archive.per_set}} ta, juftlik va taymfreym bog'lanishlari {{archive.sets}} ta, jami {{archive.episodes}} ta. Skript tanlovni
 butun arxiv bo'ylab yoyadi (D1 — 2021 yildan boshlab), epizodlarni bir-biriga
 tushirmaydi va trend bilan yon harakatni aralashtiradi.
 Skript JPY pip hajmini to'g'ri ishlatadi va kategoriyalarni muvozanatlaydi.

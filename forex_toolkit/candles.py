@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
-import pandas as pd
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:  # только для подписей: хук сайта грузит модуль без pandas
+    import pandas as pd
 
 
 def body(row: pd.Series) -> float:
