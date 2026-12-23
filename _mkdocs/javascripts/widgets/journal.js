@@ -1821,7 +1821,9 @@
     readFile(event.dataTransfer.files[0]);
   });
   demoButton.addEventListener("click", function () {
-    loadText(document.getElementById("journal-demo-data").textContent, T.demo, false, "csv");
+    // Демо — всегда CSV: разбор HTML-отчёта MT5 ему не нужен.
+    var demo = document.getElementById("journal-demo-data").textContent;
+    activateRows(normalize(parseCSV(demo)), demo, T.demo, false, "csv");
     if (window.fxTrack) window.fxTrack("journal_demo_opened");
   });
   document.getElementById("journal-clear").addEventListener("click", function () {
