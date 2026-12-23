@@ -359,6 +359,9 @@ Example withdrawal of $1,000:
 ### Do not sell USDT via P2P
 - Binance P2P tab is closed for UZ residents as of 26.05.2025
 - Per NAPP clarifications, P2P transactions by citizens are **illegal** and carry legal liability
+- This is not theory: in August 2024 a Tashkent court gave a man **15 days of arrest** and confiscated
+  his phone for selling crypto through Binance "P2P trading"
+  ([uznews.uz](https://uznews.uz/ru/news/75752), Art. 155-4 of the Administrative Liability Code)
 - Exchange crypto for soums only through licensed providers (registry at [napp.uz](https://napp.uz))
 
 ### Do not use "no-KYC" Telegram exchangers
@@ -369,13 +372,10 @@ Example withdrawal of $1,000:
 - A friend, relative, "manager" — no
 - Only to your own wallet on an exchange
 
-### Do not make large transfers in a single payment
-- Amounts >$3,000–5,000 at once may attract the bank's attention
-- Split into 2–3 transactions with an interval between them
-
-### Do not withdraw everything on the same date
-- Regular transfers look natural
-- A sudden large withdrawal at year-end looks less natural
+### Do not split transfers so the bank "won't notice"
+- A series of small transfers instead of one looks suspicious in itself
+- The bank may ask about the source of the money at any amount, and that is normal
+- Have your answer ready: the broker agreement, the account statement, the withdrawal confirmation
 
 ---
 
@@ -385,7 +385,7 @@ After each withdrawal, save:
 
 - 📄 **Broker confirmation** (withdrawal statement)
 - 📄 **USDT transaction TXID** (if via crypto)
-- 📄 **Screenshot of the P2P deal** (seller, time, amount)
+- 📄 **Receipt from the licensed provider** for exchanging USDT to soum (if via crypto)
 - 📄 **Card statement** showing the soum credit
 - 📄 **ATM receipt** when withdrawing cash
 

@@ -91,10 +91,16 @@ Tokeni USDT evaziga sotib olasiz — ushlab turing → qimmatroq/arzonroq sotsiz
 - **Uzoq ushlab turish** mumkin (HODL)
 - Trend bo'yicha savdo uchun mos
 
-**Birjalar:**
+!!! danger "O'zbekistonda yashasangiz — faqat NAPP litsenziyasiga ega provayderlar"
+    Kriptoni faqat [NAPP](https://napp.uz) reyestridagi provayderlar orqali sotib olish, sotish va
+    almashtirish mumkin. Masalan, Binance'ga **faqat hamkori CoinPay havolasi orqali** ruxsat berilgan.
+    Litsenziyasiz xorijiy platformalardagi operatsiyalar va har qanday **P2P bitim** — qonunbuzarlik.
+    Batafsil: [qonunlar va soliqlar](../uz/law-faq.md).
+
+**Dunyodagi eng yirik birjalar** (bozorni tushunish uchun; bu O'zbekistonda ruxsat etilganlar ro'yxati emas):
 - **Binance** — eng yirik, lekin KYC majburiy
 - **Bybit** — qulay interfeys, MDH da faol
-- **OKX** — ko'p asboblar, O'zbekiston uchun qulay P2P
+- **OKX** — ko'p asboblar
 - **Coinbase** — AQSh, yangi boshlovchi uchun osonroq, lekin qimmat
 - **Kraken** — AQSh, juda xavfsiz
 
@@ -116,10 +122,10 @@ Tokeni USDT evaziga sotib olasiz — ushlab turing → qimmatroq/arzonroq sotsiz
   - **CoinGecko** (ma'lumotlar)
 
 ### 2. Birja (1 hafta)
-- [ ] Ishonchli birjalardan birida ro'yxatdan o'ting
+- [ ] [NAPP](https://napp.uz) reyestridan provayder tanlang va ro'yxatdan o'ting
 - [ ] KYC dan o'ting (pasport, selfie)
 - [ ] 2FA ni yoqing (Google Authenticator yoki YubiKey)
-- [ ] P2P orqali **sinov uchun $10-50** qo'ying → USDT
+- [ ] Shu provayder orqali kartadan **sinov uchun $10-50** qo'ying (**P2P orqali emas**)
 
 ### 3. Demo-savdo (1-2 oy)
 - [ ] Ko'pgina birjalarda **paper trading** bor (Binance Futures Demo, Bybit Testnet)
@@ -165,9 +171,10 @@ Kichik summalar (< $500) — savdo uchun birjada qoldiring.
 ## O'zbekistonda kripto bo'yicha soliqlar
 
 2026 holatiga ko'ra O'zbekistonda:
-- Kriptodagi daromad deklaratsiya qilinishi shart
-- Stavkalar boshqa daromad turlari bilan bir xil (~12%)
-- ⚠️ Tartibga solish o'zgarib turadi — soliq.uz saytida dolzarbini tekshiring
+- NAPP tushuntirishiga ko'ra, **NAPP litsenziyasiga ega provayderlar orqali** olingan daromad soliqdan ozod
+- Litsenziyali provayderlarni chetlab o'tish — bu soliq masalasi emas, **qonunbuzarlik**
+- Forex foydasi — alohida masala: u deklaratsiya qilinadi (JShDS 12%), [qonunlar va soliqlar](../uz/law-faq.md) ga qarang
+- ⚠️ Tartibga solish o'zgarib turadi — soliq.uz va napp.uz saytlarida dolzarbini tekshiring
 
 ## Kripto yangi boshlovchilarining Top-10 xatosi
 

@@ -144,7 +144,12 @@ Install an **app blocker** on your phone for 2 hours while you work. If you can'
 
 ### 25. How do I withdraw money from a broker to Uzbekistan?
 
-The simplest route: **broker → USDT (TRC-20) → exchange (Binance / Bybit) → P2P into soum**. Details: see `uz/withdrawal-guide.md`.
+There are two legal routes:
+
+- **Through a bank:** broker → SWIFT or a Visa/Mastercard card → your account. This is the easiest one to explain to the tax office.
+- **Through crypto:** broker → USDT → a **NAPP-licensed provider** (for example, CoinPay) → soum on your card. The current list is on [napp.uz](https://napp.uz).
+
+⛔ **Do not sell USDT via P2P** (Binance, Bybit and others): it is illegal for residents of Uzbekistan, and people have been fined and arrested for it. Details: [withdrawal guide](../uz/withdrawal-guide.md).
 
 ### 26. Do I need to pay taxes on trading profits?
 
