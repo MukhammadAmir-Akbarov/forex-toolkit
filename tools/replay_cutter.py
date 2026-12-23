@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Генератор эпизодов для Replay Trainer (I9).
 
-Читает data/<PAIR>_<TF>.csv, нарезает на сессии по CONTEXT + OUTCOME свечей,
+Читает data/<PAIR>_1h.csv (дневные свечи собирает из часовых), нарезает на сессии по CONTEXT + OUTCOME свечей,
 отбирает разнообразные эпизоды (тренды, флэты, развороты) и сохраняет
 компактный JSON для встраивания в _mkdocs/tools/replay-trainer.md.
 
@@ -18,10 +18,13 @@ import collections
 import json
 import math
 import sys
+from datetime import datetime, timedelta
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 REPO = Path(__file__).resolve().parent.parent
 DATA_DIR = REPO / "data"
+NEW_YORK = ZoneInfo("America/New_York")
 
 CONTEXT = 40  # сколько свечей показывает виджет (история)
 OUTCOME = 20  # сколько свечей проигрывается (будущее)
@@ -32,7 +35,38 @@ def pip_size(pair: str) -> float:
     return 0.01 if pair.upper().endswith("JPY") else 0.0001
 
 
+def daily_from_hourly(hours: list[dict]) -> list[dict]:
+    """Дневные свечи из часовых; ``t`` — полное время с часовым поясом.
+
+    Готовые дневные свечи Yahoo для валют непригодны: закрытие там почти всегда
+    равно открытию, и 99% свечей выглядят как доджи. День закрываем в 17:00
+    Нью-Йорка, как в MT5: пять свечей в неделю, без обрезка воскресенья.
+    """
+    days: dict[str, list[dict]] = {}
+    for hour in hours:
+        moment = datetime.fromisoformat(hour["t"]).astimezone(NEW_YORK)
+        days.setdefault(f"{moment + timedelta(hours=7):%Y-%m-%d}", []).append(hour)
+    return [
+        {
+            "t": f"{day} 00:00",
+            "o": rows[0]["o"],
+            "h": max(row["h"] for row in rows),
+            "l": min(row["l"] for row in rows),
+            "c": rows[-1]["c"],
+        }
+        for day, rows in days.items()
+        if len(rows) >= 12  # одинокий час после закрытия пятницы, 25 декабря, 1 января
+    ]
+
+
 def load_csv(pair: str, tf: str) -> list[dict]:
+    rows = _read_csv(pair, "1h" if tf == "1d" else tf)
+    if tf == "1d":
+        return daily_from_hourly(rows)
+    return [{**row, "t": row["t"][:16]} for row in rows]  # 'YYYY-MM-DD HH:MM'
+
+
+def _read_csv(pair: str, tf: str) -> list[dict]:
     path = DATA_DIR / f"{pair}_{tf}.csv"
     if not path.exists():
         sys.exit(f"❌ Файл не найден: {path}")
@@ -45,7 +79,7 @@ def load_csv(pair: str, tf: str) -> list[dict]:
                 continue
             rows.append(
                 {
-                    "t": parts[0][:16],  # 'YYYY-MM-DD HH:MM'
+                    "t": parts[0],
                     "o": round(float(parts[1]), 5),
                     "h": round(float(parts[2]), 5),
                     "l": round(float(parts[3]), 5),

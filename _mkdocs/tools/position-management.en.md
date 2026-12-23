@@ -23,35 +23,37 @@ widgets: [position-management]
 {{archive.episodes}} episodes in both directions — {{archive.trades}} trades. Same entry, same stop, different
 behaviour afterwards.
 
-| Plan | Total | Against "just hold" | Helped | Hurt |
-|---|---|---|---|---|
-| Just hold | {{archive.hold}} | — | — | — |
-| Breakeven at +1R | **{{archive.be.total}}** | **{{archive.be.gain}}** | {{archive.be.helped}} | {{archive.be.hurt}} |
-| Half off at +1R | {{archive.half.total}} | {{archive.half.gain}} | {{archive.half.helped}} | **{{archive.half.hurt}}** |
-| Trail 1R | {{archive.trail.total}} | {{archive.trail.gain}} | {{archive.trail.helped}} | {{archive.trail.hurt}} |
+| Plan | Total | Against "just hold" | Random swing | Helped | Hurt |
+|---|---|---|---|---|---|
+| Just hold | {{archive.hold}} | — | — | — | — |
+| Breakeven at +1R | {{archive.be.total}} | **{{archive.be.gain}}** | {{archive.be.noise}} | {{archive.be.helped}} | {{archive.be.hurt}} |
+| Half off at +1R | {{archive.half.total}} | **{{archive.half.gain}}** | {{archive.half.noise}} | {{archive.half.helped}} | {{archive.half.hurt}} |
+| Trail 1R | {{archive.trail.total}} | **{{archive.trail.gain}}** | {{archive.trail.noise}} | {{archive.trail.helped}} | {{archive.trail.hurt}} |
 
-## Three conclusions, two of them not obvious
+"Random swing" shows how far such a difference moves on its own, even if the
+plan changes nothing (nine times out of ten).
 
-**Breakeven — the most popular advice — was the worst.** It knocks you out of
-trades that would have reached the target: price went +1R, came back to entry,
-and only then went where it was going. It saved {{archive.be.helped}} trades and spoiled fewer —
-{{archive.be.hurt}} — but what it spoiled cost more than what it saved.
+## Three conclusions
 
-**Partial closing hurt almost twice as often as it helped — and cost almost
-nothing.** It hurt {{archive.half.hurt}} times and helped {{archive.half.helped}}, yet only {{archive.half.gain}} in total. That happens: many
-small losses against rare large rescues. You have to count the sum, not the
+**No plan gave a reliable gain.** All three differences are smaller than their
+random swing. Another set of candles could easily change the order, so "breakeven
+is worse than half off" does not follow from this.
+
+**"Helped more often" does not mean "earned more".** Breakeven helped more often
+than it hurt ({{archive.be.helped}} against {{archive.be.hurt}}), yet the total is negative: the trades it spoiled
+cost more than the ones it saved. Half off is the opposite: it hurt more often
+({{archive.half.hurt}} against {{archive.half.helped}}), yet the total is positive. Count the sum in R, not the
 number of cases. This is probably the most useful thing on the page.
 
-**Trailing did not help either.** {{archive.trail.gain}} over {{archive.trades}} trades: it helped and hurt
-almost equally often, but the profits it cut were larger than the ones it saved.
+**Managing a trade does not fix the entry.** With no plan at all this set gave
+{{archive.hold}}, and no plan brought it into profit.
 
 ## An honest caveat
 
-"Just hold" gives **{{archive.hold}}** on this set, close to zero. The scheme itself — stop of one ATR,
-target 2R, entry in an arbitrary direction — makes no money; it is a common
-ruler for all four plans, not a working system. The table does **not** say you
-should never manage a trade. It says only that **management changes the result a lot**,
-and which way is not obvious in advance.
+The scheme itself — stop of one ATR, target 2R, entry in both directions with no
+analysis — makes no money. It is a common ruler for all four plans, not a working
+system. The table does **not** say you should never manage a trade. It says
+something else: **test your plan on your own trades** instead of taking it on trust.
 
 As on the [overfitting page](overfitting.md): one archive, one period. Another
 set will give other numbers.

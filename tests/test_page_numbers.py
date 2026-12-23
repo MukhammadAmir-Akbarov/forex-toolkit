@@ -28,22 +28,38 @@ _spec.loader.exec_module(page_numbers)
 
 
 def number(token: str) -> float:
-    return float(re.sub(r"[R%]", "", page_numbers.value(token)).replace("−", "-"))
+    return float(re.sub(r"[R%±]", "", page_numbers.value(token)).replace("−", "-"))
 
 
 def _tokens(path: Path) -> Counter[str]:
     return Counter(page_numbers.TOKEN.findall(path.read_text(encoding="utf-8")))
 
 
+def _places(path: Path) -> list[Counter[str]]:
+    """Токены по местам: каждая ячейка таблицы и каждый абзац отдельно.
+
+    Сравнение всей страницы сразу не заметило бы «помог» на месте «навредил».
+    """
+    parts = re.split(r"\n\s*\n|(?<!\\)\|", path.read_text(encoding="utf-8"))
+    return [Counter(found) for found in map(page_numbers.TOKEN.findall, parts) if found]
+
+
 TOKEN_PAGES = [
     page
     for page in sorted(DOCS.rglob("*.md"))
-    if not page.name.endswith((".en.md", ".uz.md")) and _tokens(page)
+    if not page.name.endswith((".en.md", ".uz.md"))
+    and any(_tokens(path) for path in page.parent.glob(f"{page.stem}*.md"))
 ]
 
 
 def _volatility() -> dict[str, list[float]]:
     return page_numbers._load("market-analytics")["volatility"]["values"]
+
+
+def _pairs() -> list[list[str]]:
+    """Строки таблицы multipair: пара, перенос, своё лучшее."""
+    rows = page_numbers.value("multipair.rows").replace("*", "").splitlines()
+    return [[cell.strip() for cell in row.strip("|").split("|")] for row in rows]
 
 
 def _overfitting_rows() -> list[dict]:
@@ -105,56 +121,84 @@ CLAIMS = [
         lambda: number("multipair.moved") > 0 and number("multipair.ratio") >= 1.5,
     ),
     (
-        "tools/position-management.md",
-        "оказался худшим",
+        "tools/multipair.md",
+        "Заметную прибыль дали только четыре пары",
+        lambda: sum(number(f"multipair.{row[0]}.r") > 5 for row in _pairs()) == 4,
+    ),
+    (
+        "tools/multipair.md",
+        "лишь второе место",
+        lambda: _pairs()[1][0] == "EURUSD",
+    ),
+    (
+        "tools/multipair.md",
+        "то есть ноль",
+        lambda: 0 < number("multipair.USDJPY.r") < 1,
+    ),
+    (
+        "tools/multipair.md",
+        "закончила в минусе",
+        lambda: _pairs()[-1][0] == "EURJPY" and _pairs()[-1][2].startswith("−"),
+    ),
+    (
+        "tools/strategy-ranking.md",
+        "оказалась худшей на прошлом и лучшей на будущем",
         lambda: (
-            number("archive.be.total")
-            < min(number(f"archive.{p}") for p in ("hold", "half.total", "trail.total"))
+            page_numbers.value("strategies.rows")
+            .splitlines()[-1]
+            .startswith("| London")
         ),
     ),
     (
         "tools/position-management.md",
-        "а испортил меньше",
-        lambda: number("archive.be.hurt") < number("archive.be.helped"),
-    ),
-    (
-        "tools/position-management.md",
-        "вредило почти вдвое чаще, чем помогало, — и почти ничего",
-        lambda: (
-            1.5 <= number("archive.half.hurt") / number("archive.half.helped") < 2
-            and -2 < number("archive.half.gain") < 0
+        "Все три разницы меньше своего",
+        lambda: all(
+            abs(number(f"archive.{plan}.gain")) < number(f"archive.{plan}.noise")
+            for plan in ("be", "half", "trail")
         ),
     ),
     (
         "tools/position-management.md",
-        "почти поровну",
+        "Безубыток помогал чаще, чем вредил",
         lambda: (
-            number("archive.trail.gain") < 0
-            and abs(number("archive.trail.helped") - number("archive.trail.hurt")) <= 5
+            number("archive.be.helped") > number("archive.be.hurt")
+            and number("archive.be.gain") < 0
         ),
     ),
     (
         "tools/position-management.md",
-        "почти ноль",
-        lambda: abs(number("archive.hold")) < 3,
+        "С половиной наоборот",
+        lambda: (
+            number("archive.half.helped") < number("archive.half.hurt")
+            and number("archive.half.gain") > 0
+        ),
+    ),
+    (
+        "tools/position-management.md",
+        "один план не вывел его в плюс",
+        lambda: all(
+            number(f"archive.{name}") < 0
+            for name in ("hold", "be.total", "half.total", "trail.total")
+        ),
     ),
     (
         "tools/pattern-trainer.md",
-        "**реже,\nчем монетка**",
-        lambda: number("archive.hammer.rate") < 50,
+        "**почти\nкак монетка**",
+        lambda: abs(number("archive.hammer.rate") - 50) < 3,
     ),
     (
         "tools/pattern-trainer.md",
-        "почти в каждой второй",
-        lambda: 0.4 < number("archive.doji.found") / number("archive.candles") <= 0.55,
+        "тоже держатся около половины",
+        lambda: all(
+            abs(number(f"archive.{key}.rate") - 50) < 6
+            for key in ("shooting_star", "bullish_engulfing", "bearish_engulfing")
+        ),
     ),
     # Котировки обновляются каждую неделю — пороги здесь мягче.
     (
         "tools/market-analytics.md",
         "Почти у всех пар пик приходится на 13:00–15:00 UTC",
-        lambda: (
-            sum(h.index(max(h)) in (13, 14, 15) for h in _volatility().values()) >= 6
-        ),
+        lambda: sum(h.index(max(h)) in (13, 14) for h in _volatility().values()) >= 6,
     ),
     (
         "tools/market-analytics.md",
@@ -203,16 +247,21 @@ def test_words_around_the_numbers_are_still_true(page, phrase, holds) -> None:
 def test_translations_use_the_same_numbers(page: Path) -> None:
     for language in ("en", "uz"):
         translated = page.with_suffix(f".{language}.md")
-        assert _tokens(page) == _tokens(translated), translated.name
+        assert _places(page) == _places(translated), translated.name
+        if language == "en":  # порядок слов как в русском — сверяем и его
+            assert list(_tokens(page)) == list(_tokens(translated)), translated.name
 
 
 @pytest.mark.parametrize("page", TOKEN_PAGES, ids=lambda p: p.stem)
 def test_no_result_is_typed_by_hand(page: Path) -> None:
-    """На странице с токенами результат вида «−9.7R» руками не пишут."""
+    """На странице с токенами результат вида «−9.7R» руками не пишут.
+
+    Целые R («цель 2R»), проценты и места тест не видит.
+    """
     if page.stem == "replay-trainer":
         return  # там +2.0R и −1.0R — объяснение R-кратного, а не замер
     for path in (page, page.with_suffix(".en.md"), page.with_suffix(".uz.md")):
-        typed = re.findall(r"[+\-−]\d+\.\d+R", path.read_text(encoding="utf-8"))
+        typed = re.findall(r"[+\-−–]?\d+[.,]\d+R\b", path.read_text(encoding="utf-8"))
         assert not typed, f"{path.name}: {typed} — поставь токен"
 
 
@@ -246,6 +295,13 @@ def test_hook_fills_tokens_and_leaves_github_expressions_alone() -> None:
 def test_unknown_token_stops_the_build() -> None:
     with pytest.raises(page_numbers.PluginError, match="tools/x.md.*multipair.typo"):
         _render("{{multipair.typo}}")
+    for typo in (
+        "{{ multipair.spread }}",
+        "{{Multipair.spread}}",
+        "{{multipair.spread}",
+    ):
+        with pytest.raises(page_numbers.PluginError, match="опечаткой"):
+            _render(typo)
 
 
 def test_hook_works_without_pandas() -> None:

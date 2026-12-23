@@ -75,6 +75,8 @@ python tools/replay_cutter.py \
 
 `--episodes` har bir bozor va taymfreym uchun epizodlar sonini belgilaydi:
 hozir {{archive.per_set}} ta, juftlik va taymfreym bog'lanishlari {{archive.sets}} ta, jami {{archive.episodes}} ta. Skript tanlovni
-butun arxiv bo'ylab yoyadi (D1 — 2021 yildan boshlab), epizodlarni bir-biriga
+butun arxiv bo'ylab yoyadi ({{archive.from}} dan boshlab), epizodlarni bir-biriga
 tushirmaydi va trend bilan yon harakatni aralashtiradi.
-Skript JPY pip hajmini to'g'ri ishlatadi va kategoriyalarni muvozanatlaydi.
+Skript JPY pip hajmini to'g'ri ishlatadi va kategoriyalarni muvozanatlaydi. Kunlik shamlarni
+u soatlik shamlardan yig'adi: Yahoo'ning tayyor kunlik kotirovkalarida yopilish deyarli
+doim ochilishga teng.

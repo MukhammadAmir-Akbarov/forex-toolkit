@@ -57,7 +57,7 @@
         bearish_engulfing: "Медвежье поглощение"
       },
       dojiNote: function (share) {
-        return "Доджи по стандартному правилу — " + share + " всех свечей архива. Фигура, которая встречается в каждой второй свече, ничего не выделяет.";
+        return "Доджи по стандартному правилу — " + share + " всех свечей архива. Направления она не обещает, поэтому проверять у неё нечего.";
       }
     },
     en: {
@@ -92,7 +92,7 @@
         bearish_engulfing: "Bearish engulfing"
       },
       dojiNote: function (share) {
-        return "By the standard rule a doji is " + share + " of every candle in the archive. A shape that appears in every other candle singles nothing out.";
+        return "By the standard rule a doji is " + share + " of every candle in the archive. It promises no direction, so there is nothing to check.";
       }
     },
     uz: {
@@ -127,7 +127,7 @@
         bearish_engulfing: "Ayiq yutishi"
       },
       dojiNote: function (share) {
-        return "Standart qoida bo'yicha doji — arxivdagi barcha shamlarning " + share + " qismi. Har ikkinchi shamda uchraydigan figura hech narsani ajratmaydi.";
+        return "Standart qoida bo'yicha doji — arxivdagi barcha shamlarning " + share + " qismi. U yo'nalishni va'da qilmaydi, shuning uchun unda tekshiradigan narsa yo'q.";
       }
     }
   });
@@ -269,8 +269,8 @@
     series.forEach(function (candles, episode) {
       var marks = {};
       findPatterns(candles).forEach(function (m) {
-        // Доджи встречается почти в каждой второй свече — в вопросы его не
-        // берём, иначе он забьёт выборку. В статистике ниже он остаётся.
+        // Доджи не обещает направления, поэтому в вопросы его не берём.
+        // В статистике ниже он остаётся.
         if (m.key !== "doji") (marks[m.index] = marks[m.index] || []).push(m.key);
       });
       Object.keys(marks).forEach(function (index) {
@@ -370,8 +370,11 @@
   }
 
   function renderSummary() {
-    var total = 0, dojiFound = stats.doji ? stats.doji.found : 0;
-    series.forEach(function (c) { total += c.length; });
+    var total = 0, dojiFound = 0;
+    series.forEach(function (c) {
+      total += c.length;
+      dojiFound += findPatterns(c).filter(function (m) { return m.key === "doji"; }).length;
+    });
     var rows = Object.keys(PROMISE).filter(function (k) { return PROMISE[k] !== "none"; })
       .map(function (key) {
         var s = stats[key];

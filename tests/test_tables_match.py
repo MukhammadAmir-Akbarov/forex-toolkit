@@ -35,8 +35,8 @@ _NUMBER = re.compile(
 )
 
 
-def numbers(cell: str) -> list[float]:
-    """Числа ячейки по возрастанию: порядок слов в языках разный."""
+def numbers(cell: str, ordered: bool = False) -> list[float]:
+    """Числа ячейки; без ``ordered`` — по возрастанию, порядок слов в языках разный."""
     found = []
     for match in _NUMBER.finditer(re.sub(r"\]\([^)]*\)", "]", cell)):
         raw = match["num"]
@@ -44,7 +44,7 @@ def numbers(cell: str) -> list[float]:
             raw = re.sub(r"[ ,\u00a0\u202f]", "", raw)
         value = float(raw.replace(",", "."))
         found.append(-value if match["sign"] else value)
-    return sorted(found)
+    return found if ordered else sorted(found)
 
 
 def tables(path: Path) -> list[list[tuple[int, list[str]]]]:
@@ -73,6 +73,7 @@ def differences(page: Path, translated: Path) -> list[str]:
     if len(ours) != len(theirs):
         return [f"{name}: таблиц {len(theirs)}, а в русской странице {len(ours)}"]
     problems = []
+    ordered = name.endswith(".en.md")  # в узбекском порядок слов другой
     for index, (left, right) in enumerate(zip(ours, theirs), 1):
         if len(left) != len(right):
             problems.append(
@@ -87,7 +88,7 @@ def differences(page: Path, translated: Path) -> list[str]:
                 )
                 continue
             for column, (ru, other) in enumerate(zip(ru_cells, cells), 1):
-                if numbers(ru) == numbers(other):
+                if numbers(ru, ordered) == numbers(other, ordered):
                     continue
                 if any(
                     name == page_name and other.startswith(start)

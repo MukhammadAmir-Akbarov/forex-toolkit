@@ -8,7 +8,7 @@
  *
  * Тренажёр не учит «всегда переноси в безубыток». Он даёт выбрать план и сразу
  * показывает два числа: что вышло на этой сделке и что тот же план дал на всех
- * 80 эпизодах архива в обе стороны. Часто выясняется, что план навредил.
+ * эпизодах архива в обе стороны. Часто выясняется, что план ничего не дал.
  *
  * Расчёт — зеркало forex_toolkit/position_management.py, включая
  * консервативные правила: внутри свечи первым проверяется стоп, срабатывания
@@ -51,8 +51,8 @@
         return "Помог в " + helped + " случаях, навредил в " + hurt +
           ", не изменил ничего в " + same + ".";
       },
-      lessonGood: "На этом архиве план в сумме помог. Это не значит, что он поможет всегда.",
-      lessonBad: "На этом архиве план в сумме навредил — чаще всего он режет прибыль раньше, чем спасает от убытка.",
+      lessonGood: "На этом архиве план в сумме помог. Разница такого размера бывает и случайной: проверь план на своих сделках.",
+      lessonBad: "На этом архиве план в сумме навредил. Разница такого размера бывает и случайной: проверь план на своих сделках.",
       lessonFlat: "На этом архиве план почти ничего не изменил.",
       note: "Правило подсчёта: если свеча задела и стоп, и цель, засчитывается стоп — порядок движения внутри свечи неизвестен.",
       next: "Другая сделка →",
@@ -86,8 +86,8 @@
         return "Helped in " + helped + " cases, hurt in " + hurt +
           ", changed nothing in " + same + ".";
       },
-      lessonGood: "On this archive the plan helped in total. That does not mean it always will.",
-      lessonBad: "On this archive the plan hurt in total — it usually cuts profit sooner than it saves from a loss.",
+      lessonGood: "On this archive the plan helped in total. A difference of this size can also be chance: test the plan on your own trades.",
+      lessonBad: "On this archive the plan hurt in total. A difference of this size can also be chance: test the plan on your own trades.",
       lessonFlat: "On this archive the plan changed almost nothing.",
       note: "Counting rule: if a candle touched both the stop and the target, the stop counts — the order inside a candle is unknown.",
       next: "Another trade →",
@@ -121,8 +121,8 @@
         return helped + " holatda yordam berdi, " + hurt + " holatda zarar qildi, " +
           same + " holatda hech narsani o'zgartirmadi.";
       },
-      lessonGood: "Bu arxivda reja jami yordam berdi. Bu doim yordam beradi degani emas.",
-      lessonBad: "Bu arxivda reja jami zarar qildi — u ko'pincha zarardan qutqarishdan ko'ra foydani erta kesadi.",
+      lessonGood: "Bu arxivda reja jami yordam berdi. Bunday kattalikdagi farq tasodifiy ham bo'ladi: rejani o'z savdolaringizda tekshiring.",
+      lessonBad: "Bu arxivda reja jami zarar qildi. Bunday kattalikdagi farq tasodifiy ham bo'ladi: rejani o'z savdolaringizda tekshiring.",
       lessonFlat: "Bu arxivda reja deyarli hech narsani o'zgartirmadi.",
       note: "Hisoblash qoidasi: sham stopga ham, maqsadga ham tekkan bo'lsa, stop hisoblanadi — sham ichidagi harakat tartibi noma'lum.",
       next: "Boshqa savdo →",

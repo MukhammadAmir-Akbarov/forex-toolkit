@@ -7,7 +7,7 @@
 Расчёт тот же, что в пакете: берём его ``summarize()``. Пакет не импортируем
 целиком — его ``__init__`` тянет pandas, а сайт собирается без него.
 
-Незнакомое имя останавливает сборку. Токены нельзя ставить в ``forex-guide*.md``:
+Незнакомое имя и лишние скобки ``{{`` останавливают сборку. Токены нельзя ставить в ``forex-guide*.md``:
 PDF и DOCX собираются из этих файлов напрямую, мимо хука.
 """
 
@@ -19,7 +19,9 @@ import re
 import sys
 import types
 from functools import lru_cache
+from math import sqrt
 from pathlib import Path
+from statistics import stdev
 
 from mkdocs.exceptions import PluginError
 
@@ -123,7 +125,7 @@ def _overfitting() -> dict[str, object]:
     document = _load("overfitting")
     summary = _module("overfitting").summarize(document["rows"])
     return {
-        "bars": document["meta"]["bars_total"],
+        "bars": f"{document['meta']['bars_total']:,}".replace(",", "\u00a0"),
         "count": summary.considered,
         "past_r": _r(summary.best_in.in_total_r),
         "past_trades": summary.best_in.in_trades,
@@ -150,11 +152,17 @@ def _archive() -> dict[str, object]:
         "per_set": len(series)
         // (len(document["pairs"]) * len(document["timeframes"])),
         "trades": len(series) * 2,
+        "from": min(episode["t"][0] for episode in document["episodes"])[:7],
     }
     for key, stats in outcomes.collect_stats(series).items():
         values[f"{key}.found"] = stats.found
         values[f"{key}.worked"] = stats.worked
         values[f"{key}.rate"] = f"{stats.rate:.1%}"
+    # Доджи считаем по всем свечам: collect_stats берёт только те, за которыми
+    # есть ещё пять, и делить их число на весь архив нельзя.
+    doji = sum(m.key == "doji" for c in series for m in outcomes.find_patterns(c))
+    values["doji.all"] = doji
+    values["doji.share"] = f"{doji / values['candles']:.1%}"
 
     plans = {
         "be": management.Plan(breakeven_at=1.0),
@@ -162,26 +170,31 @@ def _archive() -> dict[str, object]:
         "trail": management.Plan(trail_r=1.0),
     }
     for key, plan in plans.items():
-        comparisons = []
+        comparisons, gains = [], []
         for episode, candles in zip(document["episodes"], series):
             risk = episode["atr"] * episode["pip"]
             entry = candles[_CONTEXT - 1]["close"]
-            for direction, sign in (("long", 1), ("short", -1)):
-                comparisons.append(
-                    management.compare(
-                        candles,
-                        entry_index=_CONTEXT - 1,
-                        entry=entry,
-                        stop=entry - sign * risk,
-                        take=entry + sign * 2 * risk,
-                        direction=direction,
-                        plan=plan,
-                    )
+            pair = [
+                management.compare(
+                    candles,
+                    entry_index=_CONTEXT - 1,
+                    entry=entry,
+                    stop=entry - sign * risk,
+                    take=entry + sign * 2 * risk,
+                    direction=direction,
+                    plan=plan,
                 )
-        verdict = management.summarize([c for c in comparisons if c])
-        values["hold"] = _r(verdict.plain_total)
-        values[f"{key}.total"] = _r(verdict.managed_total)
-        values[f"{key}.gain"] = _r(verdict.managed_total - verdict.plain_total)
+                for direction, sign in (("long", 1), ("short", -1))
+            ]
+            comparisons += pair
+            gains.append(sum(c.managed.total_r - c.plain.total_r for c in pair))
+        verdict = management.summarize(comparisons)
+        hold, total = round(verdict.plain_total, 1), round(verdict.managed_total, 1)
+        values["hold"] = _r(hold)
+        values[f"{key}.total"] = _r(total)
+        values[f"{key}.gain"] = _r(total - hold)  # сходится с соседними столбцами
+        # 90% случайных сумм; покупка и продажа одного эпизода — одно наблюдение.
+        values[f"{key}.noise"] = f"±{1.645 * stdev(gains) * sqrt(len(gains)):.0f}R"
         values[f"{key}.helped"] = verdict.helped
         values[f"{key}.hurt"] = verdict.hurt
     return values
@@ -250,4 +263,8 @@ def on_page_markdown(markdown: str, *, page, config, files) -> str:  # noqa: ARG
                 "имена в hooks/page_numbers.py"
             ) from None
 
-    return TOKEN.sub(fill, markdown)
+    filled = TOKEN.sub(fill, markdown)
+    broken = re.search(r"(?<!\$)\{\{.{0,40}", filled)
+    if broken:
+        raise PluginError(f"{page.file.src_uri}: токен с опечаткой: {broken[0]}")
+    return filled

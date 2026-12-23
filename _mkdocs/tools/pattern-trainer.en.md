@@ -25,7 +25,8 @@ widgets: [pattern-trainer]
 
 {{archive.episodes}} episodes, {{archive.candles}} real candles on H1 and D1.
 Pairs: {{archive.pairs}}.
-The outcome is read 5 candles after the pattern.
+The outcome is read 5 candles after the pattern. The rate leaves out the rare cases
+where price did not move in that time.
 
 | Pattern | Found | Worked | Rate |
 |---|---|---|---|
@@ -34,19 +35,18 @@ The outcome is read 5 candles after the pattern.
 | Bullish engulfing | {{archive.bullish_engulfing.found}} | {{archive.bullish_engulfing.worked}} | {{archive.bullish_engulfing.rate}} |
 | Bearish engulfing | {{archive.bearish_engulfing.found}} | {{archive.bearish_engulfing.worked}} | {{archive.bearish_engulfing.rate}} |
 
-The hammer — the best-known reversal shape — worked **less often than a coin
-flip** on this sample. That does not make patterns useless: it means they do
-**not predict direction**.
+The hammer — the best-known reversal shape — worked **almost like a coin flip** on
+this sample. The other three stay around half as well. That does not make patterns
+useless: it means they do **not predict direction**.
 
 ## One more honest number
 
 By the standard rule (body under 10% of the candle range) a doji was found
-**{{archive.doji.found}} times out of {{archive.candles}} candles** — in almost every other one.
+**{{archive.doji.all}} times out of {{archive.candles}} candles**, which is {{archive.doji.share}}.
 
-A shape that shows up half the time singles nothing out. That is why doji is
-not among the trainer's questions: it would swamp the sample. It stays in the
-statistics as a reminder that "found a pattern" and "found a signal" are
-different things.
+A doji promises neither a rise nor a fall, so there is nothing to check, and it is
+not among the trainer's questions. It stays in the statistics as a reminder that
+"found a pattern" and "found a signal" are different things.
 
 ## So why learn them at all
 

@@ -12,8 +12,8 @@ widgets: [market-analytics]
     **How many positions do I really have open?** Three trades on three
     different pairs can turn out to be a single bet repeated three times.
 
-    Both maps are computed from hourly candles of eight pairs over two
-    years — these are measurements, not opinions.
+    Both maps are computed from hourly candles of eight pairs,
+    {{analytics.from}} → {{analytics.to}} — these are measurements, not opinions.
 
 <div id="market-analytics" data-src="../../../data/market-analytics.json"></div>
 
@@ -68,7 +68,7 @@ exactly its job.
 
 - [Trading sessions](../practice/trading-sessions.md) — the schedule and the mechanics of the overlaps.
 - [Portfolio exposure](risk-exposure-calculator.md) — how much risk is already open.
-- [Transfer between pairs](multipair.md) — why "one setup for everything" fails.
+- [Transfer between pairs](multipair.md) — what one setup gave on eight pairs.
 
 !!! danger "Not financial advice"
     Correlations and volatility are statistics for a specific period

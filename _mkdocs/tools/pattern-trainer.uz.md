@@ -25,7 +25,8 @@ widgets: [pattern-trainer]
 
 {{archive.episodes}} epizod, {{archive.candles}} ta haqiqiy sham, H1 va D1.
 Juftliklar: {{archive.pairs}}.
-Natija figuradan 5 ta shamdan keyin o'qiladi.
+Natija figuradan 5 ta shamdan keyin o'qiladi. Narx shu vaqt ichida siljimagan kam
+sonli holatlar ulushga kirmaydi.
 
 | Figura | Topilgan | Ishlagan | Ulush |
 |---|---|---|---|
@@ -34,19 +35,18 @@ Natija figuradan 5 ta shamdan keyin o'qiladi.
 | Buqa yutishi | {{archive.bullish_engulfing.found}} | {{archive.bullish_engulfing.worked}} | {{archive.bullish_engulfing.rate}} |
 | Ayiq yutishi | {{archive.bearish_engulfing.found}} | {{archive.bearish_engulfing.worked}} | {{archive.bearish_engulfing.rate}} |
 
-Bolg'a — eng mashhur burilish figurasi — bu tanlanmada **tangadan ham kamroq**
-ishladi. Bu figuralar foydasiz degani emas: bu ular **yo'nalishni bashorat
-qilmaydi** degani.
+Bolg'a — eng mashhur burilish figurasi — bu tanlanmada **deyarli tangadek**
+ishladi. Qolgan uchtasi ham yarim atrofida. Bu figuralar foydasiz degani emas: bu
+ular **yo'nalishni bashorat qilmaydi** degani.
 
 ## Yana bitta halol raqam
 
 Standart qoida bo'yicha (tanasi sham diapazonining 10% idan kam) doji **{{archive.candles}}
-shamdan {{archive.doji.found}} martasida** topildi — deyarli har ikkinchisida.
+shamdan {{archive.doji.all}} martasida** topildi, bu {{archive.doji.share}}.
 
-Yarim holatda uchraydigan figura hech narsani ajratmaydi. Shuning uchun doji
-trenajyor savollariga kirmaydi: u tanlanmani bosib ketardi. Statistikada esa
-qoladi — «figura topdim» va «signal topdim» boshqa-boshqa narsa ekanini
-eslatib turish uchun.
+Doji na o'sishni, na pasayishni va'da qiladi, shuning uchun unda tekshiradigan narsa
+yo'q va u trenajyor savollariga kirmaydi. Statistikada esa qoladi — «figura topdim» va
+«signal topdim» boshqa-boshqa narsa ekanini eslatib turish uchun.
 
 ## Unda ularni nega o'rganish kerak
 

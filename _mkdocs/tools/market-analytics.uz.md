@@ -12,8 +12,8 @@ widgets: [market-analytics]
     **Aslida nechta pozitsiyam ochiq?** Uch xil juftlikdagi uchta bitim bitta
     garovning uch marta takrorlanishi bo'lib chiqishi mumkin.
 
-    Ikkala xarita ham sakkiz juftlikning ikki yillik soatlik shamlaridan
-    hisoblangan — bu fikr emas, o'lchov.
+    Ikkala xarita ham sakkiz juftlikning {{analytics.from}} → {{analytics.to}} davridagi
+    soatlik shamlaridan hisoblangan — bu fikr emas, o'lchov.
 
 <div id="market-analytics" data-src="../../../data/market-analytics.json"></div>
 
@@ -27,7 +27,7 @@ soatlik sham o'rtacha tungi shamdan {{analytics.night_min}}–{{analytics.night_
 Sessiyalarning to'liq jadvali — [Savdo sessiyalari](../practice/trading-sessions.md)
 sahifasida.
 
-**Iyena juftliklari ancha keng yuradi.** GBP/JPY cho'qqida bir shamda
+**Iyena juftliklari ancha kengroq yuradi.** GBP/JPY cho'qqida bir shamda
 {{analytics.peak.GBPJPY}} pips, EUR/USD da esa {{analytics.peak.EURUSD}}. Iyena juftligida pipsdagi xuddi shu stop
 odatiy harakatning kichikroq qismi — va uni oddiy shovqin urib tashlaydi. Pozitsiya
 hajmi stopdan hisoblanadi, shuning uchun
@@ -36,7 +36,7 @@ hajmi stopdan hisoblanadi, shuning uchun
 **Tun (22:00–06:00 UTC) hammasida ham tinch emas.** EUR/USD va GBP/USD tunda
 tinch. Iyena juftliklari uchun esa bu paytda Tokio ochiq: USD/JPY 00:00 UTC da
 {{analytics.midnight.USDJPY}} pips yuradi, bu deyarli cho'qqidagidek ({{analytics.peak.USDJPY}}). «Tunda bozor
-uxlaydi» qoidasi har bir juftlikka to'g'ri kelmaydi: o'zingiznikining qatoriga qarang.
+uxlaydi» qoidasi har bir juftlikka to'g'ri kelmaydi: o'z juftligingiz qatoriga qarang.
 
 ## Ikkinchi xaritada nima ko'rinadi
 
@@ -47,7 +47,7 @@ pozitsiya emas — ikki baravar lotli deyarli bitta pozitsiya. Har bir bitimda r
 
 **AUD/USD va USD/CAD ning salbiy korrelyatsiyasi ({{analytics.corr.AUDUSD.USDCAD}}).** AUD/USD long va
 USD/CAD long bir vaqtda bir-birini qisman o'chiradi: bitta instrumentdagi foyda
-ikkinchisida zarar bo'lib tug'iladi, spred esa ikkalasiga ham to'lanadi.
+ikkinchisida zarar bo'lib tug'iladi, spred va svop esa ikkalasi uchun ham to'lanadi.
 
 Ochiq bitimlarning umumiy riskini umumiy valyutalarni hisobga olgan holda
 [ekspozitsiya kalkulyatori](risk-exposure-calculator.md) hisoblaydi — u
@@ -67,7 +67,7 @@ aynan shu haqda.
 
 - [Savdo sessiyalari](../practice/trading-sessions.md) — jadval va kesishmalar mexanikasi.
 - [Portfel ekspozitsiyasi](risk-exposure-calculator.md) — qancha risk allaqachon ochiq.
-- [Juftliklar orasida ko'chirish](multipair.md) — nega «hammaga bitta sozlama» ishlamaydi.
+- [Juftliklar orasida ko'chirish](multipair.md) — bitta sozlama sakkiz juftlikda nima berdi.
 
 !!! danger "Moliyaviy maslahat emas"
     Korrelyatsiya va volatillik — aniq davr ({{analytics.from}} → {{analytics.to}})

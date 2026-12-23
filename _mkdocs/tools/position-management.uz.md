@@ -24,40 +24,42 @@ widgets: [position-management]
 {{archive.episodes}} epizod ikki tomonga — {{archive.trades}} savdo. Bir xil kirish, bir xil stop, kirishdan
 keyin turlicha xatti-harakat.
 
-| Reja | Jami | «Shunchaki ushlash»ga nisbatan | Yordam berdi | Zarar qildi |
-|---|---|---|---|---|
-| Shunchaki ushlash | {{archive.hold}} | — | — | — |
-| +1R da zararsizlik | **{{archive.be.total}}** | **{{archive.be.gain}}** | {{archive.be.helped}} | {{archive.be.hurt}} |
-| +1R da yarmini yopish | {{archive.half.total}} | {{archive.half.gain}} | {{archive.half.helped}} | **{{archive.half.hurt}}** |
-| 1R trayl | {{archive.trail.total}} | {{archive.trail.gain}} | {{archive.trail.helped}} | {{archive.trail.hurt}} |
+| Reja | Jami | «Shunchaki ushlash»ga nisbatan | Tasodifiy tebranish | Yordam berdi | Zarar qildi |
+|---|---|---|---|---|---|
+| Shunchaki ushlash | {{archive.hold}} | — | — | — | — |
+| +1R da zararsizlik | {{archive.be.total}} | **{{archive.be.gain}}** | {{archive.be.noise}} | {{archive.be.helped}} | {{archive.be.hurt}} |
+| +1R da yarmini yopish | {{archive.half.total}} | **{{archive.half.gain}}** | {{archive.half.noise}} | {{archive.half.helped}} | {{archive.half.hurt}} |
+| 1R trayl | {{archive.trail.total}} | **{{archive.trail.gain}}** | {{archive.trail.noise}} | {{archive.trail.helped}} | {{archive.trail.hurt}} |
 
-## Uchta xulosa, ikkitasi kutilmagan
+«Tasodifiy tebranish» reja hech narsani o'zgartirmasa ham, bunday farq o'z-o'zidan
+qanchaga siljishini ko'rsatadi (o'n holatdan to'qqiztasida).
 
-**Zararsizlik — eng mashhur maslahat — eng yomoni bo'lib chiqdi.** U maqsadga
-yetadigan savdolardan chiqarib yuboradi: narx +1R ga bordi, kirishga qaytdi va
-faqat keyin kerakli tomonga ketdi. U {{archive.be.helped}} marta qutqardi, buzgani kamroq — {{archive.be.hurt}},
-lekin buzgani qutqarganidan qimmatroq turdi.
+## Uchta xulosa
 
-**Qisman yopish yordam berganidan deyarli ikki baravar ko'p zarar qildi — lekin
-deyarli hech narsaga tushmadi.** {{archive.half.hurt}} marta zarar qildi,
-{{archive.half.helped}} marta yordam berdi, jami esa atigi {{archive.half.gain}}.
-Shunday bo'ladi: ko'p mayda yo'qotishlarga qarshi kamdan-kam yirik qutqaruv.
-Holatlar sonini emas, yig'indini sanash kerak. Sahifadagi eng foydali narsa,
+**Hech bir reja ishonchli foyda bermadi.** Uchala farq ham o'zining tasodifiy
+tebranishidan kichik. Boshqa shamlar to'plamida tartib osongina o'zgaradi, shuning
+uchun bundan «zararsizlik yarmini yopishdan yomonroq» degan xulosa chiqmaydi.
+
+**«Ko'proq yordam berdi» degani «ko'proq foyda keltirdi» degani emas.** Zararsizlik
+zarar qilganidan ko'ra ko'proq yordam berdi ({{archive.be.helped}} ga qarshi {{archive.be.hurt}}), lekin jami minus
+chiqdi: buzilgan savdolar qutqarilganlaridan qimmatroq turdi. Yarmini yopishda esa
+aksincha: u ko'proq zarar qildi ({{archive.half.hurt}} ga qarshi {{archive.half.helped}}), jami esa plyus chiqdi.
+Holatlar sonini emas, R dagi yig'indini sanash kerak. Sahifadagi eng foydali narsa,
 ehtimol, shu.
 
-**Trayl ham yordam bermadi.** {{archive.trades}} savdoda {{archive.trail.gain}}: yordami va zarari
-deyarli teng uchradi, lekin qirqilgan foyda saqlanganidan kattaroq edi.
+**Savdoni boshqarish kirishni tuzatmaydi.** Hech qanday rejasiz bu to'plam {{archive.hold}}
+berdi va birorta reja uni foydaga olib chiqmadi.
 
 ## Halol izoh
 
-Bu to'plamda «shunchaki ushlash» **{{archive.hold}}** beradi, deyarli nol. Ya'ni «stop bitta ATR,
-maqsad 2R, ixtiyoriy tomonga kirish» sxemasining o'zi pul keltirmaydi — u hamma uchun
-bir xil o'lchov chizg'ichi sifatida olingan, ishlaydigan tizim sifatida emas.
-Jadvaldan savdoni umuman boshqarmaslik kerak degan xulosa **chiqmaydi**: undan faqat
-**boshqaruv natijani kuchli o'zgartirishi** kelib chiqadi, qaysi tomonga esa
-oldindan aniq emas.
+«Stop bitta ATR, maqsad 2R, tahlilsiz ikkala tomonga kirish» sxemasining o'zi pul
+keltirmaydi. U hamma uchun bir xil o'lchov chizg'ichi sifatida olingan, ishlaydigan
+tizim sifatida emas. Jadvaldan savdoni boshqarmaslik kerak degan xulosa
+**chiqmaydi**. Undan boshqa narsa chiqadi: boshqaruv rejasini ko'r-ko'rona olmasdan,
+**o'z savdolaringizda tekshiring**.
 
-[Qayta o'qitish sahifasidagi](overfitting.md) kabi: bitta arxiv, bitta davr.
+[Qayta o'qitish sahifasidagi](overfitting.md) kabi: bitta arxiv, bitta davr. Boshqa
+to'plam boshqa raqamlarni beradi.
 
 ## Bu qanday hisoblanadi
 

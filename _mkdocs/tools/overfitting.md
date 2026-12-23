@@ -21,8 +21,8 @@ widgets: [overfitting]
 
 | Вопрос | Ответ |
 |---|---|
-| Лучшая комбинация на прошлом | **{{overfitting.past_r}}** за {{overfitting.past_trades}} сделки |
-| Она же на будущем | **{{overfitting.future_r}}** за {{overfitting.future_trades}} сделки |
+| Лучшая комбинация на прошлом | **{{overfitting.past_r}}**, сделок: {{overfitting.past_trades}} |
+| Она же на будущем | **{{overfitting.future_r}}**, сделок: {{overfitting.future_trades}} |
 | Её место на будущем | **{{overfitting.rank}} из {{overfitting.count}}** |
 | Медиана всех комбинаций на будущем | {{overfitting.median}} |
 | Связь прошлого и будущего | **{{overfitting.correlation}}** |

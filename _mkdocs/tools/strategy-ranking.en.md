@@ -26,7 +26,7 @@ Slippage is included: if price opened beyond the stop (a gap), the exit is count
 at the open, not at the stop. Spread and commission are not deducted, and they
 would make every row worse.
 
-The best of the past took **place {{strategies.best_past_rank}} of {{strategies.count}}** on the future. The worst of the past became
+The best of the past **ranked {{strategies.best_past_rank}} out of {{strategies.count}}** on the future. The worst of the past became
 **first**. Not one strategy kept its place. Order agreement: **{{strategies.correlation}}**.
 
 ## What this means and what it does not
