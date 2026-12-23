@@ -8,8 +8,8 @@ verified: 2026-11-01
 > Deposit rates change — check [cbu.uz](https://cbu.uz) and your own bank
 > before making any decisions.
 
-In Uzbekistan a soum bank deposit yields roughly **18–24% per year with
-near-zero risk**. Against that backdrop, an "Instagram trader" promises
+In Uzbekistan a soum bank deposit yields on average **~18% per year with
+near-zero risk** ([Central Bank](https://cbu.uz/en/statistics/rates/), October 2026: 18.4%). Against that backdrop, an "Instagram trader" promises
 "10% per month". Let's work out what that actually means — no emotions,
 just the calculators on this site.
 
@@ -22,10 +22,10 @@ just the calculators on this site.
 
 ## What a bank deposit gives you
 
-- The Central Bank rate is high, so **soum deposits yield ~18–24% per year**
+- The Central Bank rate is high, so **soum deposits yield ~18% per year on average**
   (depends on the bank and term — check current figures at your bank).
 - Risk is close to zero: individual deposits in Uzbekistan are insured.
-- Example: **10 million soum at 20%** = +2 million soum after one year,
+- Example in round numbers: **10 million soum at 20%** = +2 million soum after one year,
   **guaranteed**, while you do nothing.
 
 That is your benchmark. Remember the figure "20% per year" — everything
@@ -77,7 +77,7 @@ not a "way to earn more than the bank with a guarantee".
 
 | | 🏦 Soum deposit | 📈 Realistic trading | 🚩 "Trader" promises |
 |---|---|---|---|
-| **Return** | ~18–24% / year | from a loss to +20–40% / year | "10% / month" = +213% / year |
+| **Return** | ~18% / year | from a loss to +20–40% / year | "10% / month" = +213% / year |
 | **Risk** | almost none | high, with drawdowns | loss of up to 100% |
 | **Guarantee** | yes (insurance) | no | "yes" — that is a lie |
 | **Effort** | 5 minutes to open | years of learning and practice | "do nothing" |

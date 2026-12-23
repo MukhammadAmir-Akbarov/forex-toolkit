@@ -1,10 +1,10 @@
 ---
-verified: 2026-06-18
+verified: 2026-12-23
 ---
 
 # About the project: who we are and why it's free
 
-> ⚠️ Educational material, not financial advice. Verified: **2026-06-18**.
+> ⚠️ Educational material, not financial advice. Verified: **2026-12-23**.
 
 If this is your first time on this site and you're already on guard — that's
 the right instinct. Forex is full of people who want your money. So let's be
@@ -39,7 +39,7 @@ pays for itself by helping people avoid losing money to scams.
 | Promises income, "10% a month" | Shows [why that's a pyramid scheme](uz/trading-vs-deposit.md) |
 | Steers you to "their" broker for a commission | Not a single affiliate link |
 | Sells signals and courses | Everything free and open |
-| Hides the risk | States plainly: 74–89% of beginners lose money |
+| Hides the risk | States plainly: 74–89% of retail accounts lose money |
 
 ## How to verify us
 

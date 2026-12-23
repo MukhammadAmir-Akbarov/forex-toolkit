@@ -1,10 +1,10 @@
 ---
-verified: 2026-06-18
+verified: 2026-12-23
 ---
 
 # Loyiha haqida: biz kimmiz va nega bu bepul
 
-> ⚠️ O'quv materiali, moliyaviy maslahat emas. Tekshirilgan: **2026-06-18**.
+> ⚠️ O'quv materiali, moliyaviy maslahat emas. Tekshirilgan: **2026-12-23**.
 
 Agar bu saytga birinchi marta kirgan bo'lsang va allaqachon ehtiyot bo'layotgan
 bo'lsang — bu to'g'ri refleks. Forexda pulingni istovchilar to'lib-toshgan.
@@ -41,7 +41,7 @@ esa odamlarga skamda pul yo'qotmaslikka yordam berish orqali o'zini oqlaydi.
 | Daromad va'da qiladi, «oyiga 10%» | [Bu nega piramida ekanini](uz/trading-vs-deposit.md) ko'rsatadi |
 | Komissiya uchun «o'z» brokeriga yetaklaydi | Bironta ham hamkorlik havolasi yo'q |
 | Signallar va kurslar sotadi | Hammasi bepul va ochiq |
-| Riskni yashiradi | Ochiq aytadi: yangi boshlovchilarning 74–89% i pul yo'qotadi |
+| Riskni yashiradi | Ochiq aytadi: chakana hisoblarning 74–89%i pul yo'qotadi |
 
 ## Bizni qanday tekshirish mumkin
 

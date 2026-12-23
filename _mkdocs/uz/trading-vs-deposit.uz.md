@@ -8,8 +8,8 @@ verified: 2026-11-01
 > Omonat stavkalari o'zgaradi — qaror qabul qilishdan oldin [cbu.uz](https://cbu.uz)
 > va o'z bankingizni tekshiring.
 
-O'zbekistonda so'mdagi bank depoziti taxminan **yiliga 18–24% daromad
-keltiradi va xavf deyarli nolga teng**. Shu fonida «Instagram treyderi»
+O'zbekistonda so'mdagi bank depoziti o'rtacha **yiliga ~18% daromad
+keltiradi va xavf deyarli nolga teng** ([Markaziy bank](https://cbu.uz/uz/statistics/rates/), 2026-yil oktabr: 18,4%). Shu fonida «Instagram treyderi»
 «oyiga 10%» va'da qiladi. Keling, buning aslida nima ekanligini hisoblaylik —
 his-tuyg'usiz, shu saytning kalkulyatorlari yordamida.
 
@@ -23,11 +23,11 @@ his-tuyg'usiz, shu saytning kalkulyatorlari yordamida.
 ## Bank depoziti nima beradi
 
 - Markaziy bank stavkasi yuqori, shuning uchun **so'mdagi depozitlar yiliga
-  ~18–24% beradi** (bank va muddatga qarab — joriy raqamlarni o'z bankingizda
+  o'rtacha ~18% beradi** (bank va muddatga qarab — joriy raqamlarni o'z bankingizda
   tekshiring).
 - Xavf deyarli nolga teng: O'zbekistonda jismoniy shaxslar omonatlari
   sug'urtalangan.
-- Misol: **20% bilan 10 mln so'm** = bir yilda +2 mln so'm, **kafolatlangan**,
+- Yaxlit hisobda misol: **20% bilan 10 mln so'm** = bir yilda +2 mln so'm, **kafolatlangan**,
   siz hech narsa qilmasangiz ham.
 
 Mana bu sizning oriyentiringiz. «Yiliga 20%» raqamini eslab qoling —
@@ -79,7 +79,7 @@ Ya'ni treyding — depozitni **ortda qoldirish imkoniyati uchun olingan xavf**,
 
 | | 🏦 So'mdagi depozit | 📈 Realistik treyding | 🚩 «Treyderlar» va'dalari |
 |---|---|---|---|
-| **Daromadlilik** | ~18–24% / yil | zarardan +20–40% / yilgacha | «10% / oy» = +213% / yil |
+| **Daromadlilik** | ~18% / yil | zarardan +20–40% / yilgacha | «10% / oy» = +213% / yil |
 | **Xavf** | deyarli yo'q | yuqori, drawdownlar bor | 100% gacha yo'qotish |
 | **Kafolat** | ha (sug'urta) | yo'q | «ha» — bu yolg'on |
 | **Harakat** | ro'yxatdan o'tish uchun 5 daqiqa | yillar davomida o'rganish va amaliyot | «hech narsa qilma» |

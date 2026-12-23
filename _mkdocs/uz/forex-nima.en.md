@@ -1,10 +1,10 @@
 ---
-verified: 2026-06-18
+verified: 2026-12-23
 ---
 
 # What is Forex? In plain words for beginners in Uzbekistan
 
-> ⚠️ Educational material, not financial advice. Last verified: **2026-06-18**.
+> ⚠️ Educational material, not financial advice. Last verified: **2026-12-23**.
 > This page answers the very first questions a beginner asks ("Forex nima?",
 > "is forex halal?", "is it legal?") honestly — without promises of easy money.
 
@@ -26,8 +26,8 @@ is the profit — or a loss if the rate moved against you.
 
 !!! info "The most important thing to understand from the start"
     Forex is **not "work on the internet" and not "passive income"**. It is a
-    market with high risk where, according to ESMA data, **74–89% of beginners
-    lose money**. It is possible to earn, but it is a skill that takes **years**
+    market with high risk where, according to ESMA data, **74–89% of retail
+    accounts lose money** trading CFDs. It is possible to earn, but it is a skill that takes **years**
     to develop — not a week following "signals from Telegram".
 
 ## Is forex halal? (Is it religiously permissible?)
@@ -59,7 +59,8 @@ You can — but let us set honest expectations:
 - A realistic benchmark even for professionals is tens of percent **per year**
   (with drawdowns), not "10% per month". Why "10%/month" = a pyramid scheme is
   shown on the [Trading vs 20% deposit](trading-vs-deposit.md) page.
-- In Uzbekistan a **risk-free bank deposit** yields ~18–24% per year. Any
+- In Uzbekistan a **risk-free bank deposit** yields ~18% per year on average
+  ([Central Bank](https://cbu.uz/en/statistics/rates/): 18.4% in October 2026). Any
   strategy must **beat this accounting for risk** — otherwise there is no
   point in taking the risk.
 

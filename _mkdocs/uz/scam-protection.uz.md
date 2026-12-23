@@ -1,5 +1,5 @@
 ---
-verified: 2026-06-11
+verified: 2026-12-23
 widgets: [chapter-quiz]
 ---
 
@@ -11,7 +11,7 @@ widgets: [chapter-quiz]
 
 
 > ⚠️ O'quv materiali, moliyaviy yoki yuridik maslahat emas.
-> Tekshirilgan: **2026-06-11**. Huquqiy holat va kontaktlar o'zgaradi —
+> Tekshirilgan: **2026-12-23**. Huquqiy holat va kontaktlar o'zgaradi —
 > harakatdan oldin birlamchi manbalar bilan solishtiring ([napp.uz](https://napp.uz)).
 
 !!! danger "90% sxemadan himoya qiladigan bitta qoida"
@@ -85,7 +85,7 @@ qanday tanib olish kerakligi.
        orqali), agar keyingi yechib olishlardan shubha bo'lsa.
     3. **Dalillarni yig':** yozishmalar, cheklar, havolalar, ismlar, karta
        raqamlari, sayt skrinshotlari (sayt yo'qolishi mumkin).
-    4. **Ariza ber** ichki ishlar organlariga (**102** xizmati) va/yoki
+    4. **Ariza ber** ichki ishlar organlariga (yagona raqam **112** yoki **102**) va/yoki
        prokuraturaga. Qanchalik erta — shuncha ko'p imkoniyat.
     5. **Boshqalarni ogohlantir** — [loyiha Discussions](https://github.com/MukhammadAmir-Akbarov/forex-toolkit/discussions)da
        yoz, yangi kelganlar sxemani ko'rsin.
@@ -105,7 +105,7 @@ qanday tanib olish kerakligi.
 ---
 
 **Manbalar:** [napp.uz](https://napp.uz) (litsenziyalangan provayderlar reyestri),
-ESMA (chakana treyderlar yo'qotishlari statistikasi). Tekshirilgan 2026-06-11.
+ESMA (chakana treyderlar yo'qotishlari statistikasi), [gazeta.uz](https://www.gazeta.uz/ru/2025/03/25/112/) (112 xizmati). Tekshirilgan 2026-12-23.
 
 ---
 

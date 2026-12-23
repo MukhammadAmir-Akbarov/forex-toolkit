@@ -12,6 +12,13 @@ on:
 permissions:
   contents: write
 
+# Деплои идут по одному: два сразу пушат в gh-pages наперегонки, и второй
+# падает с «cannot lock ref» (так было 2026-11-23 при серии мержей). Идущий
+# не прерываем; из ожидающих GitHub оставляет последний, он и нужен.
+concurrency:
+  group: deploy-docs
+  cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: ubuntu-latest

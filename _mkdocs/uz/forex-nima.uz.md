@@ -1,10 +1,10 @@
 ---
-verified: 2026-06-18
+verified: 2026-12-23
 ---
 
 # Forex nima? Yangi boshlovchilar uchun oddiy tilda (O'zbekiston)
 
-> ⚠️ O'quv materiali, moliyaviy maslahat emas. Tekshirilgan: **2026-06-18**.
+> ⚠️ O'quv materiali, moliyaviy maslahat emas. Tekshirilgan: **2026-12-23**.
 > Ushbu sahifa yangi boshlovchilarning birinchi savollariga («Forex nima?»,
 > «forex halolmi?», «bu qonuniymi?») toʻgʻridan-toʻgʻri javob beradi — oson
 > pul vaʼdalarsiz.
@@ -28,8 +28,8 @@ ketsa — zarar).
 
 !!! info "Darhol tushunib olish kerak bo'lgan asosiy narsa"
     Forex — bu **«internet ishi» yoki «passiv daromad» emas**. Bu yuqori
-    xavf-xatarli bozor: ESMA ma'lumotlariga ko'ra, **yangi boshlovchilarning
-    74–89%i pul yo'qotadi**. Pul ishlash mumkin, lekin bu yillar davomida
+    xavf-xatarli bozor: ESMA ma'lumotlariga ko'ra, CFD savdosida **chakana
+    hisoblarning 74–89%i pul yo'qotadi**. Pul ishlash mumkin, lekin bu yillar davomida
     o'zlashtirilgan mahorat, Telegram «signallari» bo'yicha bir haftada emas.
 
 ## Forex halolmi?
@@ -61,7 +61,8 @@ Mumkin — lekin kutilmalarni halol belgilab olamiz:
   (tushishlar bilan), «oyiga 10%» emas. Nima uchun «oyiga 10%» = piramida
   ekanligini [Treyding vs 20% omonat](trading-vs-deposit.md) sahifasida
   ko'rsatilgan.
-- O'zbekistonda **xavfsiz bank omonati** ~18–24% yillik beradi. Har qanday
+- O'zbekistonda **xavfsiz bank omonati** o'rtacha ~18% yillik beradi
+  ([Markaziy bank](https://cbu.uz/uz/statistics/rates/): 2026-yil oktabrda 18,4%). Har qanday
   strategiya buni **xavfni hisobga olgan holda** yengib o'tishi kerak,
   aks holda xavf olishning ma'nosi yo'q.
 
