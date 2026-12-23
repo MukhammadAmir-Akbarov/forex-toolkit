@@ -4000,8 +4000,8 @@
 <h1 id="-replay-mashqi--tarixiy-bozorda-savdo-qiling">🎮 Replay Mashqi — tarixiy bozorda savdo qiling</h1>
 <div class="admonition abstract">
 <p class="admonition-title">Bu nima</p>
-<p>Mashqchi <strong>EURUSD, GBPUSD, USDJPY va EURJPY</strong> uchun <strong>H1 va D1</strong> arxiv
-shamlarini ko'rsatadi. Bozor va yo'nalishni tanlab, <strong>Entry / <abbr title="Stop Loss — belgilangan zararda savdoni avtomatik yopadigan order.">SL</abbr> / <abbr title="Take Profit — belgilangan daromadda savdoni avtomatik yopadigan order.">TP</abbr> ni
+<p>Mashqchi <strong>H1 va D1</strong> arxiv shamlarini ko'rsatadi. Juftliklar:
+<strong>EURUSD, GBPUSD, USDJPY, EURJPY, AUDUSD, GBPJPY, NZDUSD, USDCAD</strong>. Bozor va yo'nalishni tanlab, <strong>Entry / <abbr title="Stop Loss — belgilangan zararda savdoni avtomatik yopadigan order.">SL</abbr> / <abbr title="Take Profit — belgilangan daromadda savdoni avtomatik yopadigan order.">TP</abbr> ni
 grafikning o'zida</strong> belgilang. Keyin vidjet kelajak shamlarini ijro etadi
 va natijani <strong>R-ko'paytmada</strong> ko'rsatadi.</p>
 <p><strong>R-ko'paytma = foyda / stop hajmi.</strong> Maqsadingiz: izchil +R olish
@@ -4077,18 +4077,22 @@ mashqlardan keyin progressni oshiradi.</p>
 <hr />
 <h2 id="epizodlar-toplamini-qayta-yaratish">Epizodlar to'plamini qayta yaratish</h2>
 <p>Epizodlar <a href="https://github.com/MukhammadAmir-Akbarov/forex-toolkit/blob/main/tools/replay_cutter.py"><code>tools/replay_cutter.py</code></a>
-skripti yordamida <code>data/EURUSD_1h.csv</code> arxividan yaratilgan:</p>
+skripti yordamida <code>data/</code> kotirovkalar arxividan yaratilgan:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>python<span class="w"> </span>tools/replay_cutter.py<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span>--pairs<span class="w"> </span>EURUSD,GBPUSD,USDJPY,EURJPY<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span>--pairs<span class="w"> </span>EURUSD,GBPUSD,USDJPY,EURJPY,AUDUSD,GBPJPY,NZDUSD,USDCAD<span class="w"> </span><span class="se">\</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span>--timeframes<span class="w"> </span>1h,1d<span class="w"> </span><span class="se">\</span>
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">  </span>--episodes<span class="w"> </span><span class="m">10</span><span class="w"> </span>--context<span class="w"> </span><span class="m">30</span><span class="w"> </span>--outcome<span class="w"> </span><span class="m">15</span><span class="w"> </span><span class="se">\</span>
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">  </span>--output<span class="w"> </span>_mkdocs/data/replay-episodes.json
 </code></pre></div>
 <p><code>--episodes</code> har bir bozor va taymfreym uchun epizodlar sonini belgilaydi:
-hozir 10 ta, ya'ni sakkizta bog'lanish bo'yicha jami 80 ta. Skript tanlovni
-butun arxiv bo'ylab yoyadi (D1 — 2021 yildan boshlab), epizodlarni bir-biriga
-tushirmaydi va <abbr title="Narxning barqaror yo'nalishi: yuqoriga, pastga yoki yon tomonga.">trend</abbr> bilan yon harakatni aralashtiradi.
-Skript JPY <abbr title="Narx o'zgarishining standart birligi (odatda 4-xona; JPY juftlarida 2-xona).">pip</abbr> hajmini to'g'ri ishlatadi va kategoriyalarni muvozanatlaydi.</p>
+hozir 10 ta, juftlik va taymfreym bog'lanishlari 16 ta, jami 160 ta. Skript tanlovni
+butun arxiv bo'ylab yoyadi (2024-05 dan boshlab), epizodlarni bir-biriga
+tushirmaydi va JPY juftliklarining <abbr title="Narx o'zgarishining standart birligi (odatda 4-xona; JPY juftlarida 2-xona).">pip</abbr> hajmini to'g'ri hisoblaydi. Tanlash uchun yetarli
+ma'lumot bo'lsa, <abbr title="Narxning barqaror yo'nalishi: yuqoriga, pastga yoki yon tomonga.">trend</abbr> va yon harakatni muvozanatlaydi. H1 da bu chiqadi, D1 da esa ikki
+yillik tarix kerakli epizodlar soniga zo'rg'a yetadi: u yerda yon harakat ko'p, GBPJPY da
+esa <abbr title="Narxning barqaror yo'nalishi: yuqoriga, pastga yoki yon tomonga.">trend</abbr> umuman yo'q.</p>
+<p>Kunlik shamlarni skript soatlik shamlardan yig'adi: Yahoo'ning tayyor kunlik
+kotirovkalarida yopilish narxi ochilish narxi bilan deyarli bir xil.</p>
 <!-- UZ lug'at (podskazkalar). hooks/glossary_tooltips.py uni o'zbekcha sahifalarga
      qo'shadi. Kalit so'zlar matndagi yozilishi bilan bir xil bo'lishi shart.
      Apostrof — oddiy ASCII (o', g') — kontentdagidek. -->
@@ -4112,7 +4116,7 @@ Skript JPY <abbr title="Narx o'zgarishining standart birligi (odatda 4-xona; JPY
     <span class="md-icon" title="Oxirgi yangilanish">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2-noyabr, 2026 19:04:40 UTC">2-noyabr, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="23-dekabr, 2026 11:45:10 UTC">23-dekabr, 2026</span>
   </span>
 
     

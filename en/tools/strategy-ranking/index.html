@@ -4092,7 +4092,7 @@
 <a href="../multipair/">Carrying over to other pairs</a> — does it carry between
 markets. Here: <strong>does the ranking of the strategies themselves hold</strong>.</p>
 <p>Six strategies from the repository, real EUR/USD H1 candles. Only the first
-half of the history is shown. Pick who will come first on the second.</p>
+60% of the history is shown. Pick who will come first on the other 40%.</p>
 </div>
 <div id="strategy-ranking" data-src="../../../data/strategies.json"></div>
 
@@ -4149,7 +4149,7 @@ half of the history is shown. Pick who will come first on the second.</p>
 <p>Slippage is included: if price opened beyond the stop (a gap), the exit is counted
 at the open, not at the stop. Spread and commission are not deducted, and they
 would make every row worse.</p>
-<p>The best of the past became <strong>fourth out of six</strong>. The worst of the past became
+<p>The best of the past <strong>ranked 4 out of 6</strong> on the future. The worst of the past became
 <strong>first</strong>. Not one strategy kept its place. Order agreement: <strong>−0.54</strong>.</p>
 <h2 id="what-this-means-and-what-it-does-not">What this means and what it does not</h2>
 <p><strong>It means:</strong> a ranking of strategies built on history gives you no ground for
@@ -4167,7 +4167,7 @@ on <strong>generated</strong> candles. For illustrating the mechanics that is fi
 claim "this strategy is better" it is not — the numbers would be invented. So
 here it is a real archive, with the time split stated explicitly.</p>
 <h2 id="the-mistake-i-nearly-published">The mistake I nearly published</h2>
-<p>The first run produced <strong>zero trades</strong> for London Open Range on both halves. It
+<p>The first run produced <strong>zero trades</strong> for London Open Range on both parts. It
 looked like a property of the strategy: "it finds no signals."</p>
 <p>In fact <code>london_open.detect</code> first checks that the data index is a datetime
 index and silently returns an empty list otherwise. No error — just "no signals
@@ -4221,7 +4221,7 @@ strategies is recommended for trading — they exist as teaching examples.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 23, 2026 10:34:21 UTC">December 23, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 23, 2026 11:32:43 UTC">December 23, 2026</span>
   </span>
 
     

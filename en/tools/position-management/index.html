@@ -3194,10 +3194,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#three-conclusions-two-of-them-not-obvious" class="md-nav__link">
+  <a href="#three-conclusions" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Three conclusions, two of them not obvious
+        Three conclusions
       
     </span>
   </a>
@@ -4000,10 +4000,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#three-conclusions-two-of-them-not-obvious" class="md-nav__link">
+  <a href="#three-conclusions" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Three conclusions, two of them not obvious
+        Three conclusions
       
     </span>
   </a>
@@ -4086,6 +4086,7 @@ behaviour afterwards.</p>
 <th>Plan</th>
 <th>Total</th>
 <th>Against "just hold"</th>
+<th>Random swing</th>
 <th>Helped</th>
 <th>Hurt</th>
 </tr>
@@ -4093,51 +4094,58 @@ behaviour afterwards.</p>
 <tbody>
 <tr>
 <td>Just hold</td>
-<td>−0.9R</td>
+<td>−16.8R</td>
 <td>—</td>
+<td>±29R</td>
 <td>—</td>
 <td>—</td>
 </tr>
 <tr>
 <td>Breakeven at +1R</td>
-<td><strong>−13.9R</strong></td>
-<td><strong>−13.1R</strong></td>
-<td>45</td>
-<td>34</td>
+<td>−23.2R</td>
+<td><strong>−6.4R</strong></td>
+<td>±21R</td>
+<td>50</td>
+<td>33</td>
 </tr>
 <tr>
 <td>Half off at +1R</td>
-<td>−1.4R</td>
-<td>−0.6R</td>
-<td>56</td>
-<td><strong>101</strong></td>
+<td>−11.4R</td>
+<td><strong>+5.4R</strong></td>
+<td>±14R</td>
+<td>58</td>
+<td>97</td>
 </tr>
 <tr>
 <td>Trail 1R</td>
-<td>−6.3R</td>
-<td>−5.4R</td>
-<td>49</td>
-<td>50</td>
+<td>−16.3R</td>
+<td><strong>+0.5R</strong></td>
+<td>±24R</td>
+<td>54</td>
+<td>48</td>
 </tr>
 </tbody>
 </table>
-<h2 id="three-conclusions-two-of-them-not-obvious">Three conclusions, two of them not obvious</h2>
-<p><strong>Breakeven — the most popular advice — was the worst.</strong> It knocks you out of
-trades that would have reached the target: price went +1R, came back to entry,
-and only then went where it was going. It saved 45 trades and spoiled fewer —
-34 — but what it spoiled cost more than what it saved.</p>
-<p><strong>Partial closing hurt almost twice as often as it helped — and cost almost
-nothing.</strong> 101 cases against 56, yet only −0.6R in total. That happens: many
-small losses against rare large rescues. You have to count the sum, not the
+<p>"Random swing" shows how far such a number moves on its own: even if the plan
+changes nothing, nine times out of ten it stays within this distance of zero.</p>
+<h2 id="three-conclusions">Three conclusions</h2>
+<p><strong>No plan gave a reliable gain.</strong> All three differences are smaller than their
+random swing. Another set of candles could easily change the order, so "breakeven
+is worse than half off" does not follow from this.</p>
+<p><strong>"Helped more often" does not mean "earned more".</strong> Breakeven helped more often
+than it hurt (50 against 33), yet it came out worse than just
+holding: the trades it spoiled cost more than the ones it saved. Half off is the
+opposite: it hurt more often (97 against 58), yet it came out better than
+just holding. Count the sum in R, not the
 number of cases. This is probably the most useful thing on the page.</p>
-<p><strong>Trailing did not help either.</strong> −5.4R over 320 trades: it helped and hurt
-equally often, but the profits it cut were larger than the ones it saved.</p>
+<p><strong>Managing a trade does not fix the entry.</strong> With no plan at all this set gave
+−16.8R, and no plan brought it into profit. But this loss is also within
+its random swing: the archive does not prove that such an entry always loses.</p>
 <h2 id="an-honest-caveat">An honest caveat</h2>
-<p>"Just hold" gives <strong>−0.9R</strong> on this set, close to zero. The scheme itself — stop of one <abbr title="Average True Range — an indicator of average volatility.">ATR</abbr>,
-target 2R, entry in an arbitrary direction — makes no money; it is a common
-ruler for all four plans, not a working system. The table does <strong>not</strong> say you
-should never manage a trade. It says only that <strong>management changes the result a lot</strong>,
-and which way is not obvious in advance.</p>
+<p>The scheme itself — stop of one <abbr title="Average True Range — an indicator of average volatility.">ATR</abbr>, target 2R, entry in both directions with no
+analysis — made no money on this archive. It is a common ruler for all four plans, not a working
+system. The table does <strong>not</strong> say you should never manage a trade. It says
+something else: <strong>test your plan on your own trades</strong> instead of taking it on trust.</p>
 <p>As on the <a href="../overfitting/">overfitting page</a>: one archive, one period. Another
 set will give other numbers.</p>
 <h2 id="how-it-is-counted">How it is counted</h2>
@@ -4157,7 +4165,7 @@ not rebase the arithmetic.</p>
 </ul>
 <div class="admonition danger">
 <p class="admonition-title">Not financial advice</p>
-<p>Measured on 7200 candles of eight pairs. Another set will give other numbers
+<p>Measured on 7200 candles of 8 pairs. Another set will give other numbers
 — that is part of the lesson, not a disclaimer for form's sake.</p>
 </div>
 <!-- EN tooltip dictionary. Injected by hooks/glossary_tooltips.py on English pages.
@@ -4184,7 +4192,7 @@ not rebase the arithmetic.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 23, 2026 10:34:21 UTC">December 23, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 23, 2026 11:45:10 UTC">December 23, 2026</span>
   </span>
 
     
