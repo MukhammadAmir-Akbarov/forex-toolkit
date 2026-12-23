@@ -45,7 +45,7 @@
       flags: {
         guarantee: "Гарантирует доход",
         manage: "Просит деньги или пароль от счёта, чтобы торговать за тебя",
-        card: "Просит перевести деньги для торговли на карту человека",
+        card: "Просит перевести деньги для торговли на карту или криптокошелёк человека",
         payout: "Чтобы вывести деньги, нужно сначала заплатить",
         registry: "Брокера, к которому он ведёт, нет в реестре регулятора",
         complaints: "Есть свежие жалобы «не выводит деньги»",
@@ -70,7 +70,7 @@
       flags: {
         guarantee: "Guarantees income",
         manage: "Asks for your money or account password to trade for you",
-        card: "Asks you to send trading money to a person's card",
+        card: "Asks you to send trading money to a person's card or crypto wallet",
         payout: "You have to pay first before you can withdraw",
         registry: "The broker they send you to is not in a regulator's registry",
         complaints: "There are recent complaints that withdrawals are not paid",
@@ -95,7 +95,7 @@
       flags: {
         guarantee: "Daromadni kafolatlaydi",
         manage: "Sizning o'rningizga savdo qilish uchun pul yoki hisob parolini so'raydi",
-        card: "Savdo uchun pulni jismoniy shaxs kartasiga o'tkazishni so'raydi",
+        card: "Savdo uchun pulni jismoniy shaxsning kartasiga yoki kriptohamyoniga o'tkazishni so'raydi",
         payout: "Pulni yechib olish uchun avval to'lov talab qiladi",
         registry: "U tavsiya qilgan broker regulyator reyestrida yo'q",
         complaints: "«Pulni yechib bermayapti» degan yangi shikoyatlar bor",
