@@ -3,10 +3,10 @@
   "entries": {
     "about.md": {
       "locales": {
-        "en": "1c128058954d9a52a33e0363cdd895a43310bc1b30ccf1d6293291cedded18ad",
-        "uz": "1c128058954d9a52a33e0363cdd895a43310bc1b30ccf1d6293291cedded18ad"
+        "en": "5b75395f3657a81dfa5d31a2cf1bf6886046b7df2ab26bc77a67fd7d6d117c62",
+        "uz": "5b75395f3657a81dfa5d31a2cf1bf6886046b7df2ab26bc77a67fd7d6d117c62"
       },
-      "ru_sha256": "1c128058954d9a52a33e0363cdd895a43310bc1b30ccf1d6293291cedded18ad"
+      "ru_sha256": "5b75395f3657a81dfa5d31a2cf1bf6886046b7df2ab26bc77a67fd7d6d117c62"
     },
     "advanced/SETUP-mt5.md": {
       "locales": {
@@ -626,10 +626,10 @@
     },
     "uz/forex-nima.md": {
       "locales": {
-        "en": "fec1907ca1a612ee8dd4df9e72ab6d6a2630a6e75ff579ab703998978bd3c4c8",
-        "uz": "fec1907ca1a612ee8dd4df9e72ab6d6a2630a6e75ff579ab703998978bd3c4c8"
+        "en": "c10dd8adbd178f8dc26ff190ba7f29ae7e92183b6f702b7630e5cd725444aec2",
+        "uz": "c10dd8adbd178f8dc26ff190ba7f29ae7e92183b6f702b7630e5cd725444aec2"
       },
-      "ru_sha256": "fec1907ca1a612ee8dd4df9e72ab6d6a2630a6e75ff579ab703998978bd3c4c8"
+      "ru_sha256": "c10dd8adbd178f8dc26ff190ba7f29ae7e92183b6f702b7630e5cd725444aec2"
     },
     "uz/law-faq.md": {
       "locales": {
@@ -640,10 +640,10 @@
     },
     "uz/scam-protection.md": {
       "locales": {
-        "en": "981089bf0cdae739d47fe78126722e6a128df17ba9b045b353d0a20714f9d215",
-        "uz": "981089bf0cdae739d47fe78126722e6a128df17ba9b045b353d0a20714f9d215"
+        "en": "3f09be375c064701191dc0cf7795a8b3cbaa21d1e167069f448699bafd6d72bc",
+        "uz": "3f09be375c064701191dc0cf7795a8b3cbaa21d1e167069f448699bafd6d72bc"
       },
-      "ru_sha256": "981089bf0cdae739d47fe78126722e6a128df17ba9b045b353d0a20714f9d215"
+      "ru_sha256": "3f09be375c064701191dc0cf7795a8b3cbaa21d1e167069f448699bafd6d72bc"
     },
     "uz/swap-free.md": {
       "locales": {
@@ -661,10 +661,10 @@
     },
     "uz/trading-vs-deposit.md": {
       "locales": {
-        "en": "2e4435dc8ff81b5749260fbf7cb96847bcec74e8ac66db2858bfa3c745c48a0e",
-        "uz": "2e4435dc8ff81b5749260fbf7cb96847bcec74e8ac66db2858bfa3c745c48a0e"
+        "en": "03e3c366a4466c390251ae262f00eb830c575d596bf6142e733c4f250ff3b70b",
+        "uz": "03e3c366a4466c390251ae262f00eb830c575d596bf6142e733c4f250ff3b70b"
       },
-      "ru_sha256": "2e4435dc8ff81b5749260fbf7cb96847bcec74e8ac66db2858bfa3c745c48a0e"
+      "ru_sha256": "03e3c366a4466c390251ae262f00eb830c575d596bf6142e733c4f250ff3b70b"
     },
     "uz/withdrawal-guide.md": {
       "locales": {

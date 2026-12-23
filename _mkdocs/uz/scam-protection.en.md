@@ -1,5 +1,5 @@
 ---
-verified: 2026-06-11
+verified: 2026-12-23
 widgets: [chapter-quiz]
 ---
 
@@ -11,7 +11,7 @@ widgets: [chapter-quiz]
 
 
 > ⚠️ Educational material, not financial or legal advice.
-> Last verified: **2026-06-11**. Legal status and contacts change — check
+> Last verified: **2026-12-23**. Legal status and contacts change — check
 > primary sources ([napp.uz](https://napp.uz)) before taking any action.
 
 !!! danger "One rule that protects against 90% of schemes"
@@ -83,7 +83,7 @@ you send any money.
        further charges.
     3. **Collect evidence:** correspondence, receipts, links, names, card numbers,
        screenshots of the website (it may disappear).
-    4. **File a report** with law enforcement (service **102**) and/or the
+    4. **File a report** with law enforcement (single number **112**, or **102**) and/or the
        prosecutor's office. The sooner you act, the better the chances.
     5. **Warn others** — post in the [project Discussions](https://github.com/MukhammadAmir-Akbarov/forex-toolkit/discussions)
        so that beginners can see the scheme.
@@ -101,7 +101,7 @@ you send any money.
 ---
 
 **Sources:** [napp.uz](https://napp.uz) (registry of licensed providers),
-ESMA (retail trader loss statistics). Last verified 2026-06-11.
+ESMA (retail trader loss statistics), [gazeta.uz](https://www.gazeta.uz/ru/2025/03/25/112/) (the 112 service). Last verified 2026-12-23.
 
 ---
 
