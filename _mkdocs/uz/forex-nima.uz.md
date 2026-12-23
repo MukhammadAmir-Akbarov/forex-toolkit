@@ -89,6 +89,10 @@ sahifasini o'qing:
 - Foyda skrinshotlari va Lamborghini bilan «mentor» — deyarli har doim
   hamkorlik yoki firibgarlik.
 
+Bunday odam bilan allaqachon gaplashyapsizmi?
+[Va'dalarini tekshiring](scam-protection.md#mentor-check): nima deganini belgilang
+va xulosani darhol ko'ring.
+
 ---
 
 **Hoziroq boshlash uchun:**

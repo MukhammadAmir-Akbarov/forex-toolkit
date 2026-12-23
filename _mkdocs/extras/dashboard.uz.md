@@ -1,5 +1,5 @@
 ---
-widgets: [dashboard]
+widgets: [_share-card, dashboard]
 ---
 
 # 🧭 O'quvchi kabineti
