@@ -8,7 +8,7 @@ translit.js — по текстовым узлам HTML, минуя code/pre/scr
 ``.fx-no-translit``). Теги, атрибуты, id, href/src, тела <script>/<style> и
 JSON-LD остаются байт-в-байт — поэтому виджеты, ссылки и якоря не ломаются.
 
-Правила транслитерации портированы 1:1 из ``_mkdocs/javascripts/translit.js``
+Правила транслитерации портированы 1:1 из ``_mkdocs/javascripts/translit-core.js``
 (см. tests/test_translit_cyrl.py — таблица паритета не даёт порту разойтись с JS).
 
 Преобразование лотин→кирилл лоссовое (c,s→с; v,w→в; h→ҳ, x→х) — поэтому мы
@@ -17,13 +17,15 @@ JSON-LD остаются байт-в-байт — поэтому виджеты,
 from __future__ import annotations
 
 import gzip
+import html as html_lib
+import json
 import re
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
 
 # --------------------------------------------------------------------------
-# 1. Транслитерация лотин → кирилл (порт toCyrillic из translit.js)
+# 1. Транслитерация лотин → кирилл (порт toCyrillic из translit-core.js)
 # --------------------------------------------------------------------------
 
 # Все варианты апострофа (ASCII, модификаторы ʻ ʼ, типографские ' ', `, ´, ′) → '
@@ -40,8 +42,18 @@ _MAP1 = {
     "n": "н", "o": "о", "p": "п", "q": "қ", "r": "р", "s": "с",
     "t": "т", "u": "у", "v": "в", "w": "в", "x": "х", "y": "й", "z": "з",
 }
-# Класс «кириллическая буква» для правила e→э/е — идентичен translit.js.
+# Класс «кириллическая буква» для правила e→э/е — идентичен translit-core.js.
 _CYR_RE = re.compile("[А-Яа-яЎўҒғҚқҲҳ]")
+
+# Что остаётся латиницей (тикеры, R, сокращения) — один список на обе реализации:
+# он живёт в translit-core.js, где нужен браузеру.
+_JS = Path(__file__).resolve().parent.parent / "_mkdocs/javascripts/translit-core.js"
+_KEEP = json.loads(
+    re.search(r"var KEEP = (\[.*?\]);", _JS.read_text(encoding="utf-8"), re.S)[1]
+)
+_LATIN_RE = re.compile(
+    "(^|[^A-Za-z0-9'])(" + "|".join(_KEEP) + ")(?='?[a-z']*(?![A-Za-z0-9']))"
+)
 
 _OG_MAP = {"o": "ў", "O": "Ў", "g": "ғ", "G": "Ғ"}
 
@@ -56,20 +68,30 @@ def _apply_case(src: str, out: str) -> str:
 
 
 def to_cyrillic(text: str) -> str:
-    """Лотин-узбекский → кирилл-узбекский. Порт translit.js:toCyrillic."""
+    """Лотин-узбекский → кирилл-узбекский. Порт translit-core.js:toCyrillic."""
     if not text:
         return text
-    s = _APOS_RE.sub("'", text)
-    s = _OG_RE.sub(lambda m: _OG_MAP[m.group(1)], s)
-
     out: list[str] = []
+    # Куски идут тройками: текст, символ перед кодом, код. Код не трогаем.
+    for index, part in enumerate(_LATIN_RE.split(_APOS_RE.sub("'", text))):
+        if index % 3 == 2:
+            out.append(part)
+        else:
+            _append_cyrillic(out, part)
+    return "".join(out)
+
+
+def _append_cyrillic(out: list[str], text: str) -> None:
+    s = _OG_RE.sub(lambda m: _OG_MAP[m.group(1)], text)
     i = 0
     n = len(s)
     while i < n:
         ch = s[i]
         if not (("a" <= ch <= "z") or ("A" <= ch <= "Z")):
-            # tutuq belgisi (одиночный апостроф) → ъ; прочее как есть.
-            out.append("ъ" if ch == "'" else ch)
+            # tutuq belgisi (одиночный апостроф) → ъ, но не перед суффиксом кода
+            # (VPS'ga); прочее как есть.
+            after_code = bool(out) and re.search("[A-Za-z0-9]$", out[-1])
+            out.append("ъ" if ch == "'" and not after_code else ch)
             i += 1
             continue
 
@@ -83,7 +105,7 @@ def to_cyrillic(text: str) -> str:
         lower = ch.lower()
         if lower == "e":
             # e в начале слова → э, внутри → е. Смотрим на ПОСЛЕДНИЙ символ
-            # ВЫВОДА (как в translit.js), а не входа.
+            # ВЫВОДА (как в translit-core.js), а не входа.
             prev = out[-1][-1] if out else ""
             at_word_start = prev == "" or not _CYR_RE.match(prev)
             cyr = "э" if at_word_start else "е"
@@ -92,7 +114,6 @@ def to_cyrillic(text: str) -> str:
 
         out.append(_apply_case(ch, cyr) if cyr else ch)
         i += 1
-    return "".join(out)
 
 
 # --------------------------------------------------------------------------
@@ -109,13 +130,14 @@ _VOID_TAGS = {
 class _TextSpanFinder(HTMLParser):
     """Находит байтовые диапазоны видимых текстовых узлов вне skip-тегов.
 
-    convert_charrefs=False: сущности (&amp; …) приходят отдельными событиями и
-    в handle_data НЕ попадают, поэтому каждый кусок data соответствует исходной
-    подстроке 1:1 (можно резать оригинал по offset + len).
+    convert_charrefs=False: каждый кусок data соответствует исходной подстроке
+    1:1 (можно резать оригинал по offset + len). Сущности (&amp; …) приходят
+    отдельно, их приклеиваем обратно: в браузере «S&amp;P» — один текстовый узел.
     """
 
     def __init__(self, src: str) -> None:
         super().__init__(convert_charrefs=False)
+        self._src = src
         self._line_starts = [0]
         for idx, c in enumerate(src):
             if c == "\n":
@@ -156,9 +178,24 @@ class _TextSpanFinder(HTMLParser):
                 return
 
     def handle_data(self, data):  # noqa: ANN001
-        if self._skip == 0 and self._fxskip == 0 and data.strip():
-            start = self._offset()
-            self.spans.append((start, start + len(data)))
+        self._add(len(data))
+
+    def handle_entityref(self, name):  # noqa: ANN001
+        self._add(1 + len(name))
+
+    def handle_charref(self, name):  # noqa: ANN001
+        self._add(2 + len(name))
+
+    def _add(self, length: int) -> None:
+        if self._skip or self._fxskip:
+            return
+        start = self._offset()
+        end = start + length
+        if self._src[start] == "&" and self._src[end:end + 1] == ";":
+            end += 1
+        if self.spans and self.spans[-1][1] == start:
+            start = self.spans.pop()[0]
+        self.spans.append((start, end))
 
 
 def transliterate_html(src: str) -> str:
@@ -174,7 +211,12 @@ def transliterate_html(src: str) -> str:
         if start < pos:  # страховка от перекрытия — пропускаем
             continue
         parts.append(src[pos:start])
-        parts.append(to_cyrillic(src[start:end]))
+        latin = html_lib.unescape(src[start:end])
+        cyrillic = to_cyrillic(latin)
+        if cyrillic == latin:
+            parts.append(src[start:end])  # без перевода — байт-в-байт
+        else:
+            parts.append(html_lib.escape(cyrillic, quote=False))
         pos = end
     parts.append(src[pos:])
     return "".join(parts)
