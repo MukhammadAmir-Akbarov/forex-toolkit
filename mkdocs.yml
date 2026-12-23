@@ -19,6 +19,8 @@ hooks:
   - hooks/glossary_tooltips.py
   # Счётчики страниц, инструментов, стратегий и тестов берутся из репозитория.
   - hooks/project_stats.py
+  # Числа замеров ({{multipair.spread}}) — из _mkdocs/data/*.json.
+  - hooks/page_numbers.py
   # Структурированные данные schema.org (JSON-LD) для SEO rich-результатов.
   - hooks/structured_data.py
   # Статическое кириллическое зеркало /uz-cyrl/ (post-build, серверный рендер).

@@ -62,6 +62,9 @@ def site_url(tmp_path_factory) -> str:
         # ~30 JS-файлов параллельно и случайные тесты умирают по таймауту.
         allow_reuse_address = True
         daemon_threads = True
+        # По умолчанию очередь — 5 подключений: macOS сбрасывает лишние
+        # (ERR_CONNECTION_RESET), скрипт не грузится, и виджет остаётся пустым.
+        request_queue_size = 128
 
     httpd = Quiet(("127.0.0.1", 0), handler)
     port = httpd.server_address[1]

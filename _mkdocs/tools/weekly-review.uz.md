@@ -17,10 +17,12 @@ widgets: [weekly-review]
 
 ## Sharhni qanday o'qish kerak
 
-**ATR dagi xod pipsdagi xoddan muhimroq.** GBP/USD da −266 pips va NZD/USD da
-−112 pips turlicha eshitiladi, lekin volatillik birliklarida (−2.96 va −2.10
-ATR) ko'rinadi: ikkala juftlik ham o'zining «odatiy kuni»dan deyarli uchtasini
-yurdi. Haftada 2 ATR dan oshgan harakat — har doim sababli hodisa, shovqin emas.
+**ATR dagi xod pipsdagi xoddan muhimroq.** O'tgan haftalarning biridan misol:
+GBP/USD da −266 pips va NZD/USD da −112 pips bir-biridan ikki baravardan ko'proq farq
+qiladi. Volatillik birliklarida (−2.96 va −2.10 ATR) esa ular ancha yaqin: bir juftlik
+o'zining deyarli uchta «odatiy kuni»ni yurdi, ikkinchisi — ikkitasini. Haftada 2 ATR
+dan oshgan harakat — taqvimdan sabab izlash uchun turtki. Lekin bunday hol juftlikning
+taxminan har yettinchi haftasida uchraydi va sabab har doim ham topilavermaydi.
 
 **Pik kuni sababni qayerdan izlashni ko'rsatadi.** Butun xod bitta kunda
 bo'lgan bo'lsa — o'sha kunning yangiliklar kalendarini oching: stavkalar, CPI,
