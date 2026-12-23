@@ -72,14 +72,17 @@ def simulate(df: pd.DataFrame, signals, max_bars: int = 30) -> list[dict]:
         outcome = "timeout"
         for j in range(s.bar_index + 1, end + 1):
             high, low = df.iloc[j]["high"], df.iloc[j]["low"]
+            bar_open = df.iloc[j]["open"]  # гэп за стоп: исполнение по открытию
             if s.direction.value == "long":
                 if low <= s.stop:
-                    exit_idx, exit_price, outcome = j, s.stop, "loss"; break
+                    exit_idx, exit_price, outcome = j, min(s.stop, bar_open), "loss"
+                    break
                 if high >= s.take:
                     exit_idx, exit_price, outcome = j, s.take, "win"; break
             else:
                 if high >= s.stop:
-                    exit_idx, exit_price, outcome = j, s.stop, "loss"; break
+                    exit_idx, exit_price, outcome = j, max(s.stop, bar_open), "loss"
+                    break
                 if low <= s.take:
                     exit_idx, exit_price, outcome = j, s.take, "win"; break
         pnl = ((exit_price - s.entry) if s.direction.value == "long"
@@ -112,7 +115,7 @@ def run_pair(pair: str, tf: str) -> PairResult | None:
     pf = win_pnl / loss_pnl if loss_pnl > 0 else (99 if win_pnl else 0)
 
     equity = np.cumsum([t["pnl_r"] for t in trades])
-    peak = -np.inf
+    peak = 0.0  # от стартового баланса
     dd = 0.0
     for e in equity:
         peak = max(peak, e)

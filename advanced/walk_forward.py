@@ -43,14 +43,17 @@ def simulate(df, signals, max_bars=30):
         exit_idx = end
         for j in range(s.bar_index + 1, end + 1):
             high, low = df.iloc[j]["high"], df.iloc[j]["low"]
+            bar_open = df.iloc[j]["open"]  # гэп за стоп: исполнение по открытию
             if s.direction.value == "long":
                 if low <= s.stop:
-                    exit_idx, exit_price, outcome = j, s.stop, "loss"; break
+                    exit_idx, exit_price, outcome = j, min(s.stop, bar_open), "loss"
+                    break
                 if high >= s.take:
                     exit_idx, exit_price, outcome = j, s.take, "win"; break
             else:
                 if high >= s.stop:
-                    exit_idx, exit_price, outcome = j, s.stop, "loss"; break
+                    exit_idx, exit_price, outcome = j, max(s.stop, bar_open), "loss"
+                    break
                 if low <= s.take:
                     exit_idx, exit_price, outcome = j, s.take, "win"; break
         if s.direction.value == "long":
@@ -63,8 +66,9 @@ def simulate(df, signals, max_bars=30):
 
 
 def grid_search(df, param_grid):
-    """Возвращает лучшую комбинацию параметров и её PnL."""
+    """Возвращает лучшую комбинацию параметров, её PnL и число сделок."""
     best = None
+    best_n = 0
     best_pnl = -float("inf")
     for combo in param_grid:
         rr = combo["rr"]
@@ -73,8 +77,9 @@ def grid_search(df, param_grid):
         pnl, n = simulate(df, signals)
         if n > 0 and pnl > best_pnl:
             best_pnl = pnl
+            best_n = n
             best = combo
-    return best, best_pnl
+    return best, best_pnl, best_n
 
 
 def generate_synthetic(bars: int = 5000, seed: int = 7) -> pd.DataFrame:
@@ -121,7 +126,7 @@ def walk_forward(df: pd.DataFrame, n_windows: int = 5,
             continue
 
         # Поиск лучших параметров на train
-        best, train_pnl = grid_search(train, param_grid)
+        best, train_pnl, train_n = grid_search(train, param_grid)
         if best is None:
             continue
 
@@ -134,6 +139,7 @@ def walk_forward(df: pd.DataFrame, n_windows: int = 5,
             "window": i + 1,
             "best_rr": best["rr"],
             "train_pnl": train_pnl,
+            "train_trades": train_n,
             "test_pnl": test_pnl,
             "test_trades": test_n,
             "train_period": f"{train.index[0]} → {train.index[-1]}",
@@ -141,6 +147,12 @@ def walk_forward(df: pd.DataFrame, n_windows: int = 5,
         })
 
     return results
+
+
+def _r_per_trade(results: list[dict], part: str) -> float:
+    """Средний R на одну сделку по всем окнам (`part` — train или test)."""
+    trades = sum(r[f"{part}_trades"] for r in results)
+    return sum(r[f"{part}_pnl"] for r in results) / trades if trades else 0.0
 
 
 def plot_results(results: list[dict], out_path: Path) -> None:
@@ -217,7 +229,13 @@ def main() -> int:
     print(f"Среднее test PnL:  {avg_test:+.2f}R")
     print(f"Стабильные параметры: {'✅ да' if consistent_rr else '⚠️  нет (возможно переобучение)'}")
 
-    if avg_test < avg_train * 0.5:
+    # Обучающее окно длиннее тестового, поэтому суммы R сравнивать нельзя:
+    # та же стратегия наберёт на нём больше просто за счёт числа сделок.
+    train_per_trade = _r_per_trade(results, "train")
+    test_per_trade = _r_per_trade(results, "test")
+    print(f"R на сделку: train {train_per_trade:+.3f}, test {test_per_trade:+.3f}")
+
+    if test_per_trade < train_per_trade * 0.5:
         print("⚠️  Test результаты сильно хуже train — стратегия переподогнана")
     elif avg_test > 0:
         print("✅ Стратегия даёт прибыль на out-of-sample данных")

@@ -34,6 +34,7 @@ from dataclasses import dataclass
 try:
     from forex_toolkit.fx_math import (
         LIVE_SENSITIVE_PAIRS as _LIVE_SENSITIVE_PAIRS,
+        MIN_LOT,
         PIP_VALUE_USD_PER_LOT,
     )
 except ModuleNotFoundError:  # запуск скрипта без установки пакета
@@ -42,6 +43,7 @@ except ModuleNotFoundError:  # запуск скрипта без установ
     sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
     from forex_toolkit.fx_math import (
         LIVE_SENSITIVE_PAIRS as _LIVE_SENSITIVE_PAIRS,
+        MIN_LOT,
         PIP_VALUE_USD_PER_LOT,
     )
 
@@ -189,10 +191,11 @@ def calculate_position(
 def format_result(r: PositionResult) -> str:
     """Красивый вывод в терминал."""
     warning = ""
-    if r.actual_risk > r.risk_amount * 1.05:
+    if r.lots < MIN_LOT - 1e-9:
         warning = (
-            "\n⚠️  Округление дало риск БОЛЬШЕ запланированного — "
-            "уменьши размер вручную до 0.01."
+            f"\n⚠️  Для твоего риска нужно меньше {MIN_LOT} лота, а это минимум брокера. "
+            f"Риск будет ${r.actual_risk:.2f} вместо ${r.risk_amount:.2f}: "
+            "пропусти сделку или найди вход с более близким стопом."
         )
     if r.actual_risk_percent > 2.0:
         warning += "\n⚠️  Реальный риск > 2% депозита. Это много для новичка."

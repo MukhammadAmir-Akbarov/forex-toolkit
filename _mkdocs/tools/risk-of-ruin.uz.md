@@ -486,13 +486,14 @@ Bu `tools/monte_carlo.py` dagi `simulate_one()` funksiyasining aniq tarjimasi.
 ### 3. Foydali strategiya ≠ barqaror o'sish
 
 !!! example "Misol"
-    WR = 55%, RR = 2.0, xavf = savdo boshiga 2%:
+    WR = 40%, RR = 2.0, xavf = savdo boshiga 2%, 100 ta savdo:
 
-    - Matematik kutish: **+EV** (foydali strategiya)
-    - Lekin ~20% simulyatsiyalar 100 ta savdoda zarar bilan tugaydi
-    - Median tushish ≥ 20% ~60% holatlarda uchraydi
+    - Matematik kutish: savdo boshiga **+0.2R** (foydali strategiya)
+    - Lekin ~9% simulyatsiyalar zarar bilan tugaydi
+    - Simulyatsiyalarning yarmida tushish 18% dan, o'ntadan to'rttasida esa 20% dan oshadi
 
     Bu **normal** — lekin vahimaga tushmaslik uchun buni oldindan bilishingiz kerak.
+    Xavfni 1% ga kamaytirsangiz, 20% dan katta tushish atigi ~2% holatda qoladi.
 
 ---
 

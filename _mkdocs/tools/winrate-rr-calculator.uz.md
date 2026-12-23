@@ -49,18 +49,18 @@ widgets: [winrate]
 
 ## 📋 «WR va minimal RR» etalon jadvali
 
-| Win Rate | Nol uchun minimal RR | Savdoga 1% uchun RR (xavf 1%) | Yangi boshlovchi uchun real? |
+| Win Rate | Nol uchun minimal RR | Savdoga o'rtacha +0.3% uchun RR (xavf 1%) | Yangi boshlovchi uchun real? |
 |---|---|---|---|
-| 30% | 2.33 | 3.5+ | ❌ Qiyin |
-| 40% | 1.50 | 2.5 | ⚠️ Real |
-| **50%** | **1.00** | **2.0** | ✅ Real |
-| 60% | 0.67 | 1.5 | ✅ Real |
-| 70% | 0.43 | 1.0 | ✅ Juda real |
-| 80% | 0.25 | 0.75 | ⚠️ Shubhali yuqori |
-| 90% | 0.11 | 0.5 | ❌ Ko'pincha aldov |
+| 30% | 2.33 | 3.33 | ❌ Qiyin |
+| 40% | 1.50 | 2.25 | ⚠️ Real |
+| **50%** | **1.00** | **1.60** | ✅ Real |
+| 60% | 0.67 | 1.17 | ✅ Real |
+| 70% | 0.43 | 0.86 | ✅ Juda real |
+| 80% | 0.25 | 0.63 | ⚠️ Shubhali yuqori |
+| 90% | 0.11 | 0.44 | ❌ Ko'pincha aldov |
 
 !!! warning "75% dan yuqori Win Rate — qizil bayroq"
-    Agar kimdir 85-90% Win Rate va'da qilsa — bu **matematikada mumkin**, ammo **faqat juda kichik TP va ulkan SL bilan** (RR < 0.5). Uzoq muddatda bunday strategiya **baribir** zararli, chunki 1 ta katta stop 5-10 ta kichik foydani yutib yuboradi.
+    Agar kimdir 85-90% Win Rate va'da qilsa — bu **matematikada mumkin**, ammo **faqat juda kichik TP va ulkan SL bilan** (RR < 0.5). Zaxira deyarli yo'q: RR 0.1 da bitta stop 10 ta foydani yutadi, nolga chiqish uchun esa **91%** Win Rate kerak. Shuning uchun Win Rate'ga emas, EV'ga qarang: foyda bor-yo'qligini u ko'rsatadi.
 
     **Foydali strategiya uchun haqiqiy adolatli Win Rate: 45-65%** RR ≥ 1.5 da.
 

@@ -212,10 +212,10 @@ Sometimes they go in **opposite directions**: rate held (neutral), but Powell sa
 Widened spread = **your SL can trigger before price reaches it**.
 
 ```
-SL set at 1.0810 (20 pips from entry 1.0830 Sell)
-At news moment Ask reaches 1.0812 (while Bid = 1.0806)
-SL by Ask = 1.0812 → triggers
-Actual move: price fell to 1.0760 — but you're already out
+Sell entry at 1.0830, SL set at 1.0850 (20 pips above entry)
+At the news moment the spread is 6 pips: Bid = 1.0846, Ask = 1.0852
+A Sell closes on the Ask → SL triggers, though the chart (Bid) never reached 1.0850
+Then price fell to 1.0760 — but you're already out
 ```
 
 ### SL rules for news:

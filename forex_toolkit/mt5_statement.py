@@ -16,6 +16,8 @@ from typing import Iterable
 
 from bs4 import BeautifulSoup
 
+from forex_toolkit.fx_math import pip_size
+
 JOURNAL_HEADERS = [
     "id",
     "date",
@@ -260,8 +262,7 @@ def _journal_row(
         if direction == "long"
         else opening.price - closing.price
     )
-    pip_size = 0.01 if "JPY" in opening.symbol.upper() else 0.0001
-    result_pips = price_diff / pip_size
+    result_pips = price_diff / pip_size(opening.symbol)
     outcome = "win" if result_usd > 0 else "loss" if result_usd < 0 else "be"
     row = {header: "" for header in JOURNAL_HEADERS}
     row.update(
@@ -298,14 +299,20 @@ def _match_deals(deals: Iterable[_Deal]) -> ImportResult:
 
         remaining_close = deal.volume
         eligible = [lot for lot in queue if lot.deal.side != deal.side]
+        # Разворот (in/out): прибыль относится только к закрытой части объёма,
+        # остаток — уже новая позиция. Комиссия — на весь объём сделки.
+        closed = deal.volume
+        if deal.entry == "inout":
+            closed = min(deal.volume, sum(lot.remaining for lot in eligible))
         for lot in eligible:
             if remaining_close <= epsilon:
                 break
             matched = min(remaining_close, lot.remaining)
             open_ratio = matched / lot.remaining if lot.remaining else 0
             close_ratio = matched / deal.volume if deal.volume else 0
+            profit_ratio = matched / closed if closed else 0
             open_costs = lot.remaining_costs * open_ratio
-            close_result = (deal.profit + deal.costs) * close_ratio
+            close_result = deal.profit * profit_ratio + deal.costs * close_ratio
             trades.append(
                 _journal_row(lot.deal, deal, matched, open_costs + close_result)
             )
@@ -313,7 +320,7 @@ def _match_deals(deals: Iterable[_Deal]) -> ImportResult:
             lot.remaining_costs -= open_costs
             remaining_close -= matched
         queue[:] = [lot for lot in queue if lot.remaining > epsilon]
-        if remaining_close > epsilon:
+        if remaining_close > epsilon and deal.entry != "inout":
             warnings.append(
                 f"Deal {deal.ticket}: {remaining_close:g} lots could not be matched"
             )

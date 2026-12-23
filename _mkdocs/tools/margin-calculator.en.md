@@ -12,11 +12,19 @@ widgets: [margin]
 ## Formula
 
 ```
-Margin ($)       =  Lots × Contract × Price / Leverage
+Margin ($)       =  Lots × Contract × Base currency rate in USD / Leverage
 Usage (%)        =  Margin / Balance × 100
 
 Contract = 100,000 (standard lot)
 ```
+
+The base currency is the first one in the pair, and the deposit is taken from it:
+
+| Pair | Base currency rate in USD | 0.01 lot, 1:30 leverage |
+|---|---|---|
+| EUR/USD at 1.08 | the pair price: 1.08 | €1,000 = $1,080 → **$36.00** |
+| USD/JPY at 150 | 1 (it is the dollar) | $1,000 → **$33.33** |
+| EUR/JPY at 162 | the EUR/USD rate: 1.08 | €1,000 = $1,080 → **$36.00** |
 
 ---
 
@@ -173,6 +181,11 @@ Contract = 100,000 (standard lot)
       <option value="GBPJPY">GBP / JPY</option>
       <option value="EURGBP">EUR / GBP</option>
     </select>
+  </label>
+  <label id="mc-base-row" style="display: none;">
+    Rate <span id="mc-base-name">EUR / USD</span>
+    <input type="number" id="mc-base-rate" value="1.0800" min="0.0001" step="any" autocomplete="off">
+    <span class="mc-meta">Needed for cross pairs only: margin is taken in the first currency of the pair. The rate is approximate, so replace it with yours.</span>
   </label>
   <label>
     Lot type

@@ -73,15 +73,13 @@ def test_journal_hands_the_year_over_to_the_tax_calculator(pw_page, site_url):
     page.click("#journal-demo")
     page.wait_for_selector("#journal-tax-summary table")
 
-    stored = page.evaluate(
-        "() => JSON.parse(localStorage.getItem('forex_journal_data_v2')"
-        " || '{}').rows || []"
-    )
-    years = summarize_all(
-        [{"date": r.get("date"), "pnl": r.get("pnl")} for r in stored]
-    )
-    assert years, "в демо-журнале нет ни одного года"
-    newest = years[0]
+    # Демо — чужие сделки: в хранилище и кабинет они попадать не должны.
+    assert page.evaluate("() => localStorage.getItem('forex_journal_data_v2')") is None
+    assert page.evaluate("() => localStorage.getItem('forex_journal_summary')") is None
+    # Шесть сделок демо: +20 −10 −10 +15 −12 +20.
+    results = [20.0, -10.0, -10.0, 15.0, -12.0, 20.0]
+    newest = summarize_year([{"date": "2026-05-11", "pnl": v} for v in results], 2026)
+    assert (newest.profit, newest.loss) == (55.0, 32.0)
 
     # Кнопка уводит на другую страницу. Без явного ожидания перехода
     # wait_for_selector может успеть отработать на ещё не сменившейся странице —

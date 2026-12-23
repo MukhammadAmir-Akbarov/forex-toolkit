@@ -184,10 +184,10 @@ FOMC — **yiliga 8 marta**, odatda chorshanba. Qaror 18:00 UTC da, matbuot anju
 Kengaygan spred = **SL narxga yetishidan oldin ishga tushishi mumkin**.
 
 ```
-SL 1.0810 da turgan (1.0830 Sell kirishidan 20 pip)
-Yangilik paytida Ask 1.0812 ga yetadi (Bid = 1.0806 bo'lsa)
-Ask bo'yicha SL = 1.0812 → ishga tushadi
-Haqiqiy harakat: narx 1.0760 ga tushdi — lekin siz allaqachon pozitsiyasiz
+Sell kirish 1.0830, SL 1.0850 da turibdi (kirishdan 20 pip yuqori)
+Yangilik paytida spred 6 pip: Bid = 1.0846, Ask = 1.0852
+Sell Ask bo'yicha yopiladi → grafik (Bid) 1.0850 ga yetmagan bo'lsa ham, SL ishga tushadi
+Keyin narx 1.0760 ga tushdi — lekin siz allaqachon pozitsiyasiz
 ```
 
 ### Yangiliklar uchun SL qoidalari:

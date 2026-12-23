@@ -101,8 +101,8 @@ Logic: selling the downward breakout
 ```
 
 !!! warning "Stop order on the spread"
-    If you place a Sell Stop at a support level, note: the **Ask** reaches the level before
-    the **Bid**. Example: level at 1.08300, spread 1.3 pips.
+    A Sell Stop triggers on the **Bid**, and the Bid is below the Ask by the spread, so it reaches
+    the level first. Example: level at 1.08300, spread 1.3 pips.
     - Bid = 1.08300 → order triggers
     - But Ask at that moment = 1.08313 — position already "underwater" by the spread + possible slippage
 
@@ -221,9 +221,11 @@ Rule: **SL ≥ ATR of current timeframe** over the last 14 candles (check ATR in
 ```
 Want to enter BUY at support 1.08300
 Place Buy Limit at 1.08300
-On ECN spread can be 2-3 pips during Asian session
-Actual entry = 1.08300 + 0.00003 = 1.08303 (minor impact)
-But if you want entry at EXACT level — place Limit slightly below
+A Buy Limit fills on the Ask, while the chart usually draws the Bid
+During the Asian session the EUR/USD spread can be 2-3 pips = 0.00020-0.00030
+The order fills only when Ask = 1.08300, i.e. Bid on the chart ≈ 1.08270
+Price touched 1.08300 and turned around → you are left without a trade
+Want to enter on the touch — place the Buy Limit ABOVE by the spread: 1.08330
 ```
 
 ### ❌ Mistake 4: Holding a losing position without SL "hoping"

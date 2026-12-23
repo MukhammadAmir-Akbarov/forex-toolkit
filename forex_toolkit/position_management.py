@@ -95,6 +95,16 @@ def _r_of(price: float, entry: float, risk: float, direction: str) -> float:
     return (price - entry) / risk if direction == LONG else (entry - price) / risk
 
 
+def _book_partial(state: _State, plan: Plan) -> None:
+    """Закрывает часть позиции на `partial_at`. Повторный вызов ничего не делает."""
+    if state.partial_taken or plan.partial_at is None:
+        return
+    part = max(0.0, min(1.0, plan.partial_fraction))
+    state.booked += state.remaining * part * plan.partial_at
+    state.remaining *= 1.0 - part
+    state.partial_taken = True
+
+
 def simulate(
     candles: list[dict],
     *,
@@ -135,7 +145,11 @@ def simulate(
         # 2. Цель.
         hit_take = favourable >= take if direction == LONG else favourable <= take
         if hit_take:
-            state.booked += state.remaining * _r_of(take, entry, risk, direction)
+            take_r = _r_of(take, entry, risk, direction)
+            # Дойти до цели, не пройдя +1R, нельзя: частичная фиксация уже исполнена.
+            if plan.partial_at is not None and plan.partial_at < take_r:
+                _book_partial(state, plan)
+            state.booked += state.remaining * take_r
             state.remaining = 0.0
             reason = "take"
             break
@@ -144,12 +158,8 @@ def simulate(
         reached = _r_of(favourable, entry, risk, direction)
         state.best = max(state.best, reached)
 
-        if plan.partial_at is not None and not state.partial_taken:
-            if reached >= plan.partial_at:
-                part = max(0.0, min(1.0, plan.partial_fraction))
-                state.booked += state.remaining * part * plan.partial_at
-                state.remaining *= 1.0 - part
-                state.partial_taken = True
+        if plan.partial_at is not None and reached >= plan.partial_at:
+            _book_partial(state, plan)
 
         if plan.breakeven_at is not None and not state.moved_to_breakeven:
             if reached >= plan.breakeven_at:

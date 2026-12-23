@@ -56,16 +56,17 @@ def simulate(df: pd.DataFrame, signals: list[Signal],
 
         for j in range(s.bar_index + 1, end + 1):
             high, low = df.iloc[j]["high"], df.iloc[j]["low"]
+            bar_open = df.iloc[j]["open"]  # гэп за стоп: исполнение по открытию
             if s.direction == Direction.LONG:
                 if low <= s.stop:
-                    exit_idx, exit_price, outcome = j, s.stop, "loss"
+                    exit_idx, exit_price, outcome = j, min(s.stop, bar_open), "loss"
                     break
                 if high >= s.take:
                     exit_idx, exit_price, outcome = j, s.take, "win"
                     break
             else:
                 if high >= s.stop:
-                    exit_idx, exit_price, outcome = j, s.stop, "loss"
+                    exit_idx, exit_price, outcome = j, max(s.stop, bar_open), "loss"
                     break
                 if low <= s.take:
                     exit_idx, exit_price, outcome = j, s.take, "win"
@@ -97,7 +98,7 @@ def stats(trades: list[Trade]) -> dict:
     if pf == float("inf"):
         pf = 99
     equity = np.cumsum([t.pnl_r for t in trades])
-    peak = -np.inf
+    peak = 0.0  # от стартового баланса
     dd_max = 0
     for e in equity:
         peak = max(peak, e)

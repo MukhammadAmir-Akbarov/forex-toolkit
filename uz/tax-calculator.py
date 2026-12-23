@@ -16,12 +16,18 @@ from __future__ import annotations
 
 import argparse
 import sys
-from datetime import datetime
+from datetime import date
 
 
 # Текущие ставки (проверять актуальность!)
 NDFL_RATE = 0.12  # 12% НДФЛ для физлиц-резидентов
 SOCIAL_RATE = 0.0  # Социальный налог обычно не применяется к инвест-доходу
+
+
+def declaration_year(today: date | None = None) -> int:
+    """Год ближайшего срока подачи (1 апреля): в январе–марте это текущий год."""
+    today = today or date.today()
+    return today.year if (today.month, today.day) <= (4, 1) else today.year + 1
 
 
 def calculate_tax(
@@ -54,7 +60,7 @@ def calculate_tax(
         "tax_uzs": tax_uzs,
         "after_tax_usd": net_profit_usd - tax_usd,
         "after_tax_uzs": (net_profit_usd - tax_usd) * usd_to_uzs,
-        "note": f"Декларировать до 1 апреля {datetime.now().year + 1} года.",
+        "note": f"Декларировать до 1 апреля {declaration_year()} года.",
     }
 
 

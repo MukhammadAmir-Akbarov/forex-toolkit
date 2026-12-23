@@ -12,7 +12,7 @@ widgets: [position-management]
 
     Bu yerda savdo allaqachon ochiq. Stop — bitta ATR, maqsad — 2R, oldinda 15
     ta haqiqiy arxiv shami. Nima qilishingizni tanlang va ikkita raqamni
-    ko'ring: shu savdoda nima chiqqani va o'sha reja arxivdagi 160 ta savdoda
+    ko'ring: shu savdoda nima chiqqani va o'sha reja arxivdagi 320 ta savdoda
     nima bergani.
 
 <div id="position-management" data-src="../../../data/replay-episodes.json"></div>
@@ -21,37 +21,38 @@ widgets: [position-management]
 
 ## Arxiv nima ko'rsatdi
 
-80 epizod ikki tomonga — 160 savdo. Bir xil kirish, bir xil stop, kirishdan
+160 epizod ikki tomonga — 320 savdo. Bir xil kirish, bir xil stop, kirishdan
 keyin turlicha xatti-harakat.
 
 | Reja | Jami | «Shunchaki ushlash»ga nisbatan | Yordam berdi | Zarar qildi |
 |---|---|---|---|---|
-| Shunchaki ushlash | −10.9R | — | — | — |
-| +1R da zararsizlik | **−16.5R** | **−5.5R** | 25 | 18 |
-| +1R da yarmini yopish | **−3.5R** | **+7.5R** | 32 | **41** |
-| 1R trayl | −9.2R | +1.8R | 28 | 24 |
+| Shunchaki ushlash | −0.9R | — | — | — |
+| +1R da zararsizlik | **−13.9R** | **−13.1R** | 45 | 34 |
+| +1R da yarmini yopish | −1.4R | −0.6R | 56 | **101** |
+| 1R trayl | −6.3R | −5.4R | 49 | 50 |
 
 ## Uchta xulosa, ikkitasi kutilmagan
 
 **Zararsizlik — eng mashhur maslahat — eng yomoni bo'lib chiqdi.** U maqsadga
 yetadigan savdolardan chiqarib yuboradi: narx +1R ga bordi, kirishga qaytdi va
-faqat keyin kerakli tomonga ketdi. U 25 marta qutqardi, buzgani kamroq — 18,
+faqat keyin kerakli tomonga ketdi. U 45 marta qutqardi, buzgani kamroq — 34,
 lekin buzgani qutqarganidan qimmatroq turdi.
 
-**Qisman yopish yordam berganidan ko'ra ko'proq zarar qildi — va baribir
-yutdi.** 32 taga qarshi 41 ta. Shunday bo'ladi: kichik tez-tez yo'qotishlarga
-qarshi kamdan-kam yirik qutqaruv. Holatlar sonini emas, yig'indini sanash
-kerak. Sahifadagi eng foydali narsa, ehtimol, shu.
+**Qisman yopish yordam berganidan deyarli ikki baravar ko'p zarar qildi — lekin
+deyarli hech narsaga tushmadi.** 56 taga qarshi 101 ta, jami esa atigi −0.6R.
+Shunday bo'ladi: ko'p mayda yo'qotishlarga qarshi kamdan-kam yirik qutqaruv.
+Holatlar sonini emas, yig'indini sanash kerak. Sahifadagi eng foydali narsa,
+ehtimol, shu.
 
-**Trayl deyarli hech narsani o'zgartirmadi.** 160 savdoda +1.8R — shovqin
-doirasida.
+**Trayl ham yordam bermadi.** 320 savdoda −5.4R: yordami va zarari
+teng uchradi, lekin qirqilgan foyda saqlanganidan kattaroq edi.
 
 ## Halol izoh
 
-Bu to'plamda «shunchaki ushlash» **−10.9R** beradi. Ya'ni «stop bitta ATR,
-maqsad 2R, ixtiyoriy tomonga kirish» sxemasining o'zi zararli — u hamma uchun
+Bu to'plamda «shunchaki ushlash» **−0.9R** beradi, deyarli nol. Ya'ni «stop bitta ATR,
+maqsad 2R, ixtiyoriy tomonga kirish» sxemasining o'zi pul keltirmaydi — u hamma uchun
 bir xil o'lchov chizg'ichi sifatida olingan, ishlaydigan tizim sifatida emas.
-Jadvaldan yarmini yopish kerak degan xulosa **chiqmaydi**: undan faqat
+Jadvaldan savdoni umuman boshqarmaslik kerak degan xulosa **chiqmaydi**: undan faqat
 **boshqaruv natijani kuchli o'zgartirishi** kelib chiqadi, qaysi tomonga esa
 oldindan aniq emas.
 
@@ -77,6 +78,6 @@ bazani qayta hisoblamaydi.
   chiqarib bo'lmaydi.
 
 !!! danger "Moliyaviy maslahat emas"
-    Raqamlar to'rtta juftlikning 3600 shamida o'lchangan. Boshqa to'plamda ular
+    Raqamlar sakkizta juftlikning 7200 shamida o'lchangan. Boshqa to'plamda ular
     boshqacha bo'ladi — bu darsning bir qismi, shunchaki rasmiyatchilik uchun
     izoh emas.

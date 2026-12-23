@@ -12,11 +12,19 @@ widgets: [margin]
 ## Formula
 
 ```
-Marja ($)          =  Lotlar × Kontrakt × Narx / Richak
+Marja ($)          =  Lotlar × Kontrakt × Asosiy valyutaning USD kursi / Richak
 Foydalanish (%)    =  Marja / Depozit × 100
 
 Kontrakt = 100 000 (standart lot)
 ```
+
+Asosiy valyuta — juftlikdagi birinchi valyuta, garov aynan undan olinadi:
+
+| Juftlik | Asosiy valyutaning USD kursi | 0.01 lot, richak 1:30 |
+|---|---|---|
+| EUR/USD, narx 1.08 | juftlik narxi: 1.08 | 1 000 € = $1 080 → **$36.00** |
+| USD/JPY, narx 150 | 1 (bu dollarning o'zi) | $1 000 → **$33.33** |
+| EUR/JPY, narx 162 | EUR/USD kursi: 1.08 | 1 000 € = $1 080 → **$36.00** |
 
 ---
 
@@ -173,6 +181,11 @@ Kontrakt = 100 000 (standart lot)
       <option value="GBPJPY">GBP / JPY</option>
       <option value="EURGBP">EUR / GBP</option>
     </select>
+  </label>
+  <label id="mc-base-row" style="display: none;">
+    Kurs <span id="mc-base-name">EUR / USD</span>
+    <input type="number" id="mc-base-rate" value="1.0800" min="0.0001" step="any" autocomplete="off">
+    <span class="mc-meta">Faqat kross-juftliklar uchun kerak: garov juftlikdagi birinchi valyutada hisoblanadi. Kurs taxminiy — o'zingiznikini kiriting.</span>
   </label>
   <label>
     Lot turi

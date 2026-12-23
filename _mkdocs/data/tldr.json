@@ -302,7 +302,7 @@
   "tools/margin-calculator": {
     "ru": "Маржа и плечо на пальцах: сколько денег заморозит брокер под позицию и где граница маржин-кола.",
     "en": "Margin and leverage made tangible: how much money the broker freezes for a position and where the margin-call line is.",
-    "uz": "Marja va kaldıraç oddiy tilda: broker pozitsiya ostiga qancha pul muzlatadi va marjin-kol chegarasi qayerda."
+    "uz": "Marja va richag oddiy tilda: broker pozitsiya ostiga qancha pul muzlatadi va marjin-kol chegarasi qayerda."
   },
   "tools/market-analytics": {
     "ru": "Две карты из реальных котировок: в какие часы пары реально двигаются и какие пары ходят вместе. Отвечает «когда садиться» и «сколько позиций у меня на самом деле».",
@@ -320,9 +320,9 @@
     "uz": "Bitta sozlama sakkiz juftlikda sinanadi: xohlaganday yomonroq ko'chadi va har juftlikning o'z «eng yaxshisi» bor. Saboq: parametrlarni bitta tanlanmaga moslama."
   },
   "tools/overfitting": {
-    "ru": "Почему красивый бэктест ничего не обещает: 54 прогона, лучший даёт +40R — и сдувается вне выборки. Самая важная страница перед покупкой любой «системы».",
-    "en": "Why a pretty backtest promises nothing: 54 runs, the best shows +40R — and deflates out of sample. The most important page before buying any “system”.",
-    "uz": "Nega chiroyli bektest hech narsa va'da qilmaydi: 54 sinov, eng yaxshisi +40R — va tanlanmadan tashqarida so'nadi. Har qanday «tizim» xariddan oldingi eng muhim sahifa."
+    "ru": "Почему красивый бэктест ничего не обещает: 54 прогона, лучший выглядит отлично — и сдувается вне выборки. Самая важная страница перед покупкой любой «системы».",
+    "en": "Why a pretty backtest promises nothing: 54 runs, the best looks great — and deflates out of sample. The most important page before buying any “system”.",
+    "uz": "Nega chiroyli bektest hech narsa va'da qilmaydi: 54 sinov, eng yaxshisi a'lo ko'rinadi — va tanlanmadan tashqarida so'nadi. Har qanday «tizim» xariddan oldingi eng muhim sahifa."
   },
   "tools/pattern-trainer": {
     "ru": "Тренажёр свечных паттернов с честной статистикой: угадываешь формации и видишь, что они дают на самом деле. Паттерн — контекст, а не сигнал.",

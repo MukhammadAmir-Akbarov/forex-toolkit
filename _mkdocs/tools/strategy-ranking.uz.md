@@ -21,16 +21,20 @@ widgets: [strategy-ranking]
 
 | Strategiya | O'tmish | Kelajak | O'rin |
 |---|---|---|---|
-| EMA50 Pullback | **+22.2R** | −10.5R | 1 → 5 |
-| Three Soldiers | +16.6R | +13.1R | 2 → 2 |
-| Breakout | +9.8R | −8.3R | 3 → 4 |
-| Mean Reversion | +5.8R | −12.1R | 4 → 6 |
-| Breakout v2 | −4.6R | +11.9R | 5 → 3 |
-| London Open Range | **−39.3R** | **+18.8R** | 6 → 1 |
+| EMA50 Pullback | **+22.7R** | −6.6R | 1 → 4 |
+| Three Soldiers | +17.1R | +6.0R | 2 → 3 |
+| Breakout | +7.9R | −13.0R | 3 → 6 |
+| Mean Reversion | +5.2R | −12.5R | 4 → 5 |
+| Breakout v2 | −9.2R | +10.1R | 5 → 2 |
+| London Open Range | **−40.1R** | **+12.3R** | 6 → 1 |
 
-O'tmishdagi eng yaxshisi **oltitadan beshinchi** bo'ldi. O'tmishdagi eng yomoni
-**birinchi** bo'ldi. Oltitadan bittasi o'z o'rnini saqladi. Tartib mosligi —
-**−0.43**.
+Sirpanish hisobga olingan: narx stopdan narida ochilsa (gep), chiqish stop bo'yicha
+emas, ochilish narxi bo'yicha hisoblanadi. Spred va komissiya ayirilmagan — ular
+bilan barcha qatorlar yomonroq bo'ladi.
+
+O'tmishdagi eng yaxshisi **oltitadan to'rtinchi** bo'ldi. O'tmishdagi eng yomoni
+**birinchi** bo'ldi. Hech bir strategiya o'z o'rnini saqlamadi. Tartib mosligi —
+**−0.54**.
 
 ## Bu nimani anglatadi va nimani anglatmaydi
 

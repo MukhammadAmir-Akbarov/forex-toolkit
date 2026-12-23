@@ -22,11 +22,16 @@ __all__ = [
     "pip_size",
     "pip_value_in_quote",
     "pip_value_in_account_currency",
+    "pip_value_usd_per_lot",
     "calc_lots",
+    "margin_required",
 ]
 
 # Один стандартный лот = 100 000 единиц базовой валюты.
 STANDARD_LOT_UNITS = 100_000
+
+# Золото: лот — 100 унций, пипс — $0.10 (так считает страница про золото).
+GOLD_LOT_OUNCES = 100
 
 # Минимальный шаг лота у большинства брокеров.
 MIN_LOT = 0.01
@@ -66,13 +71,24 @@ def normalize_pair(pair: str) -> str:
 
 
 def pip_size(pair: str) -> float:
-    """Размер пипса: 0.01 для пар с JPY, иначе 0.0001."""
-    return 0.01 if "JPY" in normalize_pair(pair) else 0.0001
+    """Размер пипса: 0.01 для пар с JPY, 0.1 для золота, иначе 0.0001."""
+    pair = normalize_pair(pair)
+    if pair.startswith("XAU"):
+        return 0.1
+    return 0.01 if "JPY" in pair else 0.0001
+
+
+def _lot_units(pair: str) -> int:
+    return (
+        GOLD_LOT_OUNCES
+        if normalize_pair(pair).startswith("XAU")
+        else STANDARD_LOT_UNITS
+    )
 
 
 def pip_value_in_quote(lots: float, pair: str) -> float:
     """Стоимость 1 пипса в КОТИРУЕМОЙ валюте (USD для EUR/USD)."""
-    return lots * STANDARD_LOT_UNITS * pip_size(pair)
+    return lots * _lot_units(pair) * pip_size(pair)
 
 
 def pip_value_in_account_currency(
@@ -109,6 +125,25 @@ def pip_value_in_account_currency(
     )
 
 
+def pip_value_usd_per_lot(pair: str, price: float | None = None) -> float:
+    """Стоимость 1 пипса на 1 лот в USD.
+
+    USD вторым — точно; USD первым — точно по ``price``; кросс-пары — снимок
+    из ``PIP_VALUE_USD_PER_LOT`` (для точного числа нужен второй курс).
+
+    Raises:
+        ValueError: пара незнакома, и посчитать её стоимость пипса нечем.
+    """
+    pair = normalize_pair(pair)
+    if pair[3:] == "USD":
+        return pip_value_in_quote(1.0, pair)
+    if pair[:3] == "USD" and price:
+        return pip_value_in_quote(1.0, pair) / price
+    if pair in PIP_VALUE_USD_PER_LOT:
+        return PIP_VALUE_USD_PER_LOT[pair]
+    raise ValueError(f"Стоимость пипса для {pair} неизвестна")
+
+
 def calc_lots(risk_usd: float, stop_pips: float, pip_value: float) -> float:
     """Размер позиции в лотах, округлённый ВНИЗ до шага 0.01.
 
@@ -119,3 +154,35 @@ def calc_lots(risk_usd: float, stop_pips: float, pip_value: float) -> float:
         return 0.0
     raw = risk_usd / (stop_pips * pip_value)
     return math.floor(raw * 100 + 1e-9) / 100
+
+
+def margin_required(
+    lots: float,
+    price: float,
+    leverage: float,
+    contract_size: int = STANDARD_LOT_UNITS,
+    pair: str = "EURUSD",
+    base_to_usd: float | None = None,
+) -> float:
+    """Маржа в USD = лоты × контракт × курс БАЗОВОЙ валюты к доллару / плечо.
+
+    Залог берётся с суммы в базовой валюте (первой в паре), поэтому:
+
+    - EUR/USD, GBP/USD: курс базовой валюты к доллару и есть цена пары;
+    - USD/JPY, USD/CHF: базовая валюта — сам доллар, цена пары не нужна;
+    - EUR/JPY, EUR/GBP: нужен отдельный курс EUR/USD — ``base_to_usd``.
+
+    Raises:
+        ValueError: для кросс-пары не передан ``base_to_usd``.
+    """
+    pair = normalize_pair(pair)
+    base, quote = pair[:3], pair[3:]
+    if base == "USD":
+        rate = 1.0
+    elif quote == "USD":
+        rate = price
+    elif base_to_usd is not None and base_to_usd > 0:
+        rate = base_to_usd
+    else:
+        raise ValueError(f"Для {pair} нужен курс {base}/USD: маржа берётся в {base}.")
+    return lots * contract_size * rate / leverage

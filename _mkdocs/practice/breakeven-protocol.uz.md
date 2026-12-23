@@ -5,7 +5,7 @@ widgets: [chapter-quiz]
 # 🛡️ Seyf (Move to Breakeven) — stop-lossni zararsizlik nuqtasiga ko'chirish
 
 !!! abstract "Amaliyotdan (arxivda 509 ta eslatma)"
-    «Seyf» — MDH treyderlik doiralarida ishlatiladigan o'zbek-rus atamasi. **Stop Loss ni kirish nuqtasiga ko'chirish** demak — shu tarzda pozitsiyada yo'qotish imkonsiz bo'lib qoladi.
+    «Seyf» — MDH treyderlik doiralarida ishlatiladigan o'zbek-rus atamasi. **Stop Loss ni kirish nuqtasiga ko'chirish** demak — shu tarzda pozitsiyadagi risk deyarli yo'qoladi.
 
     2 yillik amaliyot arxivida bu texnikaning **509 ta eslatmasi** bor. Bu eng ko'p ishlatiladigan himoya usuli.
 
@@ -27,7 +27,7 @@ Bu — «seyf», zararsiz pozitsiya.
 ```
 
 !!! tip "Psixologik samara"
-    BU ga ko'chirgandan so'ng **mutlaqo xotirjamsan**. Savdo yangi stop narxida kichik foydada yopilishi yoki to'liq TP ga yetishi mumkin. **Minus imkonsiz.**
+    BU ga ko'chirgandan so'ng **mutlaqo xotirjamsan**. Savdo yangi stop narxida kichik foydada yopilishi yoki to'liq TP ga yetishi mumkin. Minus endi kam ehtimolli va kichik, lekin **mumkin**: gep yoki yangilikda stop o'z narxidan yomonroq bajariladi, spred va svop ham saqlanib qoladi.
 
     Bu katta stressni olib tashlaydi va keyingi savdolarga e'tibor qaratishga imkon beradi.
 
@@ -162,12 +162,12 @@ G'oya: **sessiya almashinuvi (London → NY, NY → Osiyo) = narx burilish xavfi
     "q": "«Seyf» (zararsizlikka o'tkazish) nima?",
     "options": [
       "Pozitsiyani qo'lda nolga yopish",
-      "Stop Lossni kirish narxiga ko'chirish — pozitsiya bo'yicha zarar imkonsiz bo'ladi",
+      "Stop Lossni kirish narxiga ko'chirish — pozitsiya bo'yicha xavf deyarli yo'qoladi",
       "Pozitsiyani brokerda sug'urtalash",
       "Foydadan keyin lotni ikki baravar qilish"
     ],
     "answer": 1,
-    "explain": "SL kirish nuqtasiga ko'chgach, narx qaytishi mumkin, lekin minus istisno: bitim nol yoki plyusda yopiladi."
+    "explain": "SL kirish nuqtasiga ko'chgach, narx qaytishi mumkin, lekin bitim nolga yaqin yopiladi. Spred, svop yoki gep tufayli kichik minus bo'lishi mumkin."
   },
   {
     "q": "Stopni zararsizlikka qachon ko'chirish to'g'ri?",

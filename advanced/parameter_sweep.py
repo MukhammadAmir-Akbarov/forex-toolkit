@@ -51,16 +51,17 @@ def simulate(df: pd.DataFrame, signals, max_bars: int = 30) -> list[float]:
         exit_idx = end
         for j in range(s.bar_index + 1, end + 1):
             high, low = df.iloc[j]["high"], df.iloc[j]["low"]
+            bar_open = df.iloc[j]["open"]  # гэп за стоп: исполнение по открытию
             if s.direction.value == "long":
                 if low <= s.stop:
-                    exit_idx, exit_price, outcome = j, s.stop, "loss"
+                    exit_idx, exit_price, outcome = j, min(s.stop, bar_open), "loss"
                     break
                 if high >= s.take:
                     exit_idx, exit_price, outcome = j, s.take, "win"
                     break
             else:
                 if high >= s.stop:
-                    exit_idx, exit_price, outcome = j, s.stop, "loss"
+                    exit_idx, exit_price, outcome = j, max(s.stop, bar_open), "loss"
                     break
                 if low <= s.take:
                     exit_idx, exit_price, outcome = j, s.take, "win"
@@ -104,7 +105,7 @@ def evaluate(df: pd.DataFrame, params: dict) -> SweepResult:
     win_rate = len(wins) / len(pnls) * 100
 
     equity = np.cumsum(pnls)
-    peak = -np.inf
+    peak = 0.0  # от стартового баланса
     max_dd = 0
     for e in equity:
         peak = max(peak, e)

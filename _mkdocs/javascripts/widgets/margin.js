@@ -1,7 +1,8 @@
 /*
  * Калькулятор маржи — общая логика для всех локалей.
- * Формула идентична tools/margin_calculator.py:
- *   margin = (lots * contract_size * price) / leverage
+ * Формула идентична forex_toolkit/fx_math.py:margin_required:
+ *   margin = lots * contract_size * (базовая валюта в USD) / leverage
+ * USD/JPY: база — доллар, курс 1. EUR/USD: курс = цена пары. EUR/JPY: нужен EUR/USD.
  * Пороги: warn > 20% депозита, danger > 50% депозита.
  * Строки локализованы через таблицу T; математика и id-шники — единые.
  */
@@ -71,9 +72,36 @@
 
   var CONTRACT_SIZES = { standard: 100000, mini: 10000, micro: 1000 };
 
-  function calcMargin(lots, price, leverage, contractSize) {
-    // margin_required из tools/margin_calculator.py
-    return (lots * contractSize * price) / leverage;
+  // Примерные цены для подстановки при смене пары: цена одной пары для другой не годится.
+  var TYPICAL_PRICE = {
+    EURUSD: 1.08, GBPUSD: 1.27, AUDUSD: 0.66, NZDUSD: 0.6, USDJPY: 150,
+    USDCHF: 0.88, USDCAD: 1.37, EURJPY: 162, GBPJPY: 190.5, EURGBP: 0.85,
+  };
+
+  function isCross(pair) {
+    return pair.indexOf("USD") === -1;
+  }
+
+  function calcMargin(lots, price, leverage, contractSize, pair, baseToUsd) {
+    // margin_required из forex_toolkit/fx_math.py
+    var rate = price;
+    if (pair.slice(0, 3) === "USD") rate = 1;
+    else if (isCross(pair)) rate = baseToUsd;
+    return (lots * contractSize * rate) / leverage;
+  }
+  window.__fxCalcMargin = calcMargin;
+
+  function onPairChange() {
+    var pair = document.getElementById("mc-pair").value;
+    var row = document.getElementById("mc-base-row");
+    document.getElementById("mc-price").value = TYPICAL_PRICE[pair];
+    row.style.display = isCross(pair) ? "" : "none";
+    if (isCross(pair)) {
+      var basePair = pair.slice(0, 3) + "USD";
+      document.getElementById("mc-base-name").textContent = pair.slice(0, 3) + " / USD";
+      document.getElementById("mc-base-rate").value = TYPICAL_PRICE[basePair];
+    }
+    recalc();
   }
 
   function recalc() {
@@ -83,6 +111,8 @@
     var leverage = parseInt(document.getElementById("mc-leverage").value, 10);
     var lotType = document.getElementById("mc-type").value;
     var contractSize = CONTRACT_SIZES[lotType];
+    var pair = document.getElementById("mc-pair").value;
+    var baseToUsd = parseFloat(document.getElementById("mc-base-rate").value);
 
     var result = document.getElementById("mc-result");
     var warnings = document.getElementById("mc-warnings");
@@ -91,7 +121,7 @@
     var errors = [];
     if (!(deposit > 0)) errors.push(T.errDeposit);
     if (!(lots > 0)) errors.push(T.errLots);
-    if (!(price > 0)) errors.push(T.errPrice);
+    if (!(price > 0) || (isCross(pair) && !(baseToUsd > 0))) errors.push(T.errPrice);
     if (!(leverage > 0)) errors.push(T.errLeverage);
     if (errors.length) {
       result.style.display = "block";
@@ -105,13 +135,13 @@
       return;
     }
 
-    var margin = calcMargin(lots, price, leverage, contractSize);
+    var margin = calcMargin(lots, price, leverage, contractSize, pair, baseToUsd);
     var freeMargin = deposit - margin;
     var usagePct = (margin / deposit) * 100;
 
     document.getElementById("mc-out-deposit").textContent = F.money(deposit);
     document.getElementById("mc-out-lots").textContent = lots.toFixed(2) + T.lot;
-    document.getElementById("mc-out-price").textContent = price.toFixed(5);
+    document.getElementById("mc-out-price").textContent = price.toFixed(pair.indexOf("JPY") === -1 ? 5 : 3);
     document.getElementById("mc-out-leverage").textContent = "1:" + leverage;
     document.getElementById("mc-out-contract").textContent = F.int(contractSize);
     document.getElementById("mc-out-margin").textContent = F.money(margin);
@@ -138,7 +168,8 @@
     result.className = cls;
   }
 
-  ["mc-deposit", "mc-lots", "mc-price", "mc-leverage", "mc-pair", "mc-type"].forEach(function (id) {
+  document.getElementById("mc-pair").addEventListener("change", onPairChange);
+  ["mc-deposit", "mc-lots", "mc-price", "mc-base-rate", "mc-leverage", "mc-type"].forEach(function (id) {
     var el = document.getElementById(id);
     el.addEventListener("input", recalc);
     el.addEventListener("change", recalc);

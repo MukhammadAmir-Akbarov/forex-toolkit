@@ -166,7 +166,7 @@ You believe EUR/USD will rise from 1.0850 to 1.0900 (50 pips).
 - Position size = risk / (stop in pips × pip value)
 - 0.04 lots → value of 1 pip = $0.40 → 25 pips × $0.40 = $10 ✓
 
-In the terminal you enter **0.04 lots** (or the closest available — for example, 0.04 micro).
+In the terminal you enter **0.04 lots** (that is 4 micro lots of 0.01).
 
 ### Step 3. Opening the Position
 - Buy EUR/USD 0.04 lot at the Ask price 1.08512

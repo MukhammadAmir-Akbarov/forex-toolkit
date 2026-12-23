@@ -125,18 +125,34 @@
 
   function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
 
+  // Как calc_lots в forex_toolkit/fx_math.py: только ВНИЗ, иначе риск больше планового.
+  function correctLot(riskUsd, stop) {
+    return Math.floor(riskUsd / (stop * 10) * 100 + 1e-9) / 100;
+  }
+
+  function shuffle(arr) {
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+    }
+    return arr;
+  }
+
   function makeProblem() {
-    var dep = pick([500, 1000, 2000, 2500, 5000, 10000]);
-    var risk = pick([0.5, 1, 1.5, 2]);
-    var stop = pick([10, 15, 20, 25, 30, 40, 50]);
-    var riskUsd = dep * risk / 100;
-    var lot = Math.round((riskUsd / (stop * 10)) * 100) / 100;
-    if (lot <= 0) lot = 0.01;
+    var dep, risk, stop, riskUsd, lot;
+    do { // на $500 и 0.5% с широким стопом даже 0.01 лота — перебор: такую задачу не задаём
+      dep = pick([500, 1000, 2000, 2500, 5000, 10000]);
+      risk = pick([0.5, 1, 1.5, 2]);
+      stop = pick([10, 15, 20, 25, 30, 40, 50]);
+      riskUsd = dep * risk / 100;
+      lot = correctLot(riskUsd, stop);
+    } while (lot < 0.01);
     var options = {};
     options[lot] = true;
-    [lot * 10, lot / 10, lot * 2, lot / 2].forEach(function (v) {
+    // Перемешиваем ошибки, чтобы верный ответ не стоял всегда на одном месте.
+    shuffle([lot * 10, lot / 10, lot * 2, lot / 2]).forEach(function (v) {
       var rounded = Math.round(v * 100) / 100;
-      if (rounded > 0) options[rounded] = true;
+      if (rounded > 0 && Object.keys(options).length < 4) options[rounded] = true;
     });
     // Добиваем до четырёх вариантов правдоподобными соседями.
     var extra = lot;
@@ -145,11 +161,16 @@
       options[extra] = true;
     }
     return {
-      dep: dep, risk: risk, stop: stop, riskUsd: Math.round(riskUsd),
+      dep: dep, risk: risk, stop: stop, riskUsd: riskUsd,
       lot: lot,
-      options: Object.keys(options).map(Number).sort(function (a, b) { return a - b; }).slice(0, 4),
+      options: Object.keys(options).map(Number).sort(function (a, b) { return a - b; }),
     };
   }
+  window.__fxDrillProblems = function (n) {
+    var list = [];
+    while (list.length < n) list.push(makeProblem());
+    return list;
+  };
 
   function fmtLot(v) {
     return (Math.round(v * 100) / 100).toFixed(2);

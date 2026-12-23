@@ -69,6 +69,14 @@
     },
   });
 
+  // Ближайшее 1 апреля: в январе–марте подают за прошлый год, срок — в этом году.
+  // Копия declaration_year() из uz/tax-calculator.py.
+  function declarationYear(today) {
+    var passed = today.getMonth() > 3 || (today.getMonth() === 3 && today.getDate() > 1);
+    return today.getFullYear() + (passed ? 1 : 0);
+  }
+  window.__fxDeclarationYear = function (iso) { return declarationYear(new Date(iso + "T12:00:00")); };
+
   function fmtUZS(v) {
     return F.int(Math.round(v)) + T.uzs;
   }
@@ -119,7 +127,7 @@
     result.style.display = "block";
     result.className = r.isLoss ? "ok" : "";
 
-    var nextYear = new Date().getFullYear() + 1;
+    var nextYear = declarationYear(new Date());
     if (r.isLoss) {
       document.getElementById("tax-subhead").textContent = T.subheadLoss;
       warnings.innerHTML += '<div class="tax-note tax-ok">' + T.noteLoss(F.money(r.net)) + "</div>";

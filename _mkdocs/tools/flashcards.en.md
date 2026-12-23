@@ -402,7 +402,7 @@
     {front:"Expert Advisor (EA)",back:"An automated trading bot for MT4/MT5.",tags:["technology","bots"]},
     {front:"MQL5",back:"The programming language for writing EAs in MetaTrader 5.",tags:["technology","bots"]},
     {front:"API",back:"Programmatic interface for connecting to a broker (e.g. MetaTrader 5 Python API).",tags:["technology","bots"]},
-    {front:"Spread Cost",back:"Cost of the spread. On EUR/USD a 1-pip spread = $1 per standard lot.",tags:["risk","costs"]},
+    {front:"Spread Cost",back:"Cost of the spread. On EUR/USD a 1-pip spread = $10 per standard lot and $0.10 per 0.01 lot.",tags:["risk","costs"]},
     {front:"Pip Value",back:"Value of 1 pip. On EUR/USD for 1 standard lot ≈ $10. For 0.01 lot ≈ $0.10.",tags:["basic","costs"]},
     {front:"Lot Size",back:"Position size. Formula: (Deposit × Risk%) / (Stop in pips × Pip Value).",tags:["risk","management"]},
     {front:"Trading Session",back:"London session (10:00–19:00 UTC+3), US session (14:00–23:00 UTC+3).",tags:["basic","time"]},

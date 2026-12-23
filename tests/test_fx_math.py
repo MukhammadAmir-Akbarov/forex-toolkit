@@ -23,10 +23,12 @@ from forex_toolkit.fx_math import (
     PIP_VALUE_USD_PER_LOT,
     STANDARD_LOT_UNITS,
     calc_lots,
+    margin_required,
     normalize_pair,
     pip_size,
     pip_value_in_account_currency,
     pip_value_in_quote,
+    pip_value_usd_per_lot,
 )
 
 
@@ -53,6 +55,8 @@ def test_normalize_pair(raw: str, expected: str) -> None:
         ("EURJPY", 0.01),
         ("GBPJPY", 0.01),
         ("usd/jpy", 0.01),
+        ("XAUUSD", 0.1),
+        ("xau/usd", 0.1),
     ],
 )
 def test_pip_size_knows_the_yen(pair: str, expected: float) -> None:
@@ -214,3 +218,61 @@ def test_live_sensitive_pairs_are_the_ones_that_depend_on_the_rate() -> None:
     for pair in PIP_VALUE_USD_PER_LOT:
         depends_on_rate = not pair.endswith("USD")
         assert (pair in LIVE_SENSITIVE_PAIRS) is depends_on_rate, pair
+
+
+# ─────────── Золото, цена пипса в долларах и маржа ───────────
+
+
+def test_gold_lot_is_a_hundred_ounces() -> None:
+    """Лот золота — 100 унций, а не 100 000: пипс $0.10 стоит $10 за лот."""
+    assert pip_value_in_quote(1.0, "XAUUSD") == pytest.approx(10.0)
+    assert pip_value_in_quote(0.01, "xau/usd") == pytest.approx(0.10)
+
+
+def test_pip_value_in_dollars_per_lot() -> None:
+    assert pip_value_usd_per_lot("eur/usd") == pytest.approx(10.0)
+    assert pip_value_usd_per_lot("XAUUSD") == pytest.approx(10.0)
+    # 100 000 × 0.01 = 1000 иен; по 150 за доллар это $6.67.
+    assert pip_value_usd_per_lot("USDJPY", 150.0) == pytest.approx(6.6667, abs=1e-4)
+
+
+def test_pip_value_falls_back_to_the_table() -> None:
+    """Без курса и для кроссов цена пары не заменяет курс к доллару."""
+    table = PIP_VALUE_USD_PER_LOT
+    assert pip_value_usd_per_lot("USDJPY") == table["USDJPY"]
+    assert pip_value_usd_per_lot("USDJPY", 0) == table["USDJPY"]
+    assert pip_value_usd_per_lot("EURJPY", 162.0) == table["EURJPY"]
+
+
+@pytest.mark.parametrize("pair", ["EURSEK", "USDSEK"])
+def test_unknown_pip_value_is_refused(pair: str) -> None:
+    with pytest.raises(ValueError, match=f"Стоимость пипса для {pair} неизвестна"):
+        pip_value_usd_per_lot(pair)
+
+
+@pytest.mark.parametrize(
+    "pair,price,base_to_usd,expected",
+    [
+        ("EURUSD", 1.08, None, 108.0),  # 100 EUR × 1.08
+        ("usd/jpy", 150.0, None, 100.0),  # база — доллар, курс иены ни при чём
+        ("EURJPY", 162.0, 1.08, 108.0),  # 100 EUR × 1.08, а не × 162
+        ("AUDJPY", 97.0, 0.65, 65.0),  # курс базовой валюты меньше единицы
+    ],
+)
+def test_margin_is_counted_in_the_base_currency(
+    pair: str, price: float, base_to_usd: float | None, expected: float
+) -> None:
+    """0.1 лота, плечо 1:100 — это 100 единиц базовой валюты."""
+    got = margin_required(0.1, price, 100, pair=pair, base_to_usd=base_to_usd)
+    assert got == pytest.approx(expected)
+
+
+def test_margin_defaults_are_a_standard_eurusd_lot() -> None:
+    assert margin_required(0.1, 1.08, 100) == pytest.approx(108.0)
+    assert margin_required(1, 1.08, 30, 1_000) == pytest.approx(36.0)
+
+
+@pytest.mark.parametrize("base_to_usd", [None, 0, -1.0])
+def test_cross_margin_without_a_rate_is_refused(base_to_usd: float | None) -> None:
+    with pytest.raises(ValueError, match="Для EURJPY нужен курс EUR/USD"):
+        margin_required(0.1, 162.0, 100, pair="EURJPY", base_to_usd=base_to_usd)

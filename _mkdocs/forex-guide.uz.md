@@ -166,7 +166,7 @@ EUR/USD 1.0850 dan 1.0900 ga (50 pips) o'sadi deb hisoblaysiz.
 - Pozitsiya hajmi = xavf / (pip bo'yicha stop × pips qiymati)
 - 0.04 lot → 1 pips qiymati = $0.40 → 25 pips × $0.40 = $10 ✓
 
-Terminalda **0.04 lot** kiritasiz (yoki eng yaqini — masalan, 0.04 mikro).
+Terminalda **0.04 lot** kiritasiz (bu 0.01 dan 4 ta mikrolot).
 
 ### 3-qadam. Pozitsiyani ochish
 - EUR/USD 0.04 lot sotib olish Ask narx 1.08512 da

@@ -21,23 +21,23 @@ widgets: [overfitting]
 
 | Savol | Javob |
 |---|---|
-| O'tmishdagi eng yaxshi birikma | **+29.6R**, 92 savdo |
-| O'sha birikma kelajakda | **−12.5R**, 66 savdo |
-| Uning kelajakdagi o'rni | **54 tadan 40-chi** |
-| Barcha birikmalarning kelajakdagi medianasi | −7.7R |
-| O'tmish va kelajak bog'liqligi | **−0.09** |
+| O'tmishdagi eng yaxshi birikma | **+31.1R**, 93 savdo |
+| O'sha birikma kelajakda | **−9.7R**, 64 savdo |
+| Uning kelajakdagi o'rni | **54 tadan 34-chi** |
+| Barcha birikmalarning kelajakdagi medianasi | −6.7R |
+| O'tmish va kelajak bog'liqligi | **+0.12** |
 
 Oxirgi qator eng muhimi. Nolga yaqin bog'liqlik shuni bildiradi: tarixdagi
 natija kelajakdagi natija haqida **hech narsa** aytmaydi. «Kam» emas — bu
 tanlanma doirasida umuman hech narsa.
 
-Eng yaxshi ko'ringan birikma qirqtadan yomonroq chiqdi. «Bektest bo'yicha»
+Eng yaxshi ko'ringan birikma o'ttiz uchtasidan yomonroq chiqdi. «Bektest bo'yicha»
 tanlash bu yerda tasodifiy tanlashdan ham **yomonroq** ishladi.
 
 ## Halol izoh
 
-Kelajakdagi mediana ham manfiy: −7.7R. Ya'ni bu davrda strategiya faqat «eng
-yaxshi» emas, har qanday parametrda ham zarar keltirgan. Bundan strategiya
+Kelajakdagi mediana ham manfiy: −6.7R. Ya'ni bu davrda strategiya faqat «eng
+yaxshi» emas, deyarli har qanday parametrda zarar keltirgan. Bundan strategiya
 yomon degan xulosa **chiqmaydi**, yaxshi degan ham chiqmaydi — davr qisqa,
 juftlik bitta.
 

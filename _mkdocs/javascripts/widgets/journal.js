@@ -401,6 +401,11 @@
     return year >= 1990 && year <= 2999 ? year : null;
   }
 
+  // Доход получен в год закрытия: сделка с декабря на январь — это новый год.
+  function taxYear(row) {
+    return taxYearOf(row.close_time) || taxYearOf(row.date);
+  }
+
   function taxAmountOf(value) {
     var amount = typeof value === "number" ? value : parseFloat(value);
     return isFinite(amount) ? amount : null;
@@ -409,7 +414,7 @@
   function summarizeTaxYear(rows, year, rate) {
     var profit = 0, loss = 0, counted = 0, skipped = 0;
     rows.forEach(function (row) {
-      if (taxYearOf(row.date) !== year) return;
+      if (taxYear(row) !== year) return;
       var amount = taxAmountOf(row.pnl);
       if (amount === null) { skipped++; return; }
       counted++;
@@ -427,7 +432,7 @@
   function summarizeTaxYears(rows, rate) {
     var seen = {};
     rows.forEach(function (row) {
-      var year = taxYearOf(row.date);
+      var year = taxYear(row);
       if (year !== null) seen[year] = true;
     });
     return Object.keys(seen)
@@ -626,6 +631,7 @@
       var label = String(value || "").trim().toLowerCase().replace(/\s/g, "");
       if (label === "in" || label === "вход") return "in";
       if (["out", "outby", "closeby", "выход"].indexOf(label) >= 0) return "out";
+      if (["in/out", "inout", "разворот"].indexOf(label) >= 0) return "inout";
       return "";
     }
     var deals = [];
@@ -682,13 +688,19 @@
         return;
       }
       var closeRemaining = deal.volume;
+      // Разворот (in/out), как в forex_toolkit/mt5_statement.py: прибыль — только
+      // за закрытую часть объёма, остаток открывает новую позицию.
+      var closedVolume = deal.entry !== "inout" ? deal.volume : Math.min(deal.volume,
+        queue.reduce(function (sum, lot) {
+          return sum + (lot.deal.side === deal.side ? 0 : lot.remaining);
+        }, 0));
       queue.forEach(function (lot) {
         if (closeRemaining <= epsilon || lot.deal.side === deal.side || lot.remaining <= epsilon) return;
         var matched = Math.min(closeRemaining, lot.remaining);
         var openRatio = matched / lot.remaining;
         var closeRatio = matched / deal.volume;
         var openCosts = lot.costs * openRatio;
-        var result = openCosts + (deal.profit + deal.costs) * closeRatio;
+        var result = openCosts + deal.profit * matched / closedVolume + deal.costs * closeRatio;
         var openParts = lot.deal.timestamp.split(/\s+/);
         output.push({
           id: deal.ticket || lot.deal.ticket,
@@ -708,6 +720,9 @@
         lot.costs -= openCosts;
         closeRemaining -= matched;
       });
+      if (deal.entry === "inout" && closeRemaining > epsilon) {
+        queue.push({ deal: deal, remaining: closeRemaining, costs: deal.costs * closeRemaining / deal.volume });
+      }
       open[deal.symbol] = queue.filter(function (lot) { return lot.remaining > epsilon; });
     });
     return output;
@@ -781,6 +796,7 @@
         id: first(row, ["id", "ticket"]) || String(index + 1),
         date: date,
         time: time,
+        close_time: first(row, ["close_time"]),
         timestamp: Date.parse(date + "T" + (time || "00:00")) || index,
         pair: pair,
         direction: first(row, ["direction", "dir", "type"]).toLowerCase(),
@@ -872,6 +888,7 @@
         id: plan.id,
         date: plan.date || (closed ? closed.toISOString().slice(0, 10) : ""),
         time: closed ? closed.toTimeString().slice(0, 5) : "",
+        close_time: closed && !isNaN(closed.getTime()) ? isoDate(closed) : "",
         timestamp: closed && !isNaN(closed.getTime()) ? closed.getTime() : index,
         pair: String(plan.pair || "").toUpperCase().replace("/", ""),
         direction: String(plan.direction || "").toLowerCase(),
@@ -1027,8 +1044,13 @@
       pnl: pnl,
       totalR: totalR,
       maxDrawdown: maxDrawdown,
-      discipline: knownRules.length ? followed.length / knownRules.length * 100 : 0,
+      // null = ни в одной сделке не отмечено, соблюдались ли правила (импорт из MT5)
+      discipline: knownRules.length ? followed.length / knownRules.length * 100 : null,
     };
+  }
+
+  function disciplineText(m) {
+    return m.discipline === null ? "—" : F.pct(m.discipline, 1);
   }
 
   function setMetric(id, value, signed) {
@@ -1210,7 +1232,7 @@
         result.push(T.insightBest(best.label, best.metrics.totalR.toFixed(2)));
       }
     }
-    if (m.discipline < 95) result.push(T.insightDiscipline(m.discipline.toFixed(1)));
+    if (m.discipline !== null && m.discipline < 95) result.push(T.insightDiscipline(m.discipline.toFixed(1)));
     result.slice(0, 5).forEach(function (message) {
       var li = document.createElement("li");
       li.textContent = message;
@@ -1249,7 +1271,7 @@
   }
 
   function weeklyFocus(rows, m) {
-    if (m.discipline < 95) return T.focusWeeklyRules;
+    if (m.discipline !== null && m.discipline < 95) return T.focusWeeklyRules;
     var emotional = rows.filter(function (row) {
       return ["anxious", "frustrated", "fomo", "angry"].indexOf(String(row.emotion).toLowerCase()) >= 0;
     });
@@ -1289,7 +1311,7 @@
       qualityStat(T.trades, currentM.trades) +
       qualityStat(T.pnl, F.money(currentM.pnl) + " / " + Math.round(currentM.pnl * rate).toLocaleString(F.numLocale) + " UZS") +
       qualityStat(T.rTotal, currentM.totalR.toFixed(2) + "R") +
-      qualityStat(T.discipline, F.pct(currentM.discipline, 1)) +
+      qualityStat(T.discipline, disciplineText(currentM)) +
       qualityStat(T.weeklyPrevious, previousM.totalR.toFixed(2) + "R") +
       qualityStat(T.weeklyChange, (change > 0 ? "+" : "") + change.toFixed(2) + "R") + '</div>' +
       '<div class="journal-weekly__findings"><p><strong>' + T.weeklyBest + ':</strong> ' + escapeHtml(groupText(best)) + '</p>' +
@@ -1304,7 +1326,7 @@
       "- " + T.trades + ": " + currentM.trades,
       "- P&L: " + currentM.pnl.toFixed(2) + " USD / " + Math.round(currentM.pnl * rate) + " UZS",
       "- " + T.rTotal + ": " + currentM.totalR.toFixed(2) + "R",
-      "- " + T.discipline + ": " + currentM.discipline.toFixed(1) + "%",
+      "- " + T.discipline + ": " + disciplineText(currentM),
       "- " + T.weeklyPrevious + ": " + previousM.totalR.toFixed(2) + "R",
       "- " + T.weeklyBest + ": " + groupText(best),
       "- " + T.weeklyWorst + ": " + groupText(worst),
@@ -1403,17 +1425,19 @@
     setMetric("journal-m-pnl", F.money(m.pnl), m.pnl);
     setMetric("journal-m-r", m.totalR.toFixed(2) + "R", m.totalR);
     setMetric("journal-m-dd", F.money(m.maxDrawdown), -m.maxDrawdown);
-    setMetric("journal-m-discipline", F.pct(m.discipline, 1), m.discipline - 95);
+    setMetric("journal-m-discipline", disciplineText(m), m.discipline === null ? 0 : m.discipline - 95);
     document.getElementById("journal-m-filtered").textContent = rows.length + " / " + state.rows.length;
     document.getElementById("journal-rules-yes").innerHTML = ruleStats(rows, "yes");
     document.getElementById("journal-rules-no").innerHTML = ruleStats(rows, "no");
     document.getElementById("journal-empty").style.display = rows.length ? "none" : "block";
     document.getElementById("journal-empty").textContent = T.noRows;
-    try {
+    // Кабинет читает эти записи как настоящие: демо туда не пишем, фильтр не учитываем.
+    if (!state.demo) try {
+      var all = metrics(state.rows);
       localStorage.setItem("forex_journal_summary", JSON.stringify({
-        trades: m.trades, winRate: m.winRate, pnl: m.pnl, totalR: m.totalR,
-        avgR: m.trades ? m.totalR / m.trades : 0,
-        maxDrawdown: m.maxDrawdown, discipline: m.discipline,
+        trades: all.trades, winRate: all.winRate, pnl: all.pnl, totalR: all.totalR,
+        avgR: all.trades ? all.totalR / all.trades : 0,
+        maxDrawdown: all.maxDrawdown, discipline: all.discipline,
         updated: new Date().toISOString().slice(0, 10)
       }));
       localStorage.setItem(RISK_HISTORY_KEY, JSON.stringify(state.rows.filter(function (row) {
@@ -1575,6 +1599,7 @@
   function activateRows(rows, text, name, persist, kind) {
     if (!rows.length) throw new Error("empty");
     state.importedRows = rows;
+    state.demo = name === T.demo;
     syncRows(renderPlans());
     state.sourceText = String(text || "");
     state.sourceName = name;
@@ -1586,7 +1611,7 @@
     render();
     if (persist !== false) saveSource(String(text), name, kind, rows);
     if (persist !== false && window.fxTrack) {
-      window.fxTrack(name === T.demo ? "journal_demo_opened" : "journal_import_completed");
+      window.fxTrack("journal_import_completed");
     }
   }
 
@@ -1796,7 +1821,8 @@
     readFile(event.dataTransfer.files[0]);
   });
   demoButton.addEventListener("click", function () {
-    loadText(document.getElementById("journal-demo-data").textContent, T.demo, true, "csv");
+    loadText(document.getElementById("journal-demo-data").textContent, T.demo, false, "csv");
+    if (window.fxTrack) window.fxTrack("journal_demo_opened");
   });
   document.getElementById("journal-clear").addEventListener("click", function () {
     // Журнал лежит только в localStorage — после удаления восстановить его

@@ -49,18 +49,18 @@ widgets: [winrate]
 
 ## 📋 Reference Table "WR vs Minimum RR"
 
-| Win Rate | Minimum RR for breakeven | RR for +1% per trade (1% risk) | Realistic for a beginner? |
+| Win Rate | Minimum RR for breakeven | RR for +0.3% per trade on average (1% risk) | Realistic for a beginner? |
 |---|---|---|---|
-| 30% | 2.33 | 3.5+ | ❌ Difficult |
-| 40% | 1.50 | 2.5 | ⚠️ Achievable |
-| **50%** | **1.00** | **2.0** | ✅ Achievable |
-| 60% | 0.67 | 1.5 | ✅ Achievable |
-| 70% | 0.43 | 1.0 | ✅ Very achievable |
-| 80% | 0.25 | 0.75 | ⚠️ Suspiciously high |
-| 90% | 0.11 | 0.5 | ❌ Most likely a scam |
+| 30% | 2.33 | 3.33 | ❌ Difficult |
+| 40% | 1.50 | 2.25 | ⚠️ Achievable |
+| **50%** | **1.00** | **1.60** | ✅ Achievable |
+| 60% | 0.67 | 1.17 | ✅ Achievable |
+| 70% | 0.43 | 0.86 | ✅ Very achievable |
+| 80% | 0.25 | 0.63 | ⚠️ Suspiciously high |
+| 90% | 0.11 | 0.44 | ❌ Most likely a scam |
 
 !!! warning "Win Rate above 75% — red flag"
-    If someone promises a Win Rate of 85-90% — it is **mathematically possible**, but **only with tiny TP and huge SL** (RR < 0.5). In the long run such a strategy is **still** unprofitable, because 1 large stop-loss wipes out 5-10 small profits.
+    If someone promises a Win Rate of 85-90% — it is **mathematically possible**, but **only with tiny TP and huge SL** (RR < 0.5). There is almost no margin for error: at RR 0.1 one stop eats 10 wins, and you need a **91%** Win Rate just to break even. So look at EV, not at Win Rate: it shows whether there is an edge.
 
     **A realistic honest Win Rate for a profitable strategy: 45-65%** with RR ≥ 1.5.
 

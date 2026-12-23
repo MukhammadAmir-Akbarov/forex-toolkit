@@ -21,9 +21,10 @@ from __future__ import annotations
 import argparse
 import os
 import sys
-from datetime import datetime, timedelta
+from datetime import timedelta
 from pathlib import Path
 
+import pandas as pd
 import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "bot"))
@@ -47,17 +48,24 @@ def send_telegram(message: str, token: str, chat_id: str) -> bool:
 def fetch_data(symbol: str, days: int = 30):
     """Скачивает свечи H1 через yfinance."""
     import yfinance as yf
-    yf_symbol = symbol.replace("USD", "USD=X").replace("USDUSD=X", "USD=X")
-    if "=" not in yf_symbol:
-        yf_symbol = symbol + "=X"
-
-    ticker = yf.Ticker(yf_symbol)
+    ticker = yf.Ticker(f"{symbol.upper().replace('/', '')}=X")
     df = ticker.history(period=f"{days}d", interval="1h")
     if df.empty:
         raise RuntimeError(f"Не удалось скачать {symbol}")
 
     df.columns = [c.lower() for c in df.columns]
     return df[["open", "high", "low", "close"]]
+
+
+def signal_age(
+    timestamp: pd.Timestamp, now: pd.Timestamp | None = None
+) -> timedelta:
+    """Возраст сигнала. Сравниваем в UTC: свечи приходят в поясе биржи,
+    а компьютер может стоять в Ташкенте — без пересчёта всё «старело» на часы."""
+    now = now if now is not None else pd.Timestamp.now(tz="UTC")
+    if timestamp.tzinfo is None:
+        timestamp = timestamp.tz_localize("UTC")
+    return now - timestamp
 
 
 def format_signal_message(symbol: str, signal) -> str:
@@ -105,7 +113,8 @@ def main() -> int:
     print(f"  {len(df)} свечей, последняя: {df.index[-1]}")
 
     df = prepare_dataframe(df)
-    signals = detect_signals(df)
+    pip_size = 0.01 if "JPY" in args.symbol.upper() else 0.0001
+    signals = detect_signals(df, pip_size=pip_size)
     print(f"  Сигналов всего: {len(signals)}")
 
     if not signals:
@@ -113,12 +122,8 @@ def main() -> int:
         return 0
 
     # Фильтрация по свежести
-    now = datetime.now()
-    fresh = []
-    for s in signals:
-        age = now - s.timestamp.to_pydatetime().replace(tzinfo=None)
-        if age <= timedelta(hours=args.max_age_hours):
-            fresh.append(s)
+    max_age = timedelta(hours=args.max_age_hours)
+    fresh = [s for s in signals if signal_age(s.timestamp) <= max_age]
 
     if not fresh:
         print(f"Сигналов за последние {args.max_age_hours} часов нет.")

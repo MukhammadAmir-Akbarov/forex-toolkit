@@ -14,13 +14,13 @@ from dataclasses import dataclass
 # Формула calc_lots — в едином модуле forex_toolkit.fx_math (фолбэк на sys.path,
 # чтобы скрипт работал и без установки пакета).
 try:
-    from forex_toolkit.fx_math import calc_lots
+    from forex_toolkit.fx_math import calc_lots, pip_value_usd_per_lot
     from forex_toolkit.risk_exposure import allocate_risk
 except ModuleNotFoundError:  # запуск скрипта без установки пакета
     from pathlib import Path as _Path
 
     sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
-    from forex_toolkit.fx_math import calc_lots
+    from forex_toolkit.fx_math import calc_lots, pip_value_usd_per_lot
     from forex_toolkit.risk_exposure import allocate_risk
 
 
@@ -28,7 +28,7 @@ except ModuleNotFoundError:  # запуск скрипта без установ
 class TradePlan:
     pair: str
     stop_pips: float
-    pip_value: float = 10.0  # USD per pip per lot
+    pip_value: float  # USD за 1 пипс на 1 лот
 
 
 def main() -> int:
@@ -61,7 +61,11 @@ def main() -> int:
 
     trades: list[TradePlan] = []
     for pair, stop in args.trade:
-        trades.append(TradePlan(pair.upper(), float(stop)))
+        try:
+            pip_value = pip_value_usd_per_lot(pair)
+        except ValueError as error:
+            parser.error(str(error))
+        trades.append(TradePlan(pair.upper(), float(stop), pip_value))
 
     n = len(trades)
     total_risk_usd = args.deposit * args.total_risk / 100
@@ -79,9 +83,9 @@ def main() -> int:
     print()
     print(
         f"{'Пара':<10} {'Стоп пипс':>10} {'Риск $':>10} "
-        f"{'Лот':>8} {'Реальн. риск $':>16}"
+        f"{'Пипс $/лот':>11} {'Лот':>8} {'Реальн. риск $':>16}"
     )
-    print("─" * 60)
+    print("─" * 72)
 
     total_actual = 0.0
     for t, alloc in zip(trades, allocations):
@@ -90,11 +94,11 @@ def main() -> int:
         total_actual += actual
         print(
             f"{t.pair:<10} {t.stop_pips:>10.0f} "
-            f"${alloc:>9.2f} {lots:>8.2f} ${actual:>14.2f}"
+            f"${alloc:>9.2f} {t.pip_value:>11.2f} {lots:>8.2f} ${actual:>14.2f}"
         )
 
-    print("─" * 60)
-    print(f"{'ИТОГО':<10} {'':<10} {'':<10} {'':<8} ${total_actual:>14.2f}")
+    print("─" * 72)
+    print(f"{'ИТОГО':<10} {'':<10} {'':<10} {'':<11} {'':<8} ${total_actual:>14.2f}")
     print(f"\nРеальный использованный риск: {total_actual / args.deposit * 100:.2f}%")
 
     if total_actual / args.deposit > 0.025:

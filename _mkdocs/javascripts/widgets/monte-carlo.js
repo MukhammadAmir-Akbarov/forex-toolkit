@@ -143,7 +143,7 @@
         else total -= avgLossR;
       }
       totals.push(total);
-      if (total >= observedTotalR) atLeastAsGood++;
+      if (total >= observedTotalR - 1e-9) atLeastAsGood++; // 1e-9: ничья не должна теряться из-за float
     }
     var probability = atLeastAsGood / simulations;
     var ordered = totals.slice().sort(function (a, b) { return a - b; });
