@@ -1,4 +1,4 @@
-# 🛑 HAR BIR SAVDO OLDIDAN CEK-LIST
+# 🛑 HAR BIR SAVDO OLDIDAN CHEK-LIST
 
 > **Bu sahifani chop eting va kompyuter yoniga osilating.**
 > Barcha belgilar to'ldirilmasa — savdo yo'q.

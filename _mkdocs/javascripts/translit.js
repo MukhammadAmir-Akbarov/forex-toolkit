@@ -9,8 +9,8 @@
    (латиница), второе письмо генерируется в браузере.
 
    Важно: это вспомогательная авто-транслитерация, а не выверенная орфография.
-   Имена собственные/аббревиатуры (ESMA, MT5) могут выглядеть непривычно —
-   это нормально для машинного перевода письма.
+   Тикеры, сокращения (ATR, MT5) и результат в R остаются латиницей. Правила —
+   в translit-core.js, он грузится только при включении кириллицы.
 
    Работает только на страницах локали uz. Совместим с document$ (Material).
    ========================================================================== */
@@ -33,93 +33,7 @@
   }
 
   var STORAGE_KEY = "fx-uz-script"; // "latn" | "cyrl"
-
-  /* ----------------------------------------------------------------------
-     Таблицы транслитерации лотин → кирилл.
-     Многобуквенные сочетания обрабатываются раньше одиночных букв.
-     o' / g' с любым видом апострофа сначала схлопываются в ў / ғ
-     отдельным проходом, чтобы не конфликтовать с «yo», «ya» и т.п.
-     ---------------------------------------------------------------------- */
-  var MAP2 = {
-    "sh": "ш", "ch": "ч",
-    "yo": "ё", "yu": "ю", "ya": "я", "ye": "е", "ts": "ц"
-  };
-  var MAP1 = {
-    "a": "а", "b": "б", "c": "с", "d": "д", "f": "ф", "g": "г",
-    "h": "ҳ", "i": "и", "j": "ж", "k": "к", "l": "л", "m": "м",
-    "n": "н", "o": "о", "p": "п", "q": "қ", "r": "р", "s": "с",
-    "t": "т", "u": "у", "v": "в", "w": "в", "x": "х", "y": "й", "z": "з"
-  };
-
-  /* Все варианты апострофа (ASCII, модификаторы, типографские) → один ' */
-  var APOS = /[ʻʼ‘’`´′']/g;
-
-  function isLatinLetter(ch) {
-    return /[A-Za-z]/.test(ch);
-  }
-
-  /* Применяем регистр исходного латинского токена к кириллическому выводу. */
-  function applyCase(src, out) {
-    if (src === src.toLowerCase()) return out; // нет заглавных
-    var allUpper = src === src.toUpperCase();
-    if (allUpper && src.length > 1) return out.toUpperCase();
-    return out.charAt(0).toUpperCase() + out.slice(1);
-  }
-
-  function toCyrillic(text) {
-    if (!text) return text;
-
-    // 1) Схлопываем o'/g' (любой апостроф) в ў/ғ с учётом регистра.
-    var s = text.replace(APOS, "'");
-    s = s.replace(/([OoGg])'/g, function (_m, l) {
-      if (l === "o") return "ў";
-      if (l === "O") return "Ў";
-      if (l === "g") return "ғ";
-      return "Ғ";
-    });
-
-    // 2) Токенайзер с приоритетом двухбуквенных сочетаний.
-    var out = "";
-    var i = 0;
-    var n = s.length;
-    while (i < n) {
-      var ch = s[i];
-
-      if (!isLatinLetter(ch)) {
-        // tutuq belgisi (одиночный апостроф) → ъ; прочие символы как есть.
-        out += ch === "'" ? "ъ" : ch;
-        i += 1;
-        continue;
-      }
-
-      var two = s.substr(i, 2);
-      var twoLower = two.toLowerCase();
-      if (two.length === 2 && MAP2[twoLower]) {
-        out += applyCase(two, MAP2[twoLower]);
-        i += 2;
-        continue;
-      }
-
-      var lower = ch.toLowerCase();
-      var cyr;
-      if (lower === "e") {
-        // e в начале слова → э, внутри слова → е.
-        var prev = out.length ? out[out.length - 1] : "";
-        var atWordStart = prev === "" || !/[А-Яа-яЎўҒғҚқҲҳ]/.test(prev);
-        cyr = atWordStart ? "э" : "е";
-      } else {
-        cyr = MAP1[lower];
-      }
-
-      if (cyr) {
-        out += applyCase(ch, cyr);
-      } else {
-        out += ch; // незнакомая латинская буква — оставляем
-      }
-      i += 1;
-    }
-    return out;
-  }
+  var CORE_URL = new URL("translit-core.js", document.currentScript.src).href;
 
   /* ----------------------------------------------------------------------
      Обход DOM: собираем текстовые узлы статьи, кроме кода и служебных блоков.
@@ -176,7 +90,7 @@
     for (var i = start; i < end; i++) {
       var node = nodes[i];
       var latn = node.nodeValue;
-      var cyr = toCyrillic(latn);
+      var cyr = window.__fxToCyrillic(latn);
       if (cyr !== latn) {
         converted.push({ node: node, latn: latn });
         node.nodeValue = cyr;
@@ -185,16 +99,24 @@
   }
 
   function applyCyrillic() {
-    var article = document.querySelector(".md-content");
-    if (!article) return;
     if (converted.length) return; // уже применено
+    var gen = ++applyGen;
+    if (window.__fxToCyrillic) return convertArticle(gen);
+    var script = document.createElement("script");
+    script.src = CORE_URL;
+    script.onload = function () { convertArticle(gen); };
+    document.head.appendChild(script);
+  }
+
+  function convertArticle(gen) {
+    var article = document.querySelector(".md-content");
+    if (!article || gen !== applyGen) return; // отменено, пока грузились правила
     var nodes = collectTextNodes(article);
     if (nodes.length <= CHUNK) {
       convertRange(nodes, 0, nodes.length); // маленькая страница — сразу
       return;
     }
-    var gen = ++applyGen; // большая — лениво, чанками
-    var i = 0;
+    var i = 0; // большая — лениво, чанками
     (function step() {
       if (gen !== applyGen) return; // отменено
       var end = Math.min(i + CHUNK, nodes.length);
@@ -269,6 +191,7 @@
   function onPageReady() {
     // Сбрасываем состояние от предыдущей страницы (узлы уже заменены).
     converted = [];
+    applyGen++;
     if (!isUzLocale()) {
       if (toggleEl) { toggleEl.remove(); toggleEl = null; }
       return;

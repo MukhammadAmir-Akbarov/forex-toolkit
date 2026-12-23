@@ -189,7 +189,14 @@ def test_no_orphan_site_scripts() -> None:
     referenced = MKDOCS.read_text(encoding="utf-8") + OVERRIDES.read_text(
         encoding="utf-8"
     )
-    orphans = [p.name for p in sorted(JS.glob("*.js")) if p.name not in referenced]
+    scripts = sorted(JS.glob("*.js"))
+    # Скрипт может подгружать другой по нажатию: translit.js → translit-core.js.
+    code = "".join(p.read_text(encoding="utf-8") for p in scripts)
+    orphans = [
+        p.name
+        for p in scripts
+        if p.name not in referenced and f'"{p.name}"' not in code
+    ]
     assert orphans == [], (
         f"скрипты не подключены ниоткуда: {orphans}. "
         "Либо добавь в extra_javascript, либо удали."

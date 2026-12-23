@@ -12,7 +12,8 @@
     читатель UZ-страницы не заказывал.
   -#}
   {% set giscus_lang = config.theme.language if config.theme.language in ("ru", "en") else "en" %}
-  <h2 id="__comments">💬 Комментарии</h2>
+  {% set title = {"en": "Comments", "uz": "Izohlar"}.get(config.theme.language, "Комментарии") %}
+  <h2 id="__comments">💬 {{ title }}</h2>
   <div id="__giscus-mount" data-giscus-lang="{{ giscus_lang }}"></div>
 
   <script>
