@@ -107,7 +107,7 @@ April:     bought for $200 at $600 → 0.33 shares
 May:       bought for $200 at $620 → 0.32 shares
 ...
 
-Over 10 years → you have ~40 shares of VOO ≈ $25,000 (at 8%/year growth)
+Over 10 years → you put in $24,000 and have ≈ $36,500 (at 8%/year growth)
 ```
 
 **The main rule:**

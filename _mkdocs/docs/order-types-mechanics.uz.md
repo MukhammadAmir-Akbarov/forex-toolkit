@@ -102,8 +102,8 @@ Mantiq: pastga breakout sotish
 ```
 
 !!! warning "Spred bo'yicha stop order"
-    Sell Stop ni qo'llab-quvvatlash darajasiga qo'ysangiz, shuni esda tutingki:
-    **Ask** darajaga **Bid** dan oldin yetadi. Misol: daraja 1.08300, spred 1.3 pip.
+    Sell Stop **Bid** bo'yicha ishga tushadi, Bid esa Ask'dan spred miqdoricha past — demak,
+    darajaga birinchi bo'lib yetadi. Misol: daraja 1.08300, spred 1.3 pip.
     - Bid = 1.08300 → order ishga tushadi
     - Lekin Ask shu payt = 1.08313 — pozitsiya allaqachon spred va slippage bo'yicha «zararda»
 
@@ -207,9 +207,11 @@ Qoida: **SL ≥ joriy vaqt oralig'ining so'nggi 14 sham bo'yicha ATR** (MT5 da A
 ```
 Qo'llab-quvvatlash darajasi 1.08300 da BUY kirmoqchisiz
 Buy Limit 1.08300 da qo'ydingiz
-ECN da Osiyo sessiyasida EUR/USD spredi 2-3 pip bo'lishi mumkin
-Haqiqiy kirish = 1.08300 + 0.00003 = 1.08303 (ahamiyatsiz farq)
-Lekin ANIQ darajada kirmoqchi bo'lsangiz — Limitni biroz pastroq qo'ying
+Buy Limit Ask bo'yicha bajariladi, grafik esa odatda Bid'ni chizadi
+Osiyo sessiyasida EUR/USD spredi 2-3 pip = 0.00020-0.00030 bo'lishi mumkin
+Order faqat Ask = 1.08300 bo'lganda ishlaydi, ya'ni grafikdagi Bid ≈ 1.08270
+Narx 1.08300 ga tegib qaytdi → siz savdosiz qoldingiz
+Darajaga tekkanda kirmoqchimisiz — Buy Limit ni spredga YUQORI qo'ying: 1.08330
 ```
 
 ### ❌ Xato 4: «Umid bilan» SL siz zararli pozitsiyani ushlab turish

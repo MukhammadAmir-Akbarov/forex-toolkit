@@ -382,7 +382,7 @@ widgets: [roadmap-diag]
       </div>
       <p class="fx-rm__goal">Открыть реальный счёт с минимальным депозитом. Риск 0.5% в сделку, без исключений.</p>
       <div class="fx-rm__tags">
-        <span class="fx-rm__tag">0.5% риска · Мини-лоты</span>
+        <span class="fx-rm__tag">0.5% риска · Микро-лоты</span>
         <a href="../extras/brokers-comparison/" class="fx-rm__tag">Брокеры →</a>
         <a href="../uz/brokers-uz/" class="fx-rm__tag">Брокеры для УЗ →</a>
       </div>

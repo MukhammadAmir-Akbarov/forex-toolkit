@@ -22,25 +22,24 @@ Eight pairs, hourly candles, two years, 103 to 211 trades per pair.
 
 | Pair | Transferred | Its own best |
 |---|---|---|
-| USDCAD | **+37.3R** | +37.3R |
-| EURUSD *(home)* | +21.1R | +21.1R |
-| GBPJPY | +20.4R | +42.1R |
-| NZDUSD | +19.8R | +40.5R |
-| AUDUSD | +3.4R | +14.7R |
-| GBPUSD | +3.2R | +22.4R |
-| USDJPY | +0.7R | +17.3R |
-| EURJPY | **−30.2R** | +0.8R |
+| USDCAD | **+33.2R** | +33.2R |
+| EURUSD *(home)* | +25.4R | +25.4R |
+| GBPJPY | +19.2R | +41.4R |
+| NZDUSD | +17.4R | +37.0R |
+| AUDUSD | +1.6R | +13.0R |
+| USDJPY | +0.1R | +16.0R |
+| GBPUSD | −1.5R | +19.2R |
+| EURJPY | **−32.4R** | −0.4R |
 
 ## The answer turned out subtler than expected
 
-Honestly: I expected a collapse. It did not happen — **seven pairs out of eight
-stayed positive**. The tuning carried over better than one might assume, and
-that is a useful observation in itself: not everything that was fitted must
-fall apart.
+Honestly: I expected a collapse. It did not happen — **six pairs out of eight
+stayed positive**. But on USD/JPY that means +0.1R over two years, which is
+zero, and the spread is not included. Only four pairs made a clear profit.
 
 But the thing to look at is not the sign. It is these three.
 
-**The spread is 67.6R.** From −30.2R on EUR/JPY to +37.3R on USD/CAD. Had you
+**The range is 65.6R.** From −32.4R on EUR/JPY to +33.2R on USD/CAD. Had you
 picked the "wrong" pair, you would have lost while following the very same
 rules.
 
@@ -48,13 +47,15 @@ rules.
 only second. So the parameters are not "sharpened for EUR/USD" — they are
 simply one set among many.
 
-**Fitting promises twice what transferring delivers.** Summed over all pairs:
-transferred **+75.7R**, fitted per pair **+196.1R**. That 2.6× difference is
+**Fitting promises almost three times what transferring delivers.** Summed over
+all pairs: transferred **+63.1R**, fitted per pair **+184.8R**. That 2.9×
+difference is
 exactly the beautiful number shown in advertising — obtained by choosing after
 the fact, which is what the [overfitting page](overfitting.md) is about.
 
 **Six pairs out of eight prefer their own parameters.** If every pair has its
-own "best", then "best" is a property of the sample, not of the strategy.
+own "best", then "best" is a property of the sample, not of the strategy. On
+EUR/JPY even fitting did not help: the best of 54 settings still ended in loss.
 
 ## The mistake I nearly published
 
@@ -64,7 +65,7 @@ looked like a ready-made conclusion: "the strategy does not work on yen pairs."
 The conclusion would have been false. The pip on JPY pairs is 0.01, not 0.0001,
 and I was not passing it. The filter "price within N pips of the EMA" was
 computed in units a hundred times too large and almost never triggered. After
-the fix GBP/JPY produced 103 trades and **+20.4R**.
+the fix GBP/JPY produced 103 trades and **+19.2R**.
 
 The moral is not only technical. Before explaining a weak result by properties
 of the market, check whether the measurement is at fault. The test
@@ -74,8 +75,8 @@ becomes shared again.
 ## What to do about it
 
 1. **Check a strategy on several pairs.** One pair is one sample.
-2. **Do not tune parameters per pair.** It doubles the beauty of the report and
-   adds nothing to the future result.
+2. **Do not tune parameters per pair.** It makes the report look almost three
+   times better and adds nothing to the future result.
 3. **Look at the worst pair, not the average one.** You do not trade the
    average; you trade a specific pair.
 

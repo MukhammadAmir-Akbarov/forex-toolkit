@@ -8,12 +8,15 @@ from __future__ import annotations
 import argparse
 import sys
 
+# Формула margin_required — в едином модуле forex_toolkit.fx_math (фолбэк на
+# sys.path, чтобы скрипт работал и без установки пакета).
+try:
+    from forex_toolkit.fx_math import margin_required, normalize_pair
+except ModuleNotFoundError:  # запуск скрипта без установки пакета
+    from pathlib import Path as _Path
 
-def margin_required(
-    lots: float, price: float, leverage: int, contract_size: int = 100_000
-) -> float:
-    """Маржа = (лоты × контракт × цена) / плечо."""
-    return (lots * contract_size * price) / leverage
+    sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
+    from forex_toolkit.fx_math import margin_required, normalize_pair
 
 
 def main() -> int:
@@ -21,7 +24,13 @@ def main() -> int:
         description="Калькулятор маржи",
     )
     parser.add_argument("--lots", type=float, default=0.01)
+    parser.add_argument("--pair", default="EURUSD", help="Пара, например USDJPY")
     parser.add_argument("--price", type=float, default=1.08, help="Текущая цена пары")
+    parser.add_argument(
+        "--base-rate",
+        type=float,
+        help="Для кросс-пар (EURJPY, EURGBP): курс базовой валюты к USD",
+    )
     parser.add_argument(
         "--leverage", type=int, default=30, help="Плечо (например 30 для 1:30)"
     )
@@ -30,9 +39,20 @@ def main() -> int:
     )
     args = parser.parse_args()
 
-    margin = margin_required(args.lots, args.price, args.leverage)
+    pair = normalize_pair(args.pair)
+    try:
+        margin = margin_required(
+            args.lots,
+            args.price,
+            args.leverage,
+            pair=pair,
+            base_to_usd=args.base_rate,
+        )
+    except ValueError as error:
+        parser.error(f"{error} Укажи его через --base-rate.")
 
-    print(f"\n  Лот:        {args.lots}")
+    print(f"\n  Пара:       {pair}")
+    print(f"  Лот:        {args.lots}")
     print(f"  Цена:       {args.price}")
     print(f"  Плечо:      1:{args.leverage}")
     print(f"\n  → Маржа:    ${margin:,.2f}")

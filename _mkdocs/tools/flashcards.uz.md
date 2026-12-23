@@ -402,7 +402,7 @@
     {front:"Expert Advisor (EA)",back:"MT4/MT5 uchun savdo maslahatchi. Avtomatik bot.",tags:["technology","bots"]},
     {front:"MQL5",back:"MetaTrader 5 da EA yozish uchun dasturlash tili.",tags:["technology","bots"]},
     {front:"API",back:"Brokerga ulanish uchun dasturiy interfeys (masalan, MetaTrader 5 Python API).",tags:["technology","bots"]},
-    {front:"Spread Cost",back:"Spread qiymati. EUR/USD da 1 piplik spread = har bir standart lot uchun $1.",tags:["risk","costs"]},
+    {front:"Spread Cost",back:"Spread qiymati. EUR/USD da 1 piplik spread = standart lot uchun $10, 0.01 lot uchun $0.10.",tags:["risk","costs"]},
     {front:"Pip Value",back:"1 pipning qiymati. EUR/USD da 1 standart lot uchun ≈ $10. 0.01 lot uchun ≈ $0.10.",tags:["basic","costs"]},
     {front:"Lot Size",back:"Pozitsiya hajmi. Formula bo'yicha hisoblanadi: (Depozit × Xavf%) / (Stop pipsda × Pip qiymati).",tags:["risk","management"]},
     {front:"Trading Session",back:"Savdo sessiyasi. London (10:00-19:00 UTC+3), Amerika (14:00-23:00 UTC+3).",tags:["basic","time"]},

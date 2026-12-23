@@ -12,7 +12,7 @@ widgets: [position-management]
 
     Here the trade is already open. Stop is one ATR, target is 2R, fifteen real
     archive candles ahead. Choose what you will do and you get two numbers: what
-    happened on this trade, and what the same plan did across all 160 trades.
+    happened on this trade, and what the same plan did across all 320 trades.
 
 <div id="position-management" data-src="../../../data/replay-episodes.json"></div>
 
@@ -20,36 +20,37 @@ widgets: [position-management]
 
 ## What the archive showed
 
-80 episodes in both directions — 160 trades. Same entry, same stop, different
+160 episodes in both directions — 320 trades. Same entry, same stop, different
 behaviour afterwards.
 
 | Plan | Total | Against "just hold" | Helped | Hurt |
 |---|---|---|---|---|
-| Just hold | −10.9R | — | — | — |
-| Breakeven at +1R | **−16.5R** | **−5.5R** | 25 | 18 |
-| Half off at +1R | **−3.5R** | **+7.5R** | 32 | **41** |
-| Trail 1R | −9.2R | +1.8R | 28 | 24 |
+| Just hold | −0.9R | — | — | — |
+| Breakeven at +1R | **−13.9R** | **−13.1R** | 45 | 34 |
+| Half off at +1R | −1.4R | −0.6R | 56 | **101** |
+| Trail 1R | −6.3R | −5.4R | 49 | 50 |
 
 ## Three conclusions, two of them not obvious
 
 **Breakeven — the most popular advice — was the worst.** It knocks you out of
 trades that would have reached the target: price went +1R, came back to entry,
-and only then went where it was going. It saved 25 trades and spoiled fewer —
-18 — but what it spoiled cost more than what it saved.
+and only then went where it was going. It saved 45 trades and spoiled fewer —
+34 — but what it spoiled cost more than what it saved.
 
-**Partial closing hurt more often than it helped — and still won.** 41 cases
-against 32. That happens: many small losses against a rare large rescue. You
-have to count the sum, not the number of cases. This is probably the most
-useful thing on the page.
+**Partial closing hurt almost twice as often as it helped — and cost almost
+nothing.** 101 cases against 56, yet only −0.6R in total. That happens: many
+small losses against rare large rescues. You have to count the sum, not the
+number of cases. This is probably the most useful thing on the page.
 
-**Trailing changed almost nothing.** +1.8R over 160 trades is within noise.
+**Trailing did not help either.** −5.4R over 320 trades: it helped and hurt
+equally often, but the profits it cut were larger than the ones it saved.
 
 ## An honest caveat
 
-"Just hold" gives **−10.9R** on this set. The scheme itself — stop of one ATR,
-target 2R, entry in an arbitrary direction — is unprofitable; it is a common
+"Just hold" gives **−0.9R** on this set, close to zero. The scheme itself — stop of one ATR,
+target 2R, entry in an arbitrary direction — makes no money; it is a common
 ruler for all four plans, not a working system. The table does **not** say you
-should close half. It says only that **management changes the result a lot**,
+should never manage a trade. It says only that **management changes the result a lot**,
 and which way is not obvious in advance.
 
 As on the [overfitting page](overfitting.md): one archive, one period. Another
@@ -74,5 +75,5 @@ not rebase the arithmetic.
 - [Skill or luck](monte-carlo.md) — why one series proves nothing.
 
 !!! danger "Not financial advice"
-    Measured on 3600 candles of four pairs. Another set will give other numbers
+    Measured on 7200 candles of eight pairs. Another set will give other numbers
     — that is part of the lesson, not a disclaimer for form's sake.

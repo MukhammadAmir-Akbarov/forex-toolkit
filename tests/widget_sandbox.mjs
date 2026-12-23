@@ -53,6 +53,7 @@ function stubElement() {
 function buildSandbox(locale) {
   const document = {
     documentElement: { lang: locale },
+    head: stubElement(),
     body: stubElement(),
     getElementById: () => stubElement(),
     querySelector: () => stubElement(),

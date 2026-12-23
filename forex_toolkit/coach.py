@@ -80,14 +80,15 @@ def _outcome(row: Mapping[str, object]) -> str:
     return "win" if pnl > 0 else "loss" if pnl < 0 else "be"
 
 
-def _performance(row: Mapping[str, object]) -> float:
+def _r_multiple(row: Mapping[str, object]) -> float | None:
+    """Результат в R или None, если риск сделки неизвестен (импорт из MT5)."""
     result_r = _number(_first(row, "result_r", "r_multiple"))
     if result_r is not None:
         return result_r
     risk = _number(_first(row, "risk_usd", "risk"))
     if risk and risk > 0:
         return _pnl(row) / risk
-    return _pnl(row)
+    return None
 
 
 def _rule_followed(row: Mapping[str, object]) -> bool | None:
@@ -173,12 +174,21 @@ def analyze_trades(rows: Iterable[Mapping[str, object]]) -> CoachReport:
             )
         )
 
+    # R и доллары не складываем: если риск известен хотя бы у части сделок,
+    # сравниваем только их, иначе весь журнал считаем в долларах.
+    in_r = any(_r_multiple(row) is not None for row in trades)
+    unit = "R" if in_r else " $"
+
+    def score(row: Mapping[str, object]) -> float | None:
+        return _r_multiple(row) if in_r else _pnl(row)
+
     evening = [
-        row
+        value
         for row in trades
         if (stamp := _datetime(row)) is not None and stamp.hour >= 18
+        if (value := score(row)) is not None
     ]
-    evening_score = sum(_performance(row) for row in evening)
+    evening_score = sum(evening)
     if len(evening) >= 3 and evening_score < 0:
         candidates.append(
             CoachRule(
@@ -186,7 +196,7 @@ def analyze_trades(rows: Iterable[Mapping[str, object]]) -> CoachReport:
                 title="Ограничь вечернюю сессию",
                 evidence=(
                     f"После 18:00: {len(evening)} сделок, "
-                    f"суммарный результат {evening_score:+.2f}."
+                    f"суммарный результат {evening_score:+.2f}{unit}."
                 ),
                 action=(
                     "На 2 недели не торгуй после 18:00. Затем проверь результат "
@@ -199,7 +209,9 @@ def analyze_trades(rows: Iterable[Mapping[str, object]]) -> CoachReport:
     for row in trades:
         pair = _first(row, "pair", "symbol").upper()
         if pair:
-            pair_scores[pair].append(_performance(row))
+            values = pair_scores[pair]
+            if (value := score(row)) is not None:
+                values.append(value)
     weak_pairs = [
         (pair, scores)
         for pair, scores in pair_scores.items()
@@ -216,7 +228,7 @@ def analyze_trades(rows: Iterable[Mapping[str, object]]) -> CoachReport:
                 title=f"Убери {pair} на 2 недели",
                 evidence=(
                     f"{pair}: {len(scores)} сделок, средний результат "
-                    f"{sum(scores) / len(scores):+.2f} на сделку."
+                    f"{sum(scores) / len(scores):+.2f}{unit} на сделку."
                 ),
                 action=(
                     "Исключи эту пару из торгового плана на 2 недели. "

@@ -21,23 +21,23 @@ widgets: [overfitting]
 
 | Question | Answer |
 |---|---|
-| Best combination on the past | **+29.6R** over 92 trades |
-| The same one on the future | **−12.5R** over 66 trades |
-| Its rank on the future | **40th out of 54** |
-| Median of all combinations on the future | −7.7R |
-| Correlation between past and future | **−0.09** |
+| Best combination on the past | **+31.1R** over 93 trades |
+| The same one on the future | **−9.7R** over 64 trades |
+| Its rank on the future | **34th out of 54** |
+| Median of all combinations on the future | −6.7R |
+| Correlation between past and future | **+0.12** |
 
 The last row matters most. A correlation near zero means the result on history
 tells you **nothing** about the result ahead. Not "little" — nothing, within
 this sample.
 
-The combination that looked best turned out worse than forty others. Choosing
+The combination that looked best turned out worse than thirty-three others. Choosing
 "by the backtest" did **worse** here than choosing at random.
 
 ## An honest caveat
 
-The median on the future is negative too: −7.7R. In this period the strategy
-lost money under any parameters, not only the "best" ones. That does **not**
+The median on the future is negative too: −6.7R. In this period the strategy
+lost money under almost any parameters, not only the "best" ones. That does **not**
 mean the strategy is bad, and it does not mean it is good — the period is short
 and there is one pair.
 

@@ -995,7 +995,7 @@
         (T.replayCats[s.replay.weakCategory] || s.replay.weakCategory);
     }
     var journalMeta = s.journal && s.journal.trades
-      ? s.journal.trades + " " + T.trades + " · " + T.discipline + " " + pct(parseFloat(s.journal.discipline || 0), 1) + " · " + T.pnl + " " + money(s.journal.pnl || 0)
+      ? s.journal.trades + " " + T.trades + " · " + T.discipline + " " + (s.journal.discipline == null ? "—" : pct(parseFloat(s.journal.discipline), 1)) + " · " + T.pnl + " " + money(s.journal.pnl || 0)
       : T.noData;
 
     root.innerHTML = [

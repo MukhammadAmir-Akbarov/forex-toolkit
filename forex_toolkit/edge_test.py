@@ -89,7 +89,8 @@ def luck_probability(
             else:
                 total -= avg_loss_r
         totals.append(total)
-        if total >= observed_total_r:
+        # 1e-9: точная ничья не должна теряться из-за погрешности float.
+        if total >= observed_total_r - 1e-9:
             at_least_as_good += 1
 
     probability = at_least_as_good / simulations

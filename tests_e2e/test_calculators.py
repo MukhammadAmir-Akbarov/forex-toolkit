@@ -87,6 +87,29 @@ def test_margin_calculator(pw_page, site_url):
         )
 
 
+@pytest.mark.parametrize(
+    ("pair", "price", "base_rate", "expected"),
+    [("USDJPY", 150, None, 100.0), ("EURJPY", 162, 1.08, 108.0)],
+)
+def test_margin_is_counted_in_the_base_currency(
+    pw_page, site_url, pair, price, base_rate, expected
+):
+    """0.1 лота, 1:100. Раньше курс иены умножался на объём: $15 000 вместо $100."""
+    page = pw_page
+    page.goto(f"{site_url}/tools/margin-calculator/")
+    page.select_option("#mc-pair", pair)
+    _fill(page, "#mc-deposit", 1000)
+    _fill(page, "#mc-lots", 0.1)
+    _fill(page, "#mc-price", price)
+    assert page.is_visible("#mc-base-rate") == (base_rate is not None)
+    if base_rate is not None:
+        _fill(page, "#mc-base-rate", base_rate)
+    page.select_option("#mc-leverage", "100")
+    page.select_option("#mc-type", "standard")
+    page.click("#mc-calc-btn")
+    assert abs(money(_read(page, "#mc-out-margin")) - expected) < 0.01
+
+
 # ──────────────────────── Compound ────────────────────────
 
 COMPOUND_CASES = [

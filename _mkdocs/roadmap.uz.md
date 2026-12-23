@@ -382,7 +382,7 @@ widgets: [roadmap-diag]
       </div>
       <p class="fx-rm__goal">Minimal depozit bilan real hisob ochish. Bitimga 0.5% xavf, istisnosiz.</p>
       <div class="fx-rm__tags">
-        <span class="fx-rm__tag">0.5% xavf · Mini lotlar</span>
+        <span class="fx-rm__tag">0.5% xavf · Mikro lotlar</span>
         <a href="../extras/brokers-comparison/" class="fx-rm__tag">Brokerlar →</a>
         <a href="../uz/brokers-uz/" class="fx-rm__tag">O'zbekiston uchun brokerlar →</a>
       </div>

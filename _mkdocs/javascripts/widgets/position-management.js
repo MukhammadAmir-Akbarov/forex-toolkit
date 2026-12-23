@@ -148,6 +148,14 @@
     var partialTaken = false, movedToBreakeven = false, trailed = false;
     var best = 0, reason = "timeout", bars = 0;
 
+    function bookPartial() {
+      if (partialTaken) return;
+      var part = Math.max(0, Math.min(1, plan.partial_fraction == null ? 0.5 : plan.partial_fraction));
+      booked += remaining * part * plan.partial_at;
+      remaining *= 1 - part;
+      partialTaken = true;
+    }
+
     for (var i = entryIndex + 1; i < candles.length; i++) {
       var candle = candles[i];
       bars = i - entryIndex;
@@ -165,7 +173,10 @@
 
       var hitTake = direction === "long" ? favourable >= take : favourable <= take;
       if (hitTake) {
-        booked += remaining * rOf(take, entry, risk, direction);
+        var takeR = rOf(take, entry, risk, direction);
+        // Дойти до цели, не пройдя +1R, нельзя: частичная фиксация уже исполнена.
+        if (plan.partial_at != null && plan.partial_at < takeR) bookPartial();
+        booked += remaining * takeR;
         remaining = 0;
         reason = "take";
         break;
@@ -174,12 +185,7 @@
       var reached = rOf(favourable, entry, risk, direction);
       if (reached > best) best = reached;
 
-      if (plan.partial_at != null && !partialTaken && reached >= plan.partial_at) {
-        var part = Math.max(0, Math.min(1, plan.partial_fraction == null ? 0.5 : plan.partial_fraction));
-        booked += remaining * part * plan.partial_at;
-        remaining *= 1 - part;
-        partialTaken = true;
-      }
+      if (plan.partial_at != null && reached >= plan.partial_at) bookPartial();
 
       if (plan.breakeven_at != null && !movedToBreakeven && reached >= plan.breakeven_at) {
         stop = entry;

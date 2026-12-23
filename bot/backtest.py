@@ -53,9 +53,9 @@ class RiskGuardian:
       • подряд проиграно `max_consecutive_losses` сделок, или
       • дневной P&L опустился ниже `-daily_loss_limit_r` (в R).
 
-    После триггера дневного лимита торговля возобновляется на следующий день.
-    После триггера серии убытков — после первой выигрышной сделки счётчик
-    обнуляется (то есть нужно дождаться нового дня и одной хорошей сделки).
+    В обоих случаях торговля возобновляется на следующий день, а счётчик серии
+    начинается заново: ждать «первого выигрыша» нельзя — во время паузы сделок
+    нет, и выиграть нечем.
     """
     max_consecutive_losses: int = 3
     daily_loss_limit_r: float = 2.0
@@ -64,6 +64,7 @@ class RiskGuardian:
     triggered_dates: list[pd.Timestamp] = field(default_factory=list)
     _daily_pnl: dict = field(default_factory=dict)
     _last_block_reason: str = ""
+    _streak_date: pd.Timestamp | None = None
 
     def should_block(self, ts: pd.Timestamp) -> bool:
         """Проверка ДО открытия сделки. True = пропустить сигнал."""
@@ -71,9 +72,13 @@ class RiskGuardian:
         daily = self._daily_pnl.get(date_key, 0.0)
 
         if self.consecutive_losses >= self.max_consecutive_losses:
+            if self._streak_date is not None and date_key > self._streak_date:
+                self.consecutive_losses = 0  # наступил новый день
+
+        if self.consecutive_losses >= self.max_consecutive_losses:
             self._last_block_reason = (
                 f"{self.consecutive_losses} убытков подряд — "
-                f"торговля на паузе до выигрыша"
+                f"торговля на паузе до завтра"
             )
             self.blocked_signals += 1
             self._record_trigger(date_key)
@@ -97,6 +102,7 @@ class RiskGuardian:
 
         if outcome == "loss":
             self.consecutive_losses += 1
+            self._streak_date = date_key
         elif outcome == "win":
             self.consecutive_losses = 0
         # timeout не сбрасывает и не наращивает счётчик
@@ -108,6 +114,11 @@ class RiskGuardian:
     @property
     def last_block_reason(self) -> str:
         return self._last_block_reason
+
+
+def _stop_fill(stop: float, bar_open: float, direction: Direction) -> float:
+    """Цена исполнения стопа: если бар открылся за стопом (гэп) — по открытию."""
+    return min(stop, bar_open) if direction == Direction.LONG else max(stop, bar_open)
 
 
 def simulate(
@@ -152,6 +163,7 @@ def simulate(
         for j in range(sig.bar_index + 1, end_idx + 1):
             high = df.iloc[j]["high"]
             low = df.iloc[j]["low"]
+            stop_fill = _stop_fill(sig.stop, df.iloc[j]["open"], sig.direction)
 
             if sig.direction == Direction.LONG:
                 # На свече касается стопа или тейка? Считаем приоритетом стоп
@@ -159,10 +171,10 @@ def simulate(
                 hit_take = high >= sig.take
                 if hit_stop and hit_take:
                     # Консервативно: считаем, что стоп сработал первым
-                    exit_idx, exit_price, outcome = j, sig.stop, "loss"
+                    exit_idx, exit_price, outcome = j, stop_fill, "loss"
                     break
                 if hit_stop:
-                    exit_idx, exit_price, outcome = j, sig.stop, "loss"
+                    exit_idx, exit_price, outcome = j, stop_fill, "loss"
                     break
                 if hit_take:
                     exit_idx, exit_price, outcome = j, sig.take, "win"
@@ -171,10 +183,10 @@ def simulate(
                 hit_stop = high >= sig.stop
                 hit_take = low <= sig.take
                 if hit_stop and hit_take:
-                    exit_idx, exit_price, outcome = j, sig.stop, "loss"
+                    exit_idx, exit_price, outcome = j, stop_fill, "loss"
                     break
                 if hit_stop:
-                    exit_idx, exit_price, outcome = j, sig.stop, "loss"
+                    exit_idx, exit_price, outcome = j, stop_fill, "loss"
                     break
                 if hit_take:
                     exit_idx, exit_price, outcome = j, sig.take, "win"
@@ -227,7 +239,7 @@ def stats(trades: list[Trade]) -> dict:
     # Equity curve в R
     equity = np.cumsum([t.pnl_r for t in trades])
     drawdowns = []
-    peak = -np.inf
+    peak = 0.0  # от стартового баланса: первый же убыток — уже просадка
     for e in equity:
         peak = max(peak, e)
         drawdowns.append(peak - e)

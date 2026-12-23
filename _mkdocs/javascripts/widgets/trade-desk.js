@@ -121,6 +121,7 @@
 
   var current = null;
   var currentBudget = null;
+  var planShown = false;
   var currentStrategy = null;
   var corrMatrix = null;
   var corrRequested = false;
@@ -162,6 +163,8 @@
   }
 
   function dateOnly(value) {
+    // closed_at хранится в UTC: в Ташкенте сделка, закрытая ночью, уезжала на вчера.
+    if (/T.*Z$/.test(String(value || ""))) return localDate(new Date(value));
     var match = String(value || "").match(/^\d{4}-\d{2}-\d{2}/);
     return match ? match[0] : "";
   }
@@ -333,7 +336,7 @@
     if (!(balance > 0 && riskPct > 0 && stop > 0 && pip > 0 && rate > 0)) return;
 
     var risk = balance * riskPct / 100;
-    var lot = Math.floor(risk / (stop * pip) * 100) / 100;
+    var lot = Math.floor(risk / (stop * pip) * 100 + 1e-9) / 100;
     var now = new Date();
     current = {
       id: uid(),
@@ -361,7 +364,16 @@
       ' UZS</strong></div><div><span>' + T.lot + '</span><strong>' + lot.toFixed(2) +
       ' lot</strong></div></div>';
     result.hidden = false;
+    planShown = true;
     renderRiskBudget();
+  }
+
+  // Поля изменились — показанный план устарел: пересчитываем, чтобы не сохранить старый.
+  function refreshPlan() {
+    if (!planShown) return;
+    current = null;
+    document.getElementById("td-result").hidden = true;
+    calculate();
   }
 
   function allChecked() {
@@ -482,9 +494,9 @@
     if (currentStrategy) {
       document.getElementById("td-setup").value = currentStrategy.name + " v" + currentStrategy.version;
       document.getElementById("td-risk").value = currentStrategy.maxRiskPct;
-      current = null;
-      renderRiskBudget();
     }
+    refreshPlan();
+    renderRiskBudget();
   });
   window.addEventListener("fx:strategies-updated", refreshStrategies);
 
@@ -494,6 +506,9 @@
   ["td-pair", "td-direction"].forEach(function (id) {
     document.getElementById(id).addEventListener("input", renderRiskBudget);
     document.getElementById(id).addEventListener("change", renderRiskBudget);
+  });
+  ["td-balance", "td-risk", "td-stop", "td-pip", "td-rate", "td-pair", "td-direction", "td-setup", "td-notes"].forEach(function (id) {
+    document.getElementById(id).addEventListener("input", refreshPlan);
   });
   restoreSettings();
   refreshStrategies();

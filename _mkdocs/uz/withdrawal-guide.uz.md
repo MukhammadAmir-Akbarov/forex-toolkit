@@ -358,6 +358,9 @@ $1 000 yechib olish misoli:
 ### USDT ni P2P orqali sotmang
 - Binance P2P bo'limi O'z rezidentlari uchun 26.05.2025 dan yopildi
 - NAPP tushuntirishlariga ko'ra fuqarolarning P2P operatsiyalari **noqonuniy** va javobgarlikka tortiladi
+- Bu nazariya emas: 2024-yil avgustda Toshkentdagi sud Binance'dagi «P2P savdo» orqali kripto sotgani uchun
+  bir erkakka **15 sutka qamoq** tayinladi va telefonini musodara qildi
+  ([uznews.uz](https://uznews.uz/ru/news/75752), MJtKning 155-4-moddasi)
 - Kriptoni so'mga faqat litsenziyalangan provayderlar orqali almashtiring (reyestr [napp.uz](https://napp.uz) da)
 
 ### Telegramdagi «KYC siz» ayirboshlashdan foydalanmang
@@ -368,13 +371,10 @@ $1 000 yechib olish misoli:
 - Do'st, qarindosh, «menejer» — yo'q
 - Faqat birjadagi o'z hamyoningizga
 
-### Katta o'tkazmalarni bir to'lovda amalga oshirmang
-- Bir marta >$3000-5000 bank e'tiborini tortishi mumkin
-- 2-3 tranzaksiyaga bo'ling, oraliq bilan
-
-### Hammasini bir sanada yechib olmang
-- Muntazam o'tkazmalar tabiiy ko'rinadi
-- Yil oxirida keskin yechib olish — kamroq tabiiy
+### Bank «sezmasligi» uchun o'tkazmalarni bo'lib yubormang
+- Bitta o'tkazma o'rniga mayda o'tkazmalar seriyasi o'zi shubhali ko'rinadi
+- Bank har qanday summada pul manbasini so'rashi mumkin — bu normal holat
+- Javobni oldindan tayyorlang: broker bilan shartnoma, hisob bo'yicha hisobot, yechish tasdig'i
 
 ---
 
@@ -384,7 +384,7 @@ Har bir yechib olishdan keyin saqlang:
 
 - 📄 **Brokerdan tasdiqlash** (yechib olish bayonnomasi)
 - 📄 **USDT tranzaksiyasining TXID si** (kripto orqali bo'lsa)
-- 📄 **P2P bitimining skrinshoti** (sotuvchi, vaqt, miqdor)
+- 📄 **Litsenziyali provayder cheki** — USDT ni so'mga almashtirish haqida (kripto orqali bo'lsa)
 - 📄 **So'm tushgan karta ko'chirmasi**
 - 📄 **ATM cheki** naqd pul olishda
 

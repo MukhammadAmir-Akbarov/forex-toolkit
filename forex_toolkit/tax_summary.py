@@ -73,6 +73,11 @@ def _year_of(value: object) -> int | None:
     return year if 1990 <= year <= 2999 else None
 
 
+def _tax_year(trade: dict) -> int | None:
+    """Год, в котором получен доход: по закрытию, а без него — по дате сделки."""
+    return _year_of(trade.get("close_time")) or _year_of(trade.get("date"))
+
+
 def _amount_of(value: object) -> float | None:
     try:
         amount = float(value)  # type: ignore[arg-type]
@@ -98,7 +103,7 @@ def summarize_year(
     counted = 0
     skipped = 0
     for trade in trades:
-        if _year_of(trade.get("date")) != year:
+        if _tax_year(trade) != year:
             continue
         amount = _amount_of(trade.get("pnl"))
         if amount is None:
@@ -130,7 +135,7 @@ def summarize_all(
 ) -> list[YearSummary]:
     """Итоги по всем годам, которые встречаются в журнале, от свежего к старому."""
     years = sorted(
-        {y for y in (_year_of(t.get("date")) for t in trades) if y is not None},
+        {y for y in (_tax_year(t) for t in trades) if y is not None},
         reverse=True,
     )
     return [summarize_year(trades, year, rate=rate) for year in years]

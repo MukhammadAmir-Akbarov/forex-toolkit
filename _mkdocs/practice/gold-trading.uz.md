@@ -21,11 +21,11 @@ widgets: [chapter-quiz]
 
 ### Standart brokerlardagi (Exness, IC Markets, FxPro) kontrak hajmi:
 
-| Lot | Untsiya | Pip Value (0.01 $ tikda) |
-|---|---|---|
-| 0.01 (mikro) | 1 | $1 |
-| 0.1 (mini) | 10 | $10 |
-| 1.0 (standart) | 100 | $100 |
+| Lot | Untsiya | 1 pip qiymati (pip = 0.10) | Narxning $1 ga harakati |
+|---|---|---|---|
+| 0.01 (mikro) | 1 | **$0.10** | $1 |
+| 0.1 (mini) | 10 | **$1** | $10 |
+| 1.0 (standart) | 100 | **$10** | $100 |
 
 !!! warning "Oltindagi pip ≠ forexdagi pip"
     EURUSD da 1 pip = 0.0001
@@ -37,11 +37,22 @@ widgets: [chapter-quiz]
 
 ## 🧠 Oltinning xarakteri — forex valyutasidan farqli
 
-Treyderning amaliyotidan:
+Treyderlar amaliyotida xavfli fikr ham uchraydi:
 
 > *«Tилланинг характери ва ундан фойдаланган ҳолда FULL MARGIN да кириш точкалари берилади.»*
 >
-> Tarjima: Oltinning o'z xarakteri bor va uni bilib, to'liq marginda ham kirish mumkin.
+> (≈ «Oltinning xarakterini bilsang, to'liq marja bilan ham kirsa bo'ladi».)
+
+!!! danger "«FULL MARGIN» / to'liq marja — bu strategiya emas, hisobni yo'qotish yo'li"
+    «To'liq marja bilan» kirish bitta savdoda depozitning o'nlab foizini xavfga qo'yish degani.
+    Oltinning kunlik diapazoni 150-500 pip bo'lgani uchun sizga qarshi **bitta** harakat
+    hisobni nolga tushiradi. Hech qanday «xarakterni bilish» xavf matematikasini bekor qilmaydi.
+
+    Loyiha qoidasi o'zgarmaydi: **har savdoda xavf ≤ depozitning 1%**, pozitsiya hajmi esa
+    «ishonch»dan emas, stop-lossdan hisoblanadi. Qarang:
+    [qo'llanmadagi risk-menejment](../forex-guide.md) va
+    [pozitsiya kalkulyatori](../tools/position-calculator.md). Yuqoridagi iqtibos
+    **qilish mumkin bo'lmagan** ishga misol sifatida keltirilgan.
 
 ### Oltinga xos xususiyatlar (EUR/USD da yo'q):
 
@@ -50,7 +61,7 @@ Treyderning amaliyotidan:
 | Kunlik diapazon | 60-100 pip | **150-500 pip** |
 | Yangiliklarga reaksiya (NFP, CPI, FOMC) | o'rtacha | **juda kuchli** |
 | Geopolitikaga ta'siri | zaif | **kuchli** (urushlar, inqirozlar) |
-| DXY (USD indeksi) bilan aloqa | to'g'ri | **teskari** |
+| DXY (USD indeksi) bilan aloqa | **teskari**, juda kuchli | **teskari**, kuchsizroq |
 | Kuchli soatlar (UTC) | 8:00-17:00 | **13:00-22:00** (London+NY) |
 | Aksiyalar bilan korrelyatsiya | past | inqirozlarda **teskari** |
 | Mavsumiyligi | zaif | **kuchli** (qish/bahorda kuchliroq) |
@@ -106,11 +117,16 @@ gantt
 
 Kanal amaliyotidan, **odatdagi o'lchamlar**:
 
-| Savdo turi | Stop Loss | Take Profit | $100 balans uchun lot |
-|---|---|---|---|
-| **Skalping** (M5-M15 ichida) | 15-25 pip | 25-50 pip | 0.01 |
-| **Kunlik** (H1) | 30-50 pip | 50-100 pip | 0.01 |
-| **Swing** (H4-D1) | 100-200 pip | 200-500 pip | 0.01 |
+| Savdo turi | Stop Loss | Take Profit | 0.01 lotdagi xavf | Bu 1% bo'lishi uchun depozit |
+|---|---|---|---|---|
+| **Skalping** (M5-M15 ichida) | 15-25 pip | 25-50 pip | $1.50-2.50 | $150-250 dan |
+| **Kunlik** (H1) | 30-50 pip | 50-100 pip | $3-5 | $300-500 dan |
+| **Swing** (H4-D1) | 100-200 pip | 200-500 pip | $10-20 | $1 000-2 000 dan |
+
+!!! danger "$100 bilan oltin savdosiga hali erta"
+    0.01 lot — broker minimumi, undan kam qo'yib bo'lmaydi. $100 depozitda 100-200 piplik
+    stop bilan swing bitta savdoda 1% emas, **10-20%** xavf demakdir.
+    Depozit kichik ekan, demo yoki sentli hisobda mashq qiling.
 
 !!! warning "Oltinda forexdagi kabi kichik stoplar qo'yib bo'lmaydi"
     Oltinda 5-10 pip stop = yangiliklar yoki shunchaki «shovqin» da **kafolatlangan** chiqarish. Minimum 20-25 pip.

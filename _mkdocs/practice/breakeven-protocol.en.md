@@ -5,7 +5,7 @@ widgets: [chapter-quiz]
 # 🛡️ Safe (Move to Breakeven) — when to move your stop to breakeven
 
 !!! abstract "From practice (509 mentions in the archive)"
-    «Seyf» (Safe) — a Uzbek-Russian term used in CIS trading circles. It means **moving the Stop Loss to the entry point** so that a loss on the position becomes impossible.
+    «Seyf» (Safe) — a Uzbek-Russian term used in CIS trading circles. It means **moving the Stop Loss to the entry point** so that the risk on the position almost disappears.
 
     In the archive of 2 years of practice — **509 mentions** of this technique. It is the most frequently used protective move.
 
@@ -27,7 +27,7 @@ This is the «safe» — a breakeven position.
 ```
 
 !!! tip "Psychological effect"
-    After moving to BE you are **completely calm**. The trade can close at a small profit (at the new stop price) or reach the full TP. **A loss is impossible.**
+    After moving to BE you are **completely calm**. The trade can close at a small profit (at the new stop price) or reach the full TP. A loss is now unlikely and small, but **still possible**: on a gap or news the stop fills worse than its price, and spread and swap still apply.
 
     This removes a huge amount of stress and lets you focus on the next trades.
 
@@ -162,12 +162,12 @@ Idea: **session change (London → NY, NY → Asia) = reversal risk**. Protectin
     "q": "What is a 'breakeven move' (the 'safe')?",
     "options": [
       "Closing the position manually at zero",
-      "Moving the Stop Loss to the entry price — a loss on the position becomes impossible",
+      "Moving the Stop Loss to the entry price — the risk on the position almost disappears",
       "Insuring the position with the broker",
       "Doubling the lot after a profit"
     ],
     "answer": 1,
-    "explain": "Once the SL sits at the entry price, price can reverse but a loss is impossible: the trade closes at zero or better."
+    "explain": "Once the SL sits at the entry price, price can reverse, but the trade closes near zero. A small loss is possible because of spread, swap or a gap."
   },
   {
     "q": "When is moving the stop to breakeven correct?",

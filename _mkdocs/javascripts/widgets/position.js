@@ -29,10 +29,9 @@
       riskMed: function (p) {
         return "⚠️ Риск " + p + " депозита — выше рекомендованного для новичка (≤ 2%). Подумай о меньшем риске или большем стопе.";
       },
-      rounding: function (actual, planned) {
-        return "⚠️ После округления реальный риск " + actual + " больше планового " + planned + " — уменьши лот вручную в терминале до 0.01.";
+      minLot: function (actual, planned) {
+        return "⚠️ Для твоего риска нужно меньше 0.01 лота, а это минимум брокера. С 0.01 лота ты рискуешь " + actual + " вместо " + planned + ". Лучше пропустить сделку или найти вход с более близким стопом.";
       },
-      minLot: "ℹ️ Расчёт даёт меньше 0.01 лота — установлен минимум брокера. Для соблюдения риска уменьши стоп-лосс или увеличь депозит.",
     },
     en: {
       errBalance: "Balance must be greater than 0.",
@@ -51,10 +50,9 @@
       riskMed: function (p) {
         return "⚠️ Risk of " + p + " is above the beginner-recommended ≤ 2%. Consider smaller risk or wider stop.";
       },
-      rounding: function (actual, planned) {
-        return "⚠️ Rounding pushed actual risk " + actual + " above planned " + planned + " — manually lower lot to 0.01.";
+      minLot: function (actual, planned) {
+        return "⚠️ Your risk needs less than 0.01 lot, which is the broker minimum. With 0.01 lot you risk " + actual + " instead of " + planned + ". Better skip the trade or find an entry with a closer stop.";
       },
-      minLot: "ℹ️ Calculation gives less than 0.01 lot — broker minimum applied. Tighten your stop or grow your account to stay within the planned risk.",
     },
     uz: {
       errBalance: "Balans 0 dan katta bo'lishi kerak.",
@@ -73,10 +71,9 @@
       riskMed: function (p) {
         return "⚠️ " + p + " xavf yangi boshlovchi uchun tavsiya etilgan ≤ 2% dan yuqori. Kichikroq xavf yoki kengroq stop haqida o'ylab ko'ring.";
       },
-      rounding: function (actual, planned) {
-        return "⚠️ Yumalashdan keyin real xavf " + actual + " rejalashtirilgan " + planned + " dan ortdi — terminalda lotni 0.01 ga qo'lda kamaytiring.";
+      minLot: function (actual, planned) {
+        return "⚠️ Sizning xavfingiz uchun 0.01 lotdan kam kerak, bu esa broker minimumi. 0.01 lot bilan " + planned + " o'rniga " + actual + " xavf ostida bo'ladi. Savdoni o'tkazib yuboring yoki stop yaqinroq bo'lgan kirishni toping.";
       },
-      minLot: "ℹ️ Hisob 0.01 lotdan kam beradi — broker minimumi qo'llanildi. Stopni qisqartiring yoki depozit oshiring.",
     },
   });
 
@@ -211,12 +208,9 @@
       cls = "warn";
       warnings.innerHTML += '<div class="pc-warn">' + T.riskMed(fmtPct(r.actualRiskPct)) + "</div>";
     }
-    if (r.actualRisk > r.riskAmount * 1.05) {
+    if (r.lots < 0.01 - 1e-9) {
       cls = cls === "ok" ? "warn" : cls;
-      warnings.innerHTML += '<div class="pc-warn">' + T.rounding(F.money(r.actualRisk), F.money(r.riskAmount)) + "</div>";
-    }
-    if (r.lotsRounded === 0.01 && r.lots < 0.005) {
-      warnings.innerHTML += '<div class="pc-warn pc-info">' + T.minLot + "</div>";
+      warnings.innerHTML += '<div class="pc-warn">' + T.minLot(F.money(r.actualRisk), F.money(r.riskAmount)) + "</div>";
     }
     result.className = cls === "ok" ? "" : cls;
     if (event && event.isTrusted) {

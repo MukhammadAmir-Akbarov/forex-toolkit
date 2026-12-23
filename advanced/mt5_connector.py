@@ -104,7 +104,8 @@ def scan_signals(symbol: str = "EURUSD") -> None:
     print(f"\n📊 Сканирую {symbol}…")
     df = fetch_ohlc(symbol)
     df = prepare_dataframe(df)
-    signals = detect_signals(df)
+    pip_size = 0.01 if "JPY" in symbol.upper() else 0.0001
+    signals = detect_signals(df, pip_size=pip_size)
 
     print(f"  Свечей: {len(df)}")
     print(f"  Сигналов всего за период: {len(signals)}")
