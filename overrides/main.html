@@ -45,11 +45,15 @@
   Скрипты добавляются ПОСЛЕ config.extra_javascript ({{ super() }}), так что
   window.FXW из _i18n.js уже готов, а порядок внутри списка сохраняется —
   strategy-lab обязан идти перед trade-desk, он определяет window.FXStrategies.
+
+  ?v= — время сборки. Service worker отдаёт скрипты из кэша, а страницы из сети:
+  без метки вернувшийся читатель первый раз получал новую страницу со старым
+  расчётом (золото считалось как NaN).
 -#}
 {% block scripts %}
   {{ super() }}
   {% for widget in (page.meta.widgets if page and page.meta else []) or [] %}
-  <script src="{{ base_url }}/javascripts/widgets/{{ widget }}.js"></script>
+  <script src="{{ base_url }}/javascripts/widgets/{{ widget }}.js?v={{ build_date_utc.strftime('%Y%m%d%H%M%S') }}"></script>
   {% endfor %}
 {% endblock %}
 

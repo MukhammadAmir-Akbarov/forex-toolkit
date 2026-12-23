@@ -1,5 +1,5 @@
 ---
-widgets: [pip]
+widgets: [_pip-math, pip]
 ---
 
 # 💲 Pip qiymati kalkulyatori
@@ -10,9 +10,10 @@ widgets: [pip]
 ## Formula
 
 ```
-1 lot hajmi           =  100 000 ta asosiy valyuta birligi
-Pip o'lchami          =  Ko'pchilik juftliklar uchun 0.0001, JPY-juftliklar uchun 0.01
-Pip qiymati (USD)     =  pip_o'lchami × lot / kurs (agar USD — quote yoki base bo'lsa)
+1 lot hajmi           =  100 000 ta asosiy valyuta birligi, oltinda — 100 unsiya
+Pip o'lchami          =  Ko'pchilik juftliklar uchun 0.0001, JPY-juftliklar uchun 0.01, oltin uchun 0.10
+Pip qiymati (USD)     =  pip_o'lchami × lot          (USD ikkinchi: EUR/USD, XAU/USD)
+                         pip_o'lchami × lot / kurs   (USD birinchi: USD/JPY)
 ```
 
 ---
@@ -24,6 +25,7 @@ Pip qiymati (USD)     =  pip_o'lchami × lot / kurs (agar USD — quote yoki bas
     Valyuta jufti
     <select id="pp-pair">
       <option value="EURUSD">EUR / USD</option>
+      <option value="XAUUSD">XAU / USD (oltin)</option>
       <option value="GBPUSD">GBP / USD</option>
       <option value="AUDUSD">AUD / USD</option>
       <option value="NZDUSD">NZD / USD</option>
@@ -86,6 +88,7 @@ Pip qiymati (USD)     =  pip_o'lchami × lot / kurs (agar USD — quote yoki bas
 | USD/CHF (kurs ~0.88) | $1.14 | $11.36 |
 | EUR/JPY (kurs EUR/JPY ~162) | $0.67 | $6.67 |
 | EUR/GBP (kurs GBP/USD ~1.27) | $1.27 | $12.70 |
+| XAU/USD (oltin) | $1.00 | $10.00 |
 
 ## Nima uchun buni bilish kerak
 

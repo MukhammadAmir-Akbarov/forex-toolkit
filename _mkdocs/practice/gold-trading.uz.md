@@ -123,6 +123,8 @@ Kanal amaliyotidan, **odatdagi o'lchamlar**:
 | **Kunlik** (H1) | 30-50 pip | 50-100 pip | $3-5 | $300-500 dan |
 | **Swing** (H4-D1) | 100-200 pip | 200-500 pip | $10-20 | $1 000-2 000 dan |
 
+O'z lotingizni [pozitsiya kalkulyatorida](../tools/position-calculator.md) hisoblang: XAU / USD ni tanlang.
+
 !!! danger "$100 bilan oltin savdosiga hali erta"
     0.01 lot — broker minimumi, undan kam qo'yib bo'lmaydi. $100 depozitda 100-200 piplik
     stop bilan swing bitta savdoda 1% emas, **10-20%** xavf demakdir.

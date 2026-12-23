@@ -1,4 +1,4 @@
-const CACHE = "fx-toolkit-v4";
+const CACHE = "fx-toolkit-v5";
 const CORE = [
   "./",
   "./en/",
@@ -28,6 +28,7 @@ const CORE = [
   "./stylesheets/calculators.css",
   "./javascripts/widgets/_i18n.js",
   "./javascripts/widgets/_training-queue.js",
+  "./javascripts/widgets/_pip-math.js",
   "./javascripts/widgets/position.js",
   "./javascripts/widgets/risk-exposure.js",
   "./javascripts/widgets/trade-desk.js",
@@ -84,7 +85,10 @@ self.addEventListener("fetch", function (event) {
     var update = fetch(event.request).then(function (response) {
       if (response.ok) caches.open(CACHE).then(function (cache) { cache.put(event.request, response.clone()); });
       return response;
-    }).catch(function () { return cached; });
+    }).catch(function () {
+      // Скрипты виджетов просят с ?v=<время сборки>, а в CORE они лежат без метки.
+      return cached || caches.match(event.request, { ignoreSearch: true });
+    });
     return cached || update;
   }));
 });

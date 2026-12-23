@@ -1,5 +1,5 @@
 ---
-widgets: [pip]
+widgets: [_pip-math, pip]
 ---
 
 # 💲 Калькулятор стоимости пипса
@@ -10,9 +10,10 @@ widgets: [pip]
 ## Формула
 
 ```
-Размер 1 лота         =  100 000 единиц base-валюты
-Размер пипса          =  0.0001 для большинства пар, 0.01 для JPY-пар
-Стоимость пипса (USD) =  размер_пипса × лот / курс (если USD — quote или base)
+Размер 1 лота         =  100 000 единиц base-валюты, у золота — 100 унций
+Размер пипса          =  0.0001 для большинства пар, 0.01 для JPY-пар, 0.10 для золота
+Стоимость пипса (USD) =  размер_пипса × лот          (USD вторая: EUR/USD, XAU/USD)
+                         размер_пипса × лот / курс   (USD первая: USD/JPY)
 ```
 
 ---
@@ -24,6 +25,7 @@ widgets: [pip]
     Валютная пара
     <select id="pp-pair">
       <option value="EURUSD">EUR / USD</option>
+      <option value="XAUUSD">XAU / USD (золото)</option>
       <option value="GBPUSD">GBP / USD</option>
       <option value="AUDUSD">AUD / USD</option>
       <option value="NZDUSD">NZD / USD</option>
@@ -86,6 +88,7 @@ widgets: [pip]
 | USD/CHF (курс ~0.88) | $1.14 | $11.36 |
 | EUR/JPY (курс EUR/JPY ~162) | $0.67 | $6.67 |
 | EUR/GBP (курс GBP/USD ~1.27) | $1.27 | $12.70 |
+| XAU/USD (золото) | $1.00 | $10.00 |
 
 ## Зачем это знать
 

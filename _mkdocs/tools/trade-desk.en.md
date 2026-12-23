@@ -1,5 +1,5 @@
 ---
-widgets: [strategy-lab, trade-desk]
+widgets: [strategy-lab, _pip-math, trade-desk]
 ---
 
 # Pre-trade Desk

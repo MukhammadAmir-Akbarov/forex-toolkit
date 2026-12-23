@@ -1,5 +1,5 @@
 ---
-widgets: [cost]
+widgets: [_pip-math, cost]
 ---
 
 # 💸 Trading Cost Calculator
@@ -38,6 +38,7 @@ Monthly cost      =  Total/trade × Trades per month
     Currency pair
     <select id="co-pair">
       <option value="EURUSD">EUR / USD</option>
+      <option value="XAUUSD">XAU / USD (gold)</option>
       <option value="GBPUSD">GBP / USD</option>
       <option value="AUDUSD">AUD / USD</option>
       <option value="NZDUSD">NZD / USD</option>
@@ -52,12 +53,12 @@ Monthly cost      =  Total/trade × Trades per month
   <label>
     Lots
     <input type="number" id="co-lots" value="0.10" min="0.01" step="0.01" autocomplete="off">
-    <span class="pc-meta">1.0 = standard lot (100,000).</span>
+    <span class="pc-meta">1.0 = standard lot (100,000; for gold — 100 oz).</span>
   </label>
   <label>
     Spread (pips)
     <input type="number" id="co-spread" value="1.0" min="0" step="0.1" autocomplete="off">
-    <span class="pc-meta">Ask − Bid difference from your terminal.</span>
+    <span class="pc-meta">Ask − Bid difference in pips. For gold, a $0.30 difference is 3 pips.</span>
   </label>
   <label>
     Commission per lot, one side (USD)

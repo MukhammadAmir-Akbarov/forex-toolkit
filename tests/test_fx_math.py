@@ -272,6 +272,12 @@ def test_margin_defaults_are_a_standard_eurusd_lot() -> None:
     assert margin_required(1, 1.08, 30, 1_000) == pytest.approx(36.0)
 
 
+def test_gold_margin_takes_a_hundred_ounces() -> None:
+    """0.01 лота — одна унция: $3 600 при плече 1:30 — залог $120, а не $120 000."""
+    assert margin_required(0.01, 3600, 30, pair="xau/usd") == pytest.approx(120.0)
+    assert margin_required(1, 3600, 30, 10, pair="XAUUSD") == pytest.approx(1200.0)
+
+
 @pytest.mark.parametrize("base_to_usd", [None, 0, -1.0])
 def test_cross_margin_without_a_rate_is_refused(base_to_usd: float | None) -> None:
     with pytest.raises(ValueError, match="Для EURJPY нужен курс EUR/USD"):

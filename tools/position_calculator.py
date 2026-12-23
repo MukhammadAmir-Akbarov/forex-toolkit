@@ -36,6 +36,7 @@ try:
         LIVE_SENSITIVE_PAIRS as _LIVE_SENSITIVE_PAIRS,
         MIN_LOT,
         PIP_VALUE_USD_PER_LOT,
+        pip_size,
     )
 except ModuleNotFoundError:  # запуск скрипта без установки пакета
     from pathlib import Path as _Path
@@ -45,6 +46,7 @@ except ModuleNotFoundError:  # запуск скрипта без установ
         LIVE_SENSITIVE_PAIRS as _LIVE_SENSITIVE_PAIRS,
         MIN_LOT,
         PIP_VALUE_USD_PER_LOT,
+        pip_size,
     )
 
 
@@ -195,8 +197,15 @@ def format_result(r: PositionResult) -> str:
         warning = (
             f"\n⚠️  Для твоего риска нужно меньше {MIN_LOT} лота, а это минимум брокера. "
             f"Риск будет ${r.actual_risk:.2f} вместо ${r.risk_amount:.2f}: "
-            "пропусти сделку или найди вход с более близким стопом."
+            "пропусти сделку или найди вход с более близким стопом.\n"
+            f"    Чтобы лот {MIN_LOT} укладывался в {r.risk_percent:g}% риска, "
+            f"нужен депозит от ${math.ceil(r.actual_risk / r.risk_percent * 100 - 1e-9):,}."
         )
+    price_move = (
+        f" = ${r.stop_pips * pip_size(r.pair):.2f} хода цены"
+        if r.pair.startswith("XAU")
+        else ""
+    )
     if r.actual_risk_percent > 2.0:
         warning += "\n⚠️  Реальный риск > 2% депозита. Это много для новичка."
 
@@ -208,7 +217,7 @@ def format_result(r: PositionResult) -> str:
 Входные данные:
   Депозит:           ${r.balance:,.2f}
   Риск:              {r.risk_percent:.2f}% = ${r.risk_amount:,.2f}
-  Стоп-лосс:         {r.stop_pips:.0f} пипсов
+  Стоп-лосс:         {r.stop_pips:g} пипсов{price_move}
   Пара:              {r.pair}
   Стоимость пипса:   ${r.pip_value:.2f} за 1 лот
 

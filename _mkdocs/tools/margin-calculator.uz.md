@@ -1,5 +1,5 @@
 ---
-widgets: [margin]
+widgets: [_pip-math, margin]
 ---
 
 # 💰 Marja kalkulyatori
@@ -15,7 +15,7 @@ widgets: [margin]
 Marja ($)          =  Lotlar × Kontrakt × Asosiy valyutaning USD kursi / Richak
 Foydalanish (%)    =  Marja / Depozit × 100
 
-Kontrakt = 100 000 (standart lot)
+Kontrakt = 100 000 (standart lot), oltinda — 100 unsiya
 ```
 
 Asosiy valyuta — juftlikdagi birinchi valyuta, garov aynan undan olinadi:
@@ -25,6 +25,7 @@ Asosiy valyuta — juftlikdagi birinchi valyuta, garov aynan undan olinadi:
 | EUR/USD, narx 1.08 | juftlik narxi: 1.08 | 1 000 € = $1 080 → **$36.00** |
 | USD/JPY, narx 150 | 1 (bu dollarning o'zi) | $1 000 → **$33.33** |
 | EUR/JPY, narx 162 | EUR/USD kursi: 1.08 | 1 000 € = $1 080 → **$36.00** |
+| XAU/USD, narx 3600 | unsiya narxi: 3600 | 1 unsiya = $3 600 → **$120.00** |
 
 ---
 
@@ -171,6 +172,7 @@ Asosiy valyuta — juftlikdagi birinchi valyuta, garov aynan undan olinadi:
     Valyuta jufti
     <select id="mc-pair">
       <option value="EURUSD">EUR / USD</option>
+      <option value="XAUUSD">XAU / USD (oltin)</option>
       <option value="GBPUSD">GBP / USD</option>
       <option value="AUDUSD">AUD / USD</option>
       <option value="NZDUSD">NZD / USD</option>
@@ -194,7 +196,7 @@ Asosiy valyuta — juftlikdagi birinchi valyuta, garov aynan undan olinadi:
       <option value="mini">Mini lot (10 000)</option>
       <option value="micro">Mikro lot (1 000)</option>
     </select>
-    <span class="mc-meta">Ko'pchilik forex brokerlar standart lot ishlatadi.</span>
+    <span class="mc-meta">Ko'pchilik forex brokerlar standart lot ishlatadi. Oltinda: 100, 10 va 1 unsiya.</span>
   </label>
   <button type="button" id="mc-calc-btn" class="mc-row-wide">Hisoblash</button>
 </form>

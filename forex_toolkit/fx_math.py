@@ -49,6 +49,7 @@ PIP_VALUE_USD_PER_LOT: dict[str, float] = {
     "GBPUSD": 10.00,
     "AUDUSD": 10.00,
     "NZDUSD": 10.00,
+    "XAUUSD": 10.00,  # лот — 100 унций, пипс — $0.10
     "USDJPY": 6.70,  # зависит от курса USD/JPY (~150)
     "USDCHF": 11.30,  # зависит от курса USD/CHF (~0.88)
     "USDCAD": 7.30,  # зависит от курса USD/CAD (~1.37)
@@ -164,7 +165,7 @@ def margin_required(
     lots: float,
     price: float,
     leverage: float,
-    contract_size: int = STANDARD_LOT_UNITS,
+    contract_size: int | None = None,
     pair: str = DEFAULT_PAIR,
     base_to_usd: float | None = None,
 ) -> float:
@@ -175,6 +176,9 @@ def margin_required(
     - EUR/USD, GBP/USD: курс базовой валюты к доллару и есть цена пары;
     - USD/JPY, USD/CHF: базовая валюта — сам доллар, цена пары не нужна;
     - EUR/JPY, EUR/GBP: нужен отдельный курс EUR/USD — ``base_to_usd``.
+
+    Без ``contract_size`` берётся стандартный лот пары: 100 000 единиц валюты
+    или 100 унций золота.
 
     Raises:
         ValueError: для кросс-пары не передан ``base_to_usd``.
@@ -189,4 +193,6 @@ def margin_required(
         rate = base_to_usd
     else:
         raise ValueError(f"Для {pair} нужен курс {base}/USD: маржа берётся в {base}.")
+    if contract_size is None:
+        contract_size = _lot_units(pair)
     return lots * contract_size * rate / leverage

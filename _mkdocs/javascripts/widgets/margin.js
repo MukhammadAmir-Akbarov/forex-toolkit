@@ -13,6 +13,7 @@
   var T = F.pick({
     ru: {
       lot: " лот",
+      ounces: " унц.",
       errDeposit: "Депозит должен быть больше 0.",
       errLots: "Лотов должно быть больше 0.",
       errPrice: "Цена должна быть больше 0.",
@@ -32,6 +33,7 @@
     },
     en: {
       lot: " lot",
+      ounces: " oz",
       errDeposit: "Balance must be greater than 0.",
       errLots: "Lot size must be greater than 0.",
       errPrice: "Price must be greater than 0.",
@@ -51,6 +53,7 @@
     },
     uz: {
       lot: " lot",
+      ounces: " unsiya",
       errDeposit: "Balans 0 dan katta bo'lishi kerak.",
       errLots: "Lotlar 0 dan katta bo'lishi kerak.",
       errPrice: "Narx 0 dan katta bo'lishi kerak.",
@@ -70,12 +73,14 @@
     },
   });
 
-  var CONTRACT_SIZES = { standard: 100000, mini: 10000, micro: 1000 };
+  // Доля стандартного лота: у валют он 100 000 единиц, у золота — 100 унций.
+  var LOT_SHARE = { standard: 1, mini: 0.1, micro: 0.01 };
 
   // Примерные цены для подстановки при смене пары: цена одной пары для другой не годится.
   var TYPICAL_PRICE = {
     EURUSD: 1.08, GBPUSD: 1.27, AUDUSD: 0.66, NZDUSD: 0.6, USDJPY: 150,
     USDCHF: 0.88, USDCAD: 1.37, EURJPY: 162, GBPJPY: 190.5, EURGBP: 0.85,
+    XAUUSD: 3600,
   };
 
   function isCross(pair) {
@@ -110,7 +115,6 @@
     var price = parseFloat(document.getElementById("mc-price").value);
     var leverage = parseInt(document.getElementById("mc-leverage").value, 10);
     var lotType = document.getElementById("mc-type").value;
-    var contractSize = CONTRACT_SIZES[lotType];
     var pair = document.getElementById("mc-pair").value;
     var baseToUsd = parseFloat(document.getElementById("mc-base-rate").value);
 
@@ -135,15 +139,17 @@
       return;
     }
 
+    var gold = F.pip.isGold(pair);
+    var contractSize = F.pip.lotUnits(pair) * LOT_SHARE[lotType];
     var margin = calcMargin(lots, price, leverage, contractSize, pair, baseToUsd);
     var freeMargin = deposit - margin;
     var usagePct = (margin / deposit) * 100;
 
     document.getElementById("mc-out-deposit").textContent = F.money(deposit);
     document.getElementById("mc-out-lots").textContent = lots.toFixed(2) + T.lot;
-    document.getElementById("mc-out-price").textContent = price.toFixed(pair.indexOf("JPY") === -1 ? 5 : 3);
+    document.getElementById("mc-out-price").textContent = price.toFixed(gold ? 2 : pair.indexOf("JPY") === -1 ? 5 : 3);
     document.getElementById("mc-out-leverage").textContent = "1:" + leverage;
-    document.getElementById("mc-out-contract").textContent = F.int(contractSize);
+    document.getElementById("mc-out-contract").textContent = F.int(contractSize) + (gold ? T.ounces : "");
     document.getElementById("mc-out-margin").textContent = F.money(margin);
     document.getElementById("mc-out-free").textContent = F.money(freeMargin);
     document.getElementById("mc-out-pct").textContent = F.pct(usagePct);

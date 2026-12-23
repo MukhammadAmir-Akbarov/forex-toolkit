@@ -1,5 +1,5 @@
 ---
-widgets: [cost]
+widgets: [_pip-math, cost]
 ---
 
 # 💸 Savdo xarajatlari kalkulyatori
@@ -39,6 +39,7 @@ Oylik xarajat                       =  Jami/savdo × Oylik savdolar soni
     Valyuta jufti
     <select id="co-pair">
       <option value="EURUSD">EUR / USD</option>
+      <option value="XAUUSD">XAU / USD (oltin)</option>
       <option value="GBPUSD">GBP / USD</option>
       <option value="AUDUSD">AUD / USD</option>
       <option value="NZDUSD">NZD / USD</option>
@@ -53,12 +54,12 @@ Oylik xarajat                       =  Jami/savdo × Oylik savdolar soni
   <label>
     Lotlar
     <input type="number" id="co-lots" value="0.10" min="0.01" step="0.01" autocomplete="off">
-    <span class="pc-meta">1.0 = standart lot (100 000).</span>
+    <span class="pc-meta">1.0 = standart lot (100 000, oltinda — 100 unsiya).</span>
   </label>
   <label>
     Spred (punktlar)
     <input type="number" id="co-spread" value="1.0" min="0" step="0.1" autocomplete="off">
-    <span class="pc-meta">Terminaldan Ask − Bid farqi.</span>
+    <span class="pc-meta">Ask − Bid farqi, punktlarda. Oltinda $0.30 farq — bu 3 punkt.</span>
   </label>
   <label>
     Lot uchun komissiya, bir tomon (USD)

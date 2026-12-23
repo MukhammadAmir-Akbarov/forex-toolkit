@@ -1,5 +1,5 @@
 ---
-widgets: [position]
+widgets: [_pip-math, position]
 ---
 
 # 📐 Position Size Calculator
@@ -160,6 +160,7 @@ Round            ←  down to 0.01 (broker minimum) so actual risk never
     Currency pair
     <select id="pc-pair">
       <option value="EURUSD">EUR / USD</option>
+      <option value="XAUUSD">XAU / USD (gold)</option>
       <option value="GBPUSD">GBP / USD</option>
       <option value="AUDUSD">AUD / USD</option>
       <option value="NZDUSD">NZD / USD</option>

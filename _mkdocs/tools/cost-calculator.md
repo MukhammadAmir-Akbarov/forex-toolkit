@@ -1,5 +1,5 @@
 ---
-widgets: [cost]
+widgets: [_pip-math, cost]
 ---
 
 # 💸 Калькулятор стоимости торговли
@@ -38,6 +38,7 @@ widgets: [cost]
     Валютная пара
     <select id="co-pair">
       <option value="EURUSD">EUR / USD</option>
+      <option value="XAUUSD">XAU / USD (золото)</option>
       <option value="GBPUSD">GBP / USD</option>
       <option value="AUDUSD">AUD / USD</option>
       <option value="NZDUSD">NZD / USD</option>
@@ -52,12 +53,12 @@ widgets: [cost]
   <label>
     Лотов
     <input type="number" id="co-lots" value="0.10" min="0.01" step="0.01" autocomplete="off">
-    <span class="pc-meta">1.0 = стандартный лот (100 000).</span>
+    <span class="pc-meta">1.0 = стандартный лот (100 000, у золота — 100 унций).</span>
   </label>
   <label>
     Спред (пункты)
     <input type="number" id="co-spread" value="1.0" min="0" step="0.1" autocomplete="off">
-    <span class="pc-meta">Разница Ask − Bid из терминала.</span>
+    <span class="pc-meta">Разница Ask − Bid в пунктах. У золота $0.30 разницы — это 3 пункта.</span>
   </label>
   <label>
     Комиссия за лот, одна сторона (USD)
