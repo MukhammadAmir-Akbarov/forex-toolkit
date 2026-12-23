@@ -31,7 +31,7 @@ Honestly: I expected a collapse. It did not happen — **{{multipair.profitable}
 stayed positive**. But on USD/JPY that means {{multipair.USDJPY.r}} over two years, which is
 zero, and the spread is not included. Only four pairs made a clear profit.
 
-But the thing to look at is not the sign. It is these four.
+But the sign is not the thing to look at. Look at four other things.
 
 **The range is {{multipair.spread}}.** From {{multipair.worst_r}} on {{multipair.worst}} to {{multipair.best_r}} on {{multipair.best}}. Had you
 picked the "wrong" pair, you would have lost while following the very same

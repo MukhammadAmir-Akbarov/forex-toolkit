@@ -39,7 +39,7 @@
       outcomeTitle: "А теперь главное — чем такие фигуры кончались",
       outcome: function (name, worked, found, rate) {
         return name + ": в этом архиве найдена " + found + " раз, и цена ушла в «обещанную» сторону " +
-          worked + " раз — это " + rate + ".";
+          worked + " раз — это " + rate + " без учёта случаев, когда цена не сдвинулась.";
       },
       thisOne: function (result) {
         return "Конкретно здесь через " + HORIZON + " свечей цена ушла " + result + ".";
@@ -74,7 +74,7 @@
       outcomeTitle: "And now the point — how these patterns resolved",
       outcome: function (name, worked, found, rate) {
         return name + ": found " + found + " times in this archive, and price went the promised way " +
-          worked + " times — that is " + rate + ".";
+          worked + " times — that is " + rate + ", leaving out cases where price did not move.";
       },
       thisOne: function (result) {
         return "Here specifically, " + HORIZON + " candles later price went " + result + ".";
@@ -109,7 +109,7 @@
       outcomeTitle: "Endi eng muhimi — bunday figuralar nima bilan tugagan",
       outcome: function (name, worked, found, rate) {
         return name + ": bu arxivda " + found + " marta topilgan va narx «va'da qilingan» tomonga " +
-          worked + " marta ketgan — bu " + rate + ".";
+          worked + " marta ketgan — narx siljimagan holatlarni hisobga olmaganda bu " + rate + ".";
       },
       thisOne: function (result) {
         return "Aynan shu yerda " + HORIZON + " ta shamdan keyin narx " + result + " ketgan.";
@@ -223,6 +223,14 @@
     });
   }
 
+  // Фигуры ищем в целых пунктах: после перевода в цены свеча ровно на границе
+  // правила попадала в фигуру или нет по ошибке округления.
+  function inPips(episode) {
+    return episode.k.map(function (c) {
+      return { open: c[0], high: c[1], low: c[2], close: c[3] };
+    });
+  }
+
   window.__fxPatternStats = function (series, horizon) {
     return collectStats(series || [], horizon || HORIZON);
   };
@@ -232,7 +240,7 @@
   };
 
   // ── Тренажёр ────────────────────────────────────────────────────────────
-  var series = [], stats = null, questions = [], current = 0, right = 0, answered = false;
+  var episodes = [], series = [], stats = null, questions = [], current = 0, right = 0, answered = false;
 
   root.innerHTML = '<p id="pt-loading">' + F.escape(T.loading) + "</p>";
 
@@ -243,7 +251,8 @@
       return response.json();
     })
     .then(function (document_) {
-      series = (document_.episodes || []).map(decodeEpisode);
+      episodes = document_.episodes || [];
+      series = episodes.map(inPips);
       if (!series.length) throw new Error("empty");
       stats = collectStats(series, HORIZON);
       questions = buildQuestions();
@@ -308,7 +317,7 @@
     answered = false;
     if (current >= questions.length) return renderSummary();
     var q = questions[current];
-    var candles = series[q.episode];
+    var candles = decodeEpisode(episodes[q.episode]);
     var options = shuffled(Object.keys(PROMISE).filter(function (k) { return k !== "doji"; }));
 
     root.innerHTML =

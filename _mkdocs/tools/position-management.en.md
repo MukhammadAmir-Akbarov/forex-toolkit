@@ -25,13 +25,13 @@ behaviour afterwards.
 
 | Plan | Total | Against "just hold" | Random swing | Helped | Hurt |
 |---|---|---|---|---|---|
-| Just hold | {{archive.hold}} | — | — | — | — |
+| Just hold | {{archive.hold}} | — | {{archive.hold.noise}} | — | — |
 | Breakeven at +1R | {{archive.be.total}} | **{{archive.be.gain}}** | {{archive.be.noise}} | {{archive.be.helped}} | {{archive.be.hurt}} |
 | Half off at +1R | {{archive.half.total}} | **{{archive.half.gain}}** | {{archive.half.noise}} | {{archive.half.helped}} | {{archive.half.hurt}} |
 | Trail 1R | {{archive.trail.total}} | **{{archive.trail.gain}}** | {{archive.trail.noise}} | {{archive.trail.helped}} | {{archive.trail.hurt}} |
 
-"Random swing" shows how far such a difference moves on its own, even if the
-plan changes nothing (nine times out of ten).
+"Random swing" shows how far such a number moves on its own: even if the plan
+changes nothing, nine times out of ten it stays within this distance of zero.
 
 ## Three conclusions
 
@@ -40,18 +40,20 @@ random swing. Another set of candles could easily change the order, so "breakeve
 is worse than half off" does not follow from this.
 
 **"Helped more often" does not mean "earned more".** Breakeven helped more often
-than it hurt ({{archive.be.helped}} against {{archive.be.hurt}}), yet the total is negative: the trades it spoiled
-cost more than the ones it saved. Half off is the opposite: it hurt more often
-({{archive.half.hurt}} against {{archive.half.helped}}), yet the total is positive. Count the sum in R, not the
+than it hurt ({{archive.be.helped}} against {{archive.be.hurt}}), yet it came out worse than just
+holding: the trades it spoiled cost more than the ones it saved. Half off is the
+opposite: it hurt more often ({{archive.half.hurt}} against {{archive.half.helped}}), yet it came out better than
+just holding. Count the sum in R, not the
 number of cases. This is probably the most useful thing on the page.
 
 **Managing a trade does not fix the entry.** With no plan at all this set gave
-{{archive.hold}}, and no plan brought it into profit.
+{{archive.hold}}, and no plan brought it into profit. But this loss is also within
+its random swing: the archive does not prove that such an entry always loses.
 
 ## An honest caveat
 
 The scheme itself — stop of one ATR, target 2R, entry in both directions with no
-analysis — makes no money. It is a common ruler for all four plans, not a working
+analysis — made no money on this archive. It is a common ruler for all four plans, not a working
 system. The table does **not** say you should never manage a trade. It says
 something else: **test your plan on your own trades** instead of taking it on trust.
 

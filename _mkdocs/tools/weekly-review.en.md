@@ -18,11 +18,11 @@ widgets: [weekly-review]
 ## How to read the review
 
 **The move in ATR matters more than the move in pips.** An example from one past
-week: −266 pips on GBP/USD and −112 on NZD/USD differ by more than two times. In
+week: −266 pips on GBP/USD and −112 on NZD/USD differ by more than a factor of two. In
 volatility units (−2.96 and −2.10 ATR) they are much closer: one pair travelled
 nearly three of its “usual days”, the other two. A move beyond 2 ATR in a week is
-a reason to look for a cause in the calendar. But it happens in about every
-seventh week of a pair, and a cause is not always found.
+a reason to look for a cause in the calendar. But for any given pair it happens
+in about one week out of seven, and a cause is not always found.
 
 **The peak day hints at where to look for the cause.** If the whole move was
 made in one day — check that day's news calendar: rates, CPI, NFP. A move

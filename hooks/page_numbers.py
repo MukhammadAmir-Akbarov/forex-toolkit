@@ -138,6 +138,11 @@ def _overfitting() -> dict[str, object]:
     }
 
 
+def _noise(per_episode: list[float]) -> str:
+    """Предел для 90% случайных сумм; покупка и продажа эпизода — одно наблюдение."""
+    return f"±{1.645 * stdev(per_episode) * sqrt(len(per_episode)):.0f}R"
+
+
 def _archive() -> dict[str, object]:
     """Набор эпизодов: им пользуются тренажёры Replay, фигур и ведения сделки."""
     outcomes, management = _module("pattern_outcomes"), _module("position_management")
@@ -154,13 +159,17 @@ def _archive() -> dict[str, object]:
         "trades": len(series) * 2,
         "from": min(episode["t"][0] for episode in document["episodes"])[:7],
     }
-    for key, stats in outcomes.collect_stats(series).items():
+    # Фигуры ищем в целых пунктах: после перевода в цены свеча ровно на границе
+    # правила (тело — 10% диапазона) попадала в доджи или нет по ошибке округления.
+    names = ("open", "high", "low", "close")
+    pips = [[dict(zip(names, k)) for k in e["k"]] for e in document["episodes"]]
+    for key, stats in outcomes.collect_stats(pips).items():
         values[f"{key}.found"] = stats.found
         values[f"{key}.worked"] = stats.worked
         values[f"{key}.rate"] = f"{stats.rate:.1%}"
     # Доджи считаем по всем свечам: collect_stats берёт только те, за которыми
     # есть ещё пять, и делить их число на весь архив нельзя.
-    doji = sum(m.key == "doji" for c in series for m in outcomes.find_patterns(c))
+    doji = sum(m.key == "doji" for c in pips for m in outcomes.find_patterns(c))
     values["doji.all"] = doji
     values["doji.share"] = f"{doji / values['candles']:.1%}"
 
@@ -170,7 +179,7 @@ def _archive() -> dict[str, object]:
         "trail": management.Plan(trail_r=1.0),
     }
     for key, plan in plans.items():
-        comparisons, gains = [], []
+        comparisons, gains, holds = [], [], []
         for episode, candles in zip(document["episodes"], series):
             risk = episode["atr"] * episode["pip"]
             entry = candles[_CONTEXT - 1]["close"]
@@ -188,13 +197,14 @@ def _archive() -> dict[str, object]:
             ]
             comparisons += pair
             gains.append(sum(c.managed.total_r - c.plain.total_r for c in pair))
+            holds.append(sum(c.plain.total_r for c in pair))
         verdict = management.summarize(comparisons)
         hold, total = round(verdict.plain_total, 1), round(verdict.managed_total, 1)
         values["hold"] = _r(hold)
+        values["hold.noise"] = _noise(holds)
         values[f"{key}.total"] = _r(total)
         values[f"{key}.gain"] = _r(total - hold)  # сходится с соседними столбцами
-        # 90% случайных сумм; покупка и продажа одного эпизода — одно наблюдение.
-        values[f"{key}.noise"] = f"±{1.645 * stdev(gains) * sqrt(len(gains)):.0f}R"
+        values[f"{key}.noise"] = _noise(gains)
         values[f"{key}.helped"] = verdict.helped
         values[f"{key}.hurt"] = verdict.hurt
     return values

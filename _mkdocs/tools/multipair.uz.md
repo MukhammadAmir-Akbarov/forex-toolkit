@@ -32,7 +32,7 @@ Halol aytaman: men to'liq yemirilishni kutgandim. U bo'lmadi — **{{multipair.p
 {{multipair.profitable}} tasi foydada qoldi**. Lekin USD/JPY da bu ikki yilda {{multipair.USDJPY.r}}, ya'ni nol, spred
 esa hisobga kirmagan. Sezilarli foydani faqat to'rtta juftlik berdi.
 
-Lekin qaraydigan narsa ishora emas. Mana bu to'rttasi.
+Lekin ishoraga emas, boshqa to'rtta narsaga qarash kerak.
 
 **Tarqalish — {{multipair.spread}}.** {{multipair.worst}} dagi {{multipair.worst_r}} dan {{multipair.best}} dagi {{multipair.best_r}} gacha. Agar
 siz «noto'g'ri» juftlikni tanlaganingizda, xuddi shu qoidalar bo'yicha ishlab

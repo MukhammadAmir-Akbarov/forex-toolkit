@@ -528,10 +528,10 @@
     },
     "tools/position-management.md": {
       "locales": {
-        "en": "61a544d090309bed3d7138448c88ba840eeb720bfe5630820ae7ad25154c2c2d",
-        "uz": "61a544d090309bed3d7138448c88ba840eeb720bfe5630820ae7ad25154c2c2d"
+        "en": "a2747c8bfb4a8d5d5156f54639286ac8d5ddfd886cda793afaa213c9d8ae2e2e",
+        "uz": "a2747c8bfb4a8d5d5156f54639286ac8d5ddfd886cda793afaa213c9d8ae2e2e"
       },
-      "ru_sha256": "61a544d090309bed3d7138448c88ba840eeb720bfe5630820ae7ad25154c2c2d"
+      "ru_sha256": "a2747c8bfb4a8d5d5156f54639286ac8d5ddfd886cda793afaa213c9d8ae2e2e"
     },
     "tools/quiz.md": {
       "locales": {
@@ -542,10 +542,10 @@
     },
     "tools/replay-trainer.md": {
       "locales": {
-        "en": "0784303e3bc9c638a21b8f329eba4452614f1e7e8442afbe51331673e190f606",
-        "uz": "0784303e3bc9c638a21b8f329eba4452614f1e7e8442afbe51331673e190f606"
+        "en": "93d8ca137d95088397dca03a962dd0d8b6eb8c42212319fa7f123a03308885ab",
+        "uz": "93d8ca137d95088397dca03a962dd0d8b6eb8c42212319fa7f123a03308885ab"
       },
-      "ru_sha256": "0784303e3bc9c638a21b8f329eba4452614f1e7e8442afbe51331673e190f606"
+      "ru_sha256": "93d8ca137d95088397dca03a962dd0d8b6eb8c42212319fa7f123a03308885ab"
     },
     "tools/risk-exposure-calculator.md": {
       "locales": {

@@ -62,6 +62,12 @@ def _pairs() -> list[list[str]]:
     return [[cell.strip() for cell in row.strip("|").split("|")] for row in rows]
 
 
+def _daily_kinds(pair: str = "") -> list[str]:
+    """Вид дневных эпизодов архива: u — рост, d — падение, s — боковик."""
+    episodes = page_numbers._load("replay-episodes")["episodes"]
+    return [e["cat"] for e in episodes if e["tf"] == "D1" and pair in e["pair"]]
+
+
 def _overfitting_rows() -> list[dict]:
     return page_numbers._load("overfitting")["rows"]
 
@@ -179,6 +185,19 @@ CLAIMS = [
         lambda: all(
             number(f"archive.{name}") < 0
             for name in ("hold", "be.total", "half.total", "trail.total")
+        ),
+    ),
+    (
+        "tools/position-management.md",
+        "этот минус меньше своего случайного разброса",
+        lambda: abs(number("archive.hold")) < number("archive.hold.noise"),
+    ),
+    (
+        "tools/replay-trainer.md",
+        "преобладает боковик, а у GBPJPY трендов нет совсем",
+        lambda: (
+            _daily_kinds().count("s") > len(_daily_kinds()) / 2
+            and set(_daily_kinds("GBPJPY")) == {"s"}
         ),
     ),
     (

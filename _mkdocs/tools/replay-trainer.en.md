@@ -76,6 +76,10 @@ python tools/replay_cutter.py \
 `--episodes` is the number of episodes **per market and timeframe** — currently
 {{archive.per_set}} for each of the {{archive.sets}} combinations, {{archive.episodes}} in total. The script spreads the selection over
 the whole archive (since {{archive.from}}), keeps episodes from overlapping and
-mixes trends with ranging markets. The script
-uses the correct JPY pip size and balances trend/sideways categories. It builds daily candles from hourly ones: in
-Yahoo's ready-made daily quotes the close almost always equals the open.
+uses the correct JPY pip size. It balances trends and ranges when there is
+something to choose from. That works on H1. On D1 two years of history are barely
+enough for the required number of episodes: ranges dominate there, and GBPJPY has
+no trends at all.
+
+The script builds daily candles from hourly ones: in Yahoo's ready-made daily
+quotes the close is almost the same as the open.

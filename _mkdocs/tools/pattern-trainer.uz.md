@@ -25,7 +25,7 @@ widgets: [pattern-trainer]
 
 {{archive.episodes}} epizod, {{archive.candles}} ta haqiqiy sham, H1 va D1.
 Juftliklar: {{archive.pairs}}.
-Natija figuradan 5 ta shamdan keyin o'qiladi. Narx shu vaqt ichida siljimagan kam
+Natija figuradan keyingi 5-shamda o'qiladi. Narx shu vaqt ichida siljimagan kam
 sonli holatlar ulushga kirmaydi.
 
 | Figura | Topilgan | Ishlagan | Ulush |
@@ -41,8 +41,8 @@ ular **yo'nalishni bashorat qilmaydi** degani.
 
 ## Yana bitta halol raqam
 
-Standart qoida bo'yicha (tanasi sham diapazonining 10% idan kam) doji **{{archive.candles}}
-shamdan {{archive.doji.all}} martasida** topildi, bu {{archive.doji.share}}.
+Standart qoida bo'yicha (tanasi sham diapazonining 10% idan kam) doji **{{archive.candles}} ta
+shamdan {{archive.doji.all}} tasida** topildi, bu {{archive.doji.share}}.
 
 Doji na o'sishni, na pasayishni va'da qiladi, shuning uchun unda tekshiradigan narsa
 yo'q va u trenajyor savollariga kirmaydi. Statistikada esa qoladi — «figura topdim» va

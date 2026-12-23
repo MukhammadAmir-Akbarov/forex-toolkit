@@ -26,13 +26,13 @@ keyin turlicha xatti-harakat.
 
 | Reja | Jami | «Shunchaki ushlash»ga nisbatan | Tasodifiy tebranish | Yordam berdi | Zarar qildi |
 |---|---|---|---|---|---|
-| Shunchaki ushlash | {{archive.hold}} | — | — | — | — |
+| Shunchaki ushlash | {{archive.hold}} | — | {{archive.hold.noise}} | — | — |
 | +1R da zararsizlik | {{archive.be.total}} | **{{archive.be.gain}}** | {{archive.be.noise}} | {{archive.be.helped}} | {{archive.be.hurt}} |
 | +1R da yarmini yopish | {{archive.half.total}} | **{{archive.half.gain}}** | {{archive.half.noise}} | {{archive.half.helped}} | {{archive.half.hurt}} |
 | 1R trayl | {{archive.trail.total}} | **{{archive.trail.gain}}** | {{archive.trail.noise}} | {{archive.trail.helped}} | {{archive.trail.hurt}} |
 
-«Tasodifiy tebranish» reja hech narsani o'zgartirmasa ham, bunday farq o'z-o'zidan
-qanchaga siljishini ko'rsatadi (o'n holatdan to'qqiztasida).
+«Tasodifiy tebranish» bunday son o'z-o'zidan qanchaga siljishini ko'rsatadi: reja hech
+narsani o'zgartirmasa ham, o'n holatdan to'qqiztasida u noldan shundan uzoqqa ketmaydi.
 
 ## Uchta xulosa
 
@@ -41,19 +41,21 @@ tebranishidan kichik. Boshqa shamlar to'plamida tartib osongina o'zgaradi, shuni
 uchun bundan «zararsizlik yarmini yopishdan yomonroq» degan xulosa chiqmaydi.
 
 **«Ko'proq yordam berdi» degani «ko'proq foyda keltirdi» degani emas.** Zararsizlik
-zarar qilganidan ko'ra ko'proq yordam berdi ({{archive.be.helped}} ga qarshi {{archive.be.hurt}}), lekin jami minus
-chiqdi: buzilgan savdolar qutqarilganlaridan qimmatroq turdi. Yarmini yopishda esa
-aksincha: u ko'proq zarar qildi ({{archive.half.hurt}} ga qarshi {{archive.half.helped}}), jami esa plyus chiqdi.
+zarar qilganidan ko'ra ko'proq yordam berdi ({{archive.be.helped}} ga qarshi {{archive.be.hurt}}), lekin shunchaki
+ushlashdan yomonroq chiqdi: buzilgan savdolar qutqarilganlaridan qimmatroq turdi.
+Yarmini yopishda esa aksincha: u ko'proq zarar qildi ({{archive.half.hurt}} ga qarshi {{archive.half.helped}}), lekin
+shunchaki ushlashdan yaxshiroq chiqdi.
 Holatlar sonini emas, R dagi yig'indini sanash kerak. Sahifadagi eng foydali narsa,
 ehtimol, shu.
 
 **Savdoni boshqarish kirishni tuzatmaydi.** Hech qanday rejasiz bu to'plam {{archive.hold}}
-berdi va birorta reja uni foydaga olib chiqmadi.
+berdi va birorta reja uni foydaga olib chiqmadi. Lekin bu minus ham o'zining tasodifiy
+tebranishidan kichik: arxiv bunday kirish doim zarar keltirishini isbotlamaydi.
 
 ## Halol izoh
 
-«Stop bitta ATR, maqsad 2R, tahlilsiz ikkala tomonga kirish» sxemasining o'zi pul
-keltirmaydi. U hamma uchun bir xil o'lchov chizg'ichi sifatida olingan, ishlaydigan
+«Stop bitta ATR, maqsad 2R, tahlilsiz ikkala tomonga kirish» sxemasining o'zi bu
+arxivda pul keltirmadi. U hamma uchun bir xil o'lchov chizg'ichi sifatida olingan, ishlaydigan
 tizim sifatida emas. Jadvaldan savdoni boshqarmaslik kerak degan xulosa
 **chiqmaydi**. Undan boshqa narsa chiqadi: boshqaruv rejasini ko'r-ko'rona olmasdan,
 **o'z savdolaringizda tekshiring**.
