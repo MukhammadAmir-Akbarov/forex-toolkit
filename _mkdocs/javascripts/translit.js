@@ -18,19 +18,15 @@
 (function () {
   "use strict";
 
-  /* Активируем только на узбекской локали. i18n строит uz-страницы под /uz/
-     и проставляет <html lang="uz">. Проверяем оба признака. */
-  function isUzLocale() {
-    // На статически сгенерированных кириллических страницах (/uz-cyrl/) текст
-    // УЖЕ кириллица: тумблер там не нужен и повторный toCyrillic + восстановление
-    // (которое ждёт латинские оригиналы) только испортили бы страницу. Выключаем.
-    var fullLang = (document.documentElement.lang || "").toLowerCase();
-    if (fullLang === "uz-cyrl" || /\/uz-cyrl\//.test(location.pathname)) return false;
+  var pageLang = (document.documentElement.lang || "").toLowerCase();
 
-    var lang = fullLang.slice(0, 2);
-    if (lang === "uz") return true;
-    return /\/uz\//.test(location.pathname) || /\.uz\//.test(location.pathname);
-  }
+  // Статическая копия /uz-cyrl/: страница УЖЕ кириллица, переключать нечего.
+  // Латиницей остаётся только то, что виджеты рисуют в браузере.
+  var isCyrlCopy = pageLang === "uz-cyrl";
+
+  // Смотрим на язык, а не на путь: /uz/scam-protection/ — русская страница
+  // раздела «Узбекистан», переключатель «Lotin / Кирил» там ни к чему.
+  var isUzLocale = pageLang === "uz";
 
   var STORAGE_KEY = "fx-uz-script"; // "latn" | "cyrl"
   var CORE_URL = new URL("translit-core.js", document.currentScript.src).href;
@@ -108,9 +104,29 @@
     document.head.appendChild(script);
   }
 
+  // Виджеты дописывают текст после нажатий: без этого вывод «Проверь наставника»
+  // появлялся бы латиницей среди кириллических подписей.
+  var SKIP_SELECTOR = Object.keys(SKIP_TAGS).join(",") + ",." + SKIP_CLASS;
+  var watcher = new MutationObserver(function (records) {
+    converted = converted.filter(function (item) { return item.node.isConnected; });
+    var added = new Set(); // узел может прийти и сам, и внутри родителя
+    records.forEach(function (record) {
+      if (record.target.closest(SKIP_SELECTOR)) return;
+      record.addedNodes.forEach(function (node) {
+        if (!node.isConnected) return;
+        if (node.nodeType === 3) added.add(node);
+        else if (node.nodeType === 1 && !node.matches(SKIP_SELECTOR)) {
+          collectTextNodes(node).forEach(function (text) { added.add(text); });
+        }
+      });
+    });
+    convertRange(Array.from(added), 0, added.size);
+  });
+
   function convertArticle(gen) {
     var article = document.querySelector(".md-content");
     if (!article || gen !== applyGen) return; // отменено, пока грузились правила
+    watcher.observe(article, { childList: true, subtree: true });
     var nodes = collectTextNodes(article);
     if (nodes.length <= CHUNK) {
       convertRange(nodes, 0, nodes.length); // маленькая страница — сразу
@@ -128,6 +144,7 @@
 
   function restoreLatin() {
     applyGen++; // отменяем незавершённую ленивую конверсию, если она идёт
+    watcher.disconnect();
     for (var i = 0; i < converted.length; i++) {
       converted[i].node.nodeValue = converted[i].latn;
     }
@@ -192,7 +209,9 @@
     // Сбрасываем состояние от предыдущей страницы (узлы уже заменены).
     converted = [];
     applyGen++;
-    if (!isUzLocale()) {
+    watcher.disconnect();
+    if (isCyrlCopy) return applyCyrillic();
+    if (!isUzLocale) {
       if (toggleEl) { toggleEl.remove(); toggleEl = null; }
       return;
     }
