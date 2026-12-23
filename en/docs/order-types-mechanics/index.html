@@ -4467,8 +4467,8 @@ order, filling on any tick.</p>
 </code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title">Stop order on the spread</p>
-<p>If you place a Sell Stop at a support level, note: the <strong>Ask</strong> reaches the level before
-the <strong>Bid</strong>. Example: level at 1.08300, spread 1.3 pips.
+<p>A Sell Stop triggers on the <strong>Bid</strong>, and the Bid is below the Ask by the spread, so it reaches
+the level first. Example: level at 1.08300, spread 1.3 pips.
 - Bid = 1.08300 → order triggers
 - But Ask at that moment = 1.08313 — position already "underwater" by the spread + possible slippage</p>
 </div>
@@ -4608,9 +4608,11 @@ You can set a date/time expiry. Tip: before weekends or major news,
 <h3 id="-mistake-3-limit-order-ignoring-spread">❌ Mistake 3: Limit order ignoring spread</h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>Want to enter BUY at support 1.08300
 <a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>Place Buy Limit at 1.08300
-<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>On ECN spread can be 2-3 pips during Asian session
-<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>Actual entry = 1.08300 + 0.00003 = 1.08303 (minor impact)
-<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>But if you want entry at EXACT level — place Limit slightly below
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>A Buy Limit fills on the Ask, while the chart usually draws the Bid
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>During the Asian session the EUR/USD spread can be 2-3 pips = 0.00020-0.00030
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>The order fills only when Ask = 1.08300, i.e. Bid on the chart ≈ 1.08270
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>Price touched 1.08300 and turned around → you are left without a trade
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>Want to enter on the touch — place the Buy Limit ABOVE by the spread: 1.08330
 </code></pre></div>
 <h3 id="-mistake-4-holding-a-losing-position-without-sl-hoping">❌ Mistake 4: Holding a losing position without <abbr title="Stop Loss — an order that auto-closes a trade at a preset loss level.">SL</abbr> "hoping"</h3>
 <p>This is called a "mental stop" — and it is <strong>not a stop</strong>. The market doesn't know where
@@ -4734,7 +4736,7 @@ For real trading a connected broker account is required.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 10, 2026 05:06:01 UTC">November 10, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 23, 2026 10:34:21 UTC">December 23, 2026</span>
   </span>
 
     

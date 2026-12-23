@@ -4763,10 +4763,10 @@
 <hr />
 <h2 id="7-стоп-лосс-при-торговле-на-новостях">7. Стоп-лосс при торговле на новостях</h2>
 <p>Расширенный <abbr title="Разница между ценой покупки (Ask) и продажи (Bid) — скрытая комиссия.">спред</abbr> = <strong>твой <abbr title="Stop Loss — ордер, автоматически закрывающий сделку при убытке.">SL</abbr> может сработать до того, как цена достигнет его</strong>.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>SL стоит на 1.0810 (20 pip от входа 1.0830 Sell)
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>В момент новости Ask достигает 1.0812 (хотя Bid = 1.0806)
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>SL по Ask = 1.0812 → срабатывает
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>Реальный движение: цена упала до 1.0760 — а ты уже вне позиции
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>Вход Sell 1.0830, SL стоит на 1.0850 (20 pip выше входа)
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>В момент новости спред 6 pip: Bid = 1.0846, Ask = 1.0852
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>Sell закрывается по Ask → SL срабатывает, хотя график (Bid) до 1.0850 не дошёл
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>Потом цена упала до 1.0760 — а ты уже вне позиции
 </code></pre></div>
 <h3 id="правила-sl-для-новостей">Правила <abbr title="Stop Loss — ордер, автоматически закрывающий сделку при убытке.">SL</abbr> для новостей:</h3>
 <ol>
@@ -4860,7 +4860,7 @@
     <span class="md-icon" title="Последнее обновление">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="23 ноября 2026 г. 04:40:08 UTC">23 ноября 2026 г.</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="23 декабря 2026 г. 10:34:21 UTC">23 декабря 2026 г.</span>
   </span>
 
     

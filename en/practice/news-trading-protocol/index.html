@@ -4762,10 +4762,10 @@ when the market has processed the information. Spread normalized, direction visi
 <hr />
 <h2 id="7-stop-loss-in-news-trading">7. Stop-Loss in News Trading</h2>
 <p>Widened spread = <strong>your <abbr title="Stop Loss — an order that auto-closes a trade at a preset loss level.">SL</abbr> can trigger before price reaches it</strong>.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>SL set at 1.0810 (20 pips from entry 1.0830 Sell)
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>At news moment Ask reaches 1.0812 (while Bid = 1.0806)
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>SL by Ask = 1.0812 → triggers
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>Actual move: price fell to 1.0760 — but you're already out
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>Sell entry at 1.0830, SL set at 1.0850 (20 pips above entry)
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>At the news moment the spread is 6 pips: Bid = 1.0846, Ask = 1.0852
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>A Sell closes on the Ask → SL triggers, though the chart (Bid) never reached 1.0850
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>Then price fell to 1.0760 — but you're already out
 </code></pre></div>
 <h3 id="sl-rules-for-news"><abbr title="Stop Loss — an order that auto-closes a trade at a preset loss level.">SL</abbr> rules for news:</h3>
 <ol>
@@ -4861,7 +4861,7 @@ central bank decision of 2015: <a href="../../tools/news-simulator/">news simula
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 23, 2026 04:40:08 UTC">November 23, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 23, 2026 10:34:21 UTC">December 23, 2026</span>
   </span>
 
     

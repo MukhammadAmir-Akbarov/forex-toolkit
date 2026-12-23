@@ -117,7 +117,7 @@
     for (var m = 1; m <= months; m++) {
       var gain = balance * r;
       balance = balance * (1 + r) + monthlyDeposit;
-      if (m > 1) totalDeposited += monthlyDeposit;
+      totalDeposited += monthlyDeposit;
       series.push({ month: m, balance: balance, gain: gain, profit: balance - totalDeposited });
     }
 

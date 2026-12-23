@@ -4296,23 +4296,27 @@
 <tr>
 <th>Лот</th>
 <th>Унция</th>
-<th>Пип Валуе (0.01 $ тикда)</th>
+<th>1 <abbr title="Narx o'zgarishining standart birligi (odatda 4-xona; JPY juftlarida 2-xona).">пип</abbr> қиймати (<abbr title="Narx o'zgarishining standart birligi (odatda 4-xona; JPY juftlarida 2-xona).">пип</abbr> = 0.10)</th>
+<th>Нархнинг $1 га ҳаракати</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>0.01 (микро)</td>
 <td>1</td>
+<td><strong>$0.10</strong></td>
 <td>$1</td>
 </tr>
 <tr>
 <td>0.1 (мини)</td>
 <td>10</td>
+<td><strong>$1</strong></td>
 <td>$10</td>
 </tr>
 <tr>
 <td>1.0 (стандарт)</td>
 <td>100</td>
+<td><strong>$10</strong></td>
 <td>$100</td>
 </tr>
 </tbody>
@@ -4325,11 +4329,22 @@
 </div>
 <hr />
 <h2 id="-oltinning-xarakteri--forex-valyutasidan-farqli">🧠 Олтиннинг характери — форех валютасидан фарқли</h2>
-<p>Трейдернинг амалиётидан:</p>
+<p>Трейдерлар амалиётида хавфли фикр ҳам учрайди:</p>
 <blockquote>
 <p><em>«Тилланинг характери ва ундан фойдаланган ҳолда ФУЛЛ МАРГИН да кириш точкалари берилади.»</em></p>
-<p>Таржима: Олтиннинг ўз характери бор ва уни билиб, тўлиқ маргинда ҳам кириш мумкин.</p>
+<p>(≈ «Олтиннинг характерини билсанг, тўлиқ маржа билан ҳам кирса бўлади».)</p>
 </blockquote>
+<div class="admonition danger">
+<p class="admonition-title">«ФУЛЛ МАРГИН» / тўлиқ маржа — бу стратегия эмас, ҳисобни йўқотиш йўли</p>
+<p>«Тўлиқ маржа билан» кириш битта савдода депозитнинг ўнлаб фоизини хавфга қўйиш дегани.
+Олтиннинг кунлик диапазони 150-500 <abbr title="Narx o'zgarishining standart birligi (odatda 4-xona; JPY juftlarida 2-xona).">пип</abbr> бўлгани учун сизга қарши <strong>битта</strong> ҳаракат
+ҳисобни нолга туширади. Ҳеч қандай «характерни билиш» хавф математикасини бекор қилмайди.</p>
+<p>Лойиҳа қоидаси ўзгармайди: <strong>ҳар савдода хавф ≤ депозитнинг 1%</strong>, позиция ҳажми эса
+«ишонч»дан эмас, стоп-лоссдан ҳисобланади. Қаранг:
+<a href="../../forex-guide/">қўлланмадаги риск-менежмент</a> ва
+<a href="../../tools/position-calculator/">позиция калкулятори</a>. Юқоридаги иқтибос
+<strong>қилиш мумкин бўлмаган</strong> ишга мисол сифатида келтирилган.</p>
+</div>
 <h3 id="oltinga-xos-xususiyatlar-eurusd-da-yoq">Олтинга хос хусусиятлар (ЭУР/УСД да йўқ):</h3>
 <table>
 <thead>
@@ -4357,8 +4372,8 @@
 </tr>
 <tr>
 <td>ДХЙ (УСД индекси) билан алоқа</td>
-<td>тўғри</td>
-<td><strong>тескари</strong></td>
+<td><strong>тескари</strong>, жуда кучли</td>
+<td><strong>тескари</strong>, кучсизроқ</td>
 </tr>
 <tr>
 <td>Кучли соатлар (УТС)</td>
@@ -4462,7 +4477,8 @@
 <th>Савдо тури</th>
 <th>Стоп Лосс</th>
 <th>Таке Профит</th>
-<th>$100 баланс учун <abbr title="Savdo hajmi birligi. 1 standart lot = 100 000 bazis valyuta birligi.">лот</abbr></th>
+<th>0.01 лотдаги хавф</th>
+<th>Бу 1% бўлиши учун <abbr title="Savdo hisobingizdagi pul miqdori.">депозит</abbr></th>
 </tr>
 </thead>
 <tbody>
@@ -4470,22 +4486,31 @@
 <td><strong>Скалпинг</strong> (М5-М15 ичида)</td>
 <td>15-25 <abbr title="Narx o'zgarishining standart birligi (odatda 4-xona; JPY juftlarida 2-xona).">пип</abbr></td>
 <td>25-50 <abbr title="Narx o'zgarishining standart birligi (odatda 4-xona; JPY juftlarida 2-xona).">пип</abbr></td>
-<td>0.01</td>
+<td>$1.50-2.50</td>
+<td>$150-250 дан</td>
 </tr>
 <tr>
 <td><strong>Кунлик</strong> (Ҳ1)</td>
 <td>30-50 <abbr title="Narx o'zgarishining standart birligi (odatda 4-xona; JPY juftlarida 2-xona).">пип</abbr></td>
 <td>50-100 <abbr title="Narx o'zgarishining standart birligi (odatda 4-xona; JPY juftlarida 2-xona).">пип</abbr></td>
-<td>0.01</td>
+<td>$3-5</td>
+<td>$300-500 дан</td>
 </tr>
 <tr>
 <td><strong>Свинг</strong> (Ҳ4-Д1)</td>
 <td>100-200 <abbr title="Narx o'zgarishining standart birligi (odatda 4-xona; JPY juftlarida 2-xona).">пип</abbr></td>
 <td>200-500 <abbr title="Narx o'zgarishining standart birligi (odatda 4-xona; JPY juftlarida 2-xona).">пип</abbr></td>
-<td>0.01</td>
+<td>$10-20</td>
+<td>$1 000-2 000 дан</td>
 </tr>
 </tbody>
 </table>
+<div class="admonition danger">
+<p class="admonition-title">$100 билан олтин савдосига ҳали эрта</p>
+<p>0.01 <abbr title="Savdo hajmi birligi. 1 standart lot = 100 000 bazis valyuta birligi.">лот</abbr> — брокер минимуми, ундан кам қўйиб бўлмайди. $100 депозитда 100-200 пиплик
+стоп билан свинг битта савдода 1% эмас, <strong>10-20%</strong> хавф демакдир.
+Депозит кичик экан, демо ёки сентли ҳисобда машқ қилинг.</p>
+</div>
 <div class="admonition warning">
 <p class="admonition-title">Олтинда форехдаги каби кичик стоплар қўйиб бўлмайди</p>
 <p>Олтинда 5-10 <abbr title="Narx o'zgarishining standart birligi (odatda 4-xona; JPY juftlarida 2-xona).">пип</abbr> стоп = янгиликлар ёки шунчаки «шовқин» да <strong>кафолатланган</strong> чиқариш. Минимум 20-25 <abbr title="Narx o'zgarishining standart birligi (odatda 4-xona; JPY juftlarida 2-xona).">пип</abbr>.</p>
@@ -4599,7 +4624,7 @@
     <span class="md-icon" title="Oxirgi yangilanish">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="10-noyabr, 2026 13:38:51 UTC">10-ноябр, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="23-dekabr, 2026 10:34:21 UTC">23-декабр, 2026</span>
   </span>
 
     

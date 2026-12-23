@@ -4295,23 +4295,27 @@
 <tr>
 <th>Lot</th>
 <th>Untsiya</th>
-<th>Pip Value (0.01 $ tikda)</th>
+<th>1 <abbr title="Narx o'zgarishining standart birligi (odatda 4-xona; JPY juftlarida 2-xona).">pip</abbr> qiymati (<abbr title="Narx o'zgarishining standart birligi (odatda 4-xona; JPY juftlarida 2-xona).">pip</abbr> = 0.10)</th>
+<th>Narxning $1 ga harakati</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>0.01 (mikro)</td>
 <td>1</td>
+<td><strong>$0.10</strong></td>
 <td>$1</td>
 </tr>
 <tr>
 <td>0.1 (mini)</td>
 <td>10</td>
+<td><strong>$1</strong></td>
 <td>$10</td>
 </tr>
 <tr>
 <td>1.0 (standart)</td>
 <td>100</td>
+<td><strong>$10</strong></td>
 <td>$100</td>
 </tr>
 </tbody>
@@ -4324,11 +4328,22 @@ XAUUSD da 1 <abbr title="Narx o'zgarishining standart birligi (odatda 4-xona; JP
 </div>
 <hr />
 <h2 id="-oltinning-xarakteri--forex-valyutasidan-farqli">🧠 Oltinning xarakteri — forex valyutasidan farqli</h2>
-<p>Treyderning amaliyotidan:</p>
+<p>Treyderlar amaliyotida xavfli fikr ham uchraydi:</p>
 <blockquote>
 <p><em>«Tилланинг характери ва ундан фойдаланган ҳолда FULL MARGIN да кириш точкалари берилади.»</em></p>
-<p>Tarjima: Oltinning o'z xarakteri bor va uni bilib, to'liq marginda ham kirish mumkin.</p>
+<p>(≈ «Oltinning xarakterini bilsang, to'liq marja bilan ham kirsa bo'ladi».)</p>
 </blockquote>
+<div class="admonition danger">
+<p class="admonition-title">«FULL MARGIN» / to'liq marja — bu strategiya emas, hisobni yo'qotish yo'li</p>
+<p>«To'liq marja bilan» kirish bitta savdoda depozitning o'nlab foizini xavfga qo'yish degani.
+Oltinning kunlik diapazoni 150-500 <abbr title="Narx o'zgarishining standart birligi (odatda 4-xona; JPY juftlarida 2-xona).">pip</abbr> bo'lgani uchun sizga qarshi <strong>bitta</strong> harakat
+hisobni nolga tushiradi. Hech qanday «xarakterni bilish» xavf matematikasini bekor qilmaydi.</p>
+<p>Loyiha qoidasi o'zgarmaydi: <strong>har savdoda xavf ≤ depozitning 1%</strong>, pozitsiya hajmi esa
+«ishonch»dan emas, stop-lossdan hisoblanadi. Qarang:
+<a href="../../forex-guide/">qo'llanmadagi risk-menejment</a> va
+<a href="../../tools/position-calculator/">pozitsiya kalkulyatori</a>. Yuqoridagi iqtibos
+<strong>qilish mumkin bo'lmagan</strong> ishga misol sifatida keltirilgan.</p>
+</div>
 <h3 id="oltinga-xos-xususiyatlar-eurusd-da-yoq">Oltinga xos xususiyatlar (EUR/USD da yo'q):</h3>
 <table>
 <thead>
@@ -4356,8 +4371,8 @@ XAUUSD da 1 <abbr title="Narx o'zgarishining standart birligi (odatda 4-xona; JP
 </tr>
 <tr>
 <td>DXY (USD indeksi) bilan aloqa</td>
-<td>to'g'ri</td>
-<td><strong>teskari</strong></td>
+<td><strong>teskari</strong>, juda kuchli</td>
+<td><strong>teskari</strong>, kuchsizroq</td>
 </tr>
 <tr>
 <td>Kuchli soatlar (UTC)</td>
@@ -4461,7 +4476,8 @@ XAUUSD da 1 <abbr title="Narx o'zgarishining standart birligi (odatda 4-xona; JP
 <th>Savdo turi</th>
 <th>Stop Loss</th>
 <th>Take Profit</th>
-<th>$100 balans uchun <abbr title="Savdo hajmi birligi. 1 standart lot = 100 000 bazis valyuta birligi.">lot</abbr></th>
+<th>0.01 lotdagi xavf</th>
+<th>Bu 1% bo'lishi uchun <abbr title="Savdo hisobingizdagi pul miqdori.">depozit</abbr></th>
 </tr>
 </thead>
 <tbody>
@@ -4469,22 +4485,31 @@ XAUUSD da 1 <abbr title="Narx o'zgarishining standart birligi (odatda 4-xona; JP
 <td><strong>Skalping</strong> (M5-M15 ichida)</td>
 <td>15-25 <abbr title="Narx o'zgarishining standart birligi (odatda 4-xona; JPY juftlarida 2-xona).">pip</abbr></td>
 <td>25-50 <abbr title="Narx o'zgarishining standart birligi (odatda 4-xona; JPY juftlarida 2-xona).">pip</abbr></td>
-<td>0.01</td>
+<td>$1.50-2.50</td>
+<td>$150-250 dan</td>
 </tr>
 <tr>
 <td><strong>Kunlik</strong> (H1)</td>
 <td>30-50 <abbr title="Narx o'zgarishining standart birligi (odatda 4-xona; JPY juftlarida 2-xona).">pip</abbr></td>
 <td>50-100 <abbr title="Narx o'zgarishining standart birligi (odatda 4-xona; JPY juftlarida 2-xona).">pip</abbr></td>
-<td>0.01</td>
+<td>$3-5</td>
+<td>$300-500 dan</td>
 </tr>
 <tr>
 <td><strong>Swing</strong> (H4-D1)</td>
 <td>100-200 <abbr title="Narx o'zgarishining standart birligi (odatda 4-xona; JPY juftlarida 2-xona).">pip</abbr></td>
 <td>200-500 <abbr title="Narx o'zgarishining standart birligi (odatda 4-xona; JPY juftlarida 2-xona).">pip</abbr></td>
-<td>0.01</td>
+<td>$10-20</td>
+<td>$1 000-2 000 dan</td>
 </tr>
 </tbody>
 </table>
+<div class="admonition danger">
+<p class="admonition-title">$100 bilan oltin savdosiga hali erta</p>
+<p>0.01 <abbr title="Savdo hajmi birligi. 1 standart lot = 100 000 bazis valyuta birligi.">lot</abbr> — broker minimumi, undan kam qo'yib bo'lmaydi. $100 depozitda 100-200 piplik
+stop bilan swing bitta savdoda 1% emas, <strong>10-20%</strong> xavf demakdir.
+Depozit kichik ekan, demo yoki sentli hisobda mashq qiling.</p>
+</div>
 <div class="admonition warning">
 <p class="admonition-title">Oltinda forexdagi kabi kichik stoplar qo'yib bo'lmaydi</p>
 <p>Oltinda 5-10 <abbr title="Narx o'zgarishining standart birligi (odatda 4-xona; JPY juftlarida 2-xona).">pip</abbr> stop = yangiliklar yoki shunchaki «shovqin» da <strong>kafolatlangan</strong> chiqarish. Minimum 20-25 <abbr title="Narx o'zgarishining standart birligi (odatda 4-xona; JPY juftlarida 2-xona).">pip</abbr>.</p>
@@ -4598,7 +4623,7 @@ XAUUSD da 1 <abbr title="Narx o'zgarishining standart birligi (odatda 4-xona; JP
     <span class="md-icon" title="Oxirgi yangilanish">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="10-noyabr, 2026 13:38:51 UTC">10-noyabr, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="23-dekabr, 2026 10:34:21 UTC">23-dekabr, 2026</span>
   </span>
 
     

@@ -4295,23 +4295,27 @@
 <tr>
 <th>Lot</th>
 <th>Ounces</th>
-<th>Pip Value (at $0.01 tick)</th>
+<th>Value of 1 <abbr title="The standard unit of price change (usually the 4th decimal; 2nd for JPY).">pip</abbr> (<abbr title="The standard unit of price change (usually the 4th decimal; 2nd for JPY).">pip</abbr> = 0.10)</th>
+<th>Price move of $1</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>0.01 (micro)</td>
 <td>1</td>
+<td><strong>$0.10</strong></td>
 <td>$1</td>
 </tr>
 <tr>
 <td>0.1 (mini)</td>
 <td>10</td>
+<td><strong>$1</strong></td>
 <td>$10</td>
 </tr>
 <tr>
 <td>1.0 (standard)</td>
 <td>100</td>
+<td><strong>$10</strong></td>
 <td>$100</td>
 </tr>
 </tbody>
@@ -4324,11 +4328,22 @@ On XAUUSD 1 <abbr title="The standard unit of price change (usually the 4th deci
 </div>
 <hr />
 <h2 id="-golds-character--not-like-a-forex-currency">🧠 Gold's character — not like a forex currency</h2>
-<p>From the trader's practice:</p>
+<p>A dangerous idea also turns up in traders' practice:</p>
 <blockquote>
 <p><em>«Тилланинг характери ва ундан фойдаланган ҳолда FULL MARGIN да кириш точкалари берилади.»</em></p>
-<p>Translation: Gold has its own character, and knowing it you can enter even on full <abbr title="Money frozen as collateral for an open position.">margin</abbr>.</p>
+<p>(≈ "If you know gold's character, you can enter even on full <abbr title="Money frozen as collateral for an open position.">margin</abbr>.")</p>
 </blockquote>
+<div class="admonition danger">
+<p class="admonition-title">"FULL MARGIN" is a way to lose the account, not a strategy</p>
+<p>Entering on full <abbr title="Money frozen as collateral for an open position.">margin</abbr> means risking tens of percent of the account in one trade.
+With gold's daily range of 150-500 pips, <strong>one</strong> move against you wipes the account out.
+No "knowledge of its character" cancels the math of risk.</p>
+<p>The project's rule does not change: <strong>risk ≤ 1% of the account per trade</strong>, and position
+size comes from the stop-loss, not from "confidence". See
+<a href="../../forex-guide/">risk management in the guide</a> and the
+<a href="../../tools/position-calculator/">position calculator</a>. The quote above is here
+as an example of what you must <strong>not</strong> do.</p>
+</div>
 <h3 id="what-is-characteristic-of-gold-but-not-eurusd">What is characteristic of gold (but not EUR/USD):</h3>
 <table>
 <thead>
@@ -4356,8 +4371,8 @@ On XAUUSD 1 <abbr title="The standard unit of price change (usually the 4th deci
 </tr>
 <tr>
 <td>Correlation with DXY (USD index)</td>
-<td>direct</td>
-<td><strong>inverse</strong></td>
+<td><strong>inverse</strong>, very tight</td>
+<td><strong>inverse</strong>, weaker</td>
 </tr>
 <tr>
 <td>Active hours (UTC)</td>
@@ -4461,7 +4476,8 @@ On XAUUSD 1 <abbr title="The standard unit of price change (usually the 4th deci
 <th>Trade type</th>
 <th>Stop Loss</th>
 <th>Take Profit</th>
-<th>Lot for a $100 balance</th>
+<th>Risk with 0.01 lot</th>
+<th>Balance that makes it 1%</th>
 </tr>
 </thead>
 <tbody>
@@ -4469,22 +4485,31 @@ On XAUUSD 1 <abbr title="The standard unit of price change (usually the 4th deci
 <td><strong>Scalping</strong> (within M5-M15)</td>
 <td>15-25 pips</td>
 <td>25-50 pips</td>
-<td>0.01</td>
+<td>$1.50-2.50</td>
+<td>from $150-250</td>
 </tr>
 <tr>
 <td><strong>Intraday</strong> (H1)</td>
 <td>30-50 pips</td>
 <td>50-100 pips</td>
-<td>0.01</td>
+<td>$3-5</td>
+<td>from $300-500</td>
 </tr>
 <tr>
 <td><strong>Swing</strong> (H4-D1)</td>
 <td>100-200 pips</td>
 <td>200-500 pips</td>
-<td>0.01</td>
+<td>$10-20</td>
+<td>from $1,000-2,000</td>
 </tr>
 </tbody>
 </table>
+<div class="admonition danger">
+<p class="admonition-title">With $100 it is too early to trade gold</p>
+<p>0.01 lot is the broker minimum, you cannot go lower. On a $100 balance a swing trade
+with a 100-200 <abbr title="The standard unit of price change (usually the 4th decimal; 2nd for JPY).">pip</abbr> stop risks <strong>10-20%</strong> in one trade, not 1%.
+While the balance is small, practise on a demo or a cent account.</p>
+</div>
 <div class="admonition warning">
 <p class="admonition-title">You cannot use small stops on gold the way you do on forex</p>
 <p>A 5-10 <abbr title="The standard unit of price change (usually the 4th decimal; 2nd for JPY).">pip</abbr> stop on gold is a <strong>guaranteed</strong> stop-out on news or even ordinary market noise. Minimum 20-25 pips.</p>
@@ -4599,7 +4624,7 @@ On XAUUSD 1 <abbr title="The standard unit of price change (usually the 4th deci
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 10, 2026 13:38:51 UTC">November 10, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 23, 2026 10:34:21 UTC">December 23, 2026</span>
   </span>
 
     
