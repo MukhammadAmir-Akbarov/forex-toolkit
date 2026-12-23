@@ -22,6 +22,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
+from forex_toolkit.fx_math import pip_size, pip_value_usd_per_lot
 from forex_toolkit.mt5_statement import (
     MT5StatementError,
     parse_mt5_html,
@@ -151,9 +152,13 @@ def cmd_close(args: argparse.Namespace) -> int:
     lot = float(target["lot"])
 
     diff = args.price - entry if direction == "long" else entry - args.price
-    pips = round(diff * 10_000, 1)
-    # Грубо: 1 пипс на 1 лот EUR/USD ≈ $10
-    usd = round(pips * lot * 10, 2)
+    pair = target["pair"]
+    pips = round(diff / pip_size(pair), 1)
+    try:
+        usd = round(pips * lot * pip_value_usd_per_lot(pair, args.price), 2)
+    except ValueError as error:
+        print(f"{error}. Впиши result_usd из терминала брокера вручную.")
+        usd = ""
 
     target["close_price"] = args.price
     target["close_time"] = datetime.now().strftime("%Y-%m-%d %H:%M")
@@ -169,7 +174,8 @@ def cmd_close(args: argparse.Namespace) -> int:
     write_all(rows)
     print(
         f"\n✓ Сделка #{args.id} закрыта: "
-        f"{target['outcome'].upper()} {pips:+.1f} пипсов ${usd:+.2f}"
+        f"{target['outcome'].upper()} {pips:+.1f} пипсов"
+        + (f" ${usd:+.2f}" if usd != "" else "")
     )
     return 0
 

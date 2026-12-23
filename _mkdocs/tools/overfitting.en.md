@@ -6,10 +6,10 @@ widgets: [overfitting]
 
 !!! abstract "Not a slogan — a measurement"
     Below is a real sweep of 54 parameter combinations of one strategy on
-    **real** EUR/USD H1 candles: 12,346 hourly bars over two years. The history
-    is split by time: parameters are chosen on the first part and checked on the
-    second. Exactly what a "robot" seller does — except they show you the first
-    half and stay quiet about the second.
+    **real** EUR/USD H1 candles: {{overfitting.bars}} hourly bars over two years. The history
+    is split by time: parameters are chosen on the first 60% and checked on the
+    other 40%. Exactly what a "robot" seller does — except they show you the first
+    part and stay quiet about the second.
 
     Pick a row yourself first. Then look at what happened next.
 
@@ -21,23 +21,23 @@ widgets: [overfitting]
 
 | Question | Answer |
 |---|---|
-| Best combination on the past | **+29.6R** over 92 trades |
-| The same one on the future | **−12.5R** over 66 trades |
-| Its rank on the future | **40th out of 54** |
-| Median of all combinations on the future | −7.7R |
-| Correlation between past and future | **−0.09** |
+| Best combination on the past | **{{overfitting.past_r}}** over {{overfitting.past_trades}} trades |
+| The same one on the future | **{{overfitting.future_r}}** over {{overfitting.future_trades}} trades |
+| Its rank on the future | **{{overfitting.rank}} out of {{overfitting.count}}** |
+| Median of all combinations on the future | {{overfitting.median}} |
+| Correlation between past and future | **{{overfitting.correlation}}** |
 
 The last row matters most. A correlation near zero means the result on history
 tells you **nothing** about the result ahead. Not "little" — nothing, within
 this sample.
 
-The combination that looked best turned out worse than forty others. Choosing
+The combination that looked best turned out worse than {{overfitting.worse_than}} others. Choosing
 "by the backtest" did **worse** here than choosing at random.
 
 ## An honest caveat
 
-The median on the future is negative too: −7.7R. In this period the strategy
-lost money under any parameters, not only the "best" ones. That does **not**
+The median on the future is negative too: {{overfitting.median}}. In this period the strategy
+lost money under almost any parameters, not only the "best" ones. That does **not**
 mean the strategy is bad, and it does not mean it is good — the period is short
 and there is one pair.
 

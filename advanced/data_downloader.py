@@ -35,6 +35,9 @@ def download(symbol: str, interval: str = "1h", years: int = 2) -> pd.DataFrame:
     else:
         period = f"{years}y"
 
+    if interval == "1d":
+        print("⚠️ У дневных свечей Yahoo закрытие валют почти равно открытию — "
+              "для бэктеста бери 1h и собирай день сам.")
     print(f"Скачиваю {yf_sym} ({interval}, период {period})…")
     df = ticker.history(period=period, interval=interval)
     if df.empty:

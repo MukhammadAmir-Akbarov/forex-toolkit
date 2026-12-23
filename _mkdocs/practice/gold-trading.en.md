@@ -21,11 +21,11 @@ widgets: [chapter-quiz]
 
 ### Contract size at standard brokers (Exness, IC Markets, FxPro):
 
-| Lot | Ounces | Pip Value (at $0.01 tick) |
-|---|---|---|
-| 0.01 (micro) | 1 | $1 |
-| 0.1 (mini) | 10 | $10 |
-| 1.0 (standard) | 100 | $100 |
+| Lot | Ounces | Value of 1 pip (pip = 0.10) | Price move of $1 |
+|---|---|---|---|
+| 0.01 (micro) | 1 | **$0.10** | $1 |
+| 0.1 (mini) | 10 | **$1** | $10 |
+| 1.0 (standard) | 100 | **$10** | $100 |
 
 !!! warning "A pip on gold ≠ a pip on forex"
     On EURUSD 1 pip = 0.0001
@@ -37,11 +37,22 @@ widgets: [chapter-quiz]
 
 ## 🧠 Gold's character — not like a forex currency
 
-From the trader's practice:
+A dangerous idea also turns up in traders' practice:
 
 > *«Тилланинг характери ва ундан фойдаланган ҳолда FULL MARGIN да кириш точкалари берилади.»*
 >
-> Translation: Gold has its own character, and knowing it you can enter even on full margin.
+> (≈ "If you know gold's character, you can enter even on full margin.")
+
+!!! danger ""FULL MARGIN" is a way to lose the account, not a strategy"
+    Entering on full margin means risking tens of percent of the account in one trade.
+    With gold's daily range of 150-500 pips, **one** move against you wipes the account out.
+    No "knowledge of its character" cancels the math of risk.
+
+    The project's rule does not change: **risk ≤ 1% of the account per trade**, and position
+    size comes from the stop-loss, not from "confidence". See
+    [risk management in the guide](../forex-guide.md) and the
+    [position calculator](../tools/position-calculator.md). The quote above is here
+    as an example of what you must **not** do.
 
 ### What is characteristic of gold (but not EUR/USD):
 
@@ -50,7 +61,7 @@ From the trader's practice:
 | Daily range | 60-100 pips | **150-500 pips** |
 | Reaction to news (NFP, CPI, FOMC) | moderate | **very strong** |
 | Geopolitical impact | weak | **strong** (wars, crises) |
-| Correlation with DXY (USD index) | direct | **inverse** |
+| Correlation with DXY (USD index) | **inverse**, very tight | **inverse**, weaker |
 | Active hours (UTC) | 8:00-17:00 | **13:00-22:00** (London+NY) |
 | Correlation with equities | low | **inverse** during crises |
 | Seasonality | weak | **strong** (stronger in winter/spring) |
@@ -106,11 +117,16 @@ gantt
 
 From channel practice, **typical sizes**:
 
-| Trade type | Stop Loss | Take Profit | Lot for a $100 balance |
-|---|---|---|---|
-| **Scalping** (within M5-M15) | 15-25 pips | 25-50 pips | 0.01 |
-| **Intraday** (H1) | 30-50 pips | 50-100 pips | 0.01 |
-| **Swing** (H4-D1) | 100-200 pips | 200-500 pips | 0.01 |
+| Trade type | Stop Loss | Take Profit | Risk with 0.01 lot | Balance that makes it 1% |
+|---|---|---|---|---|
+| **Scalping** (within M5-M15) | 15-25 pips | 25-50 pips | $1.50-2.50 | from $150-250 |
+| **Intraday** (H1) | 30-50 pips | 50-100 pips | $3-5 | from $300-500 |
+| **Swing** (H4-D1) | 100-200 pips | 200-500 pips | $10-20 | from $1,000-2,000 |
+
+!!! danger "With $100 it is too early to trade gold"
+    0.01 lot is the broker minimum, you cannot go lower. On a $100 balance a swing trade
+    with a 100-200 pip stop risks **10-20%** in one trade, not 1%.
+    While the balance is small, practise on a demo or a cent account.
 
 !!! warning "You cannot use small stops on gold the way you do on forex"
     A 5-10 pip stop on gold is a **guaranteed** stop-out on news or even ordinary market noise. Minimum 20-25 pips.

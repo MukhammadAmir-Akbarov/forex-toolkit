@@ -486,13 +486,14 @@ This is a direct translation of `simulate_one()` from `tools/monte_carlo.py`.
 ### 3. A profitable strategy ≠ steady growth
 
 !!! example "Example"
-    WR = 55%, RR = 2.0, risk = 2% per trade:
+    WR = 40%, RR = 2.0, risk = 2% per trade, 100 trades:
 
-    - Mathematical expectation: **+EV** (profitable strategy)
-    - But ~20% of simulations finish in the red over 100 trades
-    - Median drawdown ≥ 20% occurs in ~60% of cases
+    - Mathematical expectation: **+0.2R** per trade (profitable strategy)
+    - But ~9% of simulations finish in the red
+    - Half of the simulations go through a drawdown above 18%, and four in ten above 20%
 
     This is **normal** — but you need to know this in advance so you do not panic.
+    Cut the risk to 1% and a drawdown above 20% remains in only ~2% of cases.
 
 ---
 

@@ -12,7 +12,7 @@ widgets: [position-management]
 
     Here the trade is already open. Stop is one ATR, target is 2R, fifteen real
     archive candles ahead. Choose what you will do and you get two numbers: what
-    happened on this trade, and what the same plan did across all 160 trades.
+    happened on this trade, and what the same plan did across all {{archive.trades}} trades.
 
 <div id="position-management" data-src="../../../data/replay-episodes.json"></div>
 
@@ -20,37 +20,42 @@ widgets: [position-management]
 
 ## What the archive showed
 
-80 episodes in both directions — 160 trades. Same entry, same stop, different
+{{archive.episodes}} episodes in both directions — {{archive.trades}} trades. Same entry, same stop, different
 behaviour afterwards.
 
-| Plan | Total | Against "just hold" | Helped | Hurt |
-|---|---|---|---|---|
-| Just hold | −10.9R | — | — | — |
-| Breakeven at +1R | **−16.5R** | **−5.5R** | 25 | 18 |
-| Half off at +1R | **−3.5R** | **+7.5R** | 32 | **41** |
-| Trail 1R | −9.2R | +1.8R | 28 | 24 |
+| Plan | Total | Against "just hold" | Random swing | Helped | Hurt |
+|---|---|---|---|---|---|
+| Just hold | {{archive.hold}} | — | {{archive.hold.noise}} | — | — |
+| Breakeven at +1R | {{archive.be.total}} | **{{archive.be.gain}}** | {{archive.be.noise}} | {{archive.be.helped}} | {{archive.be.hurt}} |
+| Half off at +1R | {{archive.half.total}} | **{{archive.half.gain}}** | {{archive.half.noise}} | {{archive.half.helped}} | {{archive.half.hurt}} |
+| Trail 1R | {{archive.trail.total}} | **{{archive.trail.gain}}** | {{archive.trail.noise}} | {{archive.trail.helped}} | {{archive.trail.hurt}} |
 
-## Three conclusions, two of them not obvious
+"Random swing" shows how far such a number moves on its own: even if the plan
+changes nothing, nine times out of ten it stays within this distance of zero.
 
-**Breakeven — the most popular advice — was the worst.** It knocks you out of
-trades that would have reached the target: price went +1R, came back to entry,
-and only then went where it was going. It saved 25 trades and spoiled fewer —
-18 — but what it spoiled cost more than what it saved.
+## Three conclusions
 
-**Partial closing hurt more often than it helped — and still won.** 41 cases
-against 32. That happens: many small losses against a rare large rescue. You
-have to count the sum, not the number of cases. This is probably the most
-useful thing on the page.
+**No plan gave a reliable gain.** All three differences are smaller than their
+random swing. Another set of candles could easily change the order, so "breakeven
+is worse than half off" does not follow from this.
 
-**Trailing changed almost nothing.** +1.8R over 160 trades is within noise.
+**"Helped more often" does not mean "earned more".** Breakeven helped more often
+than it hurt ({{archive.be.helped}} against {{archive.be.hurt}}), yet it came out worse than just
+holding: the trades it spoiled cost more than the ones it saved. Half off is the
+opposite: it hurt more often ({{archive.half.hurt}} against {{archive.half.helped}}), yet it came out better than
+just holding. Count the sum in R, not the
+number of cases. This is probably the most useful thing on the page.
+
+**Managing a trade does not fix the entry.** With no plan at all this set gave
+{{archive.hold}}, and no plan brought it into profit. But this loss is also within
+its random swing: the archive does not prove that such an entry always loses.
 
 ## An honest caveat
 
-"Just hold" gives **−10.9R** on this set. The scheme itself — stop of one ATR,
-target 2R, entry in an arbitrary direction — is unprofitable; it is a common
-ruler for all four plans, not a working system. The table does **not** say you
-should close half. It says only that **management changes the result a lot**,
-and which way is not obvious in advance.
+The scheme itself — stop of one ATR, target 2R, entry in both directions with no
+analysis — made no money on this archive. It is a common ruler for all four plans, not a working
+system. The table does **not** say you should never manage a trade. It says
+something else: **test your plan on your own trades** instead of taking it on trust.
 
 As on the [overfitting page](overfitting.md): one archive, one period. Another
 set will give other numbers.
@@ -74,5 +79,5 @@ not rebase the arithmetic.
 - [Skill or luck](monte-carlo.md) — why one series proves nothing.
 
 !!! danger "Not financial advice"
-    Measured on 3600 candles of four pairs. Another set will give other numbers
+    Measured on {{archive.candles}} candles of {{archive.pairs_count}} pairs. Another set will give other numbers
     — that is part of the lesson, not a disclaimer for form's sake.

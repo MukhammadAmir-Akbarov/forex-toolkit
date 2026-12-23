@@ -111,9 +111,10 @@
     var winPnL = wins * rr * risk;
     var lossPnL = losses * risk;
     var netPnL = winPnL - lossPnL;
-    var ev = (wr * rr - (1 - wr)) * risk;
+    var evR = wr * rr - (1 - wr); // преимущество стратегии: от размера риска не зависит
+    var ev = evR * risk;
     var requiredRR = (1 - wr) / wr;
-    var st = T.status(ev);
+    var st = T.status(evR);
 
     var d = {
       wins: wins,

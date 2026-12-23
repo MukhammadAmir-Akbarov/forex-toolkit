@@ -10,7 +10,7 @@ widgets: [strategy-ranking]
     markets. Here: **does the ranking of the strategies themselves hold**.
 
     Six strategies from the repository, real EUR/USD H1 candles. Only the first
-    half of the history is shown. Pick who will come first on the second.
+    60% of the history is shown. Pick who will come first on the other 40%.
 
 <div id="strategy-ranking" data-src="../../../data/strategies.json"></div>
 
@@ -20,15 +20,14 @@ widgets: [strategy-ranking]
 
 | Strategy | Past | Future | Place |
 |---|---|---|---|
-| EMA50 Pullback | **+22.2R** | −10.5R | 1 → 5 |
-| Three Soldiers | +16.6R | +13.1R | 2 → 2 |
-| Breakout | +9.8R | −8.3R | 3 → 4 |
-| Mean Reversion | +5.8R | −12.1R | 4 → 6 |
-| Breakout v2 | −4.6R | +11.9R | 5 → 3 |
-| London Open Range | **−39.3R** | **+18.8R** | 6 → 1 |
+{{strategies.rows}}
 
-The best of the past became **fifth out of six**. The worst of the past became
-**first**. One strategy out of six kept its place. Order agreement: **−0.43**.
+Slippage is included: if price opened beyond the stop (a gap), the exit is counted
+at the open, not at the stop. Spread and commission are not deducted, and they
+would make every row worse.
+
+The best of the past **ranked {{strategies.best_past_rank}} out of {{strategies.count}}** on the future. The worst of the past became
+**first**. Not one strategy kept its place. Order agreement: **{{strategies.correlation}}**.
 
 ## What this means and what it does not
 
@@ -53,12 +52,12 @@ here it is a real archive, with the time split stated explicitly.
 
 ## The mistake I nearly published
 
-The first run produced **zero trades** for London Open Range on both halves. It
+The first run produced **zero trades** for London Open Range on both parts. It
 looked like a property of the strategy: "it finds no signals."
 
 In fact `london_open.detect` first checks that the data index is a datetime
 index and silently returns an empty list otherwise. No error — just "no signals
-found". After the fix the strategy produced 256 and 174 trades — and turned out
+found". After the fix the strategy produced {{strategies.london_past}} and {{strategies.london_future}} trades — and turned out
 to be the worst of the past and the best of the future, exactly the case this
 page exists for.
 

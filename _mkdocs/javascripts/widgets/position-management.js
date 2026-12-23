@@ -8,7 +8,7 @@
  *
  * Тренажёр не учит «всегда переноси в безубыток». Он даёт выбрать план и сразу
  * показывает два числа: что вышло на этой сделке и что тот же план дал на всех
- * 80 эпизодах архива в обе стороны. Часто выясняется, что план навредил.
+ * эпизодах архива в обе стороны. Часто выясняется, что план ничего не дал.
  *
  * Расчёт — зеркало forex_toolkit/position_management.py, включая
  * консервативные правила: внутри свечи первым проверяется стоп, срабатывания
@@ -51,9 +51,9 @@
         return "Помог в " + helped + " случаях, навредил в " + hurt +
           ", не изменил ничего в " + same + ".";
       },
-      lessonGood: "На этом архиве план в сумме помог. Это не значит, что он поможет всегда.",
-      lessonBad: "На этом архиве план в сумме навредил — чаще всего он режет прибыль раньше, чем спасает от убытка.",
-      lessonFlat: "На этом архиве план почти ничего не изменил.",
+      lessonGood: "На этом архиве план в сумме помог. Разница такого размера бывает и случайной: проверь план на своих сделках.",
+      lessonBad: "На этом архиве план в сумме навредил. Разница такого размера бывает и случайной: проверь план на своих сделках.",
+      lessonFlat: "В сумме на этом архиве почти ничего не изменилось.",
       note: "Правило подсчёта: если свеча задела и стоп, и цель, засчитывается стоп — порядок движения внутри свечи неизвестен.",
       next: "Другая сделка →",
     },
@@ -86,9 +86,9 @@
         return "Helped in " + helped + " cases, hurt in " + hurt +
           ", changed nothing in " + same + ".";
       },
-      lessonGood: "On this archive the plan helped in total. That does not mean it always will.",
-      lessonBad: "On this archive the plan hurt in total — it usually cuts profit sooner than it saves from a loss.",
-      lessonFlat: "On this archive the plan changed almost nothing.",
+      lessonGood: "On this archive the plan helped in total. A difference of this size can also be chance: test the plan on your own trades.",
+      lessonBad: "On this archive the plan hurt in total. A difference of this size can also be chance: test the plan on your own trades.",
+      lessonFlat: "In total, almost nothing changed on this archive.",
       note: "Counting rule: if a candle touched both the stop and the target, the stop counts — the order inside a candle is unknown.",
       next: "Another trade →",
     },
@@ -121,9 +121,9 @@
         return helped + " holatda yordam berdi, " + hurt + " holatda zarar qildi, " +
           same + " holatda hech narsani o'zgartirmadi.";
       },
-      lessonGood: "Bu arxivda reja jami yordam berdi. Bu doim yordam beradi degani emas.",
-      lessonBad: "Bu arxivda reja jami zarar qildi — u ko'pincha zarardan qutqarishdan ko'ra foydani erta kesadi.",
-      lessonFlat: "Bu arxivda reja deyarli hech narsani o'zgartirmadi.",
+      lessonGood: "Bu arxivda reja jami yordam berdi. Bunday kattalikdagi farq tasodifiy ham bo'ladi: rejani o'z savdolaringizda tekshiring.",
+      lessonBad: "Bu arxivda reja jami zarar qildi. Bunday kattalikdagi farq tasodifiy ham bo'ladi: rejani o'z savdolaringizda tekshiring.",
+      lessonFlat: "Bu arxivda jami natija deyarli o'zgarmadi.",
       note: "Hisoblash qoidasi: sham stopga ham, maqsadga ham tekkan bo'lsa, stop hisoblanadi — sham ichidagi harakat tartibi noma'lum.",
       next: "Boshqa savdo →",
     },
@@ -148,6 +148,14 @@
     var partialTaken = false, movedToBreakeven = false, trailed = false;
     var best = 0, reason = "timeout", bars = 0;
 
+    function bookPartial() {
+      if (partialTaken) return;
+      var part = Math.max(0, Math.min(1, plan.partial_fraction == null ? 0.5 : plan.partial_fraction));
+      booked += remaining * part * plan.partial_at;
+      remaining *= 1 - part;
+      partialTaken = true;
+    }
+
     for (var i = entryIndex + 1; i < candles.length; i++) {
       var candle = candles[i];
       bars = i - entryIndex;
@@ -165,7 +173,10 @@
 
       var hitTake = direction === "long" ? favourable >= take : favourable <= take;
       if (hitTake) {
-        booked += remaining * rOf(take, entry, risk, direction);
+        var takeR = rOf(take, entry, risk, direction);
+        // Дойти до цели, не пройдя +1R, нельзя: частичная фиксация уже исполнена.
+        if (plan.partial_at != null && plan.partial_at < takeR) bookPartial();
+        booked += remaining * takeR;
         remaining = 0;
         reason = "take";
         break;
@@ -174,12 +185,7 @@
       var reached = rOf(favourable, entry, risk, direction);
       if (reached > best) best = reached;
 
-      if (plan.partial_at != null && !partialTaken && reached >= plan.partial_at) {
-        var part = Math.max(0, Math.min(1, plan.partial_fraction == null ? 0.5 : plan.partial_fraction));
-        booked += remaining * part * plan.partial_at;
-        remaining *= 1 - part;
-        partialTaken = true;
-      }
+      if (plan.partial_at != null && reached >= plan.partial_at) bookPartial();
 
       if (plan.breakeven_at != null && !movedToBreakeven && reached >= plan.breakeven_at) {
         stop = entry;

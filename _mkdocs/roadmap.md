@@ -382,7 +382,7 @@ widgets: [roadmap-diag]
       </div>
       <p class="fx-rm__goal">Открыть реальный счёт с минимальным депозитом. Риск 0.5% в сделку, без исключений.</p>
       <div class="fx-rm__tags">
-        <span class="fx-rm__tag">0.5% риска · Мини-лоты</span>
+        <span class="fx-rm__tag">0.5% риска · Микро-лоты</span>
         <a href="../extras/brokers-comparison/" class="fx-rm__tag">Брокеры →</a>
         <a href="../uz/brokers-uz/" class="fx-rm__tag">Брокеры для УЗ →</a>
       </div>
@@ -450,7 +450,7 @@ widgets: [roadmap-diag]
 
 | Шаг | Где это | Время |
 |---|---|---|
-| 1. **Главный учебник** (целиком) | [forex-guide.md](forex-guide.md) | 700 строк, ~5 часов |
+| 1. **Главный учебник** (целиком) | [forex-guide.md](forex-guide.md) | ~5 часов |
 | 2. Технический анализ с графиками | [docs/technical-analysis.md](docs/technical-analysis.md) | ~3 часа |
 | 3. Глоссарий — выписать незнакомые термины | [extras/glossary.md](extras/glossary.md) | по мере чтения |
 | 4. FAQ — снять основные вопросы | [extras/faq.md](extras/faq.md) | 1 час |
@@ -478,7 +478,7 @@ widgets: [roadmap-diag]
 
 | Шаг | Где это | Время |
 |---|---|---|
-| 1. Полный раздел **психологии** | [extras/psychology.md](extras/psychology.md) | 22 KB, ~2 часа |
+| 1. Полный раздел **психологии** | [extras/psychology.md](extras/psychology.md) | ~2 часа |
 | 2. **Anti-Tilt протокол** — что делать при срыве | [extras/anti-tilt-protocol.md](extras/anti-tilt-protocol.md) | 30 мин |
 | 3. Заполнить **личный торговый план** | [extras/trading-plan-template.md](extras/trading-plan-template.md) | 1 час |
 | 4. Освоить **калькулятор позиции** | [Калькулятор](tools/position-calculator.md) | 15 мин |

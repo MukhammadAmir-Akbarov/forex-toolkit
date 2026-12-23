@@ -91,10 +91,16 @@ You buy a coin for USDT — hold it → sell higher / lower.
 - You can **hold long-term** (HODL)
 - Suitable for trend trading
 
-**Exchanges:**
+!!! danger "If you live in Uzbekistan, use only NAPP-licensed providers"
+    You may buy, sell and exchange crypto only through providers in the
+    [NAPP](https://napp.uz) register. Binance, for example, is allowed **only via its partner CoinPay's link**.
+    Using unlicensed foreign platforms, and any **P2P deal**, breaks the law.
+    Details: [laws and taxes](../uz/law-faq.md).
+
+**The world's largest exchanges** (to understand the market; this is not a list of what is allowed in Uzbekistan):
 - **Binance** — largest, but KYC is required
 - **Bybit** — user-friendly interface, popular in CIS
-- **OKX** — many instruments, convenient P2P for UZ
+- **OKX** — many instruments
 - **Coinbase** — USA, easier for beginners, but expensive
 - **Kraken** — USA, very secure
 
@@ -116,10 +122,10 @@ Contracts with leverage 1:5 – 1:125. **Very dangerous** for beginners.
   - **CoinGecko** (data)
 
 ### 2. Exchange (1 week)
-- [ ] Register on one of the reliable exchanges
+- [ ] Pick a provider from the [NAPP](https://napp.uz) register and sign up
 - [ ] Complete KYC (passport, selfie)
 - [ ] Enable 2FA (Google Authenticator or YubiKey)
-- [ ] Deposit **$10–50 for testing** via P2P → USDT
+- [ ] Deposit **$10–50 for testing** by card through that provider (**not via P2P**)
 
 ### 3. Demo trading (1–2 months)
 - [ ] Most exchanges have **paper trading** (Binance Futures Demo, Bybit Testnet)
@@ -165,9 +171,10 @@ Small amounts (< $500) — leave on the exchange for trading.
 ## Taxes in UZ for Crypto
 
 As of 2026 in Uzbekistan:
-- Income from crypto is subject to declaration
-- Rates are the same as for other types of income (~12%)
-- ⚠️ Regulation is changing — check the current rules at soliq.uz
+- Income received **through NAPP-licensed providers** is tax-exempt, according to NAPP
+- Going around licensed providers is not a tax question, it is **a breach of the law**
+- Forex profit is a separate matter: you declare it (12% income tax), see [laws and taxes](../uz/law-faq.md)
+- ⚠️ Regulation is changing — check the current rules at soliq.uz and napp.uz
 
 ## Top-10 Mistakes Crypto Beginners Make
 

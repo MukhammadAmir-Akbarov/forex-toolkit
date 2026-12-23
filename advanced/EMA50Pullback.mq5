@@ -178,7 +178,7 @@ double CalculateLot(double stop_distance)
     double max_lot = SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_MAX);
 
     lot = MathFloor(lot / step) * step;
-    if(lot < min_lot) lot = min_lot;
+    if(lot < min_lot) return 0; // минимум брокера дал бы риск больше Risk_Percent — сделку пропускаем
     if(lot > max_lot) lot = max_lot;
     return NormalizeDouble(lot, 2);
 }

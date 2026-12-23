@@ -44,11 +44,15 @@ THIN_SAMPLE = 10
 
 
 def load_daily_closes(pair: str, data_dir: Path = DATA_DIR) -> list[tuple[str, float]]:
-    """Дневные закрытия пары: (YYYY-MM-DD, close), отсортированы по дате."""
+    """Дневные закрытия пары: (YYYY-MM-DD, close), отсортированы по дате.
+
+    Закрытие берём из открытия следующего дня: в столбце close дневных свечей
+    Yahoo по валютам стоит цена начала дня, и месяц терял свой последний день.
+    """
     path = data_dir / f"{pair}_1d.csv"
     if not path.exists():
         sys.exit(f"❌ Нет котировок: {path} (скачайте через tools/fetch_quotes.py)")
-    rows: list[tuple[str, float]] = []
+    rows: list[tuple[str, float, float]] = []
     with path.open(encoding="utf-8") as fh:
         header = fh.readline()
         if "close" not in header:
@@ -57,9 +61,10 @@ def load_daily_closes(pair: str, data_dir: Path = DATA_DIR) -> list[tuple[str, f
             parts = line.strip().split(",")
             if len(parts) < 5:
                 continue
-            rows.append((parts[0][:10], float(parts[4])))
+            rows.append((parts[0][:10], float(parts[1]), float(parts[4])))
     rows.sort()
-    return rows
+    closes = [following[1] for following in rows[1:]] + [row[2] for row in rows[-1:]]
+    return [(row[0], close) for row, close in zip(rows, closes)]
 
 
 def monthly_returns(closes: list[tuple[str, float]]) -> dict[tuple[int, int], float]:

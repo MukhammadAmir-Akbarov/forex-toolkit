@@ -402,7 +402,7 @@
     {front:"Expert Advisor (EA)",back:"Торговый советник для MT4/MT5. Автоматический бот.",tags:["technology","bots"]},
     {front:"MQL5",back:"Язык программирования для написания EA в MetaTrader 5.",tags:["technology","bots"]},
     {front:"API",back:"Программный интерфейс для подключения к брокеру (например, MetaTrader 5 Python API).",tags:["technology","bots"]},
-    {front:"Spread Cost",back:"Стоимость спреда. На EUR/USD спред 1 пипс = $1 на каждый стандартный лот.",tags:["risk","costs"]},
+    {front:"Spread Cost",back:"Стоимость спреда. На EUR/USD спред 1 пипс = $10 на стандартный лот и $0.10 на 0.01 лота.",tags:["risk","costs"]},
     {front:"Pip Value",back:"Стоимость 1 пипса. На EUR/USD за 1 стандартный лот ≈ $10. За 0.01 лота ≈ $0.10.",tags:["basic","costs"]},
     {front:"Lot Size",back:"Размер позиции. Считается по формуле: (Депозит × Риск%) / (Стоп × Pip Value).",tags:["risk","management"]},
     {front:"Trading Session",back:"Торговая сессия. Лондонская (10:00-19:00 UTC+3), Американская (14:00-23:00 UTC+3).",tags:["basic","time"]},

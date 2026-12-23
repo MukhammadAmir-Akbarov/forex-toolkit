@@ -144,7 +144,12 @@ Ishlaganda 2 soatga telefoniga **app blocker** qo'ying. Agar iloji bo'lmasa — 
 
 ### 25. Broker dan O'zbekistonga pul qanday chiqarish mumkin?
 
-Eng oddiy yo'l: **broker → USDT (TRC-20) → birja (Binance / Bybit) → P2P so'mga**. Batafsil: `uz/withdrawal-guide.md` ga qarang.
+Ikkita qonuniy yo'l bor:
+
+- **Bank orqali:** broker → SWIFT yoki Visa/Mastercard karta → hisobingiz. Soliq idorasiga tushuntirish eng oson yo'l.
+- **Kripto orqali:** broker → USDT → **NAPP litsenziyasiga ega provayder** (masalan, CoinPay) → kartaga so'm. Dolzarb ro'yxat — [napp.uz](https://napp.uz) saytida.
+
+⛔ **USDT ni P2P orqali sotmang** (Binance, Bybit va boshqalar): O'zbekiston rezidentlari uchun bu noqonuniy, buning uchun jarima solishadi va qamoqqa olishadi. Batafsil: [pul yechish qo'llanmasi](../uz/withdrawal-guide.md).
 
 ### 26. Trading foydasidan soliq to'lash kerakmi?
 

@@ -39,6 +39,19 @@ SYMBOLS = {
 }
 
 
+def day_close(df: pd.DataFrame, symbol: str) -> pd.Series:
+    """Закрытие дня с датой без часового пояса.
+
+    У валют Yahoo ставит в дневной Close цену начала дня, поэтому берём открытие
+    следующего. Пояс убираем: полночь Лондона и Нью-Йорка — разные моменты, и
+    ряды не совпали бы ни в одной строке.
+    """
+    close = df["Close"]
+    if symbol.endswith("=X"):
+        close = df["Open"].shift(-1).fillna(close)
+    return close.set_axis(pd.to_datetime(df.index.date))
+
+
 def download_data(period: str = "1y") -> pd.DataFrame:
     """Скачивает закрытие всех символов."""
     print(f"Скачиваю данные за {period}...")
@@ -48,7 +61,7 @@ def download_data(period: str = "1y") -> pd.DataFrame:
             ticker = yf.Ticker(symbol)
             df = ticker.history(period=period)
             if not df.empty:
-                closes[label] = df["Close"]
+                closes[label] = day_close(df, symbol)
                 print(f"  ✓ {label} ({symbol}): {len(df)} точек")
             else:
                 print(f"  ❌ {label} ({symbol}): пусто")

@@ -107,7 +107,7 @@ Aprel:    $200 ga $600 narxida → 0.33 aksiya
 May:      $200 ga $620 narxida → 0.32 aksiya
 ...
 
-10 yil ichida → sizda ~40 ta VOO aksiyasi ≈ $25 000 (8%/yil o'sishda)
+10 yil ichida → $24 000 kiritasiz, hisobda ≈ $36 500 bo'ladi (8%/yil o'sishda)
 ```
 
 **Asosiy qoida:**

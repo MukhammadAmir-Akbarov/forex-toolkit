@@ -8,11 +8,11 @@
    "rsi_low": 40
   },
   "home_result": {
-   "total_r": 28.047,
+   "total_r": 25.41,
    "trades": 157,
    "win_rate": 31.85,
-   "profit_factor": 1.268,
-   "max_dd": 15.891
+   "profit_factor": 1.236,
+   "max_dd": 15.986
   },
   "timeframe": "1h",
   "grid": {
@@ -38,7 +38,7 @@
   },
   "rsi_high": 65,
   "min_trades": 20,
-  "generated_at": "2026-11-01"
+  "generated_at": "2026-12-23"
  },
  "pairs": [
   {
@@ -48,11 +48,11 @@
    "from": "2024-05-20 00:00:00+01:00",
    "to": "2026-05-19 21:00:00+01:00",
    "transferred": {
-    "total_r": 3.402,
+    "total_r": 1.611,
     "trades": 211,
     "win_rate": 29.86,
-    "profit_factor": 1.023,
-    "max_dd": 28.219
+    "profit_factor": 1.011,
+    "max_dd": 28.804
    },
    "own_best": {
     "params": {
@@ -62,10 +62,10 @@
      "rsi_low": 40
     },
     "result": {
-     "total_r": 14.675,
+     "total_r": 12.969,
      "trades": 106,
      "win_rate": 40.57,
-     "profit_factor": 1.237,
+     "profit_factor": 1.203,
      "max_dd": 11.0
     }
    }
@@ -77,11 +77,11 @@
    "from": "2024-05-20 00:00:00+01:00",
    "to": "2026-05-19 21:00:00+01:00",
    "transferred": {
-    "total_r": -30.225,
+    "total_r": -32.376,
     "trades": 122,
     "win_rate": 22.95,
-    "profit_factor": 0.678,
-    "max_dd": 49.435
+    "profit_factor": 0.663,
+    "max_dd": 51.315
    },
    "own_best": {
     "params": {
@@ -91,11 +91,11 @@
      "rsi_low": 45
     },
     "result": {
-     "total_r": 0.757,
+     "total_r": -0.431,
      "trades": 190,
      "win_rate": 36.32,
-     "profit_factor": 1.006,
-     "max_dd": 18.023
+     "profit_factor": 0.996,
+     "max_dd": 19.211
     }
    }
   },
@@ -106,11 +106,11 @@
    "from": "2024-05-20 00:00:00+01:00",
    "to": "2026-05-19 21:00:00+01:00",
    "transferred": {
-    "total_r": 28.047,
+    "total_r": 25.41,
     "trades": 157,
     "win_rate": 31.85,
-    "profit_factor": 1.268,
-    "max_dd": 15.891
+    "profit_factor": 1.236,
+    "max_dd": 15.986
    },
    "own_best": {
     "params": {
@@ -120,11 +120,11 @@
      "rsi_low": 40
     },
     "result": {
-     "total_r": 28.047,
+     "total_r": 25.41,
      "trades": 157,
      "win_rate": 31.85,
-     "profit_factor": 1.268,
-     "max_dd": 15.891
+     "profit_factor": 1.236,
+     "max_dd": 15.986
     }
    }
   },
@@ -135,10 +135,10 @@
    "from": "2024-05-20 00:00:00+01:00",
    "to": "2026-05-19 21:00:00+01:00",
    "transferred": {
-    "total_r": 20.378,
+    "total_r": 19.203,
     "trades": 103,
     "win_rate": 33.98,
-    "profit_factor": 1.3,
+    "profit_factor": 1.278,
     "max_dd": 14.0
    },
    "own_best": {
@@ -149,10 +149,10 @@
      "rsi_low": 40
     },
     "result": {
-     "total_r": 42.111,
+     "total_r": 41.426,
      "trades": 210,
      "win_rate": 48.57,
-     "profit_factor": 1.391,
+     "profit_factor": 1.382,
      "max_dd": 10.5
     }
    }
@@ -164,11 +164,11 @@
    "from": "2024-05-20 00:00:00+01:00",
    "to": "2026-05-19 21:00:00+01:00",
    "transferred": {
-    "total_r": 3.18,
+    "total_r": -1.488,
     "trades": 173,
     "win_rate": 27.17,
-    "profit_factor": 1.026,
-    "max_dd": 18.099
+    "profit_factor": 0.988,
+    "max_dd": 19.56
    },
    "own_best": {
     "params": {
@@ -178,11 +178,11 @@
      "rsi_low": 45
     },
     "result": {
-     "total_r": 22.382,
+     "total_r": 19.186,
      "trades": 147,
      "win_rate": 32.65,
-     "profit_factor": 1.234,
-     "max_dd": 16.09
+     "profit_factor": 1.194,
+     "max_dd": 16.993
     }
    }
   },
@@ -193,11 +193,11 @@
    "from": "2024-05-20 00:00:00+01:00",
    "to": "2026-05-19 21:00:00+01:00",
    "transferred": {
-    "total_r": 19.79,
+    "total_r": 17.378,
     "trades": 206,
     "win_rate": 32.04,
-    "profit_factor": 1.143,
-    "max_dd": 15.498
+    "profit_factor": 1.124,
+    "max_dd": 16.225
    },
    "own_best": {
     "params": {
@@ -207,11 +207,11 @@
      "rsi_low": 40
     },
     "result": {
-     "total_r": 40.458,
+     "total_r": 37.033,
      "trades": 261,
      "win_rate": 31.42,
-     "profit_factor": 1.227,
-     "max_dd": 20.73
+     "profit_factor": 1.204,
+     "max_dd": 21.172
     }
    }
   },
@@ -222,10 +222,10 @@
    "from": "2024-05-20 00:00:00+01:00",
    "to": "2026-05-19 21:00:00+01:00",
    "transferred": {
-    "total_r": 34.347,
+    "total_r": 33.224,
     "trades": 195,
     "win_rate": 34.87,
-    "profit_factor": 1.279,
+    "profit_factor": 1.267,
     "max_dd": 15.652
    },
    "own_best": {
@@ -236,10 +236,10 @@
      "rsi_low": 40
     },
     "result": {
-     "total_r": 34.347,
+     "total_r": 33.224,
      "trades": 195,
      "win_rate": 34.87,
-     "profit_factor": 1.279,
+     "profit_factor": 1.267,
      "max_dd": 15.652
     }
    }
@@ -251,11 +251,11 @@
    "from": "2024-05-20 00:00:00+01:00",
    "to": "2026-05-19 21:00:00+01:00",
    "transferred": {
-    "total_r": 0.653,
+    "total_r": 0.135,
     "trades": 115,
     "win_rate": 26.09,
-    "profit_factor": 1.008,
-    "max_dd": 16.234
+    "profit_factor": 1.002,
+    "max_dd": 16.752
    },
    "own_best": {
     "params": {
@@ -265,11 +265,11 @@
      "rsi_low": 45
     },
     "result": {
-     "total_r": 17.272,
+     "total_r": 15.961,
      "trades": 208,
      "win_rate": 36.54,
-     "profit_factor": 1.131,
-     "max_dd": 18.132
+     "profit_factor": 1.12,
+     "max_dd": 18.326
     }
    }
   }

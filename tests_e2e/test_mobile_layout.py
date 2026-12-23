@@ -122,6 +122,16 @@ def test_widget_page_fits_375px(pw_page, site_url, path, locale):
     page.goto(f"{site_url}{locale}{path}")
     extra = page.evaluate(OVERFLOW)
     assert extra <= 1, f"{locale}{path}: шире экрана на {extra}px после загрузки"
+    # Кнопки вроде «Открыть в Монте-Карло» уводят на другую страницу, и ширину
+    # мерили бы уже там, посреди загрузки. Ответ 204 оставляет нас на месте.
+    page.route(
+        "**/*",
+        lambda route: (
+            route.fulfill(status=204)
+            if route.request.is_navigation_request()
+            else route.fallback()
+        ),
+    )
     for _ in range(2):
         page.evaluate(CLICK_PRIMARY, SKIP)
         page.wait_for_timeout(150)

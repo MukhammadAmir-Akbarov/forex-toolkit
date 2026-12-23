@@ -1,6 +1,14 @@
 from __future__ import annotations
 
+import json
+from pathlib import Path
+from statistics import median
+
 import replay_cutter
+
+EPISODES = (
+    Path(__file__).resolve().parent.parent / "_mkdocs" / "data" / "replay-episodes.json"
+)
 
 
 def candles(count: int = 12) -> list[dict]:
@@ -99,3 +107,44 @@ def test_encode_episode_includes_market_metadata():
     assert encoded["pip"] == 0.01
     assert encoded["ctx"] == 4
     assert len(encoded["k"]) == 6
+
+
+def test_daily_candles_are_built_from_hourly_ones():
+    """День идёт с 17:00 до 17:00 по Нью-Йорку, обрезки выходных отброшены."""
+
+    def hour(day: int, clock: int, price: float) -> dict:
+        return {
+            "t": f"2026-01-{day:02d} {clock:02d}:00:00+00:00",
+            "o": price,
+            "h": price + 0.002,
+            "l": price - 0.001,
+            "c": price + 0.001,
+        }
+
+    # 22:00 UTC зимой — это 17:00 в Нью-Йорке: начался следующий торговый день.
+    monday = [hour(5, clock, 1.10 + clock / 1000) for clock in range(22)]
+    tuesday = [hour(5, 22, 1.20), hour(5, 23, 1.21)]
+    tuesday += [hour(6, clock, 1.22) for clock in range(22)]
+    stub = [hour(9, 22, 9.99)]  # пятница после закрытия
+
+    days = replay_cutter.daily_from_hourly(monday + tuesday + stub)
+
+    assert [day["t"] for day in days] == ["2026-01-05 00:00", "2026-01-06 00:00"]
+    assert days[0] == {
+        "t": "2026-01-05 00:00",
+        "o": 1.10,
+        "h": 1.10 + 21 / 1000 + 0.002,
+        "l": 1.10 - 0.001,
+        "c": 1.10 + 21 / 1000 + 0.001,
+    }
+    assert days[1]["o"] == 1.20
+
+
+def test_shipped_candles_have_real_bodies():
+    """У дневных свечей Yahoo закрытие равно открытию — такие в архив не берём."""
+    episodes = json.loads(EPISODES.read_text(encoding="utf-8"))["episodes"]
+    for timeframe in ("H1", "D1"):
+        candles_ = [c for e in episodes if e["tf"] == timeframe for c in e["k"]]
+        body = median(abs(close - open_) for open_, _, _, close in candles_)
+        size = median(high - low for _, high, low, _ in candles_)
+        assert body > 0.2 * size, f"{timeframe}: тело {body} при размахе {size} пипсов"

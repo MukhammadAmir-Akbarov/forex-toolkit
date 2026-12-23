@@ -382,7 +382,7 @@ widgets: [roadmap-diag]
       </div>
       <p class="fx-rm__goal">Open a real account with a minimal deposit. 0.5% risk per trade, no exceptions.</p>
       <div class="fx-rm__tags">
-        <span class="fx-rm__tag">0.5% risk · Mini lots</span>
+        <span class="fx-rm__tag">0.5% risk · Micro lots</span>
         <a href="../extras/brokers-comparison/" class="fx-rm__tag">Brokers →</a>
         <a href="../uz/brokers-uz/" class="fx-rm__tag">Brokers for UZ →</a>
       </div>

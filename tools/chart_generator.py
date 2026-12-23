@@ -483,17 +483,17 @@ def chart_risk_reward():
         (5.0, "#3b82f6", "R:R = 1:5"),
     ]:
         ev = (win_rates / 100) * rr - (1 - win_rates / 100)
-        ax.plot(win_rates, ev * 100, marker="o", linewidth=2, color=color, label=label)
+        ax.plot(win_rates, ev, marker="o", linewidth=2, color=color, label=label)
     ax.axhline(0, color="black", linewidth=1)
     ax.set_xlabel("Win rate (% прибыльных сделок)")
-    ax.set_ylabel("Матожидание на сделку (%) — при риске 1%")
+    ax.set_ylabel("Матожидание на сделку (% депозита) — при риске 1%")
     ax.set_title(
         "Почему Risk/Reward важнее, чем точность прогноза", fontsize=13, weight="bold"
     )
     ax.legend(fontsize=11)
-    ax.fill_between(win_rates, -200, 0, color=DOWN, alpha=0.05)
-    ax.fill_between(win_rates, 0, 200, color=UP, alpha=0.05)
-    ax.set_ylim(-100, 350)
+    ax.fill_between(win_rates, -1, 0, color=DOWN, alpha=0.05)
+    ax.fill_between(win_rates, 0, 4, color=UP, alpha=0.05)
+    ax.set_ylim(-1, 4)
     plt.tight_layout()
     plt.savefig(OUT / "risk-reward.png", dpi=130)
     plt.close()

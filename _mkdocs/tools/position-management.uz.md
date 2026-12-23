@@ -12,7 +12,7 @@ widgets: [position-management]
 
     Bu yerda savdo allaqachon ochiq. Stop — bitta ATR, maqsad — 2R, oldinda 15
     ta haqiqiy arxiv shami. Nima qilishingizni tanlang va ikkita raqamni
-    ko'ring: shu savdoda nima chiqqani va o'sha reja arxivdagi 160 ta savdoda
+    ko'ring: shu savdoda nima chiqqani va o'sha reja arxivdagi {{archive.trades}} ta savdoda
     nima bergani.
 
 <div id="position-management" data-src="../../../data/replay-episodes.json"></div>
@@ -21,41 +21,47 @@ widgets: [position-management]
 
 ## Arxiv nima ko'rsatdi
 
-80 epizod ikki tomonga — 160 savdo. Bir xil kirish, bir xil stop, kirishdan
+{{archive.episodes}} epizod ikki tomonga — {{archive.trades}} savdo. Bir xil kirish, bir xil stop, kirishdan
 keyin turlicha xatti-harakat.
 
-| Reja | Jami | «Shunchaki ushlash»ga nisbatan | Yordam berdi | Zarar qildi |
-|---|---|---|---|---|
-| Shunchaki ushlash | −10.9R | — | — | — |
-| +1R da zararsizlik | **−16.5R** | **−5.5R** | 25 | 18 |
-| +1R da yarmini yopish | **−3.5R** | **+7.5R** | 32 | **41** |
-| 1R trayl | −9.2R | +1.8R | 28 | 24 |
+| Reja | Jami | «Shunchaki ushlash»ga nisbatan | Tasodifiy tebranish | Yordam berdi | Zarar qildi |
+|---|---|---|---|---|---|
+| Shunchaki ushlash | {{archive.hold}} | — | {{archive.hold.noise}} | — | — |
+| +1R da zararsizlik | {{archive.be.total}} | **{{archive.be.gain}}** | {{archive.be.noise}} | {{archive.be.helped}} | {{archive.be.hurt}} |
+| +1R da yarmini yopish | {{archive.half.total}} | **{{archive.half.gain}}** | {{archive.half.noise}} | {{archive.half.helped}} | {{archive.half.hurt}} |
+| 1R trayl | {{archive.trail.total}} | **{{archive.trail.gain}}** | {{archive.trail.noise}} | {{archive.trail.helped}} | {{archive.trail.hurt}} |
 
-## Uchta xulosa, ikkitasi kutilmagan
+«Tasodifiy tebranish» bunday son o'z-o'zidan qanchaga siljishini ko'rsatadi: reja hech
+narsani o'zgartirmasa ham, o'n holatdan to'qqiztasida u noldan shundan uzoqqa ketmaydi.
 
-**Zararsizlik — eng mashhur maslahat — eng yomoni bo'lib chiqdi.** U maqsadga
-yetadigan savdolardan chiqarib yuboradi: narx +1R ga bordi, kirishga qaytdi va
-faqat keyin kerakli tomonga ketdi. U 25 marta qutqardi, buzgani kamroq — 18,
-lekin buzgani qutqarganidan qimmatroq turdi.
+## Uchta xulosa
 
-**Qisman yopish yordam berganidan ko'ra ko'proq zarar qildi — va baribir
-yutdi.** 32 taga qarshi 41 ta. Shunday bo'ladi: kichik tez-tez yo'qotishlarga
-qarshi kamdan-kam yirik qutqaruv. Holatlar sonini emas, yig'indini sanash
-kerak. Sahifadagi eng foydali narsa, ehtimol, shu.
+**Hech bir reja ishonchli foyda bermadi.** Uchala farq ham o'zining tasodifiy
+tebranishidan kichik. Boshqa shamlar to'plamida tartib osongina o'zgaradi, shuning
+uchun bundan «zararsizlik yarmini yopishdan yomonroq» degan xulosa chiqmaydi.
 
-**Trayl deyarli hech narsani o'zgartirmadi.** 160 savdoda +1.8R — shovqin
-doirasida.
+**«Ko'proq yordam berdi» degani «ko'proq foyda keltirdi» degani emas.** Zararsizlik
+zarar qilganidan ko'ra ko'proq yordam berdi ({{archive.be.helped}} ga qarshi {{archive.be.hurt}}), lekin shunchaki
+ushlashdan yomonroq chiqdi: buzilgan savdolar qutqarilganlaridan qimmatroq turdi.
+Yarmini yopishda esa aksincha: u ko'proq zarar qildi ({{archive.half.hurt}} ga qarshi {{archive.half.helped}}), lekin
+shunchaki ushlashdan yaxshiroq chiqdi.
+Holatlar sonini emas, R dagi yig'indini sanash kerak. Sahifadagi eng foydali narsa,
+ehtimol, shu.
+
+**Savdoni boshqarish kirishni tuzatmaydi.** Hech qanday rejasiz bu to'plam {{archive.hold}}
+berdi va birorta reja uni foydaga olib chiqmadi. Lekin bu minus ham o'zining tasodifiy
+tebranishidan kichik: arxiv bunday kirish doim zarar keltirishini isbotlamaydi.
 
 ## Halol izoh
 
-Bu to'plamda «shunchaki ushlash» **−10.9R** beradi. Ya'ni «stop bitta ATR,
-maqsad 2R, ixtiyoriy tomonga kirish» sxemasining o'zi zararli — u hamma uchun
-bir xil o'lchov chizg'ichi sifatida olingan, ishlaydigan tizim sifatida emas.
-Jadvaldan yarmini yopish kerak degan xulosa **chiqmaydi**: undan faqat
-**boshqaruv natijani kuchli o'zgartirishi** kelib chiqadi, qaysi tomonga esa
-oldindan aniq emas.
+«Stop bitta ATR, maqsad 2R, tahlilsiz ikkala tomonga kirish» sxemasining o'zi bu
+arxivda pul keltirmadi. U hamma uchun bir xil o'lchov chizg'ichi sifatida olingan, ishlaydigan
+tizim sifatida emas. Jadvaldan savdoni boshqarmaslik kerak degan xulosa
+**chiqmaydi**. Undan boshqa narsa chiqadi: boshqaruv rejasini ko'r-ko'rona olmasdan,
+**o'z savdolaringizda tekshiring**.
 
-[Qayta o'qitish sahifasidagi](overfitting.md) kabi: bitta arxiv, bitta davr.
+[Qayta o'qitish sahifasidagi](overfitting.md) kabi: bitta arxiv, bitta davr. Boshqa
+to'plam boshqa raqamlarni beradi.
 
 ## Bu qanday hisoblanadi
 
@@ -77,6 +83,6 @@ bazani qayta hisoblamaydi.
   chiqarib bo'lmaydi.
 
 !!! danger "Moliyaviy maslahat emas"
-    Raqamlar to'rtta juftlikning 3600 shamida o'lchangan. Boshqa to'plamda ular
+    Raqamlar {{archive.pairs_count}} ta juftlikning {{archive.candles}} shamida o'lchangan. Boshqa to'plamda ular
     boshqacha bo'ladi — bu darsning bir qismi, shunchaki rasmiyatchilik uchun
     izoh emas.

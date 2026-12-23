@@ -382,7 +382,7 @@ widgets: [roadmap-diag]
       </div>
       <p class="fx-rm__goal">Minimal depozit bilan real hisob ochish. Bitimga 0.5% xavf, istisnosiz.</p>
       <div class="fx-rm__tags">
-        <span class="fx-rm__tag">0.5% xavf · Mini lotlar</span>
+        <span class="fx-rm__tag">0.5% xavf · Mikro lotlar</span>
         <a href="../extras/brokers-comparison/" class="fx-rm__tag">Brokerlar →</a>
         <a href="../uz/brokers-uz/" class="fx-rm__tag">O'zbekiston uchun brokerlar →</a>
       </div>
@@ -505,7 +505,7 @@ widgets: [roadmap-diag]
 |---|---|---|
 | 1. **EMA50 Pullback** strategiyasini batafsil o'rganish | [docs/strategy-details.md](docs/strategy-details.md) | 1 soat |
 | 2. Sintetikada **bektesterni** ishga tushirish | `python bot/backtest.py` | 30 daq |
-| 3. EUR/USD uchun **real ma'lumotlarni** yuklab olish | `python advanced/data_downloader.py` | 10 daq |
+| 3. EUR/USD uchun **real ma'lumotlarni** yuklab olish | `python advanced/data_downloader.py --symbol EURUSD --years 2` | 10 daq |
 | 4. **Real spred** bilan bektest | `python bot/backtest.py --csv data/EURUSD_1h.csv --spread-pips 2 --max-consecutive-losses 3` | 30 daq |
 | 5. **Savdo jurnalini** ochish | `python tools/journal_cli.py --help` | 5 daq |
 | 6. EMA50 strategiyasi bo'yicha **demoda 30+ savdo** | Broker terminali | 1-2 oy |
@@ -535,7 +535,7 @@ widgets: [roadmap-diag]
 | 2. **Xatolar jurnali** — takrorlanadiganlarini yozish | [journal/mistakes-log.md](journal/mistakes-log.md) | 1 soat |
 | 3. **Strategiyalar taqqoslash** | `python strategies/compare.py` | 1 soat |
 | 4. **Walk-forward optimizatsiya** | `python advanced/walk_forward.py` | 30 daq |
-| 5. **Monte Carlo** — vayron bo'lish xavfi | `python tools/monte_carlo.py` | 15 daq |
+| 5. **Monte Carlo** — vayron bo'lish xavfi | `python tools/monte_carlo.py --winrate 0.5 --rr 2` | 15 daq |
 | 6. Tuzatishlar bilan **yana 30 demo savdo** | Terminal | 1 oy |
 
 ### ✅ Nazorat nuqtasi

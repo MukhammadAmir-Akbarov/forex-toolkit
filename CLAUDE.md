@@ -50,6 +50,13 @@ python -m venv .venv && .venv/bin/pip install -e ".[dev]"
   (`tools/build_pdf.py`, `tools/build_docx.py`) читают `_mkdocs/forex-guide*.md`.
 - `tools/check_docs_sync.py` в CI падает, если в корне снова появится `.md`,
   дублирующий путь из `_mkdocs/`. Не создавай такие файлы.
+- **Числа замеров на страницах — токены**, а не текст: `{{multipair.spread}}`
+  превращается в «65.6R» при сборке (`hooks/page_numbers.py`, считает из
+  `_mkdocs/data/*.json`). Руками такие числа не вписывай. Нужно новое — добавь
+  поле в хук. Вывод словами («безубыток оказался худшим») запиши в `CLAIMS` в
+  `tests/test_page_numbers.py`: тест упадёт, когда данные его опровергнут.
+  В `forex-guide*.md` токены нельзя — PDF и DOCX собираются мимо хука.
+- Таблицы RU/EN/UZ обязаны нести одни и те же числа — `tests/test_tables_match.py`.
 - Переводы: рядом с `page.md` кладём `page.en.md` и `page.uz.md`
   (суффиксный режим `mkdocs-static-i18n`). RU — дефолтная локаль.
 
