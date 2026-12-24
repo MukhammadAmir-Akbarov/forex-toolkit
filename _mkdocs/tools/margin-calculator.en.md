@@ -1,5 +1,5 @@
 ---
-widgets: [margin]
+widgets: [_pip-math, margin]
 ---
 
 # 💰 Margin Calculator
@@ -15,7 +15,7 @@ widgets: [margin]
 Margin ($)       =  Lots × Contract × Base currency rate in USD / Leverage
 Usage (%)        =  Margin / Balance × 100
 
-Contract = 100,000 (standard lot)
+Contract = 100,000 (standard lot), for gold — 100 oz
 ```
 
 The base currency is the first one in the pair, and the deposit is taken from it:
@@ -25,6 +25,7 @@ The base currency is the first one in the pair, and the deposit is taken from it
 | EUR/USD at 1.08 | the pair price: 1.08 | €1,000 = $1,080 → **$36.00** |
 | USD/JPY at 150 | 1 (it is the dollar) | $1,000 → **$33.33** |
 | EUR/JPY at 162 | the EUR/USD rate: 1.08 | €1,000 = $1,080 → **$36.00** |
+| XAU/USD at 3600 | the ounce price: 3600 | 1 oz = $3,600 → **$120.00** |
 
 ---
 
@@ -171,6 +172,7 @@ The base currency is the first one in the pair, and the deposit is taken from it
     Currency pair
     <select id="mc-pair">
       <option value="EURUSD">EUR / USD</option>
+      <option value="XAUUSD">XAU / USD (gold)</option>
       <option value="GBPUSD">GBP / USD</option>
       <option value="AUDUSD">AUD / USD</option>
       <option value="NZDUSD">NZD / USD</option>
@@ -194,7 +196,7 @@ The base currency is the first one in the pair, and the deposit is taken from it
       <option value="mini">Mini lot (10,000)</option>
       <option value="micro">Micro lot (1,000)</option>
     </select>
-    <span class="mc-meta">Most forex brokers use the standard lot.</span>
+    <span class="mc-meta">Most forex brokers use the standard lot. For gold: 100, 10 and 1 oz.</span>
   </label>
   <button type="button" id="mc-calc-btn" class="mc-row-wide">Calculate</button>
 </form>

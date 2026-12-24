@@ -1,5 +1,5 @@
 ---
-widgets: [position]
+widgets: [_pip-math, position]
 ---
 
 # 📐 Pozitsiya hajmi kalkulyatori
@@ -160,6 +160,7 @@ Yumalash          ←  pastga 0.01 gacha (broker minimumi) — real xavf
     Valyuta jufti
     <select id="pc-pair">
       <option value="EURUSD">EUR / USD</option>
+      <option value="XAUUSD">XAU / USD (oltin)</option>
       <option value="GBPUSD">GBP / USD</option>
       <option value="AUDUSD">AUD / USD</option>
       <option value="NZDUSD">NZD / USD</option>

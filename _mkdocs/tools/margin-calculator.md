@@ -1,5 +1,5 @@
 ---
-widgets: [margin]
+widgets: [_pip-math, margin]
 ---
 
 # 💰 Калькулятор маржи
@@ -15,7 +15,7 @@ widgets: [margin]
 Маржа ($)          =  Лоты × Контракт × Курс базовой валюты к USD / Плечо
 Использование (%)  =  Маржа / Депозит × 100
 
-Контракт = 100 000 (стандартный лот)
+Контракт = 100 000 (стандартный лот), у золота — 100 унций
 ```
 
 Базовая валюта — первая в паре, залог берётся именно с неё:
@@ -25,6 +25,7 @@ widgets: [margin]
 | EUR/USD по 1.08 | цена пары: 1.08 | 1 000 € = $1 080 → **$36.00** |
 | USD/JPY по 150 | 1 (это и есть доллар) | $1 000 → **$33.33** |
 | EUR/JPY по 162 | курс EUR/USD: 1.08 | 1 000 € = $1 080 → **$36.00** |
+| XAU/USD по 3600 | цена унции: 3600 | 1 унция = $3 600 → **$120.00** |
 
 ---
 
@@ -171,6 +172,7 @@ widgets: [margin]
     Валютная пара
     <select id="mc-pair">
       <option value="EURUSD">EUR / USD</option>
+      <option value="XAUUSD">XAU / USD (золото)</option>
       <option value="GBPUSD">GBP / USD</option>
       <option value="AUDUSD">AUD / USD</option>
       <option value="NZDUSD">NZD / USD</option>
@@ -194,7 +196,7 @@ widgets: [margin]
       <option value="mini">Мини-лот (10 000)</option>
       <option value="micro">Микро-лот (1 000)</option>
     </select>
-    <span class="mc-meta">Большинство форекс-брокеров: стандартный.</span>
+    <span class="mc-meta">Большинство форекс-брокеров: стандартный. У золота: 100, 10 и 1 унция.</span>
   </label>
   <button type="button" id="mc-calc-btn" class="mc-row-wide">Рассчитать</button>
 </form>

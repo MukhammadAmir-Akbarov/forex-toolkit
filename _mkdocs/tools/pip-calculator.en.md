@@ -1,5 +1,5 @@
 ---
-widgets: [pip]
+widgets: [_pip-math, pip]
 ---
 
 # 💲 Pip Value Calculator
@@ -10,9 +10,10 @@ widgets: [pip]
 ## Formula
 
 ```
-Lot size       =  100,000 base-currency units
-Pip size       =  0.0001 for most pairs, 0.01 for JPY pairs
-Pip value (USD)=  pip_size × lot × position_size  /  rate (if USD is quote or base)
+Lot size       =  100,000 base-currency units, for gold — 100 oz
+Pip size       =  0.0001 for most pairs, 0.01 for JPY pairs, 0.10 for gold
+Pip value (USD)=  pip_size × lot_size          (USD is second: EUR/USD, XAU/USD)
+                  pip_size × lot_size / rate   (USD is first: USD/JPY)
 ```
 
 ---
@@ -24,6 +25,7 @@ Pip value (USD)=  pip_size × lot × position_size  /  rate (if USD is quote or 
     Currency pair
     <select id="pp-pair">
       <option value="EURUSD">EUR / USD</option>
+      <option value="XAUUSD">XAU / USD (gold)</option>
       <option value="GBPUSD">GBP / USD</option>
       <option value="AUDUSD">AUD / USD</option>
       <option value="NZDUSD">NZD / USD</option>
@@ -86,6 +88,7 @@ Pip value (USD)=  pip_size × lot × position_size  /  rate (if USD is quote or 
 | USD/CHF (rate ~0.88) | $1.14 | $11.36 |
 | EUR/JPY (rate EUR/JPY ~162) | $0.67 | $6.67 |
 | EUR/GBP (GBP/USD ~1.27) | $1.27 | $12.70 |
+| XAU/USD (gold) | $1.00 | $10.00 |
 
 ## Why it matters
 

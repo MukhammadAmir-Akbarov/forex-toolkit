@@ -1,5 +1,5 @@
 ---
-widgets: [position]
+widgets: [_pip-math, position]
 ---
 
 # 📐 Калькулятор размера позиции
@@ -160,6 +160,7 @@ widgets: [position]
     Валютная пара
     <select id="pc-pair">
       <option value="EURUSD">EUR / USD</option>
+      <option value="XAUUSD">XAU / USD (золото)</option>
       <option value="GBPUSD">GBP / USD</option>
       <option value="AUDUSD">AUD / USD</option>
       <option value="NZDUSD">NZD / USD</option>

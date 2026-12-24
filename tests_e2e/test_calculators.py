@@ -152,6 +152,8 @@ POSITION_CASES = [
     (500, 2, 50, "EURUSD"),
     (2000, 0.5, 30, "EURUSD"),
     (1000, 3, 15, "EURUSD"),
+    (1000, 1, 100, "XAUUSD"),
+    (5000, 1, 120, "XAUUSD"),
 ]
 
 
@@ -195,6 +197,7 @@ PIP_CASES = [
     (0.5, "GBPUSD"),
     (2.0, "AUDUSD"),
     (0.25, "NZDUSD"),
+    (0.5, "XAUUSD"),
 ]
 
 
@@ -304,7 +307,7 @@ def test_tax_calculator(pw_page, site_url):
 #   pipValue = PIP_VALUE_PER_LOT[pair] * lots
 #   total    = spread*pipValue + commission*lots*2 + (-swap)*lots*nights.
 
-PIP_VALUE_PER_LOT = {"EURUSD": 10.0, "USDJPY": 6.7}
+PIP_VALUE_PER_LOT = {"EURUSD": 10.0, "USDJPY": 6.7, "XAUUSD": 10.0}
 
 COST_CASES = [
     # (lots, spread, commission, nights, swap, pair) — nights=0 → своп не влияет
@@ -312,6 +315,7 @@ COST_CASES = [
     (0.50, 1.2, 3.5, 0, -2, "EURUSD"),
     (0.10, 2.0, 0.0, 0, 0, "USDJPY"),
     (0.20, 1.0, 3.5, 1, -3, "EURUSD"),
+    (0.01, 3.0, 0.0, 0, 0, "XAUUSD"),
 ]
 
 

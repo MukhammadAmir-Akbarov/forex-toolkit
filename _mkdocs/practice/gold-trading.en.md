@@ -123,6 +123,8 @@ From channel practice, **typical sizes**:
 | **Intraday** (H1) | 30-50 pips | 50-100 pips | $3-5 | from $300-500 |
 | **Swing** (H4-D1) | 100-200 pips | 200-500 pips | $10-20 | from $1,000-2,000 |
 
+Work out your own lot in the [position calculator](../tools/position-calculator.md): pick XAU / USD.
+
 !!! danger "With $100 it is too early to trade gold"
     0.01 lot is the broker minimum, you cannot go lower. On a $100 balance a swing trade
     with a 100-200 pip stop risks **10-20%** in one trade, not 1%.
