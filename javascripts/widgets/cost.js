@@ -8,7 +8,7 @@
  *   swapCost   = -swapPerLotNight * lots * nights   (отриц. своп = ты платишь)
  *   total      = spreadCost + commission + swapCost
  *   breakeven  = total / (pipValue * lots)
- * pipValue — статичная стоимость пункта на 1 лот (как в position.js).
+ * pipValue — стоимость пункта на 1 лот из _pip-math.js.
  */
 (function () {
   if (!document.getElementById("co-widget")) return;
@@ -83,13 +83,6 @@
     },
   });
 
-  // Стоимость пункта в USD на 1 стандартный лот (как в position.js).
-  var PIP_VALUE_PER_LOT = {
-    EURUSD: 10.0, GBPUSD: 10.0, AUDUSD: 10.0, NZDUSD: 10.0,
-    USDJPY: 6.7, USDCHF: 11.3, USDCAD: 7.3,
-    EURJPY: 6.7, GBPJPY: 6.7, EURGBP: 12.7,
-  };
-
   function recalc() {
     var deposit = parseFloat(document.getElementById("co-deposit").value);
     var pair = document.getElementById("co-pair").value;
@@ -123,7 +116,7 @@
       return;
     }
 
-    var pipValue = PIP_VALUE_PER_LOT[pair] * lots;
+    var pipValue = F.pip.usdPerLot(pair) * lots;
     var spreadCost = spread * pipValue;
     var commissionCost = commission * lots * 2;
     var swapCost = -swap * lots * nights;
@@ -161,6 +154,9 @@
     }
     if (swapCost < 0) {
       warnings.innerHTML += '<div class="pc-warn pc-info">' + T.swapEarn(F.money(-swapCost)) + "</div>";
+    }
+    if (F.pip.isGold(pair)) {
+      warnings.innerHTML += '<div class="pc-warn pc-info">' + F.pip.goldNote(spread, F.pip.usdPerLot(pair)) + "</div>";
     }
     result.className = cls;
   }

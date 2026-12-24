@@ -4174,7 +4174,7 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Marja ($)          =  Lotlar × Kontrakt × Asosiy valyutaning USD kursi / Richak
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>Foydalanish (%)    =  Marja / Depozit × 100
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>Kontrakt = 100 000 (standart lot)
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>Kontrakt = 100 000 (standart lot), oltinda — 100 unsiya
 </code></pre></div>
 <p>Асосий валюта — жуфтликдаги биринчи валюта, гаров айнан ундан олинади:</p>
 <table>
@@ -4200,6 +4200,11 @@
 <td>EUR/JPY, нарх 162</td>
 <td>EUR/USD курси: 1.08</td>
 <td>1 000 € = $1 080 → <strong>$36.00</strong></td>
+</tr>
+<tr>
+<td>XAU/USD, нарх 3600</td>
+<td>унсия нархи: 3600</td>
+<td>1 унсия = $3 600 → <strong>$120.00</strong></td>
 </tr>
 </tbody>
 </table>
@@ -4347,6 +4352,7 @@
     Валюта жуфти
     <select id="mc-pair">
       <option value="EURUSD">EUR / USD</option>
+      <option value="XAUUSD">XAU / USD (олтин)</option>
       <option value="GBPUSD">GBP / USD</option>
       <option value="AUDUSD">AUD / USD</option>
       <option value="NZDUSD">NZD / USD</option>
@@ -4370,7 +4376,7 @@
       <option value="mini">Мини лот (10 000)</option>
       <option value="micro">Микро лот (1 000)</option>
     </select>
-    <span class="mc-meta">Кўпчилик форех брокерлар стандарт лот ишлатади.</span>
+    <span class="mc-meta">Кўпчилик форех брокерлар стандарт лот ишлатади. Олтинда: 100, 10 ва 1 унсия.</span>
   </label>
   <button type="button" id="mc-calc-btn" class="mc-row-wide">Ҳисоблаш</button>
 </form>
@@ -4495,7 +4501,7 @@
     <span class="md-icon" title="Oxirgi yangilanish">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="23-dekabr, 2026 10:34:21 UTC">23-декабр, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="23-dekabr, 2026 19:29:55 UTC">23-декабр, 2026</span>
   </span>
 
     
@@ -4794,7 +4800,9 @@
       
     
   
-  <script src="../../../javascripts/widgets/margin.js"></script>
+  <script src="../../../javascripts/widgets/_pip-math.js?v=20261224051352"></script>
+  
+  <script src="../../../javascripts/widgets/margin.js?v=20261224051352"></script>
   
 
   </body>

@@ -23,6 +23,7 @@
       pips: " пипсов",
       pipUnit: "/пипс",
       lot: " лот",
+      move: function (m) { return " = " + m + " хода цены"; },
       riskHigh: function (p) {
         return "⛔ Риск " + p + " депозита — это очень много. По статистике, такие риски приводят к обнулению счёта в течение месяца.";
       },
@@ -44,6 +45,7 @@
       pips: " pips",
       pipUnit: "/pip",
       lot: " lot",
+      move: function (m) { return " = a " + m + " price move"; },
       riskHigh: function (p) {
         return "⛔ Risk of " + p + " is very high. Statistically this leads to account blowups within a month.";
       },
@@ -65,6 +67,7 @@
       pips: " pips",
       pipUnit: "/pip",
       lot: " lot",
+      move: function (m) { return " = narxning " + m + " ga harakati"; },
       riskHigh: function (p) {
         return "⛔ " + p + " xavf — juda yuqori. Statistikaga ko'ra, bunday xavflar bir oy ichida hisobni nolga keltiradi.";
       },
@@ -77,11 +80,6 @@
     },
   });
 
-  var PIP_VALUES_STATIC = {
-    EURUSD: 10.0, GBPUSD: 10.0, AUDUSD: 10.0, NZDUSD: 10.0,
-    USDJPY: 6.7, USDCHF: 11.3, USDCAD: 7.3,
-    EURJPY: 6.7, GBPJPY: 6.7, EURGBP: 12.7,
-  };
   var LIVE_SENSITIVE = new Set(["USDJPY", "USDCHF", "USDCAD", "EURJPY", "GBPJPY", "EURGBP"]);
 
   async function fetchRate(pair) {
@@ -100,8 +98,8 @@
   async function livePipValue(pair) {
     var base = pair.slice(0, 3);
     var quote = pair.slice(3, 6);
-    var pipSize = quote === "JPY" ? 0.01 : 0.0001;
-    var lot = 100000;
+    var pipSize = F.pip.size(pair);
+    var lot = F.pip.lotUnits(pair);
 
     if (quote === "USD") {
       return { value: pipSize * lot, source: T.srcConstant };
@@ -135,7 +133,11 @@
   var fmtLots = function (v) { return v.toFixed(4); };
   var fmtLotsR = function (v) { return v.toFixed(2); };
 
+  var runs = 0;
+
   async function recalc(event) {
+    // Курс приходит с задержкой: ответ по прошлой паре не должен затереть новую.
+    var run = ++runs;
     var balance = parseFloat(document.getElementById("pc-balance").value);
     var riskPct = parseFloat(document.getElementById("pc-risk").value);
     var stopPips = parseFloat(document.getElementById("pc-stop").value);
@@ -162,12 +164,13 @@
       return;
     }
 
-    var pipValue = PIP_VALUES_STATIC[pair];
+    var pipValue = F.pip.usdPerLot(pair);
     var pipSource = T.srcTable;
     if (live && LIVE_SENSITIVE.has(pair)) {
       document.getElementById("pc-headline").textContent = T.loading;
       result.style.display = "block";
       var live_pv = await livePipValue(pair);
+      if (run !== runs) return;
       if (live_pv && live_pv.value > 0) {
         pipValue = live_pv.value;
         pipSource = live_pv.source;
@@ -180,7 +183,8 @@
 
     document.getElementById("pc-out-balance").textContent = F.money(balance);
     document.getElementById("pc-out-risk-plan").textContent = fmtPct(riskPct) + " = " + F.money(r.riskAmount);
-    document.getElementById("pc-out-stop").textContent = stopPips + T.pips;
+    document.getElementById("pc-out-stop").textContent = stopPips + T.pips +
+      (F.pip.isGold(pair) ? T.move(F.money(stopPips * F.pip.size(pair))) : "");
     document.getElementById("pc-out-pair").textContent = pair;
     document.getElementById("pc-out-pip").textContent = F.money(pipValue) + T.pipUnit + " (" + pipSource + ")";
     document.getElementById("pc-out-lots-exact").textContent = fmtLots(r.lots);
@@ -210,7 +214,11 @@
     }
     if (r.lots < 0.01 - 1e-9) {
       cls = cls === "ok" ? "warn" : cls;
-      warnings.innerHTML += '<div class="pc-warn">' + T.minLot(F.money(r.actualRisk), F.money(r.riskAmount)) + "</div>";
+      warnings.innerHTML += '<div class="pc-warn">' + T.minLot(F.money(r.actualRisk), F.money(r.riskAmount)) + " " +
+        F.pip.depositNote(stopPips, pipValue, riskPct) + "</div>";
+    }
+    if (F.pip.isGold(pair)) {
+      warnings.innerHTML += '<div class="pc-warn pc-info">' + F.pip.goldNote(stopPips, pipValue) + "</div>";
     }
     result.className = cls === "ok" ? "" : cls;
     if (event && event.isTrusted) {

@@ -8,14 +8,17 @@
   var STORAGE_KEY = "forex_trade_drafts_v1";
   var SETTINGS_KEY = "forex_tool_settings_v1";
   var HISTORY_KEY = "forex_journal_risk_history_v1";
+  var MIN_LOT = 0.01;
   var T = F.pick({
     ru: {
-      balance: "Депозит, USD", risk: "Риск, %", pair: "Пара", direction: "Направление",
+      balance: "Депозит, USD", risk: "Риск, %", pair: "Пара (золото — XAUUSD)", direction: "Направление",
       stop: "Стоп, пипсы", pip: "USD/пипс на 1 лот", rate: "USD -> UZS", setup: "Сетап",
       strategy: "Версия стратегии", manualStrategy: "Без сохранённой стратегии",
       notes: "Первоначальная причина входа", calculate: "1. Рассчитать", checks: "2. Проверить план",
       save: "3. Добавить план", journal: "Открыть план в журнале", download: "Скачать CSV",
       riskAmount: "Риск", lot: "Размер позиции", all: "Отметь все пункты перед сохранением.",
+      fill: "Заполни депозит, риск, стоп, цену пипса и курс: все числа больше нуля. Цену пипса для незнакомой пары возьми в спецификации брокера.",
+      tooSmall: function (deposit) { return "⚠️ Для твоего риска нужно меньше 0.01 лота, а это минимум брокера. " + deposit + " План с таким лотом не сохраняется: пропусти сделку или найди вход с более близким стопом."; },
       saved: "План сохранён со статусом «План». Теперь его можно открыть в журнале.",
       checklist: ["Сетап соответствует торговому плану", "Стоп определён до входа", "Нет важной новости рядом со входом", "Принимаю полный убыток без переноса стопа"],
       budgetTitle: "Автоматический риск-бюджет", budgetSettings: "Настройки лимитов",
@@ -32,12 +35,14 @@
       corrHedge: function (pair, corr) { return "ℹ " + pair + " открыта против движения (корреляция " + corr + "): сделки частично гасят друг друга, чистый риск меньше суммы."; }
     },
     en: {
-      balance: "Balance, USD", risk: "Risk, %", pair: "Pair", direction: "Direction",
+      balance: "Balance, USD", risk: "Risk, %", pair: "Pair (gold — XAUUSD)", direction: "Direction",
       stop: "Stop, pips", pip: "USD/pip per lot", rate: "USD -> UZS", setup: "Setup",
       strategy: "Strategy version", manualStrategy: "No saved strategy",
       notes: "Original entry reason", calculate: "1. Calculate", checks: "2. Verify the plan",
       save: "3. Add plan", journal: "Open plan in journal", download: "Download CSV",
       riskAmount: "Risk", lot: "Position size", all: "Check every item before saving.",
+      fill: "Fill in balance, risk, stop, pip value and rate: every number must be above zero. For an unlisted pair take the pip value from your broker's specification.",
+      tooSmall: function (deposit) { return "⚠️ Your risk needs less than 0.01 lot, which is the broker minimum. " + deposit + " A plan with that lot is not saved: skip the trade or find an entry with a closer stop."; },
       saved: "Saved with Plan status. You can now open it in the journal.",
       checklist: ["Setup matches the trading plan", "Stop is defined before entry", "No major news near the entry", "I accept the full loss without moving the stop"],
       budgetTitle: "Automatic risk budget", budgetSettings: "Limit settings",
@@ -54,12 +59,14 @@
       corrHedge: function (pair, corr) { return "ℹ " + pair + " is open against the move (correlation " + corr + "): the trades partly cancel, net risk is below the sum."; }
     },
     uz: {
-      balance: "Depozit, USD", risk: "Risk, %", pair: "Juftlik", direction: "Yo'nalish",
+      balance: "Depozit, USD", risk: "Risk, %", pair: "Juftlik (oltin — XAUUSD)", direction: "Yo'nalish",
       stop: "Stop, pip", pip: "1 lot uchun USD/pip", rate: "USD -> UZS", setup: "Setap",
       strategy: "Strategiya versiyasi", manualStrategy: "Saqlangan strategiyasiz",
       notes: "Kirishning dastlabki sababi", calculate: "1. Hisoblash", checks: "2. Rejani tekshirish",
       save: "3. Rejani qo'shish", journal: "Rejani jurnalda ochish", download: "CSV yuklash",
       riskAmount: "Risk", lot: "Pozitsiya hajmi", all: "Saqlashdan oldin barcha bandlarni belgilang.",
+      fill: "Depozit, risk, stop, pip qiymati va kursni to'ldiring: hammasi noldan katta bo'lsin. Ro'yxatda yo'q juftlik uchun pip qiymatini broker spetsifikatsiyasidan oling.",
+      tooSmall: function (deposit) { return "⚠️ Riskingiz uchun 0.01 lotdan kam kerak, bu esa broker minimumi. " + deposit + " Bunday lotli reja saqlanmaydi: savdoni o'tkazib yuboring yoki stopi yaqinroq kirishni toping."; },
       saved: "Reja «Plan» holatida saqlandi. Uni endi jurnalda ochish mumkin.",
       checklist: ["Setap savdo rejasiga mos", "Stop kirishdan oldin belgilangan", "Kirish yaqinida muhim yangilik yo'q", "Stopni ko'chirmasdan to'liq zararni qabul qilaman"],
       budgetTitle: "Avtomatik risk byudjeti", budgetSettings: "Limit sozlamalari",
@@ -333,7 +340,17 @@
     var stop = value("td-stop");
     var pip = value("td-pip");
     var rate = value("td-rate");
-    if (!(balance > 0 && riskPct > 0 && stop > 0 && pip > 0 && rate > 0)) return;
+    var result = document.getElementById("td-result");
+    planShown = true;
+    result.hidden = false;
+    // Это уже другой план: сообщение и CSV относились к прошлому.
+    document.getElementById("td-status").textContent = "";
+    document.getElementById("td-download").disabled = true;
+    if (!(balance > 0 && riskPct > 0 && stop > 0 && pip > 0 && rate > 0)) {
+      current = null;
+      result.textContent = T.fill;
+      return;
+    }
 
     var risk = balance * riskPct / 100;
     var lot = Math.floor(risk / (stop * pip) * 100 + 1e-9) / 100;
@@ -358,14 +375,23 @@
         ? window.FXStrategies.snapshot(currentStrategy) : null
     };
 
-    var result = document.getElementById("td-result");
     result.innerHTML = '<div class="fx-metrics"><div><span>' + T.riskAmount + '</span><strong>' +
       F.money(risk) + ' / ' + Math.round(risk * rate).toLocaleString(F.numLocale) +
       ' UZS</strong></div><div><span>' + T.lot + '</span><strong>' + lot.toFixed(2) +
-      ' lot</strong></div></div>';
-    result.hidden = false;
-    planShown = true;
+      ' lot</strong></div></div>' +
+      (lot < MIN_LOT ? '<p>' + tooSmall() + '</p>' : '') +
+      (F.pip.isGold(current.pair) ? '<p>' + F.pip.goldNote(stop, pip) + '</p>' : '');
     renderRiskBudget();
+  }
+
+  function tooSmall() {
+    return T.tooSmall(F.pip.depositNote(value("td-stop"), value("td-pip"), value("td-risk")));
+  }
+
+  // Цена пипса идёт за парой. Для незнакомой пары поле пустое: старая цена соврала бы.
+  function syncPip() {
+    document.getElementById("td-pip").value =
+      F.pip.usdPerLot(document.getElementById("td-pair").value) || "";
   }
 
   // Поля изменились — показанный план устарел: пересчитываем, чтобы не сохранить старый.
@@ -396,6 +422,7 @@
       var settings = JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}");
       settings.tradeDesk = {
         balance: value("td-balance"), riskPct: value("td-risk"), pipValue: value("td-pip"),
+        pair: document.getElementById("td-pair").value,
         usdUzs: value("td-rate"), updatedAt: new Date().toISOString()
       };
       settings.riskBudget = riskLimits();
@@ -414,10 +441,14 @@
 
   function save() {
     if (!current) calculate();
+    if (!current || current.lot_size < MIN_LOT) {
+      document.getElementById("td-status").textContent = current ? tooSmall() : T.fill;
+      return;
+    }
     var budget = renderRiskBudget();
     var override = document.getElementById("td-risk-override").checked;
     var needsOverride = budget.requires_confirmation && !override;
-    if (!current || !allChecked() || needsOverride) {
+    if (!allChecked() || needsOverride) {
       document.getElementById("td-status").textContent =
         needsOverride && allChecked() ? T.needOverride : T.all;
       return;
@@ -468,7 +499,11 @@
     var budget = settings.riskBudget || {};
     if (tradeDesk.balance > 0) document.getElementById("td-balance").value = tradeDesk.balance;
     if (tradeDesk.riskPct > 0) document.getElementById("td-risk").value = tradeDesk.riskPct;
-    if (tradeDesk.pipValue > 0) document.getElementById("td-pip").value = tradeDesk.pipValue;
+    // Цена пипса без пары — запись старой версии: чья она, неизвестно.
+    if (tradeDesk.pair && tradeDesk.pipValue > 0) {
+      document.getElementById("td-pair").value = tradeDesk.pair;
+      document.getElementById("td-pip").value = tradeDesk.pipValue;
+    }
     if (tradeDesk.usdUzs > 0) document.getElementById("td-rate").value = tradeDesk.usdUzs;
     if (budget.maxOpen > 0) document.getElementById("td-limit-open").value = budget.maxOpen;
     if (budget.daily > 0) document.getElementById("td-limit-day").value = budget.daily;
@@ -503,6 +538,7 @@
   ["td-balance", "td-risk", "td-limit-open", "td-limit-day", "td-limit-week", "td-limit-streak"].forEach(function (id) {
     document.getElementById(id).addEventListener("input", renderRiskBudget);
   });
+  document.getElementById("td-pair").addEventListener("input", syncPip);
   ["td-pair", "td-direction"].forEach(function (id) {
     document.getElementById(id).addEventListener("input", renderRiskBudget);
     document.getElementById(id).addEventListener("change", renderRiskBudget);

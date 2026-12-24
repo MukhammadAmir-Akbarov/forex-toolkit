@@ -1,6 +1,6 @@
 /*
  * Калькулятор стоимости пункта (pip value) — общая логика для всех локалей.
- * Стоимость пункта в валюте котировки = pipSize * 100000 * lots, далее
+ * Стоимость пункта в валюте котировки = pipSize * lotUnits * lots, далее
  * конвертация в USD по курсу (live из api.frankfurter.app либо статичная таблица).
  * Деньги форматируются с 4 знаками после запятой (F.money(v, 4)).
  *
@@ -87,7 +87,11 @@
       "≈ " + F.int(Math.round(pipValueUSD * 10 * rate)) + SOUM;
   }
 
+  var runs = 0;
+
   async function calculate() {
+    // Курс приходит с задержкой: ответ по прошлой паре не должен затереть новую.
+    var run = ++runs;
     var pair = document.getElementById("pp-pair").value;
     var lots = parseFloat(document.getElementById("pp-lots").value);
     var live = document.getElementById("pp-live").checked;
@@ -106,8 +110,8 @@
 
     var base = pair.slice(0, 3);
     var quote = pair.slice(3, 6);
-    var pipSize = quote === "JPY" ? 0.01 : 0.0001;
-    var pipValueQuote = pipSize * 100000 * lots;
+    var pipSize = F.pip.size(pair);
+    var pipValueQuote = pipSize * F.pip.lotUnits(pair) * lots;
 
     var pipValueUSD;
     var rateUsed = "—";
@@ -119,6 +123,7 @@
       document.getElementById("pp-headline").textContent = T.loading;
       result.style.display = "block";
       var r1 = await getRate(base, quote, live);
+      if (run !== runs) return;
       if (!r1) {
         warnings.innerHTML = '<div class="pc-warn">' + T.fetchFail + "</div>";
         return;
@@ -129,11 +134,13 @@
       document.getElementById("pp-headline").textContent = T.loading;
       result.style.display = "block";
       var r = await getRate(quote, "USD", live);
+      if (run !== runs) return;
       if (r) {
         pipValueUSD = pipValueQuote * r.value;
         rateUsed = "1 " + quote + " = " + r.value.toFixed(4) + " USD (" + r.source + ")";
       } else {
         r = await getRate("USD", quote, live);
+        if (run !== runs) return;
         if (!r) {
           warnings.innerHTML = '<div class="pc-warn">' + T.fetchFail + "</div>";
           return;
@@ -150,6 +157,9 @@
     document.getElementById("pp-out-pip").textContent = F.money(pipValueUSD, 4);
     document.getElementById("pp-out-10").textContent = F.money(pipValueUSD * 10, 4);
     updateSoum(pipValueUSD);
+    if (F.pip.isGold(pair)) {
+      warnings.innerHTML = '<div class="pc-warn pc-info">' + F.pip.goldNote(10, F.pip.usdPerLot(pair)) + "</div>";
+    }
     document.getElementById("pp-headline").textContent = F.money(pipValueUSD, 4) + T.pipSuffix;
     result.style.display = "block";
     result.className = "pc-result";

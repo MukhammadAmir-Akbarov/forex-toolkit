@@ -4047,9 +4047,10 @@
 <p>A <abbr title="The standard unit of price change (usually the 4th decimal; 2nd for JPY).">pip</abbr> is the <strong>smallest unit of price movement</strong>. How much money you win or lose per <abbr title="The standard unit of price change (usually the 4th decimal; 2nd for JPY).">pip</abbr> depends on your <strong>position size</strong> and the <strong>pair</strong>. Without understanding <abbr title="The standard unit of price change (usually the 4th decimal; 2nd for JPY).">pip</abbr> value, you can't correctly calculate risk.</p>
 </div>
 <h2 id="formula">Formula</h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Lot size       =  100,000 base-currency units
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>Pip size       =  0.0001 for most pairs, 0.01 for JPY pairs
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>Pip value (USD)=  pip_size × lot × position_size  /  rate (if USD is quote or base)
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Lot size       =  100,000 base-currency units, for gold — 100 oz
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>Pip size       =  0.0001 for most pairs, 0.01 for JPY pairs, 0.10 for gold
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>Pip value (USD)=  pip_size × lot_size          (USD is second: EUR/USD, XAU/USD)
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>                  pip_size × lot_size / rate   (USD is first: USD/JPY)
 </code></pre></div>
 <hr />
 <div class="pos-calc-widget" id="pip-calc">
@@ -4059,6 +4060,7 @@
     Currency pair
     <select id="pp-pair">
       <option value="EURUSD">EUR / USD</option>
+      <option value="XAUUSD">XAU / USD (gold)</option>
       <option value="GBPUSD">GBP / USD</option>
       <option value="AUDUSD">AUD / USD</option>
       <option value="NZDUSD">NZD / USD</option>
@@ -4150,6 +4152,11 @@
 <td>$1.27</td>
 <td>$12.70</td>
 </tr>
+<tr>
+<td>XAU/USD (gold)</td>
+<td>$1.00</td>
+<td>$10.00</td>
+</tr>
 </tbody>
 </table>
 <h2 id="why-it-matters">Why it matters</h2>
@@ -4184,7 +4191,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="August 8, 2026 06:11:41 UTC">August 8, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 23, 2026 19:29:55 UTC">December 23, 2026</span>
   </span>
 
     
@@ -4483,7 +4490,9 @@
       
     
   
-  <script src="../../../javascripts/widgets/pip.js"></script>
+  <script src="../../../javascripts/widgets/_pip-math.js?v=20261224051347"></script>
+  
+  <script src="../../../javascripts/widgets/pip.js?v=20261224051347"></script>
   
 
   </body>
