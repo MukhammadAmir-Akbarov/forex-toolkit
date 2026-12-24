@@ -249,9 +249,9 @@ function quizFinish() {
       <p>${verdict}</p>
       ${isRecord ? "<p>🏆 <strong>Новый личный рекорд!</strong></p>" : `<p>Твой лучший результат: ${Math.max(pct, prevBest)}%</p>`}
       <ul>
-        <li>Перечитай <a href="../forex-guide.md">главный учебник</a> по слабым темам.</li>
-        <li>Раздел <a href="../extras/psychology.md">психологии</a> — если ошибся в вопросах про тилт и отыгрыш.</li>
-        <li><a href="flashcards.md">Карточки</a> и <a href="winrate-rr-calculator.md">калькулятор WinRate × RR</a> — закрепить.</li>
+        <li>Перечитай <a href="../../forex-guide/">главный учебник</a> по слабым темам.</li>
+        <li>Раздел <a href="../../extras/psychology/">психологии</a> — если ошибся в вопросах про тилт и отыгрыш.</li>
+        <li><a href="../flashcards/">Карточки</a> и <a href="../winrate-rr-calculator/">калькулятор WinRate × RR</a> — закрепить.</li>
       </ul>
       <button class="calc-button" onclick="quizStart()">↻ Пройти заново</button>
     </div>
