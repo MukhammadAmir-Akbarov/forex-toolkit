@@ -23,3 +23,9 @@ def test_data_update_starts_the_deploy_after_the_push() -> None:
 
 def test_deploys_are_queued_not_raced() -> None:
     assert "\nconcurrency:\n  group: deploy-docs\n  cancel-in-progress: false" in DEPLOY
+
+
+def test_every_source_of_the_site_starts_the_deploy() -> None:
+    """Правка только в hooks/ меняла сайт, но выкладку не вызывала."""
+    for source in ("_mkdocs/**", "hooks/**", "overrides/**", "mkdocs.yml"):
+        assert f'\n      - "{source}"\n' in DEPLOY, source
