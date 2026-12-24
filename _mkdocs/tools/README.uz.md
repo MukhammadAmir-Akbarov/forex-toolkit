@@ -17,7 +17,7 @@ Risk-menedjmentingizga asoslanib pozitsiya hajmini lotlarda hisoblaydi.
 ```
 
 ```
-=== Kalькулятор размера позиции ===
+=== Калькулятор размера позиции ===
 
 Депозит ($): 1000
 Риск на сделку (%, например 0.5): 0.5

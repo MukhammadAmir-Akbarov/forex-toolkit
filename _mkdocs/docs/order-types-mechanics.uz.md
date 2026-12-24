@@ -237,7 +237,7 @@ Maslahat: TP ni eng yaqin qarshilikdan **3–5 pip pastroqqa** qo'ying (longlar 
 | «Hozir kirmoqchiman» | Market |
 | «Darajaga pullback kutaman» | Limit (Buy Limit yoki Sell Limit) |
 | «Daraja breakoutini savdo qilaman» | Stop (Buy Stop yoki Sell Stop) |
-| «Breakout savdosi, yaxshiroq kirish istaymanэ» | Stop Limit |
+| «Breakout savdosi, yaxshiroq kirish istayman» | Stop Limit |
 | «Foydani avtomatik mustahkamlamoqchiman» | Trailing Stop (MT5 ochiq bo'lganda) |
 | «Aniq maqsadda chiqmoqchiman» | Take-Profit (Limit) |
 | «Zararni cheklashim kerak» | Stop-Loss (majburiy!) |

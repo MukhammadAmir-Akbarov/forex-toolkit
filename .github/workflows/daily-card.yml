@@ -1,0 +1,77 @@
+name: Daily card
+
+# Каждое утро шлёт в Telegram-канал одну карточку на узбекском из банка
+# _mkdocs/tools/flashcards.uz.md. Нужны два секрета репозитория:
+# TELEGRAM_BOT_TOKEN и TELEGRAM_CHAT_ID (адрес канала вида @kanal).
+on:
+  schedule:
+    # 03:23 UTC — 08:23 в Ташкенте. Неровная минута: в начале часа
+    # расписания GitHub опаздывают сильнее всего.
+    - cron: "23 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Кнопка и расписание не должны отправить карточку наперегонки.
+concurrency:
+  group: daily-card
+  cancel-in-progress: false
+
+# День считаем по Ташкенту: ночной запуск кнопкой относится уже к новому дню.
+env:
+  TZ: Asia/Tashkent
+
+jobs:
+  send:
+    # Отметка из кеша другой ветки не видна в main: запуск с неё дал бы за день
+    # вторую карточку.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      # Нет обоих секретов — канал ещё не подключён, это не ошибка.
+      # Есть только один — дальше упадёт daily_card.py и назовёт, что задать.
+      - name: Check secrets
+        id: plan
+        env:
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [ -z "$TOKEN" ] && [ -z "$CHAT" ]; then
+            echo "::notice::Канал не подключён: нет TELEGRAM_BOT_TOKEN и TELEGRAM_CHAT_ID."
+            exit 0
+          fi
+          echo "day=$(date +%F)" >> "$GITHUB_OUTPUT"
+
+      # Отметка «сегодня уже отправлено» — пустой файл в кеше с датой в ключе.
+      - name: Look for today's mark
+        id: sent
+        if: steps.plan.outputs.day
+        uses: actions/cache/restore@v6
+        with:
+          path: card-sent
+          key: daily-card-${{ steps.plan.outputs.day }}
+          lookup-only: true
+
+      - name: Checkout
+        if: steps.plan.outputs.day && steps.sent.outputs.cache-hit != 'true'
+        uses: actions/checkout@v7
+
+      - name: Send the card
+        id: send
+        if: steps.plan.outputs.day && steps.sent.outputs.cache-hit != 'true'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          pip install --quiet "requests>=2.28,<3"
+          python tools/daily_card.py --lang uz --date "${{ steps.plan.outputs.day }}"
+          touch card-sent
+
+      # Только после отправки: иначе сбой Telegram съел бы карточку дня.
+      - name: Remember that it was sent
+        if: steps.send.outcome == 'success'
+        uses: actions/cache/save@v6
+        with:
+          path: card-sent
+          key: daily-card-${{ steps.plan.outputs.day }}

@@ -89,7 +89,7 @@ widgets: [roadmap-diag]
     "q": "Narx o'sib borayotgan EMA 50 dan yuqorida. Bu odatda qanday o'qiladi?",
     "options": [
       "Ayiq fon — sotish izlanadi",
-      "Buqа fon — sotib olish ustuvor",
+      "Buqa fon — sotib olish ustuvor",
       "Kafolatlangan flet",
       "Darhol sotish signali"
     ],

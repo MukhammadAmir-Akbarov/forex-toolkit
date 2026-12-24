@@ -52,7 +52,7 @@
 
 ## 🎯 KUN — ish sessiyasi (London + Nyu-York)
 
-### London sessiyasi (10:00–19:00 UTC = 15:00–24:00 UTC+5)
+### London sessiyasi (Toshkent vaqti bilan qishda 13:00–22:00, yozda bir soat oldin)
 
 **Grafik oldida doim o'tirib turmaslik kerak.** Professional yondashuv:
 

@@ -73,7 +73,7 @@ sabablarga ko'ra foiz bilan ishlamoqchi bo'lmagan treyderlar uchun qilingan.
 - Siz uchun **foizning yo'qligi muhim** (riba) — u holda bu yagona to'g'ri
   variant, va faqat **minimal qoplaydigan komissiyali** hisobni tanlash masalasi
   qoladi.
-- Siz **pozitsiyalarni uzoq ushlab turасиз** (swing/pozitsion savdo) va odatdagi
+- Siz **pozitsiyalarni uzoq ushlab turasiz** (swing/pozitsion savdo) va odatdagi
   juftlaringiz bo'yicha manfiy svop katta — ba'zida belgilangan komissiya
   arzonroq chiqadi.
 

@@ -24,12 +24,12 @@
   "short": "narxning muqobil ko'rinishi: ikkita «mo'ylov» bilan vertikal chiziq (chapda ochilish, o'ngda yopilish). Shamlarning analogi."
  },
  {
-  "term": "Bezubyток",
-  "short": "savdoni nol natijada yopish (komissiya hisobga olingan holda). Shuningdek: «stopni zararsizdikka siljitish» = 1R o'tgandan keyin SL ni kirish narxiga ko'chirish."
+  "term": "Break-even",
+  "short": "savdoni nol natijada yopish (komissiya hisobga olingan holda). Shuningdek: «stopni zararsizlikka siljitish» = 1R o'tgandan keyin SL ni kirish narxiga ko'chirish."
  },
  {
-  "term": "Break-even",
-  "short": "savdoni nol natijada yopish (komissiya hisobga olingan holda). Shuningdek: «stopni zararsizdikka siljitish» = 1R o'tgandan keyin SL ni kirish narxiga ko'chirish."
+  "term": "zararsizlik",
+  "short": "savdoni nol natijada yopish (komissiya hisobga olingan holda). Shuningdek: «stopni zararsizlikka siljitish» = 1R o'tgandan keyin SL ni kirish narxiga ko'chirish."
  },
  {
   "term": "Bid",
@@ -153,11 +153,11 @@
  },
  {
   "term": "EMA",
-  "short": "eksponensial skользящая o'rtacha. So'nggi shamlar eski shamlardan ko'ra ko'proq og'irlikka ega."
+  "short": "eksponensial harakatlanuvchi o'rtacha. So'nggi shamlar eski shamlardan ko'ra ko'proq og'irlikka ega."
  },
  {
   "term": "Exponential Moving Average",
-  "short": "eksponensial skользящая o'rtacha. So'nggi shamlar eski shamlardan ko'ra ko'proq og'irlikka ega."
+  "short": "eksponensial harakatlanuvchi o'rtacha. So'nggi shamlar eski shamlardan ko'ra ko'proq og'irlikka ega."
  },
  {
   "term": "Trading Journal",

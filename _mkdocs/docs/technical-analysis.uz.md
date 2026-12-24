@@ -316,7 +316,7 @@ Gistogramma = MACD - signal
 - **Yuqori** = SMA(20) + 2 × narx standart og'ishi
 - **Pastki** = SMA(20) − 2 × standart og'ish
 
-Narx statistik jihatdan **vaqtning 95% ini tasmalar orasida o'tkazadi**.
+Amalda **shamlarning taxminan 90 foizi tasmalar orasida yopiladi**.
 
 ### Tasmalar nima ko'rsatadi
 

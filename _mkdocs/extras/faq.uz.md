@@ -74,7 +74,7 @@ Muayyan broker tavsiya qila olmayman — o'zingiz o'rganing. Mezonlar:
 
 - **Cent** — depozit sentlarda hisoblanadi: $10 = 1000 sent. Minimal summalar bilan mashq qilish uchun mos (lekin demo o'rniga emas!).
 - **Standard** — oddiy hisob. Minimal $100–$500.
-- **ECN** — bozorga to'g'ridan-to'g'ri chiqarish. Tor spred + komissiya. Tajribalilар uchun.
+- **ECN** — bozorga to'g'ridan-to'g'ri chiqarish. Tor spred + komissiya. Tajribalilar uchun.
 
 ### 13. Qaysi indikatorlarni qo'yish kerak?
 

@@ -313,7 +313,7 @@ Histogram     = MACD - Signal line
 - **Upper** = SMA(20) + 2 × standard deviation of price
 - **Lower** = SMA(20) − 2 × standard deviation
 
-Statistically, price is **between the bands 95% of the time**.
+In practice, **about 90% of candles close between the bands**.
 
 ### What the bands show
 

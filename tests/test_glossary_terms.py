@@ -19,6 +19,7 @@
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -155,3 +156,15 @@ def test_parser_reads_abbreviation_tables() -> None:
     (item,) = parse_terms(text, "ru")
     assert item["term"] == "ATR"
     assert item["short"] == "Average True Range — Средний истинный диапазон"
+
+
+def test_uzbek_pages_have_no_half_translated_words() -> None:
+    """Было «skользящая» и «Bezubyток»: латиница с хвостом из русского слова."""
+    mixed = re.compile(r"\w*(?:[A-Za-z][А-Яа-яЁё]|[А-Яа-яЁё][A-Za-z])\w*")
+    found = [
+        f"{page.relative_to(ROOT)}:{number}: {match.group()}"
+        for page in sorted((ROOT / "_mkdocs").rglob("*.uz.md"))
+        for number, line in enumerate(page.read_text("utf-8").splitlines(), 1)
+        for match in mixed.finditer(line.replace("\\n", " "))
+    ]
+    assert not found, "\n".join(found)
