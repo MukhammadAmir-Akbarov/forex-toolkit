@@ -272,6 +272,12 @@ def test_margin_defaults_are_a_standard_eurusd_lot() -> None:
     assert margin_required(1, 1.08, 30, 1_000) == pytest.approx(36.0)
 
 
+def test_usd_quoted_pair_outside_the_table_is_calculated() -> None:
+    """Пары нет в таблице: $10 здесь даёт только формула, а не готовое число."""
+    assert "CHFUSD" not in PIP_VALUE_USD_PER_LOT
+    assert pip_value_usd_per_lot("CHFUSD") == pytest.approx(10.0)
+
+
 def test_gold_margin_takes_a_hundred_ounces() -> None:
     """0.01 лота — одна унция: $3 600 при плече 1:30 — залог $120, а не $120 000."""
     assert margin_required(0.01, 3600, 30, pair="xau/usd") == pytest.approx(120.0)
