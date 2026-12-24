@@ -535,10 +535,10 @@
     },
     "tools/quiz.md": {
       "locales": {
-        "en": "59ade2750db668f2dc219bd9b3bdcda3385dbcca4c98ae75a402f5bdc1659254",
-        "uz": "59ade2750db668f2dc219bd9b3bdcda3385dbcca4c98ae75a402f5bdc1659254"
+        "en": "cf0b5ed68fcf5f7cd9b2f8cba2bcf19a0d09395fff92412c3f96985edf0a945b",
+        "uz": "cf0b5ed68fcf5f7cd9b2f8cba2bcf19a0d09395fff92412c3f96985edf0a945b"
       },
-      "ru_sha256": "59ade2750db668f2dc219bd9b3bdcda3385dbcca4c98ae75a402f5bdc1659254"
+      "ru_sha256": "cf0b5ed68fcf5f7cd9b2f8cba2bcf19a0d09395fff92412c3f96985edf0a945b"
     },
     "tools/replay-trainer.md": {
       "locales": {
@@ -675,10 +675,10 @@
     },
     "КАК-ПОЛЬЗОВАТЬСЯ.md": {
       "locales": {
-        "en": "8adc73f1ecdc00487830d444744b8ea5d3a37162d3baa36fb59265996a394293",
-        "uz": "8adc73f1ecdc00487830d444744b8ea5d3a37162d3baa36fb59265996a394293"
+        "en": "98dd14c1c45910dfb68e72c66839b0f8b9cb8963d7c6584100b810a7eb6b0d92",
+        "uz": "98dd14c1c45910dfb68e72c66839b0f8b9cb8963d7c6584100b810a7eb6b0d92"
       },
-      "ru_sha256": "8adc73f1ecdc00487830d444744b8ea5d3a37162d3baa36fb59265996a394293"
+      "ru_sha256": "98dd14c1c45910dfb68e72c66839b0f8b9cb8963d7c6584100b810a7eb6b0d92"
     }
   },
   "version": 1

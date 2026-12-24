@@ -250,9 +250,9 @@ function quizFinish() {
       <p>${verdict}</p>
       ${isRecord ? "<p>🏆 <strong>Yangi shaxsiy rekord!</strong></p>" : `<p>Sizning eng yaxshi natijangiz: ${Math.max(pct, prevBest)}%</p>`}
       <ul>
-        <li>Zaif mavzular bo'yicha <a href="../forex-guide.md">asosiy qo'llanmani</a> qayta o'qing.</li>
-        <li><a href="../extras/psychology.md">Psixologiya bo'limi</a> — tilt va qaytarib olish savollari bo'yicha xato qilgan bo'lsangiz.</li>
-        <li><a href="flashcards.md">Kartochkalar</a> va <a href="winrate-rr-calculator.md">WinRate × RR kalkulyatori</a> — mustahkamlash uchun.</li>
+        <li>Zaif mavzular bo'yicha <a href="../../forex-guide/">asosiy qo'llanmani</a> qayta o'qing.</li>
+        <li><a href="../../extras/psychology/">Psixologiya bo'limi</a> — tilt va qaytarib olish savollari bo'yicha xato qilgan bo'lsangiz.</li>
+        <li><a href="../flashcards/">Kartochkalar</a> va <a href="../winrate-rr-calculator/">WinRate × RR kalkulyatori</a> — mustahkamlash uchun.</li>
       </ul>
       <button class="calc-button" onclick="quizStart()">↻ Qaytadan topshirish</button>
     </div>

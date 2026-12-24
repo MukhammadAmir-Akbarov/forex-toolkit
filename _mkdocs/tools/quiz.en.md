@@ -250,9 +250,9 @@ function quizFinish() {
       <p>${verdict}</p>
       ${isRecord ? "<p>🏆 <strong>New personal record!</strong></p>" : `<p>Your best score: ${Math.max(pct, prevBest)}%</p>`}
       <ul>
-        <li>Re-read <a href="../forex-guide.md">the main guide</a> on weak topics.</li>
-        <li>The <a href="../extras/psychology.md">psychology section</a> — if you missed questions about tilt and revenge trading.</li>
-        <li><a href="flashcards.md">Flashcards</a> and the <a href="winrate-rr-calculator.md">WinRate × RR calculator</a> — to reinforce learning.</li>
+        <li>Re-read <a href="../../forex-guide/">the main guide</a> on weak topics.</li>
+        <li>The <a href="../../extras/psychology/">psychology section</a> — if you missed questions about tilt and revenge trading.</li>
+        <li><a href="../flashcards/">Flashcards</a> and the <a href="../winrate-rr-calculator/">WinRate × RR calculator</a> — to reinforce learning.</li>
       </ul>
       <button class="calc-button" onclick="quizStart()">↻ Retake quiz</button>
     </div>

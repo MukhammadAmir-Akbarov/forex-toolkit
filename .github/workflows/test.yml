@@ -189,7 +189,7 @@ jobs:
         run: python tools/check_freshness.py --fail
       - name: mkdocs build --strict (битые ссылки и якоря валят сборку)
         run: mkdocs build --strict
-      - name: Внутренние якоря (#fragment) ведут на существующие заголовки
+      - name: Внутренние ссылки и якоря ведут на существующие страницы и заголовки
         run: python tools/check_links.py
 
   lighthouse:
