@@ -16,7 +16,7 @@
 
 **Bars** — narxning muqobil ko'rinishi: ikkita «mo'ylov» bilan vertikal chiziq (chapda ochilish, o'ngda yopilish). Shamlarning analogi.
 
-**Bezubyток (Break-even)** — savdoni nol natijada yopish (komissiya hisobga olingan holda). Shuningdek: «stopni zararsizdikka siljitish» = 1R o'tgandan keyin SL ni kirish narxiga ko'chirish.
+**Break-even (zararsizlik)** — savdoni nol natijada yopish (komissiya hisobga olingan holda). Shuningdek: «stopni zararsizlikka siljitish» = 1R o'tgandan keyin SL ni kirish narxiga ko'chirish.
 
 **Bid** — brokerning sizdan valyuta sotib olish narxi (siz SOTADIGAN narx). Har doim Ask dan past.
 
@@ -64,7 +64,7 @@
 
 **ECN (Electronic Communication Network)** — orderlari to'g'ridan-to'g'ri bozorga chiqariladigan hisob turi. Haqiqiy spreadlar + komissiya, brokersiz marjin.
 
-**EMA (Exponential Moving Average)** — eksponensial skользящая o'rtacha. So'nggi shamlar eski shamlardan ko'ra ko'proq og'irlikka ega.
+**EMA (Exponential Moving Average)** — eksponensial harakatlanuvchi o'rtacha. So'nggi shamlar eski shamlardan ko'ra ko'proq og'irlikka ega.
 
 ## J
 

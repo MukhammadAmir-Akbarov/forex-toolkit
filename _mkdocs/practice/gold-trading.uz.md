@@ -39,7 +39,7 @@ widgets: [chapter-quiz]
 
 Treyderlar amaliyotida xavfli fikr ham uchraydi:
 
-> *«Tилланинг характери ва ундан фойдаланган ҳолда FULL MARGIN да кириш точкалари берилади.»*
+> *«Тилланинг характери ва ундан фойдаланган ҳолда FULL MARGIN да кириш точкалари берилади.»*
 >
 > (≈ «Oltinning xarakterini bilsang, to'liq marja bilan ham kirsa bo'ladi».)
 
@@ -141,7 +141,7 @@ O'z lotingizni [pozitsiya kalkulyatorida](../tools/position-calculator.md) hisob
 
 1. **Katta taymfremdagi (H4) trendga qarshi savdo qilma**
 2. **Tasdiqlashni kut** — «chiroyli pattern ko'ryapman» da kirma
-3. **Stop har doim oxirgi muhim ekstremumdан yuqorida/pastda**, «yumaloq son» emas
+3. **Stop har doim oxirgi muhim ekstremumdan yuqorida/pastda**, «yumaloq son» emas
 4. **Risk-Reward minimum 1:1.5**, yaxshisi 1:2
 5. **Yarmini 1-TP da yop**, ikkinchi TP — «bepul» pozitsiya
 6. **SL ni BU (seyf) ga ko'chirish** — 30+ pip foydaga harakat qilgandan keyin

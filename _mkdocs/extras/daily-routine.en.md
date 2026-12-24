@@ -52,7 +52,7 @@
 
 ## 🎯 DAY — working session (London + New York)
 
-### London session (10:00–19:00 UTC = 15:00–24:00 UTC+5)
+### London session (Tashkent time: 13:00–22:00 in winter, one hour earlier in summer)
 
 **Do not sit glued to the chart.** Professional approach:
 

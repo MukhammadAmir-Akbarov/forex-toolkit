@@ -331,7 +331,7 @@
     {front:"Body",back:"The candle body — the rectangle between Open and Close.",tags:["technical","candles"]},
     {front:"Wick / Shadow",back:"The candle wick — the lines above and below the body, reaching High and Low.",tags:["technical","candles"]},
     {front:"Hammer",back:"Small body at the top, long lower wick. Bullish reversal pattern at the end of a downtrend.",tags:["technical","patterns"]},
-    {front:"Shooting Star",back:"Small body at the bottom, long upper wick. Bearish reversal pattern.",tags:["technical","patterns"]},
+    {front:"Shooting Star",back:"Small body at the bottom, long upper wick. Bearish reversal pattern at the end of an uptrend.",tags:["technical","patterns"]},
     {front:"Bullish Engulfing",back:"A large green candle that fully covers the body of the previous red candle. Signal of an upward reversal.",tags:["technical","patterns"]},
     {front:"Bearish Engulfing",back:"A large red candle that fully covers the body of the previous green candle. Signal of a downward reversal.",tags:["technical","patterns"]},
     {front:"Doji",back:"A candle with Open ≈ Close (tiny body). Indecision — bullish and bearish forces are balanced.",tags:["technical","patterns"]},
@@ -349,7 +349,7 @@
     {front:"EMA 200",back:"The main trend-direction filter: price above EMA200 = longs only; below = shorts only.",tags:["technical","indicators"]},
     {front:"RSI",back:"Relative Strength Index. Oscillator 0–100. >70 = overbought, <30 = oversold.",tags:["technical","indicators"]},
     {front:"MACD",back:"Trend + momentum indicator. MACD = EMA(12) − EMA(26). Signals: crossovers, divergence.",tags:["technical","indicators"]},
-    {front:"Bollinger Bands",back:"Middle band + 2 standard deviations. Price stays between the bands ~95% of the time.",tags:["technical","indicators"]},
+    {front:"Bollinger Bands",back:"Middle band ± 2 standard deviations. In practice about 90% of closes stay between the bands. Touching a band is not an entry signal by itself.",tags:["technical","indicators"]},
     {front:"ATR",back:"Average True Range. Average candle size. Helps set stop-loss distances.",tags:["technical","indicators"]},
     {front:"Divergence",back:"Price makes a new extreme but the indicator does not. A signal of weakening momentum.",tags:["technical","patterns"]},
     {front:"Head and Shoulders",back:"Reversal top pattern: left shoulder → head (higher) → right shoulder.",tags:["technical","patterns"]},
@@ -380,17 +380,17 @@
     {front:"Slippage",back:"Actual execution price differs from the expected price. Especially common on news releases.",tags:["basic","orders"]},
     {front:"Liquidity",back:"How easily you can buy/sell without significantly moving the price.",tags:["basic","market"]},
     {front:"Volatility",back:"The amplitude of price fluctuations over a given period.",tags:["basic","market"]},
-    {front:"NFP",back:"Non-Farm Payrolls. US employment data. Released first Friday of the month. The most important monthly news event.",tags:["fundamental","news"]},
+    {front:"NFP",back:"Non-Farm Payrolls. US employment data. Usually the first Friday of the month; check the calendar for the exact date. The most important monthly news event.",tags:["fundamental","news"]},
     {front:"FOMC",back:"Federal Open Market Committee. The Fed's interest-rate meeting. 8 times per year.",tags:["fundamental","news"]},
     {front:"CPI",back:"Consumer Price Index. A measure of inflation.",tags:["fundamental","news"]},
     {front:"GDP",back:"Gross Domestic Product. Total economic output of a country.",tags:["fundamental","news"]},
     {front:"Interest Rate",back:"Central bank rate. Higher rate → stronger currency (simplified).",tags:["fundamental","news"]},
-    {front:"Carry Trade",back:"Strategy: buy a high-interest-rate currency against a low-rate currency. Profit from swap differentials.",tags:["fundamental","strategy"]},
+    {front:"Carry Trade",back:"Strategy: buy a high-interest-rate currency against a low-rate currency. Profit from swap differentials, but if the exchange rate falls, the loss can be larger.",tags:["fundamental","strategy"]},
     {front:"Hedging",back:"Opening an opposing position to protect against risk.",tags:["risk","management"]},
     {front:"Diversification",back:"Spreading risk across different assets.",tags:["risk","management"]},
     {front:"Money Management (MM)",back:"Capital management: position sizing, risk control, diversification.",tags:["risk","management"]},
     {front:"Trailing Stop",back:"A stop that moves with the price in the profitable direction but never moves back.",tags:["risk","orders"]},
-    {front:"Break-even",back:"Moving the stop-loss to the entry price so the trade cannot lose.",tags:["risk","orders"]},
+    {front:"Break-even",back:"Closing a trade at zero, or moving the stop-loss to the entry price.",tags:["risk","orders"]},
     {front:"Scalping",back:"Trading on M1–M5 for small profits. Stressful — not for beginners.",tags:["style","trading"]},
     {front:"Day Trading",back:"All trades opened and closed within the same trading day.",tags:["style","trading"]},
     {front:"Swing Trading",back:"Trades held from a few hours to several days.",tags:["style","trading"]},
@@ -404,9 +404,9 @@
     {front:"API",back:"Programmatic interface for connecting to a broker (e.g. MetaTrader 5 Python API).",tags:["technology","bots"]},
     {front:"Spread Cost",back:"Cost of the spread. On EUR/USD a 1-pip spread = $10 per standard lot and $0.10 per 0.01 lot.",tags:["risk","costs"]},
     {front:"Pip Value",back:"Value of 1 pip. On EUR/USD for 1 standard lot ≈ $10. For 0.01 lot ≈ $0.10.",tags:["basic","costs"]},
-    {front:"Lot Size",back:"Position size. Formula: (Deposit × Risk%) / (Stop in pips × Pip Value).",tags:["risk","management"]},
-    {front:"Trading Session",back:"London session (10:00–19:00 UTC+3), US session (14:00–23:00 UTC+3).",tags:["basic","time"]},
-    {front:"Asian Session",back:"Asian session (02:00–11:00 UTC+3). Low liquidity. Best skipped by beginners.",tags:["basic","time"]},
+    {front:"Lot Size",back:"Position size in lots. Formula: (Deposit × Risk%) / (Stop in pips × Pip Value for 1 lot).",tags:["risk","management"]},
+    {front:"Trading Session",back:"Tashkent time in winter: London 13:00–22:00, New York 18:00–03:00. One hour earlier in summer.",tags:["basic","time"]},
+    {front:"Asian Session",back:"Asian session: 05:00–14:00 Tashkent time. Low liquidity. Best skipped by beginners.",tags:["basic","time"]},
     {front:"Sniper Entry",back:"Patiently waiting for the perfect entry point according to your rules.",tags:["psychology","patience"]},
     {front:"Trading Plan",back:"Written rules: what, when, and how to trade.",tags:["psychology","discipline"]},
     {front:"Trading Journal",back:"A record of every trade. The most important tool for growth.",tags:["psychology","discipline"]}
@@ -783,7 +783,7 @@
     a spoiler? The repo has `tools/daily_card.py`: it picks the day's card from
     this very bank (deterministically by date) and sends it through your bot.
     Setup is two variables, `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`, plus a
-    cron entry. Details are in the script's docstring and the
+    cron entry. For cards in Uzbek, add `--lang uz`. Details are in the script's docstring and the
     [Telegram bot guide](../advanced/SETUP-telegram.md).
 
 ---

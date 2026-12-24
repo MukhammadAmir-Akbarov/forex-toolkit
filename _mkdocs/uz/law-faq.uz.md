@@ -99,7 +99,7 @@ _Tekshirildi 2026-11-01 · manbalar: [soliq.uz](https://soliq.uz), [my.soliq.uz]
 
 - **Bank kanallari** — SWIFT, Visa/Mastercard, Wise — qonuniy va soliq
   hisoboti uchun qulay.
-- **Kripto** — faqat litsenziyalangan provayderlar orqali (yuqorига qarang).
+- **Kripto** — faqat litsenziyalangan provayderlar orqali (yuqoriga qarang).
 - O'tkazmalarni «yashirish» uchun bo'laklamaslik va begona hamyonlarga
   chiqarmaslik kerak — bu muammolarni hal qilmaydi, balki yangi muammolar
   yaratadi. Kanallar va komissiyalarning to'liq tahlili —

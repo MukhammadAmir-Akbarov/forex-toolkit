@@ -80,10 +80,10 @@
     },
     "docs/technical-analysis.md": {
       "locales": {
-        "en": "08edba0f3e8eb826779e08d8d149d275ae450de3838d92593d7271ec16b69f02",
-        "uz": "08edba0f3e8eb826779e08d8d149d275ae450de3838d92593d7271ec16b69f02"
+        "en": "c64cdc2006df54c28b851560b57ae9ce7a7a0830fdd4c736f7abf4445dec8329",
+        "uz": "c64cdc2006df54c28b851560b57ae9ce7a7a0830fdd4c736f7abf4445dec8329"
       },
-      "ru_sha256": "08edba0f3e8eb826779e08d8d149d275ae450de3838d92593d7271ec16b69f02"
+      "ru_sha256": "c64cdc2006df54c28b851560b57ae9ce7a7a0830fdd4c736f7abf4445dec8329"
     },
     "extras/anti-tilt-protocol.md": {
       "locales": {
@@ -108,10 +108,10 @@
     },
     "extras/daily-routine.md": {
       "locales": {
-        "en": "1b4ab049f2284bb8298afffb4abe8ab1e97a3b459e8ceba23d498ffd6e6b3f7f",
-        "uz": "1b4ab049f2284bb8298afffb4abe8ab1e97a3b459e8ceba23d498ffd6e6b3f7f"
+        "en": "ae7a18e838ec851d3afd089deed8010d572d24c308bd233d7048fbc3387e62a7",
+        "uz": "ae7a18e838ec851d3afd089deed8010d572d24c308bd233d7048fbc3387e62a7"
       },
-      "ru_sha256": "1b4ab049f2284bb8298afffb4abe8ab1e97a3b459e8ceba23d498ffd6e6b3f7f"
+      "ru_sha256": "ae7a18e838ec851d3afd089deed8010d572d24c308bd233d7048fbc3387e62a7"
     },
     "extras/dashboard.md": {
       "locales": {
@@ -451,10 +451,10 @@
     },
     "tools/flashcards.md": {
       "locales": {
-        "en": "f4f870946327b6febb872cc5665959c8476ffb8eb56c88511c9ac065ebabbec5",
-        "uz": "f4f870946327b6febb872cc5665959c8476ffb8eb56c88511c9ac065ebabbec5"
+        "en": "db51269fb936070996616f39feac243df899644a3f5d5366be85de12733db963",
+        "uz": "db51269fb936070996616f39feac243df899644a3f5d5366be85de12733db963"
       },
-      "ru_sha256": "f4f870946327b6febb872cc5665959c8476ffb8eb56c88511c9ac065ebabbec5"
+      "ru_sha256": "db51269fb936070996616f39feac243df899644a3f5d5366be85de12733db963"
     },
     "tools/living-capital.md": {
       "locales": {

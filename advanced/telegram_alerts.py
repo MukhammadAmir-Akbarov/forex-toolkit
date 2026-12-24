@@ -41,7 +41,8 @@ def send_telegram(message: str, token: str, chat_id: str) -> bool:
         }, timeout=10)
         return resp.ok
     except requests.RequestException as e:
-        print(f"Ошибка Telegram: {e}", file=sys.stderr)
+        # Не печатаем текст ошибки: в нём адрес запроса вместе с токеном.
+        print(f"Ошибка Telegram: {type(e).__name__}", file=sys.stderr)
         return False
 
 

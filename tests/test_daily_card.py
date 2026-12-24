@@ -3,12 +3,18 @@
 from __future__ import annotations
 
 import datetime as dt
+import re
 import sys
+import traceback
 from pathlib import Path
+
+import pytest
+import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 
-from daily_card import build_message, load_cards, pick_card  # noqa: E402
+import daily_card  # noqa: E402
+from daily_card import LANGS, build_message, load_cards, pick_card  # noqa: E402
 
 
 def test_cards_are_parsed_from_the_flashcards_page():
@@ -49,3 +55,49 @@ def test_message_escapes_html():
     assert "<b>атака</b>" not in message
     assert "&lt;b&gt;атака&lt;/b&gt;" in message
     assert "a &amp; &lt;b&gt;" in message
+
+
+def test_uzbek_card_is_uzbek_and_links_to_the_uzbek_trainer():
+    cards = load_cards(LANGS["uz"]["page"])
+    assert len(cards) == len(load_cards()), "банки RU и UZ разошлись"
+    for index, card in enumerate(cards):
+        message = build_message(index, len(cards), card, "uz")
+        assert not re.search("[а-яё]", message, re.I), f"русские буквы: {card}"
+        assert "/uz/tools/flashcards/" in message
+    assert "o'rtacha" in build_message(38, len(cards), cards[38], "uz")
+
+
+@pytest.mark.parametrize("module", ["daily_card", "telegram_alerts"])
+def test_network_error_does_not_print_the_token(module, monkeypatch, capsys):
+    """requests кладёт в текст ошибки адрес с токеном, а логи Actions открыты."""
+    token = "123456:SECRET"
+
+    def post(url, **_):
+        raise requests.ConnectionError(f"Max retries exceeded with url: {url}")
+
+    monkeypatch.setattr(requests, "post", post)
+    if module == "daily_card":
+        monkeypatch.setenv("TELEGRAM_BOT_TOKEN", token)
+        monkeypatch.setenv("TELEGRAM_CHAT_ID", "@kanal")
+        monkeypatch.setattr(sys, "argv", ["daily_card.py", "--lang", "uz"])
+        with pytest.raises(SystemExit) as stopped:
+            daily_card.main()
+        text = str(stopped.value)
+        with pytest.raises(RuntimeError) as failed:
+            daily_card.send_message("привет", token, "@kanal")
+        text += "".join(traceback.format_exception(failed.value))
+    else:
+        alerts = pytest.importorskip("telegram_alerts")
+        assert alerts.send_telegram("привет", token, "@kanal") is False
+        text = capsys.readouterr().err
+    assert "ConnectionError" in text
+    assert "SECRET" not in text
+
+
+def test_card_rejected_by_telegram_is_an_error(monkeypatch):
+    """Бот не админ канала — красный запуск, а не «отправлено» и отметка дня."""
+    answer = requests.Response()
+    answer.status_code = 403
+    monkeypatch.setattr(requests, "post", lambda *_, **__: answer)
+    with pytest.raises(RuntimeError, match="403"):
+        daily_card.send_message("привет", "t", "@kanal")
