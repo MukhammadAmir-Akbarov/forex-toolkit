@@ -4329,7 +4329,7 @@
     {front:"Body",back:"Тело свечи — прямоугольник между Open и Close.",tags:["technical","candles"]},
     {front:"Wick / Shadow",back:"Тень свечи — линии сверху и снизу тела, до High и Low.",tags:["technical","candles"]},
     {front:"Hammer",back:"Молот. Маленькое тело сверху, длинная нижняя тень. Бычий разворотный паттерн в конце нисхождения.",tags:["technical","patterns"]},
-    {front:"Shooting Star",back:"Падающая звезда. Маленькое тело снизу, длинная верхняя тень. Медвежий разворотный паттерн.",tags:["technical","patterns"]},
+    {front:"Shooting Star",back:"Падающая звезда. Маленькое тело снизу, длинная верхняя тень. Медвежий разворотный паттерн в конце роста.",tags:["technical","patterns"]},
     {front:"Bullish Engulfing",back:"Бычье поглощение. Большая зелёная свеча, накрывшая тело предыдущей красной. Сигнал разворота вверх.",tags:["technical","patterns"]},
     {front:"Bearish Engulfing",back:"Медвежье поглощение. Большая красная свеча, накрывшая тело предыдущей зелёной. Сигнал разворота вниз.",tags:["technical","patterns"]},
     {front:"Doji",back:"Свеча с Open ≈ Close (маленькое тело). Неопределённость, бычий/медвежий контроль уравновесились.",tags:["technical","patterns"]},
@@ -4347,7 +4347,7 @@
     {front:"EMA 200",back:"Главный фильтр направления: цена выше EMA200 = только long, ниже = только short.",tags:["technical","indicators"]},
     {front:"RSI",back:"Relative Strength Index. Осциллятор 0-100. >70 = перекупленность, <30 = перепроданность.",tags:["technical","indicators"]},
     {front:"MACD",back:"Индикатор тренда + моментума. MACD = EMA(12) − EMA(26). Сигналы: пересечения, дивергенция.",tags:["technical","indicators"]},
-    {front:"Bollinger Bands",back:"Полосы Боллинджера. Средняя + 2 стандартных отклонения. Цена 95% времени между полосами.",tags:["technical","indicators"]},
+    {front:"Bollinger Bands",back:"Полосы Боллинджера. Средняя ± 2 стандартных отклонения. На практике между полосами около 90% закрытий. Касание полосы само по себе не сигнал на вход.",tags:["technical","indicators"]},
     {front:"ATR",back:"Average True Range. Средний размер свечи. Помогает выставлять стопы.",tags:["technical","indicators"]},
     {front:"Divergence",back:"Расхождение цены и индикатора: цена делает новый экстремум, индикатор — нет. Сигнал ослабления.",tags:["technical","patterns"]},
     {front:"Head and Shoulders",back:"Голова и плечи. Разворотный паттерн вершины: левое плечо → голова (выше) → правое плечо.",tags:["technical","patterns"]},
@@ -4378,12 +4378,12 @@
     {front:"Slippage",back:"Проскальзывание. Реальная цена исполнения отличается от ожидаемой. Особенно на новостях.",tags:["basic","orders"]},
     {front:"Liquidity",back:"Ликвидность. Насколько легко купить/продать без существенного изменения цены.",tags:["basic","market"]},
     {front:"Volatility",back:"Волатильность. Амплитуда колебаний цены за период.",tags:["basic","market"]},
-    {front:"NFP",back:"Non-Farm Payrolls. Занятость в США. Первая пятница месяца. Самая важная новость месяца.",tags:["fundamental","news"]},
+    {front:"NFP",back:"Non-Farm Payrolls. Занятость в США. Обычно первая пятница месяца, точную дату смотри в календаре. Самая важная новость месяца.",tags:["fundamental","news"]},
     {front:"FOMC",back:"Federal Open Market Committee. Заседание ФРС по ставкам. 8 раз в год.",tags:["fundamental","news"]},
     {front:"CPI",back:"Consumer Price Index. Индекс потребительских цен (инфляция).",tags:["fundamental","news"]},
     {front:"GDP",back:"Gross Domestic Product. Валовый внутренний продукт страны.",tags:["fundamental","news"]},
     {front:"Interest Rate",back:"Процентная ставка ЦБ. Чем выше ставка — тем сильнее валюта (упрощённо).",tags:["fundamental","news"]},
-    {front:"Carry Trade",back:"Стратегия: покупка валюты с высокой ставкой против валюты с низкой. Заработок на свопах.",tags:["fundamental","strategy"]},
+    {front:"Carry Trade",back:"Стратегия: покупка валюты с высокой ставкой против валюты с низкой. Заработок на свопах, но если курс упадёт, убыток может быть больше.",tags:["fundamental","strategy"]},
     {front:"Hedging",back:"Хеджирование. Открытие противоположной позиции для защиты от риска.",tags:["risk","management"]},
     {front:"Diversification",back:"Диверсификация. Распределение риска по разным активам.",tags:["risk","management"]},
     {front:"Money Management (MM)",back:"Управление капиталом: размер позиции, риск, диверсификация.",tags:["risk","management"]},
@@ -4402,9 +4402,9 @@
     {front:"API",back:"Программный интерфейс для подключения к брокеру (например, MetaTrader 5 Python API).",tags:["technology","bots"]},
     {front:"Spread Cost",back:"Стоимость спреда. На EUR/USD спред 1 пипс = $10 на стандартный лот и $0.10 на 0.01 лота.",tags:["risk","costs"]},
     {front:"Pip Value",back:"Стоимость 1 пипса. На EUR/USD за 1 стандартный лот ≈ $10. За 0.01 лота ≈ $0.10.",tags:["basic","costs"]},
-    {front:"Lot Size",back:"Размер позиции. Считается по формуле: (Депозит × Риск%) / (Стоп × Pip Value).",tags:["risk","management"]},
-    {front:"Trading Session",back:"Торговая сессия. Лондонская (10:00-19:00 UTC+3), Американская (14:00-23:00 UTC+3).",tags:["basic","time"]},
-    {front:"Asian Session",back:"Азиатская сессия (02:00-11:00 UTC+3). Низкая ликвидность. Лучше пропускать новичкам.",tags:["basic","time"]},
+    {front:"Lot Size",back:"Размер позиции в лотах. Считается по формуле: (Депозит × Риск%) / (Стоп в пипсах × Pip Value за 1 лот).",tags:["risk","management"]},
+    {front:"Trading Session",back:"Торговая сессия. По Ташкенту зимой: Лондон 13:00–22:00, Нью-Йорк 18:00–03:00. Летом — на час раньше.",tags:["basic","time"]},
+    {front:"Asian Session",back:"Азиатская сессия: 05:00–14:00 по Ташкенту. Низкая ликвидность. Лучше пропускать новичкам.",tags:["basic","time"]},
     {front:"Sniper Entry",back:"Снайперский вход. Терпеливое ожидание идеальной точки входа по правилам.",tags:["psychology","patience"]},
     {front:"Trading Plan",back:"Торговый план. Записанные правила: что, когда, как торговать.",tags:["psychology","discipline"]},
     {front:"Trading Journal",back:"Журнал сделок. Запись каждой сделки. Главный инструмент роста.",tags:["psychology","discipline"]}
@@ -4783,6 +4783,7 @@
 В репозитории есть скрипт <code>tools/daily_card.py</code>: он берёт карточку дня из этого
 же банка (выбор детерминирован датой) и шлёт через твоего бота. Настройка —
 две переменные <code>TELEGRAM_BOT_TOKEN</code> и <code>TELEGRAM_CHAT_ID</code>, запуск по cron.
+Карточки на узбекском — с ключом <code>--lang uz</code>.
 Подробности — в docstring скрипта и в <a href="../../advanced/SETUP-telegram/">гайде по Telegram-боту</a>.</p>
 </div>
 <hr />
@@ -4838,7 +4839,7 @@
     <span class="md-icon" title="Последнее обновление">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="23 декабря 2026 г. 10:34:21 UTC">23 декабря 2026 г.</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="24 декабря 2026 г. 06:41:51 UTC">24 декабря 2026 г.</span>
   </span>
 
     
