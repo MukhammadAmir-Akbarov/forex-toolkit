@@ -2,8 +2,9 @@
 
 Зачем: весь UZ-контент написан латиницей, а клиентский переключатель
 (`javascripts/translit.js`) рисует кириллицу только в браузере — Google её НЕ
-индексирует. Этот хук на `on_post_build` клонирует уже собранное дерево
-``site/uz/`` в ``site/uz-cyrl/``, транслитерируя ТОЛЬКО видимый текст (как
+индексирует. Этот хук на `on_post_build` клонирует узбекские страницы собранного
+``site/uz/`` в ``site/uz-cyrl/`` (там же лежит и русский раздел ``uz/`` — его
+отличает только ``<html lang>``), транслитерируя ТОЛЬКО видимый текст (как
 translit.js — по текстовым узлам HTML, минуя code/pre/script/style/kbd/samp и
 ``.fx-no-translit``). Теги, атрибуты, id, href/src, тела <script>/<style> и
 JSON-LD остаются байт-в-байт — поэтому виджеты, ссылки и якоря не ломаются.
@@ -23,6 +24,7 @@ import re
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import unquote
 
 # --------------------------------------------------------------------------
 # 1. Транслитерация лотин → кирилл (порт toCyrillic из translit-core.js)
@@ -226,9 +228,12 @@ def transliterate_html(src: str) -> str:
 # 3. Правка <head> клонированной страницы (lang / canonical / og:url / hreflang / JSON-LD)
 # --------------------------------------------------------------------------
 
+_UZ_LANG_RE = re.compile(r'(<html[^>]*\blang=")uz(")')
+
+
 def _rewrite_head(html: str) -> str:
     # <html lang="uz"> → uz-Cyrl
-    html = re.sub(r'(<html[^>]*\blang=")uz(")', r"\1uz-Cyrl\2", html, count=1)
+    html = _UZ_LANG_RE.sub(r"\1uz-Cyrl\2", html, count=1)
 
     # canonical и og:url: /uz/ → /uz-cyrl/
     html = re.sub(
@@ -256,10 +261,10 @@ def _rewrite_head(html: str) -> str:
 
 
 # --------------------------------------------------------------------------
-# 4. sitemap: добавляем /uz-cyrl/ записи зеркалом /uz/
+# 4. sitemap: добавляем адреса созданных копий /uz-cyrl/
 # --------------------------------------------------------------------------
 
-def _extend_sitemap(site: Path) -> None:
+def _extend_sitemap(site: Path, base: str) -> None:
     sm = site / "sitemap.xml"
     if not sm.exists():
         return
@@ -267,8 +272,12 @@ def _extend_sitemap(site: Path) -> None:
     additions = []
     for block in re.findall(r"<url>.*?</url>", text, re.S):
         loc = re.search(r"<loc>([^<]*)</loc>", block)
-        if loc and "/uz/" in loc.group(1):
-            additions.append(block.replace("/uz/", "/uz-cyrl/"))
+        if not loc or not loc[1].startswith(f"{base}uz/"):
+            continue
+        path = "uz-cyrl/" + loc[1].removeprefix(f"{base}uz/")
+        if (site / unquote(path) / "index.html").exists():
+            # Меняем только <loc>: ссылки на ru/en/uz в блоке остаются как были.
+            additions.append(block.replace(loc[0], f"<loc>{base}{path}</loc>"))
     if not additions:
         return
     new_text = text.replace("</urlset>", "".join(additions) + "</urlset>", 1)
@@ -296,12 +305,22 @@ def on_post_build(config, **kwargs) -> None:  # noqa: ANN001
         dest = site / "uz-cyrl" / page.relative_to(src)
         try:
             html = page.read_text(encoding="utf-8")
+            if not _UZ_LANG_RE.search(html):
+                continue
             cloned = _rewrite_head(transliterate_html(html))
+            # Русская страница раздела uz/ лежит в site/uz/, копии у неё нет:
+            # с /uz-cyrl/uz/x/ ссылка «../../x/» должна вести в /uz/x/.
+            up = "../" * (len(page.relative_to(src).parts) - 1)
+            cloned = re.sub(
+                rf'href="{re.escape(up)}([^./"][^"]*" hreflang="ru")',
+                rf'href="{up}../uz/\1',
+                cloned,
+            )
         except Exception as exc:  # noqa: BLE001 — одна битая страница не валит билд
             print(f"  ⚠️  translit_cyrl: пропущена {page.name}: {exc}")
             continue
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(cloned, encoding="utf-8")
         count += 1
-    _extend_sitemap(site)
+    _extend_sitemap(site, config["site_url"])
     print(f"  ✓ translit_cyrl: сгенерировано {count} кириллических страниц → site/uz-cyrl/")
