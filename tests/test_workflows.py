@@ -61,3 +61,9 @@ def test_daily_card_is_marked_only_after_it_was_sent() -> None:
     assert "if: github.ref == 'refs/heads/main'" in CARD, "у веток свои кеши"
     assert CARD.count("key: daily-card-${{ steps.plan.outputs.day }}") == 2
     assert CARD.count("path: card-sent") == 2, "другой путь — другой кеш"
+
+
+def test_every_source_of_the_site_starts_the_deploy() -> None:
+    """Правка только в hooks/ меняла сайт, но выкладку не вызывала."""
+    for source in ("_mkdocs/**", "hooks/**", "overrides/**", "mkdocs.yml"):
+        assert f'\n      - "{source}"\n' in DEPLOY, source
