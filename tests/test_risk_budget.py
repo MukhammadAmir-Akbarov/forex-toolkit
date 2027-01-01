@@ -313,3 +313,52 @@ def test_summary_keys_match_the_browser_contract() -> None:
         "requires_confirmation",
         "reasons",
     }
+
+
+@pytest.mark.parametrize(
+    ("new_percent", "trades_today", "reasons"),
+    [
+        (0.5, 2, []),  # ровно по своему лимиту риска — можно
+        (0.6, 2, ["risk"]),
+        (0.5, 3, ["trades"]),  # лимит 3: четвёртую уже не открываем
+        (0.6, 4, ["risk", "trades"]),
+    ],
+)
+def test_limits_from_the_trading_plan(new_percent, trades_today, reasons) -> None:
+    summary = risk_budget_summary(
+        planned_percent=0,
+        open_percent=0,
+        new_percent=new_percent,
+        trades=[],
+        limits=RiskLimits(max_trade_percent=0.5, max_trades_per_day=3),
+        trades_today=trades_today,
+    )
+    assert summary["reasons"] == reasons
+
+
+@pytest.mark.parametrize(
+    ("risk", "trades_today", "reasons"),
+    [(1, 2, []), (1.1, 2, ["risk"]), (1, 3, ["trades"])],
+)
+def test_without_own_limits_the_site_rule_applies(risk, trades_today, reasons) -> None:
+    """Общее правило: риск до 1% и не больше трёх сделок в день."""
+    summary = risk_budget_summary(
+        planned_percent=0,
+        open_percent=0,
+        new_percent=risk,
+        trades=[],
+        trades_today=trades_today,
+    )
+    assert summary["reasons"] == reasons
+
+
+def test_first_trade_of_the_day_is_counted_from_zero() -> None:
+    """Без trades_today сделок сегодня ноль: лимит в одну сделку ещё не исчерпан."""
+    summary = risk_budget_summary(
+        planned_percent=0,
+        open_percent=0,
+        new_percent=0.5,
+        trades=[],
+        limits=RiskLimits(max_trades_per_day=1),
+    )
+    assert summary["reasons"] == []

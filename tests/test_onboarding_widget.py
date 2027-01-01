@@ -64,6 +64,14 @@ def test_novice_starts_with_basics() -> None:
 
 
 @pytest.mark.skipif(NO_NODE, reason="нет node")
+def test_every_novice_enters_the_same_route() -> None:
+    """Кнопка «Я новичок» ведёт на «Первые 15 минут» — мастер не должен спорить."""
+    r = _route({"exp": "charts", "money": "small", "goal": "demo"})
+    assert r["days"][0] == ["first15", "diag"]
+    assert r["days"][2][-1] == "phone"
+
+
+@pytest.mark.skipif(NO_NODE, reason="нет node")
 def test_experienced_skips_known_via_diagnostic() -> None:
     r = _route({"exp": "demo", "money": "big", "goal": "live"})
     assert r["days"][0] == ["diag"]

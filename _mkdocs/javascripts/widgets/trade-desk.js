@@ -25,13 +25,17 @@
       budgetTitle: "Автоматический риск-бюджет", budgetSettings: "Настройки лимитов",
       maxOpen: "Макс. одновременный риск, %", dailyLimit: "Дневной лимит, R",
       weeklyLimit: "Недельный лимит, R", pauseAfter: "Пауза после убытков",
+      riskLimit: "Мой лимит риска на сделку, %", tradesLimit: "Мой лимит сделок в день",
+      overRisk: function (risk, limit) { return "⚠️ Риск " + risk + "% больше лимита из твоего плана: " + limit + "%."; },
+      overTrades: function (count, limit) { return "⚠️ Сделок сегодня: " + count + ", а лимит — " + limit + ". Новую сегодня не открывай."; },
+      overCeiling: function (risk) { return "⚠️ Риск " + risk + "% выше 1%. Для новичка это потолок, а обычный риск — 0.5%."; },
       plannedRisk: "Запланировано", openRisk: "Открыто", afterRisk: "После новой сделки",
       todayR: "Сегодня", weekR: "Эта неделя", remaining: "Остаток",
       lossStreak: "Серия убытков", budgetOk: "Лимиты соблюдены.",
       budgetWarn: "Один или несколько лимитов превышены. Сделай паузу и перепроверь план.",
       override: "Я вижу предупреждение и осознанно подтверждаю превышение лимита.",
       needOverride: "Лимит риска превышен. Подтверди превышение галочкой, чтобы сохранить план.",
-      streakNote: "Серия убытков считается подряд по всей истории и не обнуляется в понедельник: три убытка в пятницу останутся серией и на следующей неделе. Прерывает её только сделка с результатом 0R или лучше.",
+      streakNote: "Серия убытков считается подряд по всей истории и не обнуляется в понедельник: три убытка в пятницу останутся серией и на следующей неделе. Прерывает её только прибыльная сделка: безубыток серию не сбрасывает.",
       corrDouble: function (pair, corr) { return "⚠ Уже открыта " + pair + " с корреляцией " + corr + " — по сути та же ставка: риск почти удваивается."; },
       corrHedge: function (pair, corr) { return "ℹ " + pair + " открыта против движения (корреляция " + corr + "): сделки частично гасят друг друга, чистый риск меньше суммы."; }
     },
@@ -50,13 +54,17 @@
       budgetTitle: "Automatic risk budget", budgetSettings: "Limit settings",
       maxOpen: "Max simultaneous risk, %", dailyLimit: "Daily limit, R",
       weeklyLimit: "Weekly limit, R", pauseAfter: "Pause after losses",
+      riskLimit: "My risk limit per trade, %", tradesLimit: "My trades-per-day limit",
+      overRisk: function (risk, limit) { return "⚠️ Risk of " + risk + "% is above the limit in your plan: " + limit + "%."; },
+      overTrades: function (count, limit) { return "⚠️ Trades today: " + count + ", and the limit is " + limit + ". Do not open another one today."; },
+      overCeiling: function (risk) { return "⚠️ Risk of " + risk + "% is above 1%. That is the ceiling for a beginner; the usual risk is 0.5%."; },
       plannedRisk: "Planned", openRisk: "Open", afterRisk: "After new trade",
       todayR: "Today", weekR: "This week", remaining: "Remaining",
       lossStreak: "Loss streak", budgetOk: "All limits are respected.",
       budgetWarn: "One or more limits are exceeded. Pause and review the plan.",
       override: "I understand the warning and explicitly confirm exceeding the limit.",
       needOverride: "Risk limit exceeded. Tick the confirmation box to save the plan.",
-      streakNote: "The losing streak runs across the whole history and does not reset on Monday: three losses on Friday still count next week. Only a trade at 0R or better breaks it.",
+      streakNote: "The losing streak runs across the whole history and does not reset on Monday: three losses on Friday still count next week. Only a winning trade breaks it: breakeven does not reset the streak.",
       corrDouble: function (pair, corr) { return "⚠ " + pair + " is already open with a correlation of " + corr + " — effectively the same bet: the risk nearly doubles."; },
       corrHedge: function (pair, corr) { return "ℹ " + pair + " is open against the move (correlation " + corr + "): the trades partly cancel, net risk is below the sum."; }
     },
@@ -75,13 +83,17 @@
       budgetTitle: "Avtomatik risk byudjeti", budgetSettings: "Limit sozlamalari",
       maxOpen: "Maks. bir vaqtdagi risk, %", dailyLimit: "Kunlik limit, R",
       weeklyLimit: "Haftalik limit, R", pauseAfter: "Zarardan keyingi tanaffus",
+      riskLimit: "Bitta savdoga risk limitim, %", tradesLimit: "Kunlik savdolar limitim",
+      overRisk: function (risk, limit) { return "⚠️ " + risk + "% risk rejangizdagi limitdan katta: " + limit + "%."; },
+      overTrades: function (count, limit) { return "⚠️ Bugungi savdolar: " + count + ", limit — " + limit + ". Bugun yangisini ochmang."; },
+      overCeiling: function (risk) { return "⚠️ " + risk + "% risk 1% dan yuqori. Yangi boshlovchi uchun bu eng yuqori chegara, odatdagi risk — 0.5%."; },
       plannedRisk: "Rejalashtirilgan", openRisk: "Ochiq", afterRisk: "Yangi savdodan keyin",
       todayR: "Bugun", weekR: "Shu hafta", remaining: "Qoldiq",
       lossStreak: "Ketma-ket zarar", budgetOk: "Barcha limitlarga rioya qilindi.",
       budgetWarn: "Bir yoki bir nechta limit oshdi. Tanaffus qiling va rejani qayta tekshiring.",
       override: "Ogohlantirishni ko'rdim va limit oshishini ongli ravishda tasdiqlayman.",
       needOverride: "Risk limiti oshdi. Rejani saqlash uchun tasdiq katagini belgilang.",
-      streakNote: "Zarar seriyasi butun tarix bo'yicha ketma-ket sanaladi va dushanbada nolga tushmaydi: juma kunidagi uchta zarar keyingi haftada ham seriya bo'lib qoladi. Uni faqat 0R yoki undan yaxshi natijali savdo uzadi.",
+      streakNote: "Zarar seriyasi butun tarix bo'yicha ketma-ket sanaladi va dushanbada nolga tushmaydi: juma kunidagi uchta zarar keyingi haftada ham seriya bo'lib qoladi. Uni faqat foydali savdo uzadi: zararsiz (0R) savdo seriyani nolga tushirmaydi.",
       corrDouble: function (pair, corr) { return "⚠ " + pair + " allaqachon ochiq, korrelyatsiya " + corr + " — aslida o'sha garov: risk deyarli ikki baravar oshadi."; },
       corrHedge: function (pair, corr) { return "ℹ " + pair + " harakatga qarshi ochiq (korrelyatsiya " + corr + "): savdolar qisman bir-birini yutadi, sof risk yig'indidan kam."; }
     }
@@ -90,11 +102,12 @@
   root.innerHTML = [
     '<div class="fx-tool-grid">',
     field(T.balance, '<input id="td-balance" type="number" min="1" value="1000">'),
-    field(T.risk, '<input id="td-risk" type="number" min="0.1" max="10" step="0.1" value="1">'),
+    field(T.risk, '<input id="td-risk" type="number" min="0.1" max="10" step="0.1" value="0.5">'),
     field(T.pair, '<input id="td-pair" value="EURUSD" maxlength="7">'),
     field(T.direction, '<select id="td-direction"><option value="long">Long</option><option value="short">Short</option></select>'),
     field(T.stop, '<input id="td-stop" type="number" min="0.1" value="20">'),
     field(T.pip, '<input id="td-pip" type="number" min="0.01" step="0.01" value="10">'),
+    '<div id="td-price-stop" class="fx-price-stop"></div>',
     field(T.rate, '<input id="td-rate" type="number" min="1" value="12500">'),
     field(T.strategy, '<select id="td-strategy"><option value="">' + T.manualStrategy + '</option></select>'),
     field(T.setup, '<input id="td-setup" value="pullback">'),
@@ -109,6 +122,8 @@
     field(T.dailyLimit, '<input id="td-limit-day" type="number" min="0.1" step="0.1" value="2">'),
     field(T.weeklyLimit, '<input id="td-limit-week" type="number" min="0.1" step="0.1" value="5">'),
     field(T.pauseAfter, '<input id="td-limit-streak" type="number" min="1" step="1" value="3">'),
+    field(T.riskLimit, '<input id="td-limit-risk" type="number" min="0.01" max="10" step="any" placeholder="—">'),
+    field(T.tradesLimit, '<input id="td-limit-trades" type="number" min="1" step="1" placeholder="—">'),
     '<p class="risk-budget__note">' + T.streakNote + '</p>',
     '</div></details></div>',
     '<div id="td-risk-budget" class="risk-budget__body" aria-live="polite"></div>',
@@ -185,28 +200,32 @@
     return localDate(copy);
   }
 
+  // Закрытый план точнее строки из истории: в нём есть риск. Между собой строки
+  // истории не склеиваем: номера демо и реального файла совпадают.
   function closedHistory() {
-    var byId = {};
-    var history = readArray(HISTORY_KEY);
-    history.forEach(function (trade, index) {
-      var r = Number(trade.r);
-      var day = dateOnly(trade.date || trade.closed_at);
-      if (day && isFinite(r)) byId[String(trade.id || "history-" + index)] = { date: day, r: r };
-    });
+    var closed = {};
     readArray(STORAGE_KEY).forEach(function (plan, index) {
       if (plan.status !== "closed") return;
       var risk = Number(plan.risk_usd);
       var net = Number(plan.result_usd) - Math.abs(Number(plan.commission_usd) || 0);
       var day = dateOnly(plan.closed_at || plan.date);
       if (day && risk > 0 && isFinite(net)) {
-        byId[String(plan.id || "plan-" + index)] = { date: day, r: net / risk };
+        closed[String(plan.id || "plan-" + index)] = { date: day, r: net / risk };
       }
     });
-    return Object.keys(byId).map(function (key) { return byId[key]; });
+    return readArray(HISTORY_KEY).map(function (trade) {
+      return { id: String(trade.id), date: dateOnly(trade.date || trade.closed_at), r: Number(trade.r) };
+    }).filter(function (trade) {
+      return trade.date && isFinite(trade.r) && !closed[trade.id];
+    }).concat(Object.keys(closed).map(function (key) { return closed[key]; }));
   }
 
+  // perTrade и maxTrades читатель задаёт и на странице торгового плана
+  // (plan-limits.js). null — своего лимита нет.
   function riskLimits() {
     return {
+      perTrade: Math.max(0, value("td-limit-risk")) || null,
+      maxTrades: Math.max(0, Math.floor(value("td-limit-trades"))) || null,
       maxOpen: Math.max(0.1, value("td-limit-open") || 2),
       daily: Math.max(0.1, value("td-limit-day") || 2),
       weekly: Math.max(0.1, value("td-limit-week") || 5),
@@ -239,14 +258,28 @@
       .reduce(function (sum, trade) { return sum + trade.r; }, 0);
     var streak = 0;
     for (var index = history.length - 1; index >= 0; index--) {
-      if (history[index].r >= 0) break;
-      streak++;
+      // Безубыток серию не прерывает — так же считают журнал и RiskGuardian.
+      if (history[index].r > 0) break;
+      if (history[index].r < 0) streak++;
     }
+    // План — ещё не сделка. Сделки из CSV не считаем: там только дата закрытия.
+    var tradesToday = plans.filter(function (plan) {
+      return plan.status !== "plan" && dateOnly(plan.opened_at || plan.date) === today;
+    }).length;
+    // Своего лимита нет — действует общее правило сайта, в настройки его не пишем.
+    var perTrade = limits.perTrade || 1;
+    var maxTrades = limits.maxTrades || 3;
     var reasons = [];
     if (after > limits.maxOpen) reasons.push("open");
     if (dailyR <= -limits.daily) reasons.push("daily");
     if (weeklyR <= -limits.weekly) reasons.push("weekly");
     if (streak >= limits.streak) reasons.push("streak");
+    if (added > perTrade) reasons.push("risk");
+    if (tradesToday >= maxTrades) reasons.push("trades");
+    var notes = [];
+    if (limits.perTrade && added > limits.perTrade) notes.push(T.overRisk(added, limits.perTrade));
+    if (reasons.indexOf("trades") >= 0) notes.push(T.overTrades(tradesToday, maxTrades));
+    if (added > 1) notes.push(T.overCeiling(added));
     var remainingOpen = Math.max(0, limits.maxOpen - after);
     var remainingDay = Math.max(0, limits.daily + dailyR);
     var remainingWeek = Math.max(0, limits.weekly + weeklyR);
@@ -255,7 +288,7 @@
       after_percent: after, remaining_open_percent: remainingOpen,
       daily_r: dailyR, weekly_r: weeklyR,
       remaining_daily_r: remainingDay, remaining_weekly_r: remainingWeek,
-      loss_streak: streak, limits: limits, requires_confirmation: reasons.length > 0,
+      loss_streak: streak, trades_today: tradesToday, limits: limits, requires_confirmation: reasons.length > 0,
       reasons: reasons
     };
     var body = document.getElementById("td-risk-budget");
@@ -268,6 +301,7 @@
       metric(T.weekR, signed(weeklyR)) +
       metric(T.lossStreak, String(streak)) +
       '</div><p><strong>' + (reasons.length ? T.budgetWarn : T.budgetOk) + '</strong></p>' +
+      notes.map(function (note) { return '<p>' + note + '</p>'; }).join("") +
       '<p>' + T.remaining + ': ' + remainingOpen.toFixed(2) + '% / ' +
       remainingDay.toFixed(2) + 'R / ' + remainingWeek.toFixed(2) + 'R</p>' +
       corrWarnings().map(function (warning) {
@@ -420,10 +454,10 @@
     }
   }
 
-  function saveSettings() {
+  function saveSettings(onlyLimits) {
     try {
       var settings = JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}");
-      settings.tradeDesk = {
+      if (onlyLimits !== true) settings.tradeDesk = {
         balance: value("td-balance"), riskPct: value("td-risk"), pipValue: value("td-pip"),
         pair: document.getElementById("td-pair").value,
         usdUzs: value("td-rate"), updatedAt: new Date().toISOString()
@@ -509,7 +543,11 @@
     var tradeDesk = settings.tradeDesk || {};
     var budget = settings.riskBudget || {};
     if (tradeDesk.balance > 0) document.getElementById("td-balance").value = tradeDesk.balance;
-    if (tradeDesk.riskPct > 0) document.getElementById("td-risk").value = tradeDesk.riskPct;
+    // Лимит из плана важнее риска прошлой сделки.
+    var risk = budget.perTrade > 0 ? budget.perTrade : tradeDesk.riskPct;
+    if (risk > 0) document.getElementById("td-risk").value = risk;
+    if (budget.perTrade > 0) document.getElementById("td-limit-risk").value = budget.perTrade;
+    if (budget.maxTrades > 0) document.getElementById("td-limit-trades").value = budget.maxTrades;
     // Цена пипса без пары — запись старой версии: чья она, неизвестно.
     if (tradeDesk.pair && tradeDesk.pipValue > 0) {
       document.getElementById("td-pair").value = tradeDesk.pair;
@@ -546,8 +584,13 @@
   });
   window.addEventListener("fx:strategies-updated", refreshStrategies);
 
-  ["td-balance", "td-risk", "td-limit-open", "td-limit-day", "td-limit-week", "td-limit-streak"].forEach(function (id) {
+  ["td-balance", "td-risk"].forEach(function (id) {
     document.getElementById(id).addEventListener("input", renderRiskBudget);
+  });
+  ["td-limit-open", "td-limit-day", "td-limit-week", "td-limit-streak", "td-limit-risk", "td-limit-trades"].forEach(function (id) {
+    document.getElementById(id).addEventListener("input", renderRiskBudget);
+    // Лимиты нужны и чек-листу, поэтому не ждём, пока читатель сохранит план.
+    document.getElementById(id).addEventListener("change", function () { saveSettings(true); });
   });
   document.getElementById("td-pair").addEventListener("input", syncPip);
   ["td-pair", "td-direction"].forEach(function (id) {
@@ -556,6 +599,17 @@
   });
   ["td-balance", "td-risk", "td-stop", "td-pip", "td-rate", "td-pair", "td-direction", "td-setup", "td-notes"].forEach(function (id) {
     document.getElementById(id).addEventListener("input", refreshPlan);
+  });
+  // После syncPip: у золота размер пипса берём из его цены в поле рядом.
+  F.pip.priceStop(document.getElementById("td-price-stop"), document.getElementById("td-stop"), {
+    pair: function () { return document.getElementById("td-pair").value; },
+    size: function () {
+      var pair = document.getElementById("td-pair").value;
+      if (!F.pip.isGold(pair)) return F.pip.size(pair);
+      return (value("td-pip") || F.pip.usdPerLot(pair)) / F.pip.lotUnits(pair);
+    },
+    direction: document.getElementById("td-direction"),
+    watch: [document.getElementById("td-pair"), document.getElementById("td-pip")]
   });
   restoreSettings();
   refreshStrategies();

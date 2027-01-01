@@ -1,3 +1,7 @@
+---
+widgets: [plan-limits]
+---
+
 # Shaxsiy savdo rejasi (Trading Plan)
 
 > **Bu hujjatni BIRINCHI real hisob ochishdan OLDIN to'ldiring.** Chop eting. Imzolang. Har oyda qayta o'qing.
@@ -99,12 +103,15 @@
 **Kun uchun to'xtash:**
 - Ketma-ket _____ zararli savdo (3 ta tavsiya etiladi)
 - Depozit cho'kishi _____ % (3% tavsiya etiladi)
+- Bir kunda _____ R zarar (1R — bitta savdodagi risk; «Savdodan oldingi ekran»da boshida 2R turadi)
 
 **Hafta uchun to'xtash:**
 - Depozit cho'kishi _____ % (6% tavsiya etiladi)
 
 **Minimal R:R:**
 - _____ (1:1.5 tavsiya etiladi, maqsad 1:2)
+
+<div id="plan-limits"></div>
 
 ---
 
@@ -263,7 +270,7 @@ Savdoni **FAQAT HAMMASI bajarilganda** ochaman:
 > - Hech qachon kerakli pullarimni savdoga kiritmaslik
 > - Har bir savdodan, ayniqsa zararlilardan o'rganish
 >
-> Men tushunaman: chakana treyderlarning 74-89% pullarini yo'qotadi. Men omon qoluvchi 15% ning orasida bo'lish uchun hamma narsani qilaman — **intizom, jurnal va risk-menedzhment** orqali.
+> Men tushunaman: chakana CFD hisoblarining 74-89% i pul yo'qotadi. Men omon qoluvchi 15% ning orasida bo'lish uchun hamma narsani qilaman — **intizom, jurnal va risk-menedzhment** orqali.
 >
 > Agar o'z rejamni buzsam — kamida 1 hafta savdoni **to'xtatib**, buzilgan bo'limni qayta yozishga **majburman**.
 

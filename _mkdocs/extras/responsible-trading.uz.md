@@ -81,6 +81,7 @@ Halol belgilang. **Uch yoki undan ko'p «ha» — to'xtash sababi.**
 
 ## Bog'liq materiallar
 
+- [Depozitni kuydirdim — nima qilish kerak](lost-deposit.md) — birinchi soat, qarzlar, oila bilan suhbat.
 - [Treyding psixologiyasi](psychology.md) — hissiyot va intizom.
 - [Anti-Tilt protokoli](anti-tilt-protocol.md) — tilt paytida nima qilish kerak.
 - [Firibgarlikdan himoya](../uz/scam-protection.md) — firibgarlar aynan qiziqish

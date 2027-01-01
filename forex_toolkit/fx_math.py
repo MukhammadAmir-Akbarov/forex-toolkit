@@ -20,6 +20,7 @@ __all__ = [
     "MIN_LOT",
     "normalize_pair",
     "pip_size",
+    "stop_pips",
     "pip_value_in_quote",
     "pip_value_in_account_currency",
     "pip_value_usd_per_lot",
@@ -81,6 +82,21 @@ def pip_size(pair: str) -> float:
     if pair.startswith("XAU"):
         return 0.1
     return 0.01 if "JPY" in pair else 0.0001
+
+
+def stop_pips(pair: str, direction: str, entry: float, stop: float) -> float:
+    """Расстояние от входа до стопа в пипсах — по двум ценам с графика.
+
+    Минус означает, что стоп стоит не с той стороны от входа, ноль — что цены
+    совпали. Округление до сотых убирает шум вычитания дробей.
+
+    Raises:
+        ValueError: направление не ``long`` и не ``short``.
+    """
+    if direction not in ("long", "short"):
+        raise ValueError("Направление — long или short")
+    distance = entry - stop if direction == "long" else stop - entry
+    return round(distance / pip_size(pair), 2)
 
 
 def _lot_units(pair: str) -> int:

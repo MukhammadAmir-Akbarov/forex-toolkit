@@ -65,7 +65,7 @@ and enter `10%` per month — it will show "not realistic" and the annual equiva
 - For the few who trade consistently, **20–40% per year** (1.5–3% per month) is
   already a strong result — with drawdowns, bad months, and zero guarantee.
 - A beginner in year one: **more often in the red**. According to ESMA data,
-  **74–89% of retail traders lose money**.
+  **74–89% of retail CFD accounts lose money**.
 - Even a good strategy with a 50% win rate and 1:1 risk/reward ratio produces
   **zero** before spreads and commissions — verify it in the
   [Win Rate × R:R calculator](../tools/winrate-rr-calculator.md).

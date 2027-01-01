@@ -67,12 +67,11 @@ You can — but let us set honest expectations:
 ## How to start correctly (and not blow your deposit)
 
 1. **Theory first.** Go through the basics — what is a pip, a lot, leverage,
-   a stop-loss. Start with the [main guide](../forex-guide.md) and the
-   [learning roadmap](../roadmap.md).
+   a stop-loss. The route at the bottom of this page gives the order.
 2. **Demo account.** Trade with virtual money until your strategy becomes
    consistent. Real money comes later.
-3. **Risk management from day one.** No more than ~1% of your deposit per
-   trade. Calculate your position size in the
+3. **Risk management from day one.** 0.5% of your deposit per trade, 1% is
+   the ceiling. Calculate your position size in the
    [calculator](../tools/position-calculator.md).
 4. **Only spare money.** Not a loan, not your last savings, not "housing money".
 
@@ -91,10 +90,8 @@ tick what they said and see the result at once.
 
 ---
 
-**Where to start right now:**
+**Where to go next:**
 
-- 📘 [Main forex guide from scratch](../forex-guide.md)
-- 🗺️ [Learning roadmap](../roadmap.md)
-- 🧮 [Position size calculator](../tools/position-calculator.md)
-- 🚨 [Scam protection](scam-protection.md)
-- ⚖️ [Law and forex in Uzbekistan](law-faq.md)
+- **You are new** → [First 15 minutes](../first-15.md). From there the route leads
+  on by itself: readiness test, learning roadmap, first demo trade.
+- **You already trade** → the [level check](../roadmap.md#roadmap-diag) shows what to skip.

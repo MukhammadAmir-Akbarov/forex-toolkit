@@ -51,6 +51,45 @@ def test_write_journal_csv_is_compatible(tmp_path):
     assert rows[0]["close_time"] == "2026-06-01 10:15"
 
 
+def test_repeated_import_keeps_the_readers_notes(tmp_path):
+    """Правила и эмоции вписывают руками: второй импорт не должен их стереть."""
+    trades = parse_mt5_html(FIXTURE).trades
+    output = write_journal_csv(
+        [{**trades[0], "followed_rules": "no", "emotions": "fomo"}, trades[1]],
+        tmp_path / "journal.csv",
+    )
+    write_journal_csv([trades[0], trades[2]], output)
+
+    with output.open(encoding="utf-8") as file:
+        rows = {row["id"]: row for row in csv.DictReader(file)}
+    assert len(rows) == 3
+    assert rows[trades[0]["id"]]["followed_rules"] == "no"
+    assert rows[trades[0]["id"]]["emotions"] == "fomo"
+
+
+def test_repeated_import_reads_a_journal_saved_by_excel(tmp_path):
+    """Excel с русской локалью пишет CSV через «;»: отметки не должны пропасть."""
+    trades = parse_mt5_html(FIXTURE).trades
+    output = tmp_path / "journal.csv"
+    with output.open("w", encoding="utf-8-sig", newline="") as file:
+        writer = csv.DictWriter(file, fieldnames=list(trades[0]), delimiter=";")
+        writer.writeheader()
+        writer.writerows({**trade, "followed_rules": "no"} for trade in trades)
+    write_journal_csv(trades, output)
+
+    with output.open(encoding="utf-8-sig") as file:
+        rows = list(csv.DictReader(file))
+    assert [row["followed_rules"] for row in rows] == ["no"] * len(trades)
+
+
+def test_import_does_not_overwrite_a_foreign_file(tmp_path):
+    other = tmp_path / "expenses.csv"
+    other.write_text("date,sum\n2026-01-01,5\n", encoding="utf-8")
+    with pytest.raises(MT5StatementError, match="--out"):
+        write_journal_csv(parse_mt5_html(FIXTURE).trades, other)
+    assert other.read_text("utf-8").startswith("date,sum")
+
+
 def test_parse_mt5_html_rejects_unknown_report():
     with pytest.raises(MT5StatementError, match="No MT5 deals table"):
         parse_mt5_html("<html><table><tr><td>Orders</td></tr></table></html>")

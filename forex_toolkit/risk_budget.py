@@ -16,6 +16,9 @@ class RiskLimits:
     daily_loss_r: float = 2.0
     weekly_loss_r: float = 5.0
     pause_after_losses: int = 3
+    # Общее правило сайта; свои числа читатель задаёт в торговом плане.
+    max_trade_percent: float = 1.0
+    max_trades_per_day: int = 3
 
     def __post_init__(self) -> None:
         values = (self.max_open_percent, self.daily_loss_r, self.weekly_loss_r)
@@ -54,6 +57,7 @@ def risk_budget_summary(
     trades: Iterable[ClosedTrade],
     limits: RiskLimits = RiskLimits(),
     today: date | None = None,
+    trades_today: int = 0,
 ) -> dict[str, float | int | bool | list[str]]:
     """Return the risk state used by the browser pre-trade guard."""
     values = (planned_percent, open_percent, new_percent)
@@ -79,6 +83,10 @@ def risk_budget_summary(
         reasons.append("weekly")
     if streak >= limits.pause_after_losses:
         reasons.append("streak")
+    if new_percent > limits.max_trade_percent:
+        reasons.append("risk")
+    if trades_today >= limits.max_trades_per_day:
+        reasons.append("trades")
 
     return {
         "planned_percent": planned_percent,

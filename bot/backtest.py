@@ -17,6 +17,8 @@
 from __future__ import annotations
 
 import argparse
+import math
+import re
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
@@ -115,6 +117,69 @@ class RiskGuardian:
     @property
     def last_block_reason(self) -> str:
         return self._last_block_reason
+
+
+def _journal_moments(trade: dict) -> tuple[str, str, dict]:
+    """Когда сделка журнала открыта и когда закрыта: «YYYY-MM-DD[ HH:MM]».
+
+    Время закрытия неизвестно — считаем, что сделка закрылась до открытия
+    следующей: так её запишет любой, кто ведёт журнал без времени.
+    """
+    time = re.match(r"(\d{1,2}):(\d{2})", str(trade.get("time") or ""))
+    opened = trade.get("opened") or trade["date"] + (
+        f" {time[1]:0>2}:{time[2]}" if time else ""
+    )
+    closed = str(trade.get("close_time") or "").replace(".", "-")
+    closed = closed.replace("T", " ", 1)[:16]
+    known = re.fullmatch(r"\d{4}-\d{2}-\d{2}( \d{2}:\d{2})?", closed)
+    return opened, (closed if known and closed > opened else opened), trade
+
+
+def replay_stop_rules(
+    trades: list[dict],
+    max_consecutive_losses: int | None = 3,
+    daily_loss_limit_r: float | None = 2.0,
+) -> dict:
+    """Какие сделки журнала пропустил бы тот, кто соблюдает стоп-правила.
+
+    Записи — закрытые сделки веб-журнала с верной датой; ``None`` выключает
+    правило. Решает тот же RiskGuardian, что и в бэктесте. В момент открытия он
+    знает только уже закрытые сделки: то, что было открыто раньше сигнала
+    «стоп», правило не отменяет.
+
+    Браузер повторяет расчёт в ``journal-report.js``, равенство держит
+    ``tests/test_widget_logic.py``.
+    """
+    guard = RiskGuardian(
+        max_consecutive_losses or math.inf, daily_loss_limit_r or math.inf
+    )
+    held: list[tuple[str, str, dict]] = []
+    days: list[dict] = []
+    avoided = {"trades": 0, "r": 0.0, "pnl": 0.0}
+    missed = {"trades": 0, "r": 0.0, "pnl": 0.0}
+    for moment in sorted(map(_journal_moments, trades), key=lambda item: item[0]):
+        opened, _, trade = moment
+        held.sort(key=lambda item: item[1])
+        while held and held[0][1] <= opened:
+            _, closed, done = held.pop(0)
+            guard.record_trade(
+                pd.Timestamp(closed), done.get("r") or 0.0, done["outcome"]
+            )
+        if not guard.should_block(pd.Timestamp(opened)):
+            held.append(moment)
+            continue
+
+        if not days or days[-1]["date"] != opened[:10]:
+            days.append({"date": opened[:10], "trades": 0, "r": 0.0, "pnl": 0.0})
+        days[-1]["trades"] += 1
+        avoided["trades"] += trade["outcome"] == "loss"
+        missed["trades"] += trade["outcome"] == "win"
+        for key in ("r", "pnl"):
+            value = trade.get(key) or 0.0
+            days[-1][key] += value
+            avoided[key] += max(0.0, -value)
+            missed[key] += max(0.0, value)
+    return {"days": days, "avoided": avoided, "missed": missed}
 
 
 def _stop_fill(stop: float, bar_open: float, direction: Direction) -> float:

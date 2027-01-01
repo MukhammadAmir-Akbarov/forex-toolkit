@@ -69,12 +69,11 @@ Bo'ladi, lekin nimani kutish mumkinligini ochiq aytaylik:
 ## To'g'ri boshlash tartibi (depozitni kuydirmaslik uchun)
 
 1. **Avval nazariya.** Asoslarini o'rganing: pips, lot, kredit yelkasi, stop-loss nima.
-   [Asosiy darslik](../forex-guide.md) va
-   [o'quv yo'l xaritasidan](../roadmap.md) boshlang.
+   Tartibini sahifa oxiridagi yo'l ko'rsatadi.
 2. **Demo-hisob.** Strategiyangiz barqaror natija bermaguncha virtual pul bilan
    savdo qiling. Haqiqiy pul — keyin.
-3. **Birinchi kundan xavfni boshqarish.** Bitta savdoda depozitning ko'pi bilan
-   ~1% ini xavfga qo'ying. Pozitsiya hajmini
+3. **Birinchi kundan xavfni boshqarish.** Bitta savdoda depozitning 0.5% ini
+   xavfga qo'ying, eng ko'pi — 1%. Pozitsiya hajmini
    [kalkulyatorda](../tools/position-calculator.md) hisoblang.
 4. **Faqat bo'sh pul.** Kredit ham, oxirgi pulingiz ham, «uy-joyga atalgan pul»
    ham bo'lmasin.
@@ -96,10 +95,9 @@ natijani darrov ko'rasiz.
 
 ---
 
-**Hozirning o'zida nimadan boshlash mumkin:**
+**Endi qayerga:**
 
-- 📘 [Forex darsligi: noldan boshlab](../forex-guide.md)
-- 🗺️ [O'quv yo'l xaritasi](../roadmap.md)
-- 🧮 [Pozitsiya hajmi kalkulyatori](../tools/position-calculator.md)
-- 🚨 [Firibgarlikdan himoya](scam-protection.md)
-- ⚖️ [O'zbekistonda qonun va forex](law-faq.md)
+- **Yangi boshlovchisiz** → [Dastlabki 15 daqiqa](../first-15.md). U yerdan yo'lning
+  o'zi olib boradi: tayyorlik testi, o'quv yo'l xaritasi, demoda birinchi savdo.
+- **Allaqachon savdo qilasiz** → [daraja tekshiruvi](../roadmap.md#roadmap-diag)
+  nimani o'tkazib yuborish mumkinligini ko'rsatadi.

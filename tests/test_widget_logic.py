@@ -81,7 +81,7 @@ def test_tax_summary_matches_python(name: str) -> None:
     from forex_toolkit.tax_summary import summarize_all
 
     trades = TAX_CASES[name]
-    got = call("journal", "__fxTaxSummary", trades)
+    got = call("journal-money", "__fxTaxSummary", trades)
     expected = [year.as_dict() for year in summarize_all(trades)]
 
     assert len(got) == len(expected), f"{name}: разное число лет"
@@ -137,7 +137,7 @@ def test_habits_match_python(name: str) -> None:
     from forex_toolkit.habits import expensive_habits
 
     trades = HABIT_CASES[name]
-    got = call("journal", "__fxHabits", trades, 3)
+    got = call("journal-money", "__fxHabits", trades, 3)
     expected = [habit.as_dict() for habit in expensive_habits(trades, limit=3)]
 
     assert len(got) == len(expected), f"{name}: разное число привычек"
@@ -199,7 +199,7 @@ def test_months_match_python() -> None:
         {"date": "не дата"},
         {"date": "2025-12-31"},
     ]
-    assert call("journal", "__fxMonths", trades) == months_in(trades)
+    assert call("journal-money", "__fxMonths", trades) == months_in(trades)
 
 
 @pytest.mark.parametrize(
@@ -220,6 +220,174 @@ def test_trade_outcome_matches_python(value, pnl, expected) -> None:
     row = {"outcome": value, "result_usd": "" if pnl is None else pnl}
     assert _outcome(row) == expected
     assert call("journal", "__fxOutcome", value, pnl) == expected
+
+
+# ─────────────── Ручная запись, отметки и счёт в журнале ───────────────────
+
+
+def manual(**fields):
+    base = {"pair": "eur/usd", "direction": "short", "date": "2026-12-30"}
+    return call("journal-entry", "__fxManualTrade", {**base, **fields}, "2026-12-31")
+
+
+def test_manual_trade_becomes_a_journal_row() -> None:
+    in_r = manual(r="-1", rules="no", emotion="fomo", account="demo", note=" рано ")
+    in_usd = manual(usd="12,5")
+    first, second = call("journal", "__fxPlanRows", [in_r["plan"], in_usd["plan"]])
+
+    assert (first["pair"], first["outcome"], first["r"]) == ("EURUSD", "loss", -1)
+    assert first["pnl"] is None, "суммы не было, а журнал её выдумал"
+    assert (first["rules"], first["emotion"]) == ("no", "fomo")
+    assert (first["account"], first["note"]) == ("demo", "рано")
+    assert (second["pnl"], second["rValid"], second["rules"]) == (12.5, False, "")
+    assert second["account"] == "", "счёт не указан, угадывать нельзя"
+
+    assert manual()["error"] == "usd"
+    assert manual(usd="5", r="-1")["error"] == "r"
+    assert manual(usd="5", date="2027-01-01")["error"] == "date"
+
+
+def mt5(ticket, pnl=5.0, **extra):
+    return {"id": ticket, "pair": "EURUSD", "pnl": pnl, "source": "mt5"} | extra
+
+
+def test_repeated_import_keeps_marks_and_other_accounts() -> None:
+    marked = mt5("1", marked=True, rules="no", emotion="fomo", account="real")
+    old = [marked, mt5("2", account=""), mt5("3", account="demo")]
+    bare = [mt5("1", rules="", emotion=""), mt5("4", rules="", emotion="")]
+
+    merged = call("journal", "__fxMergeImport", old, bare, "")
+    rows = {row["id"]: row for row in merged["rows"]}
+    assert sorted(rows) == ["1", "2", "3", "4"] and len(merged["rows"]) == 4
+    assert [rows["1"][k] for k in ("rules", "emotion", "account")] == [
+        "no",
+        "fomo",
+        "real",
+    ]
+    assert rows["2"]["account"] == "" and rows["3"]["account"] == "demo"
+
+    # CSV заменяет прежний импорт своего счёта, чужой не трогает.
+    csv = [{"date": "2026-12-01", "pair": "GBPUSD", "pnl": 1.0, "source": "csv"}]
+    replaced = call("journal", "__fxMergeImport", old, csv, "real")
+    assert [row.get("id") for row in replaced["rows"]] == ["2", "3", None]
+    assert replaced["lost"] == 1 and replaced["rows"][-1]["account"] == "real"
+
+
+def test_account_comparison_matches_python() -> None:
+    from forex_toolkit.habits import compare_accounts
+
+    def row(account, outcome, r, rules="", known=True):
+        return {
+            "account": account,
+            "outcome": outcome,
+            "r": r,
+            "rValid": known,
+            "rules": rules,
+        }
+
+    trades = (
+        [row("demo", "win", 2.0, "yes")] * 20
+        + [row("demo", "loss", -1.0, "no")] * 15
+        + [row("real", "loss", -1.0, "yes"), row("real", "be", 0.0)]
+        + [row("real", "win", 0.0, known=False), row("real", "open", 0.0)]
+        + [row("", "win", 5.0), {"outcome": "win", "r": 1.0}]
+    )
+    got = call("account-compare", "__fxCompareAccounts", trades)
+    expected = compare_accounts(trades)
+    assert got["unassigned"] == expected["unassigned"] == 2
+    assert got["small"] is expected["small"] is True
+    assert got["noise"] == pytest.approx(expected["noise"])
+    for account in ("demo", "real"):
+        assert got[account] == pytest.approx(expected[account])
+    assert expected["real"]["trades"] == 3 and expected["real"]["win_rate"] == 50
+    assert expected["real"]["avg_r"] == -0.5
+    assert call("account-compare", "__fxCompareAccounts", []) == compare_accounts([])
+
+
+def test_month_report_matches_python() -> None:
+    from forex_toolkit.habits import month_report, trades_of_month
+
+    def row(outcome, r, pnl, rules="", known=True, date="2026-05-04"):
+        base = {"date": date, "outcome": outcome, "r": r, "pnl": pnl}
+        return base | {"rValid": known, "rules": rules}
+
+    trades = [
+        row("loss", -1.0, -10.0, "no"),
+        row("be", 0.0, 0.0, "yes"),
+        row("loss", 0.0, -7.5, known=False),
+        row("loss", -1.2, None),
+        row("win", 2.0, 20.0, "yes"),
+        row("loss", -1.0, -10.0, "yes"),
+        row("loss", -9.0, -90.0, date="2026-06-01"),
+    ]
+    expected = month_report(trades, "2026-05")
+    got = call("journal", "__fxMetrics", trades_of_month(trades, "2026-05"))
+    assert [got[key] for key in ("trades", "worstStreak")] == [6, 3]
+    assert [expected[key] for key in ("trades", "worst_streak")] == [6, 3]
+    for js, python in (
+        ("totalR", "total_r"),
+        ("pnl", "pnl"),
+        ("winRate", "win_rate"),
+        ("discipline", "rules_share"),
+    ):
+        assert got[js] == pytest.approx(expected[python]), js
+    assert expected["pnl"] == -7.5 and expected["rules_share"] == 75
+
+
+def stop_rules(trades, losses, limit):
+    """Расчёт в браузере; заодно сверяет его с Python."""
+    from backtest import replay_stop_rules
+
+    got = call("journal-report", "__fxStopRules", trades, losses, limit)
+    expected = replay_stop_rules(trades, losses, limit)
+    assert len(got["days"]) == len(expected["days"])
+    for left, right in zip(
+        [*got["days"], got["avoided"], got["missed"]],
+        [*expected["days"], expected["avoided"], expected["missed"]],
+    ):
+        assert left.pop("date", None) == right.pop("date", None)
+        assert left == pytest.approx(right)
+    return got
+
+
+def test_stop_rules_replay_matches_risk_guardian() -> None:
+    import random
+
+    def trade(date, time, outcome, r, close=""):
+        row = {"date": date, "time": time, "outcome": outcome, "close_time": close}
+        return row | {"r": r, "pnl": r * 10}
+
+    day, closed = "2026-05-04", "2026.05.04 12:00:00"
+    trades = [
+        trade(day, "9:30", "loss", -1.0, closed),
+        trade(day, "10:00", "loss", -1.0, closed),
+        # Открыта до сигнала «стоп» — правило её не отменяет.
+        trade(day, "11:00", "loss", -1.0, closed),
+        trade(day, "13:00", "loss", -1.0),
+        trade(day, "14:00", "win", 3.0),
+        # Назавтра торговля продолжается.
+        trade("2026-05-05", "09:00", "win", 2.0),
+    ]
+    for losses, limit in ((3, None), (None, 3), (3, 3)):
+        got = stop_rules(trades, losses, limit)
+        assert got["avoided"] == {"trades": 1, "r": 1, "pnl": 10}
+        assert got["missed"] == {"trades": 1, "r": 3, "pnl": 30}
+    assert stop_rules(trades, None, None)["days"] == []
+    # Правило может и отрезать прибыль, ничего не сберёгши.
+    cut = stop_rules(trades, 4, None)
+    assert cut["avoided"]["trades"] == 0 and cut["missed"]["r"] == 3
+
+    dice = random.Random(7)
+    journal = []
+    for _ in range(400):
+        date = f"2026-{dice.randint(1, 3):02}-{dice.randint(1, 28):02}"
+        hour, r = dice.randint(0, 20), dice.choice([-1.0, -0.7, 0.0, 1.5])
+        time = dice.choice(["", f"{hour}:05", f"{hour:02}:05:30"])
+        close = dice.choice(["", f"{date} {hour + 3:02}:00", "2026-04-01", "?"])
+        outcome = "win" if r > 0 else "loss" if r < 0 else "be"
+        journal.append(trade(date, time, outcome, r, close))
+    for losses, limit in ((3, 2), (2, None), (None, 1.5)):
+        assert stop_rules(journal, losses, limit)["days"]
 
 
 # ─────────────────────────── Сама песочница ────────────────────────────────
@@ -252,7 +420,7 @@ def test_a_command_line_too_long_never_passes_quietly() -> None:
     command = [
         "node",
         str(SANDBOX),
-        str(WIDGETS / "journal.js"),
+        str(WIDGETS / "journal-money.js"),
         "__fxTaxSummary",
         oversized,
         "ru",
@@ -271,14 +439,17 @@ def test_sandbox_takes_a_payload_larger_than_the_command_line_limit() -> None:
     """А через stdin тот же объём обязан проходить — иначе сверять нечем."""
     trades = [{"date": "2025-01-01", "pnl": 1.0}] * 4000
     assert len(json.dumps([trades]).encode()) > 131_072, "набор перестал быть большим"
-    assert call("journal", "__fxTaxSummary", trades)[0]["trades"] == 4000
+    assert call("journal-money", "__fxTaxSummary", trades)[0]["trades"] == 4000
 
 
 def test_sandbox_runs_every_widget_that_exposes_logic() -> None:
     """Если виджет перестанет выполняться вне браузера, узнаем сразу."""
     for widget, function in (
-        ("journal", "__fxTaxSummary"),
-        ("journal", "__fxHabits"),
+        ("journal-money", "__fxTaxSummary"),
+        ("journal-money", "__fxHabits"),
+        ("journal", "__fxMergeImport"),
+        ("journal-entry", "__fxManualTrade"),
+        ("journal-report", "__fxStopRules"),
         ("living-capital", "__fxLivingCapital"),
         ("trade-desk", "__fxRiskBudget"),
     ):
@@ -662,3 +833,53 @@ def test_dashboard_counts_chapters_not_language_copies(home: str) -> None:
         "read": 3,
         "total": 3,
     }
+
+
+# ─────────────────────── Челлендж проп-фирмы ────────────────────────────────
+
+PROP_BASE = {
+    "winRate": 0.45,
+    "rr": 1.5,
+    "risk": 1.0,
+    "trades": 2,
+    "target": 10.0,
+    "daily": 5.0,
+    "total": 10.0,
+    "days": 22,
+    "fee": 100.0,
+    "cost": 0.1,
+}
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        {},
+        {"risk": 2.0, "trades": 3},
+        {"risk": 8.0},  # одна сделка больше дневного лимита
+        {"winRate": 0.0},  # успеха нет — None, а не деление на ноль
+        {"winRate": 1.0, "fee": 0.0},
+        {"risk": 0.1, "target": 1.0, "days": 250},
+    ],
+    ids=str,
+)
+def test_prop_challenge_matches_python(change: dict) -> None:
+    """Одно зерно — одни и те же исходы до последнего прогона."""
+    from forex_toolkit.prop_challenge import simulate_challenge
+
+    p = {**PROP_BASE, **change}
+    expected = simulate_challenge(
+        win_rate=p["winRate"],
+        reward_risk=p["rr"],
+        risk_percent=p["risk"],
+        trades_per_day=p["trades"],
+        target_percent=p["target"],
+        daily_limit_percent=p["daily"],
+        total_limit_percent=p["total"],
+        days=p["days"],
+        fee=p["fee"],
+        cost_r=p["cost"],
+        simulations=1000,
+        seed=7,
+    )
+    assert call("prop-challenge", "__fxPropChallenge", p, 1000, 7) == expected

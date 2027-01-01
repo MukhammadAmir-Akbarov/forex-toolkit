@@ -46,6 +46,7 @@ Round            ←  down to 0.01 (broker minimum) so actual risk never
   color: var(--md-default-fg-color);
 }
 .pos-calc-form input[type=number],
+.pos-calc-form input[type=text],
 .pos-calc-form select {
   margin-top: 0.3rem;
   padding: 0.55rem 0.7rem;
@@ -142,18 +143,21 @@ Round            ←  down to 0.01 (broker minimum) so actual risk never
 
 <form class="pos-calc-form" onsubmit="return false">
   <label>
-    Account balance (USD)
+    Account type
+    <select id="pc-account" autocomplete="off">
+      <option value="standard">Standard (dollars)</option>
+      <option value="cent">Cent (cents)</option>
+    </select>
+  </label>
+  <label>
+    <span id="pc-balance-label">Account balance (USD)</span>
     <input type="number" id="pc-balance" value="1000" min="1" step="any" autocomplete="off">
+    <span class="pc-meta" id="pc-balance-usd"></span>
   </label>
   <label>
     Risk per trade (%)
     <input type="number" id="pc-risk" value="0.5" min="0.01" max="10" step="any" autocomplete="off">
     <span class="pc-meta">Beginner: 0.5%. Ceiling: 1%.</span>
-  </label>
-  <label>
-    Stop-loss (pips)
-    <input type="number" id="pc-stop" value="25" min="1" step="any" autocomplete="off">
-    <span class="pc-meta">Distance from entry to stop in pips.</span>
   </label>
   <label>
     Currency pair
@@ -171,6 +175,12 @@ Round            ←  down to 0.01 (broker minimum) so actual risk never
       <option value="EURGBP">EUR / GBP</option>
     </select>
   </label>
+  <label class="pc-row-wide">
+    Stop-loss (pips)
+    <input type="number" id="pc-stop" value="25" min="1" step="any" autocomplete="off">
+    <span class="pc-meta">Distance from entry to stop in pips.</span>
+  </label>
+  <div id="pc-price-stop" class="fx-price-stop pc-row-wide"></div>
   <label>
     USD→UZS rate (so'm, optional)
     <input type="number" id="pc-uzs" value="12600" min="0" step="any" autocomplete="off">
@@ -205,11 +215,12 @@ Round            ←  down to 0.01 (broker minimum) so actual risk never
 
 ## How to use
 
-1. **Balance** — current account balance in USD (or equivalent of your account currency).
-2. **Risk per trade** — % of balance you accept to lose on one trade. Beginner: **0.5%**.
-3. **Stop-loss** — distance from entry to stop in pips, from your chart analysis (below last swing low for longs, above swing high for shorts).
+1. **Account type** — standard or [cent](#cent-account).
+2. **Balance** — current balance: in dollars on a standard account, in cents on a cent account, exactly as the terminal shows it.
+3. **Risk per trade** — % of balance you accept to lose on one trade. Beginner: **0.5%**.
 4. **Pair** — what you're trading.
-5. **Use live rate** — for USDJPY and other pairs where pip value depends on the rate. Pulls ECB rates via a free no-auth API.
+5. **Stop-loss** — distance from entry to stop in pips, from your chart analysis (below last swing low for longs, above swing high for shorts). Only have prices? Open the line under this field and enter the entry and the stop: the pips are worked out for you, for the yen and gold too.
+6. **Use live rate** — for USDJPY and other pairs where pip value depends on the rate. Pulls ECB rates via a free no-auth API.
 
 Type **only the rounded lot value** into your broker terminal — that's what you can actually open.
 
@@ -226,6 +237,23 @@ Type **only the rounded lot value** into your broker terminal — that's what yo
 | **Position size** | **0.02 lot** (1/50 of standard) |
 
 If stopped out: 25 pips × $10/pip × 0.02 lot = **$5** = 0.5% of balance. Exact.
+
+---
+
+## Cent account
+
+On a cent account the terminal shows money in cents: $100 is 10,000 cents (USC). In money the lot is usually 100 times smaller than a standard one, so one EUR/USD pip on 1 lot is worth 10 cents, not $10. That is why the 0.5% rule fits a $100 balance only here:
+
+| $100, 0.5% risk, 25-pip stop, EUR/USD | Standard account | Cent account |
+|---|---|---|
+| Balance in the terminal | 100 USD | 10,000 USC |
+| Planned risk | $0.50 | 50 cents = $0.50 |
+| Lot you need | 0.002 — below the minimum | 0.20 |
+| Risk if you open it | $2.50 (2.5%) with 0.01 lot | $0.50 (0.5%) |
+
+!!! warning "This is a broker's term, not a rule for everyone"
+    - **Lot size.** Find the pip value in the account terms: for EUR/USD on 1 lot it should be 10 cents. That is a lot of 1,000 units. If your broker does it differently, this calculation does not apply.
+    - **Minimum lot.** Often 0.01, but it can be 0.1 — see the account terms. If the calculator shows less than the minimum, skip the trade.
 
 ---
 
@@ -251,5 +279,7 @@ This calculator is an exact JS port of [`tools/position_calculator.py`](https://
 # or with live rate:
 .venv/bin/python tools/position_calculator.py --balance 1000 --risk 0.5 --stop 25 --pair USDJPY --live
 ```
+
+For a cent account pass cents to `--balance`: 10000 instead of $100. The lot is then a cent lot, and the `$` amounts in the answer are cents.
 
 Use whichever is convenient. The web calculator is fully offline-friendly (after first load) and never transmits your numbers anywhere — all computation is in your browser.

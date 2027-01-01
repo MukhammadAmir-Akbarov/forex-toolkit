@@ -66,7 +66,7 @@ const QUIZ = [
     q: "Broker «oyiga 30% kafolatlangan foyda» va'da qilmoqda. Bu…",
     options: ["Mumkin, agar uning o'z savdo tizimi bo'lsa", "Katta kapitalli boshqaruvchilar uchun odatiy hol", "Firibgarlik belgisi: bunday kafolat bo'lmaydi", "Real, lekin faqat katta kredit yelkasi bilan"],
     correct: 2,
-    explain: "Bozorda kafolatlangan foyda mavjud emas. Chakana treyderlarning 74–89% i pul yo'qotadi. Har qanday «daromad kafolati» — firibgarlikning qizil bayrog'i."
+    explain: "Bozorda kafolatlangan foyda mavjud emas. Chakana CFD hisoblarining 74–89% i pul yo'qotadi. Har qanday «daromad kafolati» — firibgarlikning qizil bayrog'i."
   },
   {
     q: "Katta kredit yelkasi (1:500) aslida nima beradi?",

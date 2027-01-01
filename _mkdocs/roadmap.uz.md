@@ -4,6 +4,9 @@ widgets: [roadmap-diag]
 
 # 🗺️ O'qish yo'l xaritasi
 
+!!! tip "Yangi boshlovchi yo'li — 3-qadam, jami 4 ta"
+    [Dastlabki 15 daqiqa](first-15.md) → [tayyorlik testi](tools/risk-profile.md) → **o'quv yo'l xaritasi** (siz shu yerdasiz) → [telefonda birinchi demo savdo](practice/first-trade-phone.md)
+
 !!! abstract "Ushbu sahifadan qanday foydalanish"
     Bu — forexni endi o'rganishni boshlagan yangi boshlovchi uchun **bosqichma-bosqich yo'l**. Har bir bosqichda:
 
@@ -15,6 +18,9 @@ widgets: [roadmap-diag]
     Nazorat nuqtalarini yopmaguningizcha **keyingi bosqichga o'tmang**. Aks holda pulingizni behuda yo'qotasiz.
 
 <div id="roadmap-diag"></div>
+
+!!! tip "Allaqachon savdo qilasizmi? Yo'lingiz boshqacha"
+    **Yuqoridagi daraja tekshiruvi** (siz shu yerdasiz) → savdolaringiz bilan [veb-jurnal](journal/web-journal.md) → [realga tayyormanmi](tools/demo-readiness.md) → [brokerni tekshirish](tools/broker-check.md)
 
 <script type="application/json" id="diag-questions">
 [
@@ -274,7 +280,7 @@ widgets: [roadmap-diag]
       <p class="fx-rm__goal">Foreks nima ekanini tushunish va u sizga to'g'ri kelishini tekshirish.</p>
       <div class="fx-rm__tags">
         <span class="fx-rm__tag">Pips · Lot · Spred · Kredit yelkasi</span>
-        <a href="../КАК-ПОЛЬЗОВАТЬСЯ/" class="fx-rm__tag">Qanday foydalanish →</a>
+        <a href="../first-15/" class="fx-rm__tag">Dastlabki 15 daqiqa →</a>
       </div>
     </div>
   </div>
@@ -422,8 +428,8 @@ widgets: [roadmap-diag]
 
 | Qadam | Qayerda | Vaqt |
 |---|---|---|
-| 1. «Loyihadan qanday foydalanish» ni o'qish | [Bosh sahifa](index.md) → [Qanday foydalanish](КАК-ПОЛЬЗОВАТЬСЯ.md) | 30 daq |
-| 2. Tuzilmani tushunish: qo'llanma, asboblar, strategiyalar | [README](https://github.com/MukhammadAmir-Akbarov/forex-toolkit/blob/main/README.md) | 15 daq |
+| 1. Ish tartibini bir marta, pulsiz sinab ko'rish | [Dastlabki 15 daqiqa](first-15.md) | 15 daq |
+| 2. Dastlabki tushunchalar: forex nima va u qonuniymi | [Forex nima?](uz/forex-nima.md) | 15 daq |
 | 3. 30 savolli tayyorlik testini topshirish | [Tayyorlik testi](tools/risk-profile.md) — brauzerda | 20 daq |
 | 4. Python o'rnatish (shart emas: sayt usiz ham ishlaydi) | [Ko'rsatmaga](КАК-ПОЛЬЗОВАТЬСЯ.md) qarang | 30 daq |
 
@@ -455,7 +461,7 @@ widgets: [roadmap-diag]
 | 3. Lug'at — notanish atamalarni yozib oling | [extras/glossary.md](extras/glossary.md) | o'qish davomida |
 | 4. FAQ — asosiy savollarga javob | [extras/faq.md](extras/faq.md) | 1 soat |
 | 5. Tartibga solinadigan brokerda **demo-hisob** ochish | [Brokerlar taqqoslovi](extras/brokers-comparison.md) va [O'zbekiston uchun brokerlar](uz/brokers-uz.md) | 30 daq |
-| 6. MT5 / TradingView interfeysini o'zlashtirish | YouTube + amaliyot | 2-3 soat |
+| 6. MetaTrader 5 ni o'zlashtirish va o'quv savdosini ochish | [Demo hisob va telefonda birinchi savdo](practice/first-trade-phone.md) | 2-3 soat |
 
 ### ✅ Nazorat nuqtasi
 
@@ -583,7 +589,7 @@ widgets: [roadmap-diag]
 
     Qoidani ikki variant saqlaydi:
 
-    - **Sent hisobi.** Undagi lot odatda 100 baravar kichik, shuning uchun $100 da ham 0.5% xavf sig'adi. Kalkulyatorga balans sentlarda yoziladi. Lotning aniq hajmi broker shartlarida ko'rsatilgan.
+    - **Sent hisobi.** Undagi lot odatda 100 baravar kichik, shuning uchun $100 da ham 0.5% xavf sig'adi. [Kalkulyatorda](tools/position-calculator.md) hisob turi uchun «Sent hisobi»ni tanlang va balansni sentlarda yozing. Lotning aniq hajmi broker shartlarida ko'rsatilgan.
     - **$500 va undan ko'p yig'ilguncha demo.** $500 da 50 pips stop — roppa-rosa 1%. Shunday stop bilan 0.5% ni saqlash uchun $1000 kerak.
 
     Bu hisob-kitob, qancha pul kiritish haqidagi maslahat emas.

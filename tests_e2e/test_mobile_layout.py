@@ -197,3 +197,20 @@ def test_search_answers_a_pasted_word(pw_page, site_url):
         "t => document.querySelector('.md-search-result__list').textContent !== t",
         arg=before,
     )
+
+
+@pytest.mark.parametrize(("home", "word"), [("/", "stop"), ("/uz/", "stop")])
+def test_search_stays_in_the_page_language(pw_page, site_url, home, word):
+    page = pw_page
+    page.set_viewport_size(PHONE)
+    page.goto(f"{site_url}{home}")
+    lang = page.evaluate("document.documentElement.lang")
+    page.click("label.md-header__button[for='__search']")
+    page.fill(".md-search__input", word)
+    page.wait_for_selector(".md-search-result__link")
+    links = page.eval_on_selector_all(
+        ".md-search-result__link", "all => all.slice(0, 5).map(a => a.href)"
+    )
+    for link in links:
+        html = page.evaluate("async u => (await fetch(u)).text()", link)
+        assert f'<html lang="{lang}"' in html, f"{link}: страница на другом языке"

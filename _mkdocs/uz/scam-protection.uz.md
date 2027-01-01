@@ -18,7 +18,7 @@ widgets: [_share-card, mentor-check, chapter-quiz]
     **Hech kim bozorda daromadni kafolatlay olmaydi.** Agar sizga «oyiga 10%»,
     «risksiz daromad», «depozitni ikki barobar qilamiz» deyishsa — bu **treyding
     emas, balki pulni tortib olish sxemasi**. Haqiqiy bozor — bu xavf: ESMA
-    ma'lumotlariga ko'ra, chakana treyderlarning 74–89% i pul yo'qotadi.
+    ma'lumotlariga ko'ra, chakana CFD hisoblarining 74–89% i pul yo'qotadi.
     Daromad kafolati — ta'rifiga ko'ra yolg'on.
 
 O'zbekistonda foreksga yangi kelganlar oqimi moliyaviy savodxonlikdan tezroq o'smoqda —
@@ -77,16 +77,22 @@ Ustoz tavsiya qilgan brokerni [broker tekshiruvi](../tools/broker-check.md) orqa
 
 - **«Kafolatli» signal guruhlari.** Depozitni quritadigan «signallar» uchun
   to'laysiz; sotuvchi bozordan emas, obunadan daromad oladi.
+  Batafsil: [signallarga obuna qancha turadi](../tools/signal-cost.md).
 - **Foyda va'dasi bilan copy-trading.** Savdolarni nusxalash qonuniy vosita,
   lekin ustiga **daromad kafolati** qo'shilsa — firibgarlikka aylanadi.
+  Batafsil: [kopitreyding va PAMM](../practice/copy-trading.md).
 - **Majburiy depozitli «o'qitish».** Depozitni «hamkor» brokerga kiritasiz —
   ustoz esa yo'qotishlaringizdan komissiya oladi (CPA-hamkorlik).
 - **Soxta birjalar va ilovalar.** Chiroyli interfeys, soxta grafiklar,
   pulni yechib bo'lmaydi. Ko'pincha bir-ikki oydan keyin yo'qoladi.
 - **Firibgar «prop-firmalar».** Texnik jihatdan o'tib bo'lmaydigan «challenge»
   uchun haq oladi va qoidaga ko'ra to'lamaydi.
+  Batafsil: [prop-firma: chellenjdan o'tish ehtimoli](../tools/prop-challenge.md).
 
 ## 🆘 Agar pulni allaqachon o'tkazgan bo'lsangiz
+
+Soatma-soat reja, bank va politsiya uchun tayyor matnlar —
+[«Pulni o'tkazib yubordim»](money-sent.md) sahifasida. Qisqacha:
 
 !!! warning "Xotirjam va tez harakat qiling"
     1. **To'lovlarni to'xtating.** Hech qanday «yechish uchun qo'shimcha to'lov» —
@@ -131,7 +137,7 @@ ESMA (chakana treyderlar yo'qotishlari statistikasi), [gazeta.uz](https://www.ga
       "Har bir ochilgan savdo uchun komissiya"
     ],
     "answer": 0,
-    "explain": "Bozorda kafolatlangan daromad bo'lishi mumkin emas: chakana treyderlarning 74–89% i pul yo'qotadi. Kafolat = pulni tortib olish sxemasi."
+    "explain": "Bozorda kafolatlangan daromad bo'lishi mumkin emas: chakana CFD hisoblarining 74–89% i pul yo'qotadi. Kafolat = pulni tortib olish sxemasi."
   },
   {
     "q": "Yangi brokerda hisobni to'ldirishdan OLDIN nima qilish kerak?",

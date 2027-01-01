@@ -9,7 +9,7 @@
   var T = F.pick({
     ru: {
       title: "Твой быстрый старт", progress: "Выполнено", done: "Готово", mark: "Я прочитал основу",
-      next: "Следующий шаг", complete: "Маршрут завершён. Теперь переходи к полной дорожной карте.",
+      next: "Следующий шаг", complete: "Все четыре шага пройдены. Дальше — тест готовности, ссылка ниже.",
       steps: [
         ["1. Понять основу", "Узнай, что такое пипс, лот, риск и почему сначала нужна демо-практика.", "Открыть основу"],
         ["2. Рассчитать позицию", "Получи безопасный лот по депозиту, риску и стопу.", "Открыть калькулятор"],
@@ -19,7 +19,7 @@
     },
     en: {
       title: "Your quick start", progress: "Completed", done: "Done", mark: "I read the basics",
-      next: "Next step", complete: "Route complete. Continue with the full learning roadmap.",
+      next: "Next step", complete: "All four steps are done. Next is the readiness test, linked below.",
       steps: [
         ["1. Understand the basics", "Learn what pips, lots and risk mean, and why demo practice comes first.", "Open the basics"],
         ["2. Size a position", "Get a safe lot size from balance, risk and stop distance.", "Open calculator"],
@@ -29,7 +29,7 @@
     },
     uz: {
       title: "Tezkor boshlash", progress: "Bajarildi", done: "Tayyor", mark: "Asosni o'qidim",
-      next: "Keyingi qadam", complete: "Yo'nalish tugadi. Endi to'liq o'quv yo'l xaritasiga o'ting.",
+      next: "Keyingi qadam", complete: "To'rttala qadam bajarildi. Keyingisi — tayyorlik testi, havolasi pastda.",
       steps: [
         ["1. Asosni tushunish", "Pip, lot va risk nima ekanini hamda nega avval demo kerakligini biling.", "Asosni ochish"],
         ["2. Pozitsiyani hisoblash", "Balans, risk va stop bo'yicha xavfsiz lotni oling.", "Kalkulyatorni ochish"],

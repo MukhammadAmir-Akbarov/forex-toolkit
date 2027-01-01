@@ -7,9 +7,9 @@
 [![License: content CC BY 4.0](https://img.shields.io/badge/content-CC%20BY%204.0-lightgrey)](LICENSE-CONTENT.md)
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/)
 
-> Самодостаточный набор материалов: **97 страниц на RU + EN + UZ**, 21 учебный график, 42 Python-инструмента, 31 браузерный инструмент, offline PWA, 6 стратегий, MT5 EA, Telegram-бот, Coach-бот, Streamlit-приложение, Word-документ и PDF-учебник на трёх языках.
+> Самодостаточный набор материалов: **103 страницы на RU + EN + UZ**, 21 учебный график, 42 Python-инструмента, 31 браузерный инструмент, offline PWA, 6 стратегий, MT5 EA, Telegram-бот, Coach-бот, Streamlit-приложение, Word-документ и PDF-учебник на трёх языках.
 >
-> **⚠️ Образовательный материал. Не финансовый совет.** Forex — высокорисковая деятельность. 74–89% розничных трейдеров теряют деньги.
+> **⚠️ Образовательный материал. Не финансовый совет.** Forex — высокорисковая деятельность. 74–89% розничных счетов на CFD теряют деньги.
 
 **📥 Скачать готовые материалы:**
 - 📕 [PDF-учебник (RU)](https://github.com/MukhammadAmir-Akbarov/forex-toolkit/releases/latest/download/forex-handbook.pdf) — 14 глав, для печати
@@ -68,10 +68,11 @@ forex-toolkit/
 
 ### Если хочешь читать (минимум)
 
-1. Открой [КАК-ПОЛЬЗОВАТЬСЯ.md](_mkdocs/КАК-ПОЛЬЗОВАТЬСЯ.md) — экскурсия по проекту
+1. [Первые 15 минут](https://mukhammadamir-akbarov.github.io/forex-toolkit/first-15/) — начни отсюда; дальше по маршруту: тест готовности → дорожная карта → первая сделка на демо
 2. [forex-guide.md](_mkdocs/forex-guide.md) — главный учебник
 3. [docs/technical-analysis.md](_mkdocs/docs/technical-analysis.md) — теханализ с картинками
 4. [extras/psychology.md](_mkdocs/extras/psychology.md) — психология
+5. [КАК-ПОЛЬЗОВАТЬСЯ.md](_mkdocs/КАК-ПОЛЬЗОВАТЬСЯ.md) — справочник: где что лежит и как запускать скрипты
 
 ### Если хочешь использовать инструменты
 
@@ -224,4 +225,4 @@ Telegram-бот настраивается отдельно: токен хран
 
 ---
 
-📖 **Начни с** → [КАК-ПОЛЬЗОВАТЬСЯ.md](_mkdocs/КАК-ПОЛЬЗОВАТЬСЯ.md)
+📖 **Начни с** → [Первые 15 минут](https://mukhammadamir-akbarov.github.io/forex-toolkit/first-15/)

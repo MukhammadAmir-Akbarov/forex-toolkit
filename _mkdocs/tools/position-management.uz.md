@@ -5,7 +5,7 @@ widgets: [position-management]
 # 🎚️ Savdo ochiq turganda nima qilish kerak
 
 !!! abstract "Bu o'quv yo'lidagi bo'shliq edi"
-    «Savdodan oldin» riskni hisoblaydi. Jurnal natijani tahlil qiladi. Qarorlar
+    «Savdodan oldingi ekran» riskni hisoblaydi. Jurnal natijani tahlil qiladi. Qarorlar
     esa **ular orasida** qabul qilinadi — va keyin jurnal aynan shular uchun
     qoidabuzarlik qo'yadi: stopni ko'chirdi, erta yopdi, ortiqcha ushlab turdi.
     Sababini mashq qiladigan joy yo'q edi.

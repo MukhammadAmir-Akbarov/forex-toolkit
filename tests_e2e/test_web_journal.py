@@ -210,6 +210,41 @@ def test_weekly_report_compares_weeks_and_exports_markdown(pw_page, site_url):
     assert "Автоматический недельный отчёт" in download.path().read_text()
 
 
+def test_month_report_curve_and_stop_rules(pw_page, site_url):
+    """Два месяца сделок: выбор месяца, кривая и день, когда стоп сберёг бы деньги."""
+    page = pw_page
+    page.goto(f"{site_url}/journal/web-journal/")
+    rows = [("2026-03-11", "09:00", 2), ("2026-05-18", "09:00", -1)]
+    rows += [("2026-05-18", f"{hour}:00", -1) for hour in (10, 11, 12)]
+    csv = "id,date,time,pair,result_usd,risk_usd\n" + "".join(
+        f"{index},{date},{time},EURUSD,{r * 10},10\n"
+        for index, (date, time, r) in enumerate(rows, 1)
+    )
+    page.set_input_files(
+        "#journal-file",
+        {"name": "two-months.csv", "mimeType": "text/csv", "buffer": csv.encode()},
+    )
+    page.click('[data-quality="valid"]')
+    report = page.locator("#journal-weekly-report")
+    report.locator('[data-kind="month"]').click()
+    assert "2026-05" in report.locator("[data-report] p").first.inner_text()
+    assert report.locator(".journal-curve circle").count() == 2
+    report.locator("select").select_option("2026-03")
+    assert "2.00R" in report.locator(".journal-weekly__metrics").inner_text()
+    with page.expect_download() as download_info:
+        page.click('[data-weekly="markdown"]')
+    assert download_info.value.suggested_filename == "forex-monthly-report.md"
+
+    rules = page.locator("#journal-stop-rules")
+    rules.locator("summary").click()
+    days = rules.locator("tbody tr")
+    # Лимиты по умолчанию: после −2R за день две оставшиеся сделки пропущены.
+    assert days.count() == 1 and "2026-05-18" in days.inner_text()
+    assert "-2.00R" in days.inner_text()
+    rules.locator('[name="limit"]').fill("")
+    assert "-1.00R" in days.inner_text()
+
+
 def test_trade_plan_lifecycle_and_review_preserve_original_reason(pw_page, site_url):
     page = pw_page
     page.goto(f"{site_url}/journal/web-journal/")
@@ -265,3 +300,51 @@ def test_journal_opens_personal_monte_carlo_profile(pw_page, site_url):
     assert "6" in page.locator("#mco-source").inner_text()
     assert float(page.input_value("#mco-wr")) == pytest.approx(50.0)
     assert page.locator("#mco-risk-comparison .fx-metrics > div").count() == 3
+
+
+def test_manual_trade_marks_and_accounts_survive_a_second_import(pw_page, site_url):
+    """Ручная сделка на демо, отчёт MT5 с реального, отметка и тот же отчёт снова."""
+    page = pw_page
+    report = ROOT / "tests" / "fixtures" / "mt5-statement.html"
+    page.goto(f"{site_url}/journal/web-journal/")
+    page.click("#journal-entry summary")
+    form = page.locator("#journal-entry form")
+    form.locator('[name="pair"]').fill("eur/usd")
+    form.locator('[name="direction"]').select_option("long")
+    form.locator('[name="date"]').fill("2026-05-01")
+    form.locator('[name="usd"]').fill("-5")
+    form.locator('[name="account"]').select_option("demo")
+    form.locator('button[type="submit"]').click()
+    assert page.text_content("#journal-m-trades").strip() == "1"
+
+    page.set_input_files("#journal-file", report)
+    page.locator("#journal-quality select").select_option("real")
+    page.click('[data-quality="valid"]')
+    assert page.text_content("#journal-m-trades").strip() == "4"
+
+    marks = page.locator("#journal-marks")
+    assert "GBPUSD" in marks.locator(".journal-plan-card").inner_text()
+    marks.locator('[data-field="rules"][data-value="no"]').click()
+    marks.locator('[data-field="emotion"][data-value="fomo"]').click()
+    # Две отметки — и сама открылась следующая сделка.
+    assert "EURUSD" in marks.locator(".journal-plan-card").inner_text()
+
+    page.reload()
+    page.set_input_files("#journal-file", report)
+    account = page.locator("#journal-quality select")
+    account.wait_for(state="visible")
+    assert account.input_value() == "real", "счёт знакомого файла не узнан"
+    page.click('[data-quality="valid"]')
+    assert page.text_content("#journal-m-trades").strip() == "4"
+    rows = page.evaluate(
+        "JSON.parse(localStorage.getItem('forex_journal_data_v2')).rows"
+    )
+    marked = [row for row in rows if row.get("marked")]
+    assert [(row["pair"], row["rules"], row["emotion"]) for row in marked] == [
+        ("GBPUSD", "no", "fomo")
+    ]
+    assert {row["account"] for row in rows} == {"real"}
+
+    page.goto(f"{site_url}/journal/demo-vs-real-comparison/")
+    cells = page.locator("#account-compare tbody tr").first.locator("td")
+    assert cells.all_inner_texts() == ["1", "3"]

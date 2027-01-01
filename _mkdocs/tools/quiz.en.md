@@ -66,7 +66,7 @@ const QUIZ = [
     q: "A broker promises 'guaranteed profit of 30% per month'. This is…",
     options: ["Possible, if they have their own trading system", "Normal for managers with large capital", "A sign of fraud: there are no guarantees", "Realistic, but only with high leverage"],
     correct: 2,
-    explain: "Guaranteed profit does not exist in the market. 74–89% of retail traders lose money. Any 'guaranteed return' is a red flag for fraud."
+    explain: "Guaranteed profit does not exist in the market. 74–89% of retail CFD accounts lose money. Any 'guaranteed return' is a red flag for fraud."
   },
   {
     q: "What does high leverage (1:500) actually give you?",

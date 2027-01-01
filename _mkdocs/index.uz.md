@@ -4,6 +4,8 @@ widgets: [onboarding]
 
 # Forex Trading Toolkit
 
+<p class="fx-lang"><a href="../" hreflang="ru" lang="ru">Читать по-русски →</a></p>
+
 <div class="fx-hero">
   <div class="fx-blob fx-blob--1" aria-hidden="true"></div>
   <div class="fx-blob fx-blob--2" aria-hidden="true"></div>
@@ -11,9 +13,15 @@ widgets: [onboarding]
   <p class="fx-hero__eyebrow">O'quv loyihasi · Bepul · MIT litsenziyasi</p>
   <p class="fx-hero__subtitle">Forexni noldan o'rganish uchun to'liq kurs — nazariya, Python-asboblar,<br>savdo strategiyalari va amaliyot bir joyda.</p>
   <div class="fx-hero__cta">
-    <a href="forex-guide/" class="md-button md-button--primary">O'qishni boshlash →</a>
-    <a href="https://github.com/MukhammadAmir-Akbarov/forex-toolkit" class="md-button" target="_blank" rel="noopener">GitHub ↗</a>
+    <a href="first-15/" class="md-button md-button--primary">Men yangiman — noldan boshlash →</a>
+    <a href="roadmap/#roadmap-diag" class="md-button">Men allaqachon savdo qilaman →</a>
   </div>
+  <nav class="fx-urgent" aria-label="Hozir yordam kerakmi?">
+    <p>Hozir yordam kerakmi?</p>
+    <a href="uz/scam-protection/#mentor-check">🚨 Menga pul ishlashni taklif qilishyapti</a>
+    <a href="uz/money-sent/">💸 Pulni o'tkazib yubordim</a>
+    <a href="extras/lost-deposit/">🩹 Depozitimni kuydirdim</a>
+  </nav>
   <div class="fx-hero__stats">
     <div class="fx-stat"><span class="fx-stat__num" data-target="{{PROJECT_PAGES}}">{{PROJECT_PAGES}}</span><span class="fx-stat__label">sahifa</span></div>
     <div class="fx-stat"><span class="fx-stat__num" data-target="{{PROJECT_TOOLS}}">{{PROJECT_TOOLS}}</span><span class="fx-stat__label">Python vositasi</span></div>
@@ -31,7 +39,7 @@ widgets: [onboarding]
     <div class="fx-feature-card__icon">📚</div>
     <div class="fx-feature-card__title">Nazariya</div>
     <p>25+ qo'llanma: «forex nima» degan savoldan tortib texnik tahlil, savdo psixologiyasi va xavfni boshqarishgacha.</p>
-    <a href="forex-guide/">Darslikni o'qish →</a>
+    <a href="forex-guide/">Darslikni ochish →</a>
   </div>
   <div class="fx-feature-card">
     <div class="fx-feature-card__icon">🛠️</div>
@@ -43,43 +51,43 @@ widgets: [onboarding]
     <div class="fx-feature-card__icon">🎯</div>
     <div class="fx-feature-card__title">Amaliyot</div>
     <p>Unit-testlari bor 6 ta strategiya, bozor tarixida mashq qilish uchun Replay Trainer, yakuniy imtihon va savdo jurnali.</p>
-    <a href="practice/trading-sessions/">Amaliyotni boshlash →</a>
+    <a href="practice/">Amaliyotning barcha boblari →</a>
   </div>
 </div>
 
-## Treyderlik yo'li: noldan boshlab
+## Yangi boshlovchi yo'li
 
 <div class="fx-path">
   <div class="fx-path__step">
     <div class="fx-path__num">1</div>
-    <div class="fx-path__icon">📖</div>
-    <div class="fx-path__title">O'qing</div>
-    <p>Nazariyani o'rganing — valyuta bozori asoslaridan strategiya va xavfni boshqarishgacha.</p>
-    <a href="forex-guide/">Darslikni ochish →</a>
+    <div class="fx-path__icon">⏱️</div>
+    <div class="fx-path__title">Dastlabki 15 daqiqa</div>
+    <p>Butun ish tartibini bir marta sinab ko'ring: lot, trenajyor, reja. Haqiqiy pulsiz.</p>
+    <a href="first-15/">Boshlash →</a>
   </div>
   <div class="fx-path__arrow">›</div>
   <div class="fx-path__step">
     <div class="fx-path__num">2</div>
-    <div class="fx-path__icon">🔢</div>
-    <div class="fx-path__title">Hisoblang</div>
-    <p>Lot hajmi, marja, xavf va foyda nisbatini kalkulyatorlarda hisoblang.</p>
-    <a href="tools/position-calculator/">Kalkulyatorni ochish →</a>
+    <div class="fx-path__icon">🧭</div>
+    <div class="fx-path__title">Tayyorlik testi</div>
+    <p>Zaxira, qarz va zararga munosabat haqida 30 ta savol. Sizga umuman savdo qilish kerakmi — shuni ko'rsatadi.</p>
+    <a href="tools/risk-profile/">Testdan o'tish →</a>
   </div>
   <div class="fx-path__arrow">›</div>
   <div class="fx-path__step">
     <div class="fx-path__num">3</div>
-    <div class="fx-path__icon">🎮</div>
-    <div class="fx-path__title">Mashq qiling</div>
-    <p>Replay Trainer'da bozor tarixi bilan mashq qiling: haqiqiy pulingiz xavf ostida qolmaydi.</p>
-    <a href="tools/replay-trainer/">Trenajyorni ochish →</a>
+    <div class="fx-path__icon">🗺️</div>
+    <div class="fx-path__title">O'quv yo'l xaritasi</div>
+    <p>Bosqichma-bosqich o'rganing: nazariya, xavf, strategiya. Har bosqich oxirida nazorat nuqtasi bor.</p>
+    <a href="roadmap/">Xaritani ochish →</a>
   </div>
   <div class="fx-path__arrow">›</div>
   <div class="fx-path__step">
     <div class="fx-path__num">4</div>
-    <div class="fx-path__icon">📓</div>
-    <div class="fx-path__title">Yozib boring</div>
-    <p>Savdo jurnalini yuriting — natijalarni tahlil qiling va strategiyangizni izchil yaxshilab boring.</p>
-    <a href="journal/web-journal/">Jurnalni ochish →</a>
+    <div class="fx-path__icon">📱</div>
+    <div class="fx-path__title">Demoda birinchi savdo</div>
+    <p>Telefoningizga MetaTrader 5 o'rnating va stop hamda maqsad bilan o'quv savdosini oching.</p>
+    <a href="practice/first-trade-phone/">Qo'llanmani ochish →</a>
   </div>
 </div>
 
@@ -115,8 +123,7 @@ widgets: [onboarding]
 
 !!! warning "⚠️ MUHIM OGOHLANTIRISH"
     Bu hujjat — **o'quv materiali**, moliyaviy maslahat emas.
-    Forex — yuqori xavfli faoliyat. ESMA ma'lumotlariga ko'ra, chakana
-    treyderlarning **74–89%** i pul yo'qotadi. Yo'qotishga tayyor bo'lmagan
+    Forex — yuqori xavfli faoliyat. ESMA ma'lumotlariga ko'ra, chakana CFD hisoblarining **74–89%** i pul yo'qotadi. Yo'qotishga tayyor bo'lmagan
     pulingiz bilan hech qachon savdo qilmang.
 
 !!! info "🌐 Til haqida"

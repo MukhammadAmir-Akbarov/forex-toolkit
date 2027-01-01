@@ -163,12 +163,14 @@ Ikkita qonuniy yo'l bor:
 
 ### 28. Noldan o'rganishni nimadan boshlash kerak?
 
-1. `forex-guide.md` ni o'qing (2 marta)
-2. Tartibga solingan brokerda demo-hisob oching
-3. Bir strategiya bo'yicha demoda 30 ta savdo
-4. Jurnal orqali xatolarni tahlil qiling
-5. Yana 30 ta savdo
-6. 3 oy plusda bo'lgach → $100–300 bilan sent hisobiga o'ting
+Yo'l bitta, tartib bilan boring:
+
+1. [Dastlabki 15 daqiqa](../first-15.md)
+2. [Tayyorlik testi](../tools/risk-profile.md)
+3. [O'quv yo'l xaritasi](../roadmap.md)
+4. [Telefonda birinchi demo savdo](../practice/first-trade-phone.md)
+
+Real hisob — demoda kamida 3 oy va 50+ savdodan keyin.
 
 ### 29. Barqaror foydaga chiqishga qancha vaqt kerak?
 

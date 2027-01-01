@@ -72,7 +72,7 @@ def test_desk_pip_value_follows_the_pair(pw_page, site_url):
     page.click("#td-calc")
     assert "цену пипса" in page.inner_text("#td-result")
     page.fill("#td-pip", "1")
-    assert "0.50 lot" in page.inner_text("#td-result")
+    assert "0.25 lot" in page.inner_text("#td-result")
 
 
 def test_gold_note_is_on_the_other_pages(pw_page, site_url):
@@ -95,6 +95,7 @@ def test_desk_note_follows_the_pip_value_of_the_reader(pw_page, site_url):
     page = pw_page
     page.goto(f"{site_url}/tools/trade-desk/")
     page.fill("#td-pair", "XAUUSDm")
+    page.fill("#td-risk", "1")
     assert page.input_value("#td-pip") == "10"
     page.fill("#td-stop", "100")
     page.click("#td-calc")

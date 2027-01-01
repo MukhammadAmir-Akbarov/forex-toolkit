@@ -6,6 +6,13 @@
 | [`margin_calculator.py`](https://github.com/MukhammadAmir-Akbarov/forex-toolkit/blob/main/tools/margin_calculator.py) | Margin calculator: how much of your deposit an open position will lock up |
 | [`chart_generator.py`](https://github.com/MukhammadAmir-Akbarov/forex-toolkit/blob/main/tools/chart_generator.py) | Generating educational charts for the documentation |
 
+These work right on the website, nothing to install:
+
+| Calculator | What it works out |
+|---|---|
+| [What a signal subscription costs](signal-cost.md) | How much profit you need just to cover the subscription |
+| [Prop firm: the odds of passing the challenge](prop-challenge.md) | How many attempts and fees one pass takes |
+
 ## position_calculator.py
 
 Calculates position size in lots based on your risk management settings.

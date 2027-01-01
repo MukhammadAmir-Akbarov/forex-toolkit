@@ -63,6 +63,9 @@
 4. Mutaxassisga qo'ng'iroq qil (pastda)
 ```
 
+Depozit allaqachon kuyganmi? Birinchi soat qadamlari, qarzlar va oila bilan suhbat — [«Depozitni kuydirdim»](lost-deposit.md).
+Pulni firibgarlar oldimi? [«Pulni o'tkazib yubordim»](../uz/money-sent.md).
+
 ---
 
 ## 📞 MUTAXASSISLAR KONTAKTLARI

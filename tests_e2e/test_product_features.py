@@ -224,7 +224,8 @@ def test_trade_desk_saves_journal_ready_draft(pw_page, site_url):
     page = pw_page
     page.goto(f"{site_url}/tools/trade-desk/")
     page.click("#td-calc")
-    assert "0.05 lot" in page.locator("#td-result").inner_text()
+    # $1000, 0.5% и 20 пипсов: правило сайта для новичка.
+    assert "0.02 lot" in page.locator("#td-result").inner_text()
     page.locator("#td-checks input").evaluate_all(
         "inputs => inputs.forEach(input => { input.checked = true; })"
     )
@@ -233,7 +234,7 @@ def test_trade_desk_saves_journal_ready_draft(pw_page, site_url):
         "JSON.parse(localStorage.getItem('forex_trade_drafts_v1'))[0]"
     )
     assert draft["pair"] == "EURUSD"
-    assert draft["lot_size"] == 0.05
+    assert draft["lot_size"] == 0.02
     assert draft["status"] == "plan"
     assert "planned_reason" in draft
     assert page.locator("#td-journal").is_enabled()
@@ -252,6 +253,7 @@ def test_trade_desk_requires_explicit_risk_limit_confirmation(pw_page, site_url)
         """
     )
     page.reload()
+    page.fill("#td-risk", "1")
     page.click("#td-calc")
     assert "2.50%" in page.locator("#td-risk-budget").inner_text()
     assert page.locator("#td-risk-override-wrap").is_visible()

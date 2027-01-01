@@ -1,14 +1,14 @@
 /*
- * Мастер «С чего начать?» на главной: 3 вопроса → маршрут на 3 дня.
+ * Мастер на главной: 3 вопроса → порядок на 3 дня.
  *
- * Зачем: 30+ инструментов пугают новичка, а «Путь трейдера» на главной
- * одинаков для всех. Опыт, деньги и цель меняют порядок: новичку — основа и
- * «Первые 15 минут», опытному — диагностика roadmap (вычёркивает известное),
+ * Входа на сайт два: «Я новичок» и «Я уже торгую» — кнопки над мастером. Мастер
+ * свёрнут: он для тех, кто не знает, что выбрать, и ведёт в те же два маршрута.
+ * Новичку первым шагом — «Первые 15 минут», торгующему — диагностика roadmap,
  * тому, кто собирается на реал, — проверка брокера и вердикт по демо.
  * Заёмные деньги — всегда первым шагом тест готовности.
  *
  * Ответы — localStorage forex_onboarding_v1 (в бэкапе кабинета). Пока ответов
- * нет, мастер показывается как баннер; потом — сразу готовый маршрут.
+ * нет, мастер свёрнут; потом — сразу готовый маршрут.
  * Чистая функция маршрута — window.__fxOnboardingRoute
  * (tests/test_onboarding_widget.py). Ссылки относительные: виджет живёт
  * только на главной своей локали.
@@ -31,17 +31,19 @@
     broker: "tools/broker-check/",
     overfitting: "tools/overfitting/",
     exam: "tools/exam/",
+    phone: "practice/first-trade-phone/",
   };
 
   // a: { exp: none|charts|demo|live, money: none|small|big|borrowed,
   //      goal: understand|demo|live|algo } → { days: [[step…]×3], warn }
   function route(a) {
     var novice = a.exp === "none" || a.exp === "charts";
-    var day1 = a.exp === "none" ? ["first15", "guide"] : ["diag"];
+    var day1 = novice ? ["first15", a.exp === "none" ? "guide" : "diag"] : ["diag"];
     var day2 = ["position", novice ? "drawdown" : "journal"];
     var day3 = novice ? ["replay", "flash"] : ["readiness"];
     if (a.goal === "live" || a.exp === "live") day3.push("broker");
     if (a.goal === "live" && day3.indexOf("readiness") === -1) day3.push("readiness");
+    if (novice && a.goal === "demo") day3.push("phone");
     if (a.goal === "algo") day3.push("overfitting");
     if (a.goal === "understand") day3.push("exam");
     if (a.money === "borrowed") day1.unshift("riskProfile");
@@ -60,7 +62,7 @@
 
   var T = F.pick({
     ru: {
-      title: "🧭 С чего начать? 3 вопроса — и маршрут на 3 дня",
+      title: "Не знаешь, что выбрать? 3 вопроса — и порядок на 3 дня",
       q: [
         ["exp", "Твой опыт", { none: "Нулевой", charts: "Смотрел графики, читал", demo: "Торгую на демо", live: "Торговал на реальные" }],
         ["money", "Деньги на трейдинг", { none: "Пока нет — только учусь", small: "До $500", big: "$500 и больше", borrowed: "Заёмные / в кредит" }],
@@ -77,11 +79,11 @@
         riskProfile: "Тест готовности (подушка, психология)", position: "Калькулятор позиции", drawdown: "Почему просадка опасна",
         replay: "Replay: решения на истории без денег", flash: "Карточки: закрепи термины", journal: "Журнал сделок",
         readiness: "Готов ли я к реалу? — вердикт по демо", broker: "Проверка брокера", overfitting: "Почему бэктест врёт",
-        exam: "Итоговый экзамен",
+        exam: "Итоговый экзамен", phone: "Демо-счёт и первая сделка с телефона",
       },
     },
     en: {
-      title: "🧭 Where to start? 3 questions — a 3-day route",
+      title: "Not sure which one? 3 questions — a plan for 3 days",
       q: [
         ["exp", "Your experience", { none: "None", charts: "Watched charts, read a bit", demo: "Trading on demo", live: "Traded real money" }],
         ["money", "Money for trading", { none: "None yet — just learning", small: "Up to $500", big: "$500 or more", borrowed: "Borrowed / on credit" }],
@@ -98,11 +100,11 @@
         riskProfile: "Readiness test (cushion, psychology)", position: "Position calculator", drawdown: "Why drawdown is dangerous",
         replay: "Replay: decisions on history, no money", flash: "Flashcards: lock in the terms", journal: "Trading journal",
         readiness: "Am I ready for live? — demo verdict", broker: "Broker check", overfitting: "Why backtests lie",
-        exam: "Final exam",
+        exam: "Final exam", phone: "Demo account and first trade on a phone",
       },
     },
     uz: {
-      title: "🧭 Nimadan boshlash? 3 savol — 3 kunlik yo'nalish",
+      title: "Qaysi birini tanlashni bilmayapsizmi? 3 savol — 3 kunlik reja",
       q: [
         ["exp", "Tajribangiz", { none: "Yo'q", charts: "Grafiklarni ko'rganman, o'qiganman", demo: "Demoda savdo qilaman", live: "Haqiqiy pulda savdo qilganman" }],
         ["money", "Savdo uchun pul", { none: "Hozircha yo'q — o'rganyapman", small: "$500 gacha", big: "$500 va undan ko'p", borrowed: "Qarz / kreditga" }],
@@ -119,7 +121,7 @@
         riskProfile: "Tayyorlik testi (zaxira, psixologiya)", position: "Pozitsiya kalkulyatori", drawdown: "Nega cho'kish xavfli",
         replay: "Replay: tarixda pulsiz qarorlar", flash: "Kartochkalar: atamalarni mustahkamlang", journal: "Savdo jurnali",
         readiness: "Realga tayyormanmi? — demo xulosasi", broker: "Brokerni tekshirish", overfitting: "Nega bektest aldaydi",
-        exam: "Yakuniy imtihon",
+        exam: "Yakuniy imtihon", phone: "Demo hisob va telefonda birinchi savdo",
       },
     },
   });
@@ -128,16 +130,16 @@
     try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { return null; }
   }
 
-  function renderForm() {
+  function renderForm(open) {
     root.innerHTML =
-      '<div class="calc-widget"><h3>' + T.title + "</h3>" +
+      "<details" + (open ? " open" : "") + "><summary>" + T.title + '</summary><div class="calc-widget">' +
       T.q.map(function (q) {
         return '<fieldset class="fx-onb__q"><legend><strong>' + q[1] + "</strong></legend>" +
           Object.keys(q[2]).map(function (v) {
             return '<label><input type="radio" name="onb-' + q[0] + '" value="' + v + '"> ' + q[2][v] + "</label>";
           }).join("") + "</fieldset>";
       }).join("") +
-      '<button class="calc-button" id="onb-go">' + T.go + '</button><div id="onb-msg"></div></div>';
+      '<button class="calc-button" id="onb-go">' + T.go + '</button><div id="onb-msg"></div></div></details>';
     document.getElementById("onb-go").addEventListener("click", function () {
       var a = {};
       T.q.forEach(function (q) {
@@ -166,11 +168,11 @@
       '<button class="calc-button" id="onb-redo">' + T.redo + "</button></div>";
     document.getElementById("onb-redo").addEventListener("click", function () {
       try { localStorage.removeItem(KEY); } catch (e) {}
-      renderForm();
+      renderForm(true);
     });
   }
 
   var saved = load();
   if (saved && saved.exp && saved.money && saved.goal) renderRoute(saved);
-  else renderForm();
+  else renderForm(false);
 })();

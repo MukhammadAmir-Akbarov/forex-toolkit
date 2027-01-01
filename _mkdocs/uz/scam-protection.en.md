@@ -18,7 +18,7 @@ widgets: [_share-card, mentor-check, chapter-quiz]
     **Nobody can guarantee income in the market.** If someone promises you
     "10% per month", "risk-free income", "we'll double your deposit" — this is **not
     trading, it is a money-extraction scheme**. The real market involves risk: according
-    to ESMA data, 74–89% of retail traders lose money. A guaranteed return = a lie
+    to ESMA data, 74–89% of retail CFD accounts lose money. A guaranteed return = a lie
     by definition.
 
 In Uzbekistan the flow of beginners into forex is growing faster than financial
@@ -75,16 +75,22 @@ Look up the broker they send you to with the [broker check](../tools/broker-chec
 
 - **Signal groups with a "guarantee".** You pay for "signals" that drain your
   deposit; the seller earns from subscriptions, not from the market.
+  More: [what a signal subscription costs](../tools/signal-cost.md).
 - **Copy-trading with a profit promise.** Copying trades is a legitimate
   tool, but a **guaranteed return** on top of it turns it into a scam.
+  More: [copy trading and PAMM](../practice/copy-trading.md).
 - **"Training" with a mandatory deposit** at a "partner" broker —
   the mentor earns a commission on your losses (CPA affiliate deal).
 - **Fake exchanges and apps.** A polished interface, fabricated charts,
   funds cannot be withdrawn. They often disappear within a couple of months.
 - **Scam "prop firms".** They charge a fee for a "challenge" that is technically
   impossible to pass, and they do not pay out under the rules.
+  More: [prop firm: the odds of passing the challenge](../tools/prop-challenge.md).
 
 ## 🆘 If You Have Already Sent Money
+
+An hour-by-hour plan and ready texts for the bank and the police are on the page
+[“I already sent the money”](money-sent.md). In short:
 
 !!! warning "Act calmly and quickly"
     1. **Stop all payments.** No "top-ups to unlock withdrawal" — that is a second scam.
@@ -126,7 +132,7 @@ ESMA (retail trader loss statistics), [gazeta.uz](https://www.gazeta.uz/ru/2025/
       "A commission on every trade you open"
     ],
     "answer": 0,
-    "explain": "Guaranteed returns are impossible by definition: 74–89% of retail traders lose money. A guarantee = a scheme to take your money."
+    "explain": "Guaranteed returns are impossible by definition: 74–89% of retail CFD accounts lose money. A guarantee = a scheme to take your money."
   },
   {
     "q": "What should you do BEFORE depositing with a new broker?",

@@ -163,12 +163,14 @@ There are two legal routes:
 
 ### 28. Where do I start from scratch?
 
-1. Read `forex-guide.md` (twice)
-2. Open a demo account with a regulated broker
-3. Trade 30 demo trades using one strategy
-4. Analyze mistakes using a journal
-5. Trade another 30 trades
-6. After 3 months of consistent profit → go live on a cent account with $100–$300
+There is one route, take it in order:
+
+1. [First 15 minutes](../first-15.md)
+2. [Readiness test](../tools/risk-profile.md)
+3. [Learning roadmap](../roadmap.md)
+4. [First demo trade on a phone](../practice/first-trade-phone.md)
+
+A real account comes no earlier than after 3 months and 50+ trades on demo.
 
 ### 29. How long does it take to become profitable?
 

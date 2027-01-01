@@ -100,6 +100,8 @@ function buildSandbox(locale) {
     int: (value) => String(Math.round(Number(value))),
     pct: (value) => value + "%",
     escape: (value) => String(value == null ? "" : value),
+    // Форму «стоп ценой» рисует _pip-math.js; калькуляторам хватает заглушки.
+    pip: { priceStop() {} },
   };
   return sandbox;
 }
