@@ -249,7 +249,8 @@
   function extreme(rows, key, best) {
     var groups = J.groups(rows, key).filter(function (group) { return group.label !== J.unknown; });
     groups.sort(function (a, b) { return a.metrics.totalR - b.metrics.totalR; });
-    return groups[best ? groups.length - 1 : 0];
+    // Одна группа не может быть и лучшей, и слабейшей.
+    return groups[best ? groups.length - 1 : groups.length > 1 ? 0 : -1];
   }
 
   function nextTask(rows, m) {

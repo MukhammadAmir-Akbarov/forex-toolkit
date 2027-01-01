@@ -2097,6 +2097,7 @@ label[for="__drawer"].fx-menu-hint::after {
 .journal-quality__metrics span,
 .journal-weekly__metrics span {
   display: block;
+  hyphens: auto;
   font-size: 0.72rem;
   color: var(--md-default-fg-color--light);
 }

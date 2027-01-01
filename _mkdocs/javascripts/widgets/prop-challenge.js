@@ -25,6 +25,7 @@
       costPass: "Денег на одно прохождение", costPayout: "Денег на одну выплату",
       noEdge: "Без преимущества",
       ends: function (d) { return "Остальные попытки, в долях от всех: дневной лимит — " + d.daily + ", общий лимит — " + d.total + ", вышел срок — " + d.time + "."; },
+      late: "Больше половины попыток упёрлись в срок. Если у фирмы срока нет, поставь 250 дней: шанс будет выше.",
       noEdgeNote: function (wr) { return "«Без преимущества» — та же прибыль к риску и те же издержки, но винрейт ровно безубыточный, " + wr + "%: монетка вместо стратегии."; },
       bad: function (ev) { return "После издержек в среднем " + ev + "R на сделку. Это лотерейный билет: кто-то проходит и так, но на счёте фирмы та же математика забирает результат."; },
       good: function (ev) { return "После издержек в среднем " + ev + "R на сделку. Проверь винрейт на 50+ сделках демо: взятый из головы почти всегда завышен."; },
@@ -48,6 +49,7 @@
       costPass: "Fees per pass", costPayout: "Fees per payout",
       noEdge: "With no edge",
       ends: function (d) { return "The other attempts, as a share of all: daily limit — " + d.daily + ", overall limit — " + d.total + ", out of time — " + d.time + "."; },
+      late: "More than half of the attempts ran out of time. If the firm has no time limit, enter 250 days: the odds will be higher.",
       noEdgeNote: function (wr) { return "“With no edge” means the same reward to risk and the same costs, but an exactly break-even win rate, " + wr + "%: a coin instead of a strategy."; },
       bad: function (ev) { return "After costs the average is " + ev + "R per trade. That is a lottery ticket: some people pass anyway, but on the firm's account the same math takes the result back."; },
       good: function (ev) { return "After costs the average is " + ev + "R per trade. Check the win rate on 50+ demo trades: one taken from memory is almost always too high."; },
@@ -71,6 +73,7 @@
       costPass: "Bitta o'tishga ketadigan badallar", costPayout: "Bitta pul olishga ketadigan badallar",
       noEdge: "Ustunliksiz",
       ends: function (d) { return "Qolgan urinishlar, hammasiga nisbatan: kunlik limit — " + d.daily + ", umumiy limit — " + d.total + ", muddat tugadi — " + d.time + "."; },
+      late: "Urinishlarning yarmidan ko'pi muddatga yetib tugadi. Firmada muddat bo'lmasa, 250 kun yozing: ehtimol yuqoriroq bo'ladi.",
       noEdgeNote: function (wr) { return "«Ustunliksiz» — foydaning riskka nisbati va xarajatlar o'sha, lekin win rate aynan zararsiz nuqtada, " + wr + "%: strategiya o'rniga tanga tashlash."; },
       bad: function (ev) { return "Xarajatlardan keyin har savdoga o'rtacha " + ev + "R. Bu lotereya chiptasi: kimdir baribir o'tadi, lekin firma hisobida o'sha matematika natijani qaytarib oladi."; },
       good: function (ev) { return "Xarajatlardan keyin har savdoga o'rtacha " + ev + "R. Win rate ni demoda 50+ savdoda tekshiring: taxminan aytilgani deyarli doim oshirilgan bo'ladi."; },
@@ -200,6 +203,7 @@
     }).join("");
 
     var notes = [T.ends({ daily: pct(mine.daily_chance), total: pct(mine.total_chance), time: pct(mine.time_chance) })];
+    if (mine.time_chance > 0.5 && v.days < 250) notes.push(T.late);
     notes.push(ev > EPS ? T.good(evText) : T.bad(evText));
     if (loss >= Math.min(v.daily, v.total) - EPS) notes.push(T.oneLoss(+loss.toFixed(2)));
     else if (lossesPerDay <= v.trades) notes.push(T.dayLoss(lossesPerDay));
