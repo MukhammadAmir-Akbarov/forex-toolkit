@@ -413,7 +413,7 @@
   ];
 
   /* ─────────── персональные карточки из ошибок ─────────── */
-  // Промахи экзамена и мини-квизов глав (javascripts/widgets/_mistake-cards.js).
+  // Промахи экзамена, квизов и тренажёров (javascripts/widgets/_mistake-cards.js).
   // Прогресс — ftk-flash-m-<id>, а не по индексу: индексы базовой колоды не сдвигаются.
   // Инлайн-скрипт выполняется раньше глобальных скриптов, поэтому ключ читаем сами.
   var mistakes = [];
@@ -770,6 +770,15 @@
 
 !!! tip "Kartochkalardan keyingi qadam"
     Barcha atamalarni bilgach — strategiya matematikasini tushunish uchun [WinRate × RR kalkulyatoriga](winrate-rr-calculator.md) o'ting.
+
+!!! tip "«🔁 Mening xatolarim» filtri"
+    Imtihonda, bob kvizida yoki trenajyorda xato qilsangiz, to'g'ri javobli kartochka bu
+    yerda o'zi paydo bo'ladi. Birinchi xatodan keyin mavzular ro'yxatida
+    «🔁 Mening xatolarim» filtri chiqadi. Trenajyorlardan kartochkalarni
+    [yangiliklar simulyatori](news-simulator.md), [sham figuralari](pattern-trainer.md),
+    [20 soniyada lot](sizing-drill.md) va [«Stopni qo'ying»](stop-trainer.md) qo'shadi.
+    [Stakan trenajyoridan](dom-trainer.md) kartochka kelmaydi: u yerda ehtimollik
+    topiladi, yodlab olishga arziydigan to'g'ri javob esa yo'q.
 
 !!! tip "Takrorlash eslatmasi"
     Trenajyor ustidagi **«🔔 Takrorlashni eslat»** tugmasi kunlik eslatmani

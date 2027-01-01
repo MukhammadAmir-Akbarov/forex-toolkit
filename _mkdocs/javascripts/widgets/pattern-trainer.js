@@ -56,6 +56,16 @@
         bullish_engulfing: "Бычье поглощение",
         bearish_engulfing: "Медвежье поглощение"
       },
+      cardQuestion: function (name) { return "Как узнать фигуру «" + name + "»?"; },
+      cardNote: "Это отметка места, а не прогноз: в архиве такие фигуры срабатывают примерно в половине случаев.",
+      rules: {
+        hammer: "Нижняя тень хотя бы вдвое длиннее тела, верхняя короче тела.",
+        shooting_star: "Верхняя тень хотя бы вдвое длиннее тела, нижняя короче тела.",
+        bullish_engulfing: "После падающей свечи идёт растущая с телом побольше: открылась ниже закрытия прошлой, закрылась выше её открытия.",
+        bearish_engulfing: "После растущей свечи идёт падающая с телом побольше: открылась выше закрытия прошлой, закрылась ниже её открытия."
+      },
+      mistakes: function (n) { return "🔁 Фигуры добавлены во флеш-карточки: " + n + "."; },
+      mistakesLink: "Повторить →",
       dojiNote: function (share) {
         return "Доджи по стандартному правилу — " + share + " всех свечей архива. Направления она не обещает, поэтому проверять у неё нечего.";
       }
@@ -91,6 +101,16 @@
         bullish_engulfing: "Bullish engulfing",
         bearish_engulfing: "Bearish engulfing"
       },
+      cardQuestion: function (name) { return "How do you recognise this pattern: " + name + "?"; },
+      cardNote: "It marks a place, it is not a forecast: in the archive these shapes work out about half the time.",
+      rules: {
+        hammer: "The lower shadow is at least twice the body, the upper one is shorter than the body.",
+        shooting_star: "The upper shadow is at least twice the body, the lower one is shorter than the body.",
+        bullish_engulfing: "A falling candle is followed by a rising one with a bigger body: it opens below the previous close and closes above the previous open.",
+        bearish_engulfing: "A rising candle is followed by a falling one with a bigger body: it opens above the previous close and closes below the previous open."
+      },
+      mistakes: function (n) { return "🔁 Patterns added to your flashcards: " + n + "."; },
+      mistakesLink: "Review them →",
       dojiNote: function (share) {
         return "By the standard rule a doji is " + share + " of every candle in the archive. It promises no direction, so there is nothing to check.";
       }
@@ -126,6 +146,16 @@
         bullish_engulfing: "Buqali qamrab olish",
         bearish_engulfing: "Ayiqli qamrab olish"
       },
+      cardQuestion: function (name) { return "«" + name + "» figurasini qanday tanish mumkin?"; },
+      cardNote: "U joyni belgilaydi, bashorat emas: arxivda bunday figuralar taxminan yarim holatda ishlaydi.",
+      rules: {
+        hammer: "Pastki soya tanadan kamida ikki baravar uzun, yuqorigisi tanadan qisqa.",
+        shooting_star: "Yuqori soya tanadan kamida ikki baravar uzun, pastkisi tanadan qisqa.",
+        bullish_engulfing: "Tushgan shamdan keyin tanasi kattaroq, o'sgan sham keladi: oldingisining yopilishidan pastda ochilib, uning ochilishidan yuqorida yopiladi.",
+        bearish_engulfing: "O'sgan shamdan keyin tanasi kattaroq, tushgan sham keladi: oldingisining yopilishidan yuqorida ochilib, uning ochilishidan pastda yopiladi."
+      },
+      mistakes: function (n) { return "🔁 Figuralar flesh-kartochkalarga qo'shildi: " + n + " ta."; },
+      mistakesLink: "Takrorlash →",
       dojiNote: function (share) {
         return "Standart qoida bo'yicha doji — arxivdagi barcha shamlarning " + share + " qismi. U yo'nalishni va'da qilmaydi, shuning uchun unda tekshiradigan narsa yo'q.";
       }
@@ -241,6 +271,7 @@
 
   // ── Тренажёр ────────────────────────────────────────────────────────────
   var episodes = [], series = [], stats = null, questions = [], current = 0, right = 0, answered = false;
+  var missed = {}; // ключи фигур, которые перепутали
 
   root.innerHTML = '<p id="pt-loading">' + F.escape(T.loading) + "</p>";
 
@@ -345,6 +376,8 @@
     var candles = series[q.episode];
     var correct = (key || null) === q.key;
     if (correct) right++;
+    // Не было фигуры, а назвали — повторить надо правило названной.
+    else missed[q.key || key] = true;
 
     root.querySelectorAll(".pt-option").forEach(function (button) {
       button.disabled = true;
@@ -379,6 +412,10 @@
   }
 
   function renderSummary() {
+    var cards = Object.keys(missed).map(function (key) {
+      return { q: T.cardQuestion(T.names[key]), a: T.rules[key], explain: T.cardNote, src: "patterns" };
+    });
+    var saved = cards.length && window.FXMistakes ? window.FXMistakes.add(cards) : 0;
     var total = 0, dojiFound = 0;
     series.forEach(function (c) {
       total += c.length;
@@ -398,10 +435,12 @@
       rows + "</tbody></table></div>" +
       "<p>" + F.escape(T.dojiNote(F.pct(Math.round(dojiFound / total * 1000) / 10))) + "</p>" +
       '<p class="pt-lesson">' + F.escape(T.lesson) + "</p>" +
+      (saved ? "<p>" + F.escape(T.mistakes(saved)) + ' <a href="' + F.escape(window.FXMistakes.deckUrl()) + '">' +
+        F.escape(T.mistakesLink) + "</a></p>" : "") +
       '<button type="button" class="calc-button" id="pt-restart">↻</button></div>';
 
     document.getElementById("pt-restart").addEventListener("click", function () {
-      current = 0; right = 0; questions = buildQuestions(); render();
+      current = 0; right = 0; missed = {}; questions = buildQuestions(); render();
     });
   }
 })();
