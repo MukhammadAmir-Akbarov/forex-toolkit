@@ -1,12 +1,5 @@
-/* ==========================================================================
-   a11y.js — мелкие правки доступности поверх темы Material.
-
-   1. Поиск Material — это role="dialog" без доступного имени (axe-правило
-      aria-dialog-name, Lighthouse a11y падает). Material имени не задаёт —
-      добавляем aria-label по локали страницы.
-   2. Поиск Material слушает только keyup: слово, вставленное из буфера или
-      надиктованное голосом, оставалось в поле без результатов.
-   ========================================================================== */
+/* Мелкие правки доступности поверх темы Material: чего в ней не хватает, то и
+   дописано ниже, причина — рядом с каждой правкой. */
 (function () {
   "use strict";
 
@@ -16,6 +9,7 @@
     uz: "Saytdan qidirish",
   };
 
+  // role="dialog" без имени: axe-правило aria-dialog-name.
   function labelSearchDialog() {
     var search = document.querySelector(".md-search");
     if (!search) return;
@@ -24,6 +18,7 @@
     search.setAttribute("aria-label", SEARCH_LABEL[lang] || SEARCH_LABEL.ru);
   }
 
+  // Тема ждёт keyup: вставленное и надиктованное слово не искалось.
   document.addEventListener("input", function (event) {
     if (!event.target.matches || !event.target.matches(".md-search__input")) return;
     event.target.dispatchEvent(new Event("keyup", { bubbles: true }));
