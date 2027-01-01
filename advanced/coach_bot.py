@@ -22,13 +22,14 @@ import csv
 import os
 import sys
 import time
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 import requests
 
 from forex_toolkit.coach import analyze_trades, load_journal
 
+MAX_AGE = timedelta(hours=12)
 LOG = Path(__file__).resolve().parent.parent / "coach-log.csv"
 JOURNAL = Path(__file__).resolve().parent.parent / "journal" / "my-trades.csv"
 HEADERS = ["date", "question", "answer"]
@@ -61,9 +62,11 @@ def send_telegram(message: str, token: str, chat_id: str) -> bool:
         return False
 
 
-def get_updates(token: str, offset: int | None = None) -> list[dict]:
+def get_updates(
+    token: str, offset: int | None = None, wait: int = 30
+) -> list[dict]:
     url = f"https://api.telegram.org/bot{token}/getUpdates"
-    params = {"timeout": 30}
+    params = {"timeout": wait}
     if offset:
         params["offset"] = offset
     try:
@@ -89,6 +92,9 @@ def cmd_send(token: str, chat_id: str) -> int:
         "Сохранится автоматически._"
     )
 
+    # Всё, что написано до вопросов, — не ответы на них: сдвиг −1 очищает очередь.
+    if pending := get_updates(token, -1, wait=0):
+        get_updates(token, pending[-1]["update_id"] + 1, wait=0)
     if send_telegram(message, token, chat_id):
         print(f"✓ Отправлено в Telegram (chat {chat_id})")
         return 0
@@ -104,8 +110,7 @@ def cmd_receive(token: str, chat_id: str, timeout_min: int = 60) -> int:
 
     deadline = time.time() + timeout_min * 60
     offset = None
-    answers = []
-    today = datetime.now().strftime("%Y-%m-%d")
+    answers: list[str] = []
 
     while time.time() < deadline and len(answers) < len(QUESTIONS):
         updates = get_updates(token, offset)
@@ -114,16 +119,22 @@ def cmd_receive(token: str, chat_id: str, timeout_min: int = 60) -> int:
             msg = upd.get("message", {})
             if str(msg.get("chat", {}).get("id")) != str(chat_id):
                 continue
+            # Telegram хранит непрочитанное сутки: вчерашнее — не ответ за сегодня.
+            sent = datetime.fromtimestamp(msg.get("date", 0))
+            if datetime.now() - sent > MAX_AGE:
+                continue
             text = msg.get("text", "").strip()
             if not text:
                 continue
             q_index = len(answers)
             if q_index >= len(QUESTIONS):
                 break
-            answers.append({
-                "question": QUESTIONS[q_index],
-                "answer": text,
-            })
+            answers.append(text)
+            # Пишем сразу: при Ctrl+C уже полученные ответы не пропадут.
+            with open(LOG, "a", newline="", encoding="utf-8") as f:
+                csv.writer(f).writerow(
+                    [sent.strftime("%Y-%m-%d"), QUESTIONS[q_index], text]
+                )
             print(f"  ✓ Ответ {q_index + 1}: {text[:60]}")
             send_telegram(
                 f"✓ Записал ответ на вопрос {q_index + 1}\n\n"
@@ -133,11 +144,11 @@ def cmd_receive(token: str, chat_id: str, timeout_min: int = 60) -> int:
             if len(answers) == len(QUESTIONS):
                 break
 
+    # Подтверждаем прочитанное: иначе завтра Telegram пришлёт те же сообщения.
+    if offset:
+        get_updates(token, offset, wait=0)
+
     if answers:
-        with open(LOG, "a", newline="", encoding="utf-8") as f:
-            writer = csv.writer(f)
-            for a in answers:
-                writer.writerow([today, a["question"], a["answer"]])
         print(f"\n✓ Сохранено {len(answers)} ответов в {LOG}")
         send_telegram(
             f"🎉 *Сессия завершена!*\n\n"

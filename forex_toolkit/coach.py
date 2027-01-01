@@ -73,10 +73,13 @@ def _pnl(row: Mapping[str, object]) -> float:
 
 
 def _outcome(row: Mapping[str, object]) -> str:
+    """`win`, `loss`, `be` или `open`: без результата сделка ещё не закрыта."""
     value = _first(row, "outcome", "result").lower()
     if value in {"win", "loss", "be"}:
         return value
-    pnl = _pnl(row)
+    pnl = _number(_first(row, "result_usd", "profit", "pnl"))
+    if pnl is None or value in {"open", "opened"}:
+        return "open"
     return "win" if pnl > 0 else "loss" if pnl < 0 else "be"
 
 
@@ -108,21 +111,13 @@ def load_journal(path: Path | str) -> list[dict[str, str]]:
         raise FileNotFoundError(source)
     with source.open(encoding="utf-8-sig", newline="") as file:
         rows = list(csv.DictReader(file))
-    return [
-        row
-        for row in rows
-        if _first(row, "outcome", "result").lower() != "open"
-        and (
-            _first(row, "outcome", "result").lower() in {"win", "loss", "be"}
-            or _number(_first(row, "result_usd", "profit", "pnl")) is not None
-        )
-    ]
+    return [row for row in rows if _outcome(row) != "open"]
 
 
 def analyze_trades(rows: Iterable[Mapping[str, object]]) -> CoachReport:
     """Return three prioritized, actionable coaching rules."""
 
-    trades = list(rows)
+    trades = [row for row in rows if _outcome(row) != "open"]
     if not trades:
         raise ValueError("В журнале нет закрытых сделок")
 

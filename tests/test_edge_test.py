@@ -82,8 +82,9 @@ def test_result_is_deterministic_for_a_seed() -> None:
     first = luck_probability(**kwargs, seed=7)
     second = luck_probability(**kwargs, seed=7)
     assert first == second
-    other = luck_probability(**kwargs, seed=8)
-    assert other["probability"] != first["probability"] or True  # seed может совпасть
+    # Два соседних seed могут дать одну долю, восемь подряд — нет.
+    others = {luck_probability(**kwargs, seed=s)["probability"] for s in range(8)}
+    assert len(others) > 1, "seed ни на что не влияет"
 
 
 def test_reward_to_risk_shifts_the_breakeven_line() -> None:

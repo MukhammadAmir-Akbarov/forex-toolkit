@@ -26,7 +26,8 @@ class YFinanceBroker(Broker):
 
     def _symbol(self, symbol: str) -> str:
         s = symbol.upper().replace("/", "").replace("-", "")
-        if "USD" in s and "=" not in s:
+        # Шесть букв — валютная пара, в том числе без доллара (EURJPY).
+        if len(s) == 6 and s.isalpha():
             return f"{s}=X"
         return s
 

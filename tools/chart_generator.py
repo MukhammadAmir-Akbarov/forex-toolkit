@@ -1,6 +1,6 @@
 """
 Генератор учебных графиков для forex-гайда.
-Создаёт PNG-картинки в docs/images/.
+Создаёт PNG-картинки сайта в _mkdocs/docs/images/.
 Все данные синтетические — для иллюстрации концепций, не реальные котировки.
 """
 
@@ -14,7 +14,7 @@ import numpy as np
 import pandas as pd
 from matplotlib.patches import Rectangle
 
-OUT = Path(__file__).resolve().parent.parent / "docs" / "images"
+OUT = Path(__file__).resolve().parent.parent / "_mkdocs" / "docs" / "images"
 OUT.mkdir(parents=True, exist_ok=True)
 
 plt.rcParams.update(

@@ -3,8 +3,8 @@
 Streamlit-приложение для интерактивного бэктеста.
 
 Запуск:
-  pip install streamlit
-  streamlit run advanced/streamlit_app.py
+  pip install -e ".[web]"
+  streamlit run advanced/streamlit_app.py --server.address localhost
 
 Откроется веб-страница со слайдерами:
   - Выбрать параметры стратегии
@@ -19,7 +19,7 @@ from pathlib import Path
 try:
     import streamlit as st
 except ImportError:
-    print("Установи: pip install streamlit")
+    print('Установи: pip install -e ".[web]"')
     sys.exit(1)
 
 import numpy as np
@@ -29,6 +29,7 @@ import plotly.graph_objects as go
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "bot"))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+from backtest import simulate, stats  # noqa: E402
 from strategy import detect_signals, prepare_dataframe  # noqa: E402
 from strategies import breakout, mean_reversion, three_soldiers  # noqa: E402
 
@@ -48,7 +49,7 @@ with st.sidebar:
     bars = st.slider("Свечей в выборке", 500, 5000, 2000, 100)
     rr = st.slider("R:R", 1.0, 5.0, 2.0, 0.1)
     seed = st.number_input("Random seed", 0, 9999, 42)
-    risk = st.slider("Риск на сделку (%)", 0.1, 5.0, 1.0, 0.1)
+    risk = st.slider("Риск на сделку (%)", 0.1, 1.0, 0.5, 0.1)
 
 
 # === Генерация данных ===
@@ -69,7 +70,8 @@ def generate_data(bars: int, seed: int) -> pd.DataFrame:
             drift = 0.0
         closes.append(closes[-1] + rng.normal(drift, 0.001))
     closes = np.array(closes)
-    opens = np.concatenate([[closes[0]], closes[:-1]])
+    gaps = rng.normal(0, 0.0001, bars - 1)  # без них поглощение невозможно
+    opens = np.concatenate([[closes[0]], closes[:-1] + gaps])
     highs = np.maximum(opens, closes) + rng.uniform(0.0001, 0.001, bars)
     lows = np.minimum(opens, closes) - rng.uniform(0.0001, 0.001, bars)
     return pd.DataFrame({
@@ -78,14 +80,15 @@ def generate_data(bars: int, seed: int) -> pd.DataFrame:
 
 
 df = generate_data(bars, seed)
-df_indicators = prepare_dataframe(df)
 
 
 # === Запуск стратегии ===
 @st.cache_data
-def run_strategy(df_hash: int, strategy: str, rr_val: float) -> list:
+def run_strategy(bars: int, seed: int, strategy: str, rr_val: float) -> list:
+    """Ключ кэша — все настройки по отдельности, а не их сумма."""
+    df = generate_data(bars, seed)
     if strategy == "EMA50 Pullback":
-        return detect_signals(df_indicators, rr=rr_val)
+        return detect_signals(prepare_dataframe(df), rr=rr_val)
     elif strategy == "Mean Reversion":
         return mean_reversion.detect(df, rr=rr_val)
     elif strategy == "Breakout":
@@ -95,66 +98,22 @@ def run_strategy(df_hash: int, strategy: str, rr_val: float) -> list:
     return []
 
 
-signals = run_strategy(bars + seed, strategy_name, rr)
-
-
-# === Симуляция сделок ===
-def simulate(df, signals, max_bars=30):
-    trades = []
-    busy = -1
-    for s in signals:
-        if s.bar_index <= busy:
-            continue
-        risk_unit = abs(s.entry - s.stop)
-        if risk_unit == 0:
-            continue
-        end = min(s.bar_index + max_bars, len(df) - 1)
-        exit_idx, exit_price, outcome = end, df.iloc[end]["close"], "timeout"
-        for j in range(s.bar_index + 1, end + 1):
-            h, lo = df.iloc[j]["high"], df.iloc[j]["low"]
-            direction = s.direction.value if hasattr(s.direction, "value") else s.direction
-            if direction == "long":
-                if lo <= s.stop:
-                    exit_idx, exit_price, outcome = j, s.stop, "loss"; break
-                if h >= s.take:
-                    exit_idx, exit_price, outcome = j, s.take, "win"; break
-            else:
-                if h >= s.stop:
-                    exit_idx, exit_price, outcome = j, s.stop, "loss"; break
-                if lo <= s.take:
-                    exit_idx, exit_price, outcome = j, s.take, "win"; break
-        direction = s.direction.value if hasattr(s.direction, "value") else s.direction
-        if direction == "long":
-            pnl = (exit_price - s.entry) / risk_unit
-        else:
-            pnl = (s.entry - exit_price) / risk_unit
-        trades.append({
-            "entry_time": s.timestamp, "exit_time": df.index[exit_idx],
-            "direction": direction, "outcome": outcome, "pnl_r": pnl,
-        })
-        busy = exit_idx
-    return trades
+signals = run_strategy(bars, seed, strategy_name, rr)
 
 
 trades = simulate(df, signals)
-wins = [t for t in trades if t["outcome"] == "win"]
-losses = [t for t in trades if t["outcome"] == "loss"]
+numbers = stats(trades)
 
 # === Метрики ===
 col1, col2, col3, col4 = st.columns(4)
 col1.metric("Сделок", len(trades))
-col2.metric(
-    "Win rate",
-    f"{len(wins)/len(trades)*100:.1f}%" if trades else "—",
-)
 if trades:
-    gross_win = sum(t["pnl_r"] for t in wins) if wins else 0
-    gross_loss = -sum(t["pnl_r"] for t in losses) if losses else 0
-    pf = gross_win / gross_loss if gross_loss > 0 else 0
-    total_r = sum(t["pnl_r"] for t in trades)
-    col3.metric("Profit Factor", f"{pf:.2f}")
+    total_r = numbers["total_r"]
+    col2.metric("Win rate", f"{numbers['win_rate']:.1%}")
+    col3.metric("Profit Factor", f"{numbers['profit_factor']:.2f}")
     col4.metric("Итого", f"{total_r:+.1f}R", f"{total_r * risk:+.2f}%")
 else:
+    col2.metric("Win rate", "—")
     col3.metric("Profit Factor", "—")
     col4.metric("Итого", "—")
 
@@ -162,7 +121,7 @@ else:
 # === Equity curve ===
 st.subheader("📈 Equity curve")
 if trades:
-    cum = np.cumsum([t["pnl_r"] for t in trades])
+    cum = np.cumsum([t.pnl_r for t in trades])
     fig = go.Figure()
     fig.add_trace(go.Scatter(
         x=list(range(len(cum))), y=cum,

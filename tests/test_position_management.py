@@ -26,8 +26,10 @@ STOP = 90.0
 TAKE = 120.0  # риск 10, цель +2R
 
 
-def bar(high, low, close=None):
-    return {"open": low, "high": high, "low": low, "close": close if close else low}
+def bar(high, low, close=None, open_=None):
+    """Открытие по умолчанию — у цены входа, чтобы свеча не была гэпом."""
+    opened = min(max(ENTRY, low), high) if open_ is None else open_
+    return {"open": opened, "high": high, "low": low, "close": close if close else low}
 
 
 def run(bars, plan=None, **kw):
@@ -60,6 +62,36 @@ def test_one_bar_touching_both_counts_as_a_loss():
     got = run([bar(125, 85)])
     assert got.total_r == pytest.approx(-1.0)
     assert got.reason == "stop"
+
+
+def test_gap_through_the_stop_fills_at_the_open():
+    """Стоп 90, свеча открылась на 85: выход по 85, это −1.5R, а не −1R."""
+    gap = bar(88, 84, close=86, open_=85)
+    assert run([gap]).total_r == pytest.approx(-1.5)
+
+    mirrored = bar(116, 112, close=114, open_=115)
+    short = simulate(
+        [bar(ENTRY, ENTRY, ENTRY), mirrored],
+        entry_index=0,
+        entry=ENTRY,
+        stop=110.0,
+        take=80.0,
+        direction="short",
+    )
+    assert short.total_r == pytest.approx(-1.5)
+
+
+def test_moved_stop_gaps_only_when_price_really_jumped():
+    plan = Plan(breakeven_at=1.0)
+    gap = bar(97, 94, close=95, open_=96)
+
+    # Свеча закрылась над новым стопом, следующая открылась под ним — гэп.
+    jumped = run([bar(112, 99, close=108), gap], plan)
+    assert jumped.total_r == pytest.approx(-0.4)
+
+    # Свеча сама вернулась за безубыток: стоп исполнился внутри неё.
+    crossed = run([bar(112, 97, close=98), gap], plan)
+    assert crossed.total_r == pytest.approx(0.0)
 
 
 def test_breakeven_turns_a_loss_into_zero():

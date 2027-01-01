@@ -20,6 +20,8 @@
    выигрышной.
 3. **R считается от первоначального риска** (вход минус стоп). Частичное
    закрытие уменьшает объём, но не пересчитывает базу.
+4. **Свеча открылась за стопом (гэп) — выход по открытию**, это хуже 1R. Так же
+   считает бэктестер (`bot/backtest.py`).
 
 Без numpy и pandas: формулы зеркалятся в браузере один в один.
 """
@@ -95,6 +97,18 @@ def _r_of(price: float, entry: float, risk: float, direction: str) -> float:
     return (price - entry) / risk if direction == LONG else (entry - price) / risk
 
 
+def _stop_fill(stop: float, candle: dict, previous: dict, direction: str) -> float:
+    """Цена исполнения стопа: после гэпа — открытие свечи, иначе сам уровень.
+
+    Прошлая свеча закрылась уже за стопом — это не гэп: стоп передвинули внутри
+    неё, и обратно цена прошла через его уровень.
+    """
+    worse = min if direction == LONG else max
+    if worse(float(previous["close"]), stop) != stop:
+        return stop
+    return worse(stop, float(candle["open"]))
+
+
 def _book_partial(state: _State, plan: Plan) -> None:
     """Закрывает часть позиции на `partial_at`. Повторный вызов ничего не делает."""
     if state.partial_taken or plan.partial_at is None:
@@ -137,7 +151,8 @@ def simulate(
         # 1. Неблагоприятная сторона — всегда первой (см. правило 1).
         hit_stop = adverse <= state.stop if direction == LONG else adverse >= state.stop
         if hit_stop:
-            state.booked += state.remaining * _r_of(state.stop, entry, risk, direction)
+            fill = _stop_fill(state.stop, candle, candles[index - 1], direction)
+            state.booked += state.remaining * _r_of(fill, entry, risk, direction)
             state.remaining = 0.0
             reason = _stop_reason(state)
             break

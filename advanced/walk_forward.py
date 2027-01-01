@@ -24,56 +24,26 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "bot"))
+import backtest  # noqa: E402
 from strategy import detect_signals, prepare_dataframe  # noqa: E402
 
 
 def simulate(df, signals, max_bars=30):
-    """Упрощённый симулятор. Возвращает суммарный R."""
-    trades = []
-    busy = -1
-    for s in signals:
-        if s.bar_index <= busy:
-            continue
-        risk = abs(s.entry - s.stop)
-        if risk == 0:
-            continue
-        end = min(s.bar_index + max_bars, len(df) - 1)
-        exit_price = df.iloc[end]["close"]
-        outcome = "timeout"
-        exit_idx = end
-        for j in range(s.bar_index + 1, end + 1):
-            high, low = df.iloc[j]["high"], df.iloc[j]["low"]
-            bar_open = df.iloc[j]["open"]  # гэп за стоп: исполнение по открытию
-            if s.direction.value == "long":
-                if low <= s.stop:
-                    exit_idx, exit_price, outcome = j, min(s.stop, bar_open), "loss"
-                    break
-                if high >= s.take:
-                    exit_idx, exit_price, outcome = j, s.take, "win"; break
-            else:
-                if high >= s.stop:
-                    exit_idx, exit_price, outcome = j, max(s.stop, bar_open), "loss"
-                    break
-                if low <= s.take:
-                    exit_idx, exit_price, outcome = j, s.take, "win"; break
-        if s.direction.value == "long":
-            pnl = (exit_price - s.entry) / risk
-        else:
-            pnl = (s.entry - exit_price) / risk
-        trades.append(pnl)
-        busy = exit_idx
-    return sum(trades), len(trades)
+    """Суммарный R и число сделок из общего симулятора `bot/backtest.py`."""
+    trades = backtest.simulate(df, signals, max_bars)
+    return sum(t.pnl_r for t in trades), len(trades)
 
 
 def grid_search(df, param_grid):
-    """Возвращает лучшую комбинацию параметров, её PnL и число сделок."""
+    """Возвращает лучшую комбинацию параметров, её PnL и число сделок.
+
+    `df` — уже с индикаторами, после `prepare_dataframe`.
+    """
     best = None
     best_n = 0
     best_pnl = -float("inf")
     for combo in param_grid:
-        rr = combo["rr"]
-        df_prep = prepare_dataframe(df)
-        signals = detect_signals(df_prep, rr=rr)
+        signals = detect_signals(df, rr=combo["rr"])
         pnl, n = simulate(df, signals)
         if n > 0 and pnl > best_pnl:
             best_pnl = pnl
@@ -96,7 +66,8 @@ def generate_synthetic(bars: int = 5000, seed: int = 7) -> pd.DataFrame:
             drift = 0.0
         closes.append(closes[-1] + rng.normal(drift, 0.0009))
     closes = np.array(closes)
-    opens = np.concatenate([[closes[0]], closes[:-1]])
+    gaps = rng.normal(0, 0.0001, bars - 1)  # без них поглощение невозможно
+    opens = np.concatenate([[closes[0]], closes[:-1] + gaps])
     highs = np.maximum(opens, closes) + rng.uniform(0.0001, 0.001, bars)
     lows = np.minimum(opens, closes) - rng.uniform(0.0001, 0.001, bars)
     return pd.DataFrame({
@@ -111,6 +82,11 @@ def walk_forward(df: pd.DataFrame, n_windows: int = 5,
     train_size = int(window_size * train_ratio)
 
     param_grid = [{"rr": rr} for rr in [1.5, 2.0, 2.5, 3.0]]
+
+    # Индикаторы считаем один раз по всей истории: EMA200 нужно 200 свечей на
+    # разгон, и короткое тестовое окно осталось бы без сигналов вообще.
+    # Заглядывания в будущее нет — EMA и RSI смотрят только назад.
+    df = prepare_dataframe(df)
 
     results = []
     for i in range(n_windows):
@@ -131,8 +107,7 @@ def walk_forward(df: pd.DataFrame, n_windows: int = 5,
             continue
 
         # Проверка на test с теми же параметрами
-        df_prep_test = prepare_dataframe(test)
-        signals_test = detect_signals(df_prep_test, rr=best["rr"])
+        signals_test = detect_signals(test, rr=best["rr"])
         test_pnl, test_n = simulate(test, signals_test)
 
         results.append({
@@ -208,7 +183,9 @@ def main() -> int:
 
     results = walk_forward(df, args.windows, args.train_ratio)
     if not results:
-        print("Не удалось получить результаты")
+        print("Не удалось получить результаты: окно короче 300 свечей, тестовая "
+              "часть короче 100 или нет сигналов. Уменьши --windows или "
+              "--train-ratio либо увеличь --bars.")
         return 1
 
     print(f"{'Окно':<6} {'Best R:R':<10} {'Train PnL':>12} "
@@ -218,6 +195,9 @@ def main() -> int:
         print(f"{r['window']:<6} {r['best_rr']:<10.1f} "
               f"{r['train_pnl']:>+12.2f}R {r['test_pnl']:>+12.2f}R "
               f"{r['test_trades']:>12}")
+    if len(results) < args.windows:
+        print(f"Пропущено окон: {args.windows - len(results)} — короче 300 свечей, "
+              "тестовая часть короче 100 или нет сигналов (в первом окне 200 свечей уходят на разгон EMA200)")
 
     # Анализ
     avg_train = np.mean([r["train_pnl"] for r in results])

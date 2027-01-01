@@ -24,7 +24,7 @@ import re
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import unquote
+from urllib.parse import quote, unquote
 
 # --------------------------------------------------------------------------
 # 1. Транслитерация лотин → кирилл (порт toCyrillic из translit-core.js)
@@ -35,8 +35,15 @@ _APOS_RE = re.compile("[ʻʼ‘’`´′']")
 # o'/g' (после нормализации апострофа) → ў/ғ, ДО разбора одиночных букв
 _OG_RE = re.compile(r"([OoGg])'")
 
+# «ts» → «ц» только в заимствованиях (litsenziya, matritsa), а на стыке с узбекским
+# окончанием это две буквы: ketsa → кетса, aytsin → айтсин. Копия TSE из
+# translit-core.js.
+_TSE_RE = re.compile(
+    r"(matri|shvey|\bpi)ts(?=a)|ts(?=[eouy]|i(?!z|n(?:lar|mi)?(?![a-z])))", re.I
+)
+
 _MAP2 = {
-    "sh": "ш", "ch": "ч", "yo": "ё", "yu": "ю", "ya": "я", "ye": "е", "ts": "ц",
+    "sh": "ш", "ch": "ч", "yo": "ё", "yu": "ю", "ya": "я", "ye": "е",
 }
 _MAP1 = {
     "a": "а", "b": "б", "c": "с", "d": "д", "f": "ф", "g": "г",
@@ -85,6 +92,7 @@ def to_cyrillic(text: str) -> str:
 
 def _append_cyrillic(out: list[str], text: str) -> None:
     s = _OG_RE.sub(lambda m: _OG_MAP[m.group(1)], text)
+    s = _TSE_RE.sub(lambda m: (m[1] or "") + _apply_case(m[0][-2:], "ц"), s)
     i = 0
     n = len(s)
     while i < n:
@@ -264,6 +272,10 @@ def _rewrite_head(html: str) -> str:
 # 4. sitemap: добавляем адреса созданных копий /uz-cyrl/
 # --------------------------------------------------------------------------
 
+HREFLANG_UZ = 'hreflang="uz"'
+HREFLANG_CYRL = 'hreflang="uz-Cyrl"'
+
+
 def _extend_sitemap(site: Path, base: str) -> None:
     sm = site / "sitemap.xml"
     if not sm.exists():
@@ -281,6 +293,20 @@ def _extend_sitemap(site: Path, base: str) -> None:
     if not additions:
         return
     new_text = text.replace("</urlset>", "".join(additions) + "</urlset>", 1)
+
+    # Языковые метки работают только взаимно: кириллическую копию должны назвать
+    # и русская, и английская, и узбекская страница, а не одна она сама.
+    def add_cyrl(link: re.Match[str]) -> str:
+        path = f"uz-cyrl/{link[2]}"
+        if not (site / unquote(path) / "index.html").exists():
+            return link[0]
+        return f'{link[0]}{link[1].replace(HREFLANG_UZ, HREFLANG_CYRL)}{base}{path}"/>'
+
+    new_text = re.sub(
+        rf'(<xhtml:link rel="alternate" {HREFLANG_UZ} href="){re.escape(base)}uz/([^"]*)"/>',
+        add_cyrl,
+        new_text,
+    )
     try:
         ET.fromstring(new_text)
     except ET.ParseError:
@@ -315,6 +341,12 @@ def on_post_build(config, **kwargs) -> None:  # noqa: ANN001
                 rf'href="{re.escape(up)}([^./"][^"]*" hreflang="ru")',
                 rf'href="{up}../uz/\1',
                 cloned,
+            )
+            # Узбекская страница ссылается на себя «./» — отсюда это уже копия.
+            # Метка «uz» и «O'zbekcha» в меню должны вести на латиницу.
+            own = quote(page.relative_to(src).parent.as_posix())
+            cloned = cloned.replace(
+                'href="./" hreflang="uz"', f'href="{up}../uz/{own}/" hreflang="uz"'
             )
         except Exception as exc:  # noqa: BLE001 — одна битая страница не валит билд
             print(f"  ⚠️  translit_cyrl: пропущена {page.name}: {exc}")

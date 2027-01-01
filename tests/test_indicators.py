@@ -149,17 +149,12 @@ class TestRSI:
         )
         assert np.allclose(rsi(s, 14).values, rsi(s + 100, 14).values, equal_nan=True)
 
-    def test_monotonic_up_returns_50_quirk(self):
-        """Документирует КРАЙ: строго растущий ряд даёт 50, а не 100.
-
-        Причина — ``avg_loss.replace(0, np.nan)`` в реализации: при полном
-        отсутствии убытков rs становится NaN и затем ``fillna(50)`` отдаёт
-        нейтральные 50. На реальных данных (где есть хоть какие-то откаты)
-        этого не происходит — RSI корректно стремится к 100. Тест фиксирует
-        текущее поведение, чтобы изменение формулы было замечено осознанно.
-        """
-        s = pd.Series(np.arange(1, 21), dtype=float)
-        assert rsi(s, 14).iloc[-1] == pytest.approx(50.0)
+    def test_no_losses_means_100_and_no_gains_means_0(self):
+        """Рост без единого отката — это 100, а не нейтральные 50."""
+        up = pd.Series(np.arange(1, 21), dtype=float)
+        assert rsi(up, 14).iloc[-1] == pytest.approx(100.0)
+        assert rsi(-up, 14).iloc[-1] == pytest.approx(0.0)
+        assert rsi(up * 0, 14).iloc[-1] == pytest.approx(50.0)
 
 
 class TestATR:

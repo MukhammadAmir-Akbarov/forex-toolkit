@@ -3,12 +3,12 @@
 Месячный отчёт по журналу — генерирует HTML с детальной аналитикой.
 
 Запуск:
+  python journal/monthly_report.py                  # текущий месяц
   python journal/monthly_report.py --month 2026-05
 """
 from __future__ import annotations
 
 import argparse
-import csv
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -16,18 +16,34 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 
+try:
+    from forex_toolkit.coach import _datetime, _first, _outcome, _pnl, load_journal
+except ModuleNotFoundError:  # запуск скрипта без установки пакета
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from forex_toolkit.coach import _datetime, _first, _outcome, _pnl, load_journal
+
 JOURNAL = Path(__file__).resolve().parent / "my-trades.csv"
 
 
 def load_trades(path: Path, month_filter: str | None = None) -> list[dict]:
+    """Закрытые сделки месяца в одном виде: и из журнала программы, и из шаблона
+    (там «Win» с большой буквы и entry_price вместо entry)."""
     if not path.exists():
         return []
-    with open(path, encoding="utf-8") as f:
-        rows = list(csv.DictReader(f))
-
-    if month_filter:
-        rows = [r for r in rows if r.get("date", "").startswith(month_filter)]
-    return rows
+    trades = []
+    for row in load_journal(path):
+        opened = _datetime(row)
+        date = opened.strftime("%Y-%m-%d") if opened else ""
+        if month_filter and not date.startswith(month_filter):
+            continue
+        trades.append({
+            **row,
+            "date": date,
+            "entry": _first(row, "entry", "entry_price"),
+            "outcome": _outcome(row),
+            "result_usd": _pnl(row),
+        })
+    return trades
 
 
 def make_charts(trades: list[dict], out_dir: Path) -> dict:
@@ -185,7 +201,7 @@ def generate_report(trades: list[dict], month: str, out_dir: Path) -> Path:
 {chr(10).join(f"<tr><td>{t.get('date','')}</td><td>{t.get('pair','')}</td>"
               f"<td>{t.get('direction','')}</td><td>{t.get('entry','')}</td>"
               f"<td>{t.get('outcome','')}</td>"
-              f"<td>${t.get('result_usd','')}</td></tr>" for t in closed)}
+              f"<td>${t['result_usd']:+.2f}</td></tr>" for t in closed)}
 </tbody>
 </table>
 
@@ -199,7 +215,8 @@ def generate_report(trades: list[dict], month: str, out_dir: Path) -> Path:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Месячный отчёт")
-    parser.add_argument("--month", required=True, help="Например 2026-05")
+    parser.add_argument("--month", default=datetime.now().strftime("%Y-%m"),
+                        help="Например 2026-05 (по умолчанию текущий месяц)")
     parser.add_argument("--csv", type=Path, default=JOURNAL)
     parser.add_argument("--out-dir", type=Path,
                         default=Path(__file__).resolve().parent.parent

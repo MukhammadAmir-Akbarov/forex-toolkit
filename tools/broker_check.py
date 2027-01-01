@@ -155,6 +155,8 @@ def print_report(broker: str, results: dict, open_urls: bool = False) -> None:
         url = reg["search_url"].format(name=quote(broker))
         print(f"  {reg['country']} {reg_id} ({reg['name']}):")
         print(f"    {url}")
+        if "{name}" not in reg["search_url"]:
+            print(f"    ↑ ссылка без названия: введи «{broker}» в поиск на странице")
         print()
 
     if open_urls:

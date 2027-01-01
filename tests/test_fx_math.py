@@ -37,6 +37,7 @@ from forex_toolkit.fx_math import (
     [
         ("eur/usd", "EURUSD"),
         ("EUR-USD", "EURUSD"),
+        ("EUR USD", "EURUSD"),
         ("eurusd", "EURUSD"),
         ("EURUSD", "EURUSD"),
         ("usd/jpy", "USDJPY"),

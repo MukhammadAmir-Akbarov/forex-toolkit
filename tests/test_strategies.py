@@ -6,7 +6,14 @@ from __future__ import annotations
 import pandas as pd
 import pytest
 
-from strategies import breakout, mean_reversion, three_soldiers, london_open
+from backtest import simulate
+from strategies import (
+    breakout,
+    breakout_v2,
+    london_open,
+    mean_reversion,
+    three_soldiers,
+)
 from strategies.common import Direction, ema, sma, atr, bollinger
 
 
@@ -41,10 +48,7 @@ class TestCommonIndicators:
 class TestMeanReversion:
     def test_returns_signals_in_flat(self, flat_ohlc):
         """В флэте mean-reversion должна находить сигналы."""
-        signals = mean_reversion.detect(flat_ohlc)
-        # На флэте mean-reversion обычно работает
-        # Может быть 0 сигналов если ничего не дошло до полос — это тоже ок
-        assert isinstance(signals, list)
+        assert mean_reversion.detect(flat_ohlc), "стратегия перестала находить входы"
 
     def test_signal_structure(self, flat_ohlc):
         signals = mean_reversion.detect(flat_ohlc)
@@ -64,30 +68,84 @@ class TestMeanReversion:
 
 class TestBreakout:
     def test_returns_signals_in_trend(self, trending_up_ohlc):
-        signals = breakout.detect(trending_up_ohlc, lookback=20)
-        assert isinstance(signals, list)
+        assert breakout.detect(trending_up_ohlc, lookback=20)
 
     def test_long_signals_predominate_in_uptrend(self, trending_up_ohlc):
         signals = breakout.detect(trending_up_ohlc, lookback=20)
         longs = [s for s in signals if s.direction == Direction.LONG]
         shorts = [s for s in signals if s.direction == Direction.SHORT]
         # В восходящем тренде должно быть больше long-пробоев
-        if signals:
-            assert len(longs) >= len(shorts)
+        assert len(longs) > len(shorts)
+
+
+class TestBreakoutV2:
+    """Тренд вверх с пробоем на свече 100, полка, второй пробой на свече 260."""
+
+    @pytest.fixture
+    def breakout_ohlc(self):
+        closes = [1.10 + i * 0.0002 + 0.003 * (i >= 100) for i in range(250)]
+        closes += [1.1510] * 10 + [1.1590] * 10
+        df = pd.DataFrame({"close": closes})
+        df["open"] = df["close"].shift(fill_value=1.10)
+        df["high"] = df[["open", "close"]].max(axis=1) + 0.0005
+        df["low"] = df[["open", "close"]].min(axis=1) - 0.0005
+        return df
+
+    def test_no_signals_until_ema200_is_ready(self, breakout_ohlc):
+        """В первых 200 свечах фильтр тренда ещё ничего не знает о тренде."""
+        assert [s.bar_index for s in breakout.detect(breakout_ohlc)] == [100, 260]
+        signals = breakout_v2.detect(breakout_ohlc, min_atr_pips=1)
+        assert [s.bar_index for s in signals] == [260]
+
+    def test_breakout_and_its_levels(self, breakout_ohlc):
+        (signal,) = breakout_v2.detect(breakout_ohlc)
+        assert signal.direction == Direction.LONG
+        assert signal.entry == pytest.approx(1.1590)
+        risk = signal.entry - signal.stop
+        assert signal.take - signal.entry == pytest.approx(2 * risk)
+        assert signal.stop_pips == pytest.approx(risk / 0.0001)
+
+    def test_short_against_the_trend_is_filtered(self, breakout_ohlc):
+        """Пробой вниз выше EMA200 — против тренда, сделки нет."""
+        df = breakout_ohlc.copy()
+        df.loc[260, ["low", "close"]] = [1.1445, 1.1450]
+        plain = breakout_v2.detect(df, use_trend_filter=False)
+        filtered = breakout_v2.detect(df)
+        assert any(s.bar_index == 260 for s in plain)
+        assert not any(s.bar_index == 260 for s in filtered)
+
+    def test_quiet_market_is_skipped(self, breakout_ohlc):
+        assert breakout_v2.detect(breakout_ohlc, min_atr_pips=1000) == []
 
 
 class TestThreeSoldiers:
+    def test_entry_candle_can_hit_the_stop(self):
+        """Вход на открытии четвёртой свечи, и стоп задет на ней же.
+
+        Раньше сделка начиналась со свечи после неё, и этот убыток пропадал.
+        """
+        rows = [
+            (1.1000, 1.1012, 1.0998, 1.1010),
+            (1.1010, 1.1022, 1.1008, 1.1020),
+            (1.1020, 1.1032, 1.1018, 1.1030),
+            (1.1030, 1.1034, 1.0980, 1.1033),
+            (1.1033, 1.1100, 1.1030, 1.1099),
+        ]
+        df = pd.DataFrame(rows, columns=["open", "high", "low", "close"])
+        trade = simulate(df, three_soldiers.detect(df))[0]
+        assert trade.entry == pytest.approx(1.1030)
+        assert (trade.outcome, trade.bars_held) == ("loss", 1)
+
     def test_basic_structure(self, trending_up_ohlc):
         signals = three_soldiers.detect(trending_up_ohlc)
-        assert isinstance(signals, list)
+        assert signals
         for s in signals:
             assert s.strategy == "three_soldiers"
 
 
 class TestLondonOpen:
     def test_with_datetime_index(self, synthetic_ohlc):
-        signals = london_open.detect(synthetic_ohlc)
-        assert isinstance(signals, list)
+        assert london_open.detect(synthetic_ohlc)
 
     def test_without_datetime_index(self):
         """Без DatetimeIndex — возвращает пустой список."""

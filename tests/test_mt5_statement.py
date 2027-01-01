@@ -175,3 +175,14 @@ def test_path_and_html_string_give_the_same_result():
     from_text = parse_mt5_html(FIXTURE.read_text(encoding="utf-8"))
 
     assert from_path.trades == from_text.trades
+
+
+@pytest.mark.parametrize("encoding", ["utf-16", "utf-8-sig"])
+def test_report_saved_by_the_terminal_is_readable(tmp_path, encoding):
+    """MT5 пишет отчёт в UTF-16: раньше команда отвечала «сделок нет»."""
+    report = tmp_path / "report.html"
+    report.write_text(FIXTURE.read_text(encoding="utf-8"), encoding=encoding)
+
+    expected = parse_mt5_html(FIXTURE).trades
+    assert parse_mt5_html(report).trades == expected
+    assert parse_mt5_html(str(report)).trades == expected

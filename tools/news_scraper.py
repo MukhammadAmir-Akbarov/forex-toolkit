@@ -9,6 +9,7 @@ News scraper для экономического календаря Forex Factor
 from __future__ import annotations
 
 import argparse
+import re
 import sys
 
 import requests
@@ -21,13 +22,28 @@ HEADERS = {
     "Chrome/120.0.0.0 Safari/537.36",
 }
 
+# Важность стоит в классе значка («icon--ff-impact-ora») или в подсказке
+# («High Impact Expected»). Совпадение строгое: «low» из «overflow» не важность.
+IMPACT_RE = re.compile(r"impact-(red|ora|yel|gra)|(high|medium|low) impact|(non-econ)")
+IMPACTS = {
+    **dict.fromkeys(("red", "high"), "🔴 ВАЖНО"),
+    **dict.fromkeys(("ora", "medium"), "🟡 средне"),
+    **dict.fromkeys(("yel", "low"), "🟢 низко"),
+    **dict.fromkeys(("gra", "non-econ"), "⚪ без важности"),
+}
+# Не «неважно», а «не смогли прочитать»: такие события нельзя прятать.
+UNKNOWN_IMPACT = "❓ не понята"
+
 
 def fetch_calendar(date: str = "today") -> list[dict]:
     """
     Скачивает Forex Factory календарь.
     date: "today" | "tomorrow" | "this-week" | "next-week"
     """
-    url = f"https://www.forexfactory.com/calendar?day={date}"
+    # Недели у сайта — отдельный параметр: «?day=this-week» он не понимает.
+    weeks = {"this-week": "week=this", "next-week": "week=next"}
+    query = weeks.get(date, f"day={date}")
+    url = f"https://www.forexfactory.com/calendar?{query}"
     try:
         resp = requests.get(url, headers=HEADERS, timeout=15)
         resp.raise_for_status()
@@ -43,7 +59,7 @@ def fetch_calendar(date: str = "today") -> list[dict]:
 
     for row in rows:
         try:
-            event = {}
+            event = {"impact": UNKNOWN_IMPACT}
             time_cell = row.find("td", class_=lambda c: c and "time" in str(c))
             if time_cell:
                 event["time"] = time_cell.text.strip()
@@ -54,16 +70,12 @@ def fetch_calendar(date: str = "today") -> list[dict]:
 
             impact = row.find("td", class_=lambda c: c and "impact" in str(c))
             if impact:
-                spans = impact.find_all("span")
-                impact_class = " ".join(str(s.get("class", "")) for s in spans)
-                if "red" in impact_class or "high" in impact_class.lower():
-                    event["impact"] = "🔴 ВАЖНО"
-                elif "orange" in impact_class or "medium" in impact_class.lower():
-                    event["impact"] = "🟡 средне"
-                elif "yellow" in impact_class or "low" in impact_class.lower():
-                    event["impact"] = "🟢 низко"
-                else:
-                    event["impact"] = "—"
+                mark = " ".join(
+                    f"{s.get('class', '')} {s.get('title', '')}"
+                    for s in impact.find_all("span")
+                ).lower()
+                if found := IMPACT_RE.search(mark):
+                    event["impact"] = IMPACTS[found[found.lastindex]]
 
             event_cell = row.find("td", class_=lambda c: c and "event" in str(c))
             if event_cell:
@@ -83,11 +95,19 @@ def print_events(events: list[dict], filter_high: bool = False) -> None:
         print("Открой вручную: https://www.forexfactory.com/calendar")
         return
 
+    unknown = sum(1 for e in events if e["impact"] == UNKNOWN_IMPACT)
+    if unknown:
+        print(f"\n⚠️  Важность не распознана у {unknown} из {len(events)} событий.")
+        print("Красные новости могут быть среди них — проверь на сайте:")
+        print("https://www.forexfactory.com/calendar")
+
     if filter_high:
-        events = [e for e in events if "🔴" in e.get("impact", "")]
+        events = [
+            e for e in events if "🔴" in e["impact"] or e["impact"] == UNKNOWN_IMPACT
+        ]
 
     if not events:
-        print("\n✓ Красных новостей сегодня нет — спокойный день.")
+        print("\n✓ Красных новостей за этот период нет.")
         return
 
     print(f"\n{'Время':<10} {'Валюта':<8} {'Важность':<14} Событие")
@@ -124,9 +144,11 @@ def main() -> int:
 
     if events:
         print(f"Всего событий: {len(events)}")
-        high = sum(1 for e in events if "🔴" in e.get("impact", ""))
+        high = sum(1 for e in events if "🔴" in e["impact"])
         if high > 0:
-            print(f"⚠️  Красных: {high} — новые сделки не открывай за 30 минут до и после них")
+            print(
+                f"⚠️  Красных: {high} — новые сделки не открывай за 30 минут до и после них"
+            )
 
     print("\n💡 Полный календарь: https://www.forexfactory.com/calendar")
     return 0

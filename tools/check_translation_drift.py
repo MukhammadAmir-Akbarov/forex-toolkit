@@ -19,8 +19,10 @@
     python tools/check_translation_drift.py --fail-on-drift  # код 1 при дрейфе
 
 Коды возврата:
-    0 — нет устаревших переводов, либо информационный режим;
-    1 — задан ``--fail-on-drift`` и найдены устаревшие переводы (или нет манифеста).
+    0 — все переводы свежие и отмечены, либо информационный режим;
+    1 — задан ``--fail-on-drift`` и есть устаревшие переводы или переводы без
+        отметки в манифесте (либо нет самого манифеста). Неотмеченный перевод
+        никто не отслеживает: он устареет молча.
 """
 
 from __future__ import annotations
@@ -67,7 +69,7 @@ def main() -> int:
     parser.add_argument(
         "--fail-on-drift",
         action="store_true",
-        help="Вернуть код 1, если есть устаревшие переводы.",
+        help="Вернуть код 1, если есть устаревшие или неотмеченные переводы.",
     )
     args = parser.parse_args()
 
@@ -123,11 +125,13 @@ def main() -> int:
         print(f"\n⚠️  RU-страницы без записи в манифесте ({len(untracked_pages)}):")
         for s in untracked_pages:
             print(f"     {s}")
-        print("    Добавь: python tools/sync_translation_manifest.py --all")
+        # Не --all: он заодно отметил бы свежими и устаревшие переводы.
+        print("    Добавь: python tools/sync_translation_manifest.py --file <page.md>")
     if untracked_trans:
         print(f"\n⚠️  Переводы без отметки синхронизации ({len(untracked_trans)}):")
         for s in untracked_trans:
             print(f"     {s}")
+        print("    Отметь: python tools/sync_translation_manifest.py --file <page.md>")
     if ghost:
         print(f"\n⚠️  Записи манифеста без RU-файла ({len(ghost)}) — почисти `--all`:")
         for s in ghost:
@@ -136,7 +140,8 @@ def main() -> int:
     if not (stale or untracked_pages or untracked_trans or ghost):
         print("✅ Все переводы свежие и отслеживаются.")
 
-    return 1 if (args.fail_on_drift and stale) else 0
+    broken = stale or untracked_pages or untracked_trans
+    return 1 if (args.fail_on_drift and broken) else 0
 
 
 if __name__ == "__main__":

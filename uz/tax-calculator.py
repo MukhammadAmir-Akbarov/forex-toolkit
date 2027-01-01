@@ -7,8 +7,9 @@
   декларирования уточни на сайте Налогового комитета РУз (soliq.uz)
   или у квалифицированного бухгалтера. Законодательство меняется.
 
-На момент составления (2026):
+Проверено 2027-01-01 по Налоговому кодексу (ст. 381, 393, 397, 398):
   - НДФЛ для физлиц-резидентов: 12% от чистого дохода
+  - Декларация — до 1 апреля, уплата — до 1 июня следующего года
   - Зарубежные брокерские счета: декларируется доход за календарный год
   - Учитывается ЧИСТЫЙ результат (прибыли − убытки за год)
 """
@@ -28,6 +29,23 @@ def declaration_year(today: date | None = None) -> int:
     """Год ближайшего срока подачи (1 апреля): в январе–марте это текущий год."""
     today = today or date.today()
     return today.year if (today.month, today.day) <= (4, 1) else today.year + 1
+
+
+def deadline_note(today: date | None = None) -> str:
+    """Срок вместе с годом дохода — как ``deadlines()`` в tax.js.
+
+    После 1 апреля называем и прошлый год: считать могут и его, а срок по нему
+    уже прошёл.
+    """
+    today = today or date.today()
+    year = declaration_year(today)
+    note = f"Прибыль за {year - 1} год задекларируй до 1 апреля {year} года."
+    if year > today.year:
+        note += (
+            f"\n     Если это прибыль за {year - 2} год, срок — 1 апреля "
+            f"{year - 1} года — уже прошёл: подай декларацию как можно скорее."
+        )
+    return note
 
 
 def calculate_tax(
@@ -60,7 +78,7 @@ def calculate_tax(
         "tax_uzs": tax_uzs,
         "after_tax_usd": net_profit_usd - tax_usd,
         "after_tax_uzs": (net_profit_usd - tax_usd) * usd_to_uzs,
-        "note": f"Декларировать до 1 апреля {declaration_year()} года.",
+        "note": deadline_note(),
     }
 
 
@@ -98,7 +116,8 @@ def main() -> int:
     parser.add_argument("--loss", type=float, default=0,
                         help="Валовый убыток за год в USD")
     parser.add_argument("--usd-rate", type=float, default=12_500,
-                        help="Курс USD/UZS (по умолч. 12500)")
+                        help="Курс USD/UZS (по умолч. 12500, как на сайте; "
+                             "актуальный — на cbu.uz)")
     args = parser.parse_args()
 
     r = calculate_tax(args.profit, args.loss, usd_to_uzs=args.usd_rate)

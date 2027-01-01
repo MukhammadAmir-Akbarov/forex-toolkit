@@ -75,6 +75,14 @@ class TestYFinanceBroker:
         assert not df.empty
         assert all(col in df.columns for col in ["open", "high", "low", "close"])
 
+    @pytest.mark.parametrize(
+        ("symbol", "yahoo"),
+        [("EURUSD", "EURUSD=X"), ("eur/jpy", "EURJPY=X"), ("GC=F", "GC=F")],
+    )
+    def test_crosses_get_the_yahoo_suffix(self, symbol, yahoo):
+        """Пары без доллара уходили в Yahoo без «=X» и возвращались пустыми."""
+        assert self.broker._symbol(symbol) == yahoo
+
     def test_get_candles_multiple_pairs(self):
         for sym in ["EURUSD", "GBPUSD"]:
             df = self.broker.get_candles(sym, "D1", 5)

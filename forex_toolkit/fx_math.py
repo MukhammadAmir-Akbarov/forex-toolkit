@@ -71,8 +71,8 @@ LIVE_SENSITIVE_PAIRS: set[str] = {
 
 
 def normalize_pair(pair: str) -> str:
-    """Приводит пару к виду ``EURUSD`` из ``eur/usd``, ``EUR-USD`` и т.п."""
-    return pair.upper().replace("/", "").replace("-", "")
+    """Приводит пару к виду ``EURUSD`` из ``eur/usd``, ``EUR-USD``, ``eur usd``."""
+    return pair.upper().replace("/", "").replace("-", "").replace(" ", "")
 
 
 def pip_size(pair: str) -> float:

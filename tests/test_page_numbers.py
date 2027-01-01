@@ -84,10 +84,17 @@ CLAIMS = [
     ),
     (
         "tools/strategy-ranking.md",
-        "Своё место сохранила только одна стратегия",
+        "Своё место не сохранила ни одна стратегия",
         lambda: (
-            len(re.findall(r"\| (\d+) → \1 \|", page_numbers.value("strategies.rows")))
-            == 1
+            not re.search(r"\| (\d+) → \1 \|", page_numbers.value("strategies.rows"))
+        ),
+    ),
+    (
+        "tools/strategy-ranking.md",
+        "плюс превратился в минус",
+        lambda: re.search(
+            r"\| Three Soldiers \| \+[\d.]+R \| −",
+            page_numbers.value("strategies.rows"),
         ),
     ),
     (
@@ -140,8 +147,8 @@ CLAIMS = [
     ),
     (
         "tools/multipair.md",
-        "то есть ноль",
-        lambda: 0 < number("multipair.USDJPY.r") < 1,
+        "то есть почти ноль",
+        lambda: all(0 < number(f"multipair.{p}.r") < 2 for p in ("USDJPY", "AUDUSD")),
     ),
     (
         "tools/multipair.md",
@@ -150,9 +157,9 @@ CLAIMS = [
     ),
     (
         "tools/strategy-ranking.md",
-        "она в минусе на обеих частях: последняя на прошлом, третья на\nбудущем",
+        "она в минусе на обеих частях: последняя на прошлом, вторая на\nбудущем",
         lambda: re.fullmatch(
-            r"\| London Open Range \| \*\*−[\d.]+R\*\* \| −[\d.]+R \| 6 → 3 \|",
+            r"\| London Open Range \| \*\*−[\d.]+R\*\* \| −[\d.]+R \| 6 → 2 \|",
             page_numbers.value("strategies.rows").splitlines()[-1],
         ),
     ),

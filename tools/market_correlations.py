@@ -7,8 +7,8 @@
   - Gold (XAUUSD) — обратно коррелирует с USD
   - S&P 500 (SPY) — индикатор risk-on / risk-off
   - VIX — индекс страха
-  - Treasuries 10Y — облигации (TLT)
-  - Bitcoin — для понимания aрик-он риска
+  - Облигации США на 20+ лет (TLT): цена растёт, когда доходность падает
+  - Bitcoin — для понимания аппетита к риску (risk-on)
 
 Считает корреляции с EUR/USD, GBP/USD, USD/JPY.
 Строит heatmap.
@@ -34,7 +34,7 @@ SYMBOLS = {
     "Gold": "GC=F",  # Gold futures
     "S&P 500": "SPY",  # S&P 500 ETF
     "VIX": "^VIX",  # Volatility Index
-    "10Y bonds": "TLT",  # 20+ Year Treasury Bond ETF (proxy)
+    "20Y bonds": "TLT",  # iShares 20+ Year Treasury Bond ETF
     "Bitcoin": "BTC-USD",
 }
 
@@ -121,7 +121,7 @@ def print_insights(corr: pd.DataFrame) -> None:
     print("=" * 70)
 
     pairs = ["EUR/USD", "GBP/USD", "USD/JPY"]
-    other = ["DXY", "Gold", "S&P 500", "VIX", "10Y bonds", "Bitcoin"]
+    other = ["DXY", "Gold", "S&P 500", "VIX", "20Y bonds", "Bitcoin"]
 
     for pair in pairs:
         if pair not in corr.index:
@@ -179,10 +179,7 @@ def main() -> int:
     parser.add_argument(
         "--out",
         type=Path,
-        default=Path(__file__).resolve().parent.parent
-        / "docs"
-        / "images"
-        / "market-correlations.png",
+        default=Path("market-correlations.png"),
     )
     parser.add_argument("--csv", type=Path, help="Сохранить корреляции в CSV")
     args = parser.parse_args()

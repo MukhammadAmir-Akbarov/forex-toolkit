@@ -83,6 +83,24 @@ def test_worst_pair_counts_as_a_habit():
     assert "pair:GBPJPY" in keys
 
 
+def test_the_norm_needs_enough_trades_too():
+    """Одна крупная удача «без привычки» раздула бы её цену до нелепой суммы."""
+    trades = [trade(pnl=-5.0, rules="no", pair="GBPJPY") for _ in range(6)]
+    trades += [trade(pnl=900.0) for _ in range(MIN_TRADES - 1)]
+
+    assert expensive_habits(trades) == []
+
+
+def test_worst_group_is_chosen_by_harm_not_by_total():
+    """GBPJPY в сумме даже в плюсе, но именно она тянет результат вниз."""
+    trades = [trade(pnl=-1.0, pair="AUDUSD") for _ in range(3)]
+    trades += [trade(pnl=0.5, pair="GBPJPY") for _ in range(20)]
+    trades += [trade(pnl=20.0, pair="EURUSD") for _ in range(20)]
+
+    worst = next(h for h in expensive_habits(trades) if h.key.startswith("pair:"))
+    assert worst.key == "pair:GBPJPY"
+
+
 def test_nothing_to_report_when_every_trade_shares_the_habit():
     """Без группы сравнения разница неизмерима — молчим, а не выдумываем."""
     trades = [trade(pnl=-10.0, rules="no") for _ in range(6)]

@@ -10,11 +10,18 @@
 """
 from __future__ import annotations
 
+import sys
 from dataclasses import dataclass
 from enum import Enum
+from pathlib import Path
 
-import numpy as np
 import pandas as pd
+
+try:
+    from forex_toolkit.indicators import ema, rsi
+except ImportError:  # запуск из репозитория без установки пакета
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from forex_toolkit.indicators import ema, rsi
 
 
 class Direction(str, Enum):
@@ -33,24 +40,6 @@ class Signal:
     stop_pips: float
     rr: float
     reason: str
-
-
-# ---------- Индикаторы ----------
-
-def ema(series: pd.Series, period: int) -> pd.Series:
-    """Exponential Moving Average."""
-    return series.ewm(span=period, adjust=False).mean()
-
-
-def rsi(series: pd.Series, period: int = 14) -> pd.Series:
-    """Relative Strength Index по стандартной формуле Wilder."""
-    delta = series.diff()
-    gain = delta.clip(lower=0)
-    loss = -delta.clip(upper=0)
-    avg_gain = gain.ewm(alpha=1 / period, adjust=False).mean()
-    avg_loss = loss.ewm(alpha=1 / period, adjust=False).mean()
-    rs = avg_gain / avg_loss.replace(0, np.nan)
-    return (100 - 100 / (1 + rs)).fillna(50)
 
 
 # ---------- Свечные паттерны ----------
@@ -124,15 +113,12 @@ def detect_signals(
       4. RSI в зоне rsi_long_range
     """
     signals: list[Signal] = []
-    if len(df) < 210:
-        return signals  # недостаточно для EMA200
-
     for i in range(1, len(df)):
         curr = df.iloc[i]
         prev = df.iloc[i - 1]
 
         if pd.isna(curr.ema200) or pd.isna(curr.ema50):
-            continue
+            continue  # EMA200 ещё не набрала 200 свечей
 
         dist_to_ema50 = abs(curr["close"] - curr["ema50"]) / pip_size
 
@@ -194,9 +180,13 @@ def detect_signals(
 
 
 def prepare_dataframe(df: pd.DataFrame) -> pd.DataFrame:
-    """Добавляет EMA50, EMA200, RSI к OHLC-данным."""
+    """Добавляет EMA50, EMA200, RSI к OHLC-данным.
+
+    EMA200 пуста, пока не набрала 200 свечей, и сигналов там нет. Проверяешь
+    кусок истории — сначала подготовь весь ряд, потом режь: EMA уже разогнана.
+    """
     df = df.copy()
     df["ema50"] = ema(df["close"], 50)
-    df["ema200"] = ema(df["close"], 200)
+    df["ema200"] = ema(df["close"], 200, min_periods=200)
     df["rsi"] = rsi(df["close"], 14)
     return df

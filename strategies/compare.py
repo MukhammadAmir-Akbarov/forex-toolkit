@@ -9,110 +9,21 @@ from __future__ import annotations
 
 import argparse
 import sys
-from dataclasses import asdict, dataclass
 from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-# Pure relative imports
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "bot"))
 
+from backtest import simulate, stats  # noqa: E402
 from strategies import (  # noqa: E402
     breakout, london_open, mean_reversion, three_soldiers,
 )
-from strategies.common import Direction, Signal, ema, rsi  # noqa: E402
-
-
-@dataclass
-class Trade:
-    strategy: str
-    entry_idx: int
-    exit_idx: int
-    direction: str
-    entry: float
-    stop: float
-    take: float
-    exit_price: float
-    outcome: str
-    pnl_r: float
-
-
-def simulate(df: pd.DataFrame, signals: list[Signal],
-             max_bars: int = 30) -> list[Trade]:
-    trades = []
-    busy_until = -1
-    for s in signals:
-        if s.bar_index <= busy_until:
-            continue
-        risk = abs(s.entry - s.stop)
-        if risk == 0:
-            continue
-        end = min(s.bar_index + max_bars, len(df) - 1)
-        exit_idx = end
-        exit_price = df.iloc[end]["close"]
-        outcome = "timeout"
-
-        for j in range(s.bar_index + 1, end + 1):
-            high, low = df.iloc[j]["high"], df.iloc[j]["low"]
-            bar_open = df.iloc[j]["open"]  # гэп за стоп: исполнение по открытию
-            if s.direction == Direction.LONG:
-                if low <= s.stop:
-                    exit_idx, exit_price, outcome = j, min(s.stop, bar_open), "loss"
-                    break
-                if high >= s.take:
-                    exit_idx, exit_price, outcome = j, s.take, "win"
-                    break
-            else:
-                if high >= s.stop:
-                    exit_idx, exit_price, outcome = j, max(s.stop, bar_open), "loss"
-                    break
-                if low <= s.take:
-                    exit_idx, exit_price, outcome = j, s.take, "win"
-                    break
-
-        if s.direction == Direction.LONG:
-            pnl = (exit_price - s.entry) / risk
-        else:
-            pnl = (s.entry - exit_price) / risk
-
-        trades.append(Trade(
-            strategy=s.strategy,
-            entry_idx=s.bar_index, exit_idx=exit_idx,
-            direction=s.direction.value,
-            entry=s.entry, stop=s.stop, take=s.take,
-            exit_price=exit_price, outcome=outcome, pnl_r=pnl,
-        ))
-        busy_until = exit_idx
-
-    return trades
-
-
-def stats(trades: list[Trade]) -> dict:
-    if not trades:
-        return dict(total=0, win_rate=0, pf=0, exp=0, dd=0, total_r=0)
-    wins = [t.pnl_r for t in trades if t.pnl_r > 0]
-    losses = [t.pnl_r for t in trades if t.pnl_r < 0]
-    pf = sum(wins) / -sum(losses) if losses else float("inf")
-    if pf == float("inf"):
-        pf = 99
-    equity = np.cumsum([t.pnl_r for t in trades])
-    peak = 0.0  # от стартового баланса
-    dd_max = 0
-    for e in equity:
-        peak = max(peak, e)
-        dd_max = max(dd_max, peak - e)
-    return {
-        "total": len(trades),
-        "wins": len(wins),
-        "losses": len(losses),
-        "win_rate": len(wins) / len(trades) * 100,
-        "pf": pf,
-        "exp": sum(t.pnl_r for t in trades) / len(trades),
-        "dd": dd_max,
-        "total_r": sum(t.pnl_r for t in trades),
-    }
+from strategy import detect_signals, prepare_dataframe  # noqa: E402
 
 
 def generate_synthetic(bars: int = 3000, seed: int = 42) -> pd.DataFrame:
@@ -132,7 +43,8 @@ def generate_synthetic(bars: int = 3000, seed: int = 42) -> pd.DataFrame:
             drift = 0.0
         closes.append(closes[-1] + rng.normal(drift, 0.001))
     closes = np.array(closes)
-    opens = np.concatenate([[closes[0]], closes[:-1]])
+    gaps = rng.normal(0, 0.0001, bars - 1)  # без них поглощение невозможно
+    opens = np.concatenate([[closes[0]], closes[:-1] + gaps])
     highs = np.maximum(opens, closes) + rng.uniform(0.0001, 0.001, bars)
     lows = np.minimum(opens, closes) - rng.uniform(0.0001, 0.001, bars)
     return pd.DataFrame({
@@ -143,30 +55,15 @@ def generate_synthetic(bars: int = 3000, seed: int = 42) -> pd.DataFrame:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Сравнение стратегий")
     parser.add_argument("--bars", type=int, default=3000)
-    parser.add_argument("--out", type=Path,
-                        default=Path(__file__).resolve().parent.parent
-                        / "docs" / "images" / "strategy-compare.png")
+    images = ROOT / "_mkdocs" / "docs" / "images"
+    parser.add_argument("--out", type=Path, default=images / "strategy-compare.png")
     args = parser.parse_args()
 
     print(f"Генерирую {args.bars} свечей...")
     df = generate_synthetic(args.bars)
 
-    # EMA pullback strategy (использует код из bot/strategy.py)
-    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "bot"))
-    from strategy import detect_signals, prepare_dataframe  # noqa: E402
-
-    df_with_ind = prepare_dataframe(df)
-
     strategies_def = [
-        ("EMA50 Pullback",
-         lambda: [
-             Signal(bar_index=s.bar_index, timestamp=s.timestamp,
-                    direction=Direction(s.direction.value),
-                    entry=s.entry, stop=s.stop, take=s.take,
-                    stop_pips=s.stop_pips, rr=s.rr,
-                    reason=s.reason, strategy="ema_pullback")
-             for s in detect_signals(df_with_ind)
-         ]),
+        ("EMA50 Pullback", lambda: detect_signals(prepare_dataframe(df))),
         ("Mean Reversion", lambda: mean_reversion.detect(df)),
         ("Breakout", lambda: breakout.detect(df)),
         ("Three Soldiers", lambda: three_soldiers.detect(df)),
@@ -185,9 +82,9 @@ def main() -> int:
     print("─" * 75)
     for name, trades in all_trades.items():
         s = stats(trades)
-        print(f"{name:<20} {s['total']:>8} {s['win_rate']:>5.1f} "
-              f"{s['pf']:>6.2f} {s['exp']:>+8.2f} "
-              f"{s['total_r']:>+10.2f} {s['dd']:>8.2f}")
+        print(f"{name:<20} {s['total']:>8} {s['win_rate'] * 100:>5.1f} "
+              f"{s['profit_factor']:>6.2f} {s['expectancy_r']:>+8.2f} "
+              f"{s['total_r']:>+10.2f} {s['max_drawdown_r']:>8.2f}")
 
     # График: сравнительные equity curves
     fig, ax = plt.subplots(figsize=(13, 7))

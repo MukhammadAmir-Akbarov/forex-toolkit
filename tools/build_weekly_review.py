@@ -68,16 +68,38 @@ def load_weeks(pair: str) -> dict[dt.date, list[dict]]:
     return weeks
 
 
-def last_complete_week(weeks: dict[dt.date, list[dict]]) -> dt.date:
-    """Последний понедельник, у которого в данных ≥3 торговых дня недели."""
+def last_complete_week(
+    weeks: dict[dt.date, list[dict]], today: dt.date | None = None
+) -> dt.date:
+    """Последний понедельник закончившейся недели с ≥3 торговыми днями.
+
+    Закончилась — значит по UTC уже суббота: при запуске в среду три дня набраны,
+    но неделя ещё идёт. Пятницу не требуем, она бывает праздником.
+    """
+    today = today or dt.datetime.now(dt.timezone.utc).date()
     candidates = []
     for monday, candles in weeks.items():
+        if today < monday + dt.timedelta(days=5):
+            continue
         days = {c["t"][:10] for c in candles}
         if len(days) >= 3:
             candidates.append(monday)
     if not candidates:
         sys.exit("❌ В данных нет ни одной полной недели")
     return max(candidates)
+
+
+def common_weeks(
+    weeks_by_pair: dict[str, dict[dt.date, list[dict]]], count: int
+) -> list[dt.date]:
+    """До ``count`` последних полных недель, от новой к старой.
+
+    Неделя попадает в обзор, только если она есть у всех пар, — иначе сравнение
+    нечестное. Общих недель меньше, чем просили, — отдаём сколько есть.
+    """
+    latest = min(last_complete_week(weeks) for weeks in weeks_by_pair.values())
+    common = set.intersection(*(set(weeks) for weeks in weeks_by_pair.values()))
+    return sorted((m for m in common if m <= latest), reverse=True)[:count]
 
 
 def daily_atr(candles: list[dict]) -> float:
@@ -184,15 +206,7 @@ def main() -> int:
     args = parser.parse_args()
 
     weeks_by_pair = {pair: load_weeks(pair) for pair in PAIRS}
-    latest = min(last_complete_week(weeks) for weeks in weeks_by_pair.values())
-    # Архив идёт назад от последней общей полной недели: неделя попадает
-    # в обзор, только если она есть у всех пар, — иначе сравнение нечестное.
-    mondays = []
-    cursor = latest
-    while len(mondays) < args.weeks:
-        if all(cursor in weeks for weeks in weeks_by_pair.values()):
-            mondays.append(cursor)
-        cursor -= dt.timedelta(days=7)
+    mondays = common_weeks(weeks_by_pair, args.weeks)
     if not mondays:
         sys.exit("❌ Ни одной общей полной недели у всех восьми пар")
 

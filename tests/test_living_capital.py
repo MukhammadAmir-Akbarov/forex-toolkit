@@ -110,11 +110,12 @@ def test_plan_reports_the_time_to_reach_the_whole_sum():
     )
 
     assert plan.months_to_reach is not None
-    # Проверяем шагами вручную: результат должен совпасть с моделью.
-    balance = 1000.0
-    for _ in range(plan.months_to_reach):
-        balance = balance * 1.015 + 300.0
-    assert balance >= plan.total_needed
+    # Проверяем шагами вручную: прибыль, пока копим, тоже облагается налогом.
+    balance, months = 1000.0, 0
+    while balance < plan.total_needed:
+        balance += balance * 0.015 * (1 - DEFAULT_TAX_RATE) + 300.0
+        months += 1
+    assert plan.months_to_reach == months
 
 
 def test_default_tax_matches_the_documented_rate():

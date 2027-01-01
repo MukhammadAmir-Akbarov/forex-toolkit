@@ -15,7 +15,8 @@ FOMO» — и никогда не отвечает на вопрос, котор
 а не причинная. Возможно, на эмоции входят в худшие моменты рынка, а не эмоция
 портит сделку. На маленькой выборке разница вообще может быть шумом — поэтому
 рядом всегда стоит число сделок, а привычки с одной-двумя сделками
-отбрасываются.
+отбрасываются. То же и с нормой: сравнивать с одной-двумя сделками «без
+привычки» нельзя, одна удача раздула бы цену в разы.
 """
 
 from __future__ import annotations
@@ -23,8 +24,8 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 
-# Меньше этого числа сделок с привычкой обсуждать нечего: одна неудачная
-# сделка сделает любую привычку «самой дорогой».
+# Меньше этого числа сделок — с привычкой или без неё — обсуждать нечего: одна
+# крайняя сделка сделает любую привычку «самой дорогой».
 MIN_TRADES = 3
 
 # Эмоции, которые журнал считает тревожными (совпадает со списком в journal.js).
@@ -87,7 +88,7 @@ def cost_of(trades: list[dict], matches) -> HabitCost | None:
             continue
         (with_habit if matches(trade) else without).append(amount)
 
-    if len(with_habit) < MIN_TRADES or not without:
+    if len(with_habit) < MIN_TRADES or len(without) < MIN_TRADES:
         return None
 
     avg_with = sum(with_habit) / len(with_habit)
@@ -144,31 +145,28 @@ def _worst_group(trades: list[dict], field: str) -> HabitCost | None:
             continue
         groups.setdefault(name, []).append(amount)
 
-    candidates = [name for name, values in groups.items() if len(values) >= MIN_TRADES]
-    if len(groups) < 2 or not candidates:
-        return None
-
-    worst_name = min(candidates, key=lambda name: sum(groups[name]))
-    inside = groups[worst_name]
-    outside = [
-        v for name, values in groups.items() if name != worst_name for v in values
-    ]
-    if not outside:
-        return None
-
-    avg_with = sum(inside) / len(inside)
-    avg_without = sum(outside) / len(outside)
-    cost = (avg_with - avg_without) * len(inside)
-    if cost >= 0:
-        return None
-    return HabitCost(
-        key=f"{field}:{worst_name}",
-        trades=len(inside),
-        total=sum(inside),
-        avg_with=avg_with,
-        avg_without=avg_without,
-        cost=cost,
-    )
+    # Худшая — по цене относительно остальных сделок, а не по сумме: пара с самым
+    # большим минусом могла терять меньше своей нормы, чем другая.
+    worst: HabitCost | None = None
+    for name, inside in groups.items():
+        outside = [
+            v for other, values in groups.items() if other != name for v in values
+        ]
+        if len(inside) < MIN_TRADES or len(outside) < MIN_TRADES:
+            continue
+        avg_with = sum(inside) / len(inside)
+        avg_without = sum(outside) / len(outside)
+        cost = (avg_with - avg_without) * len(inside)
+        if cost < (worst.cost if worst else 0):
+            worst = HabitCost(
+                key=f"{field}:{name}",
+                trades=len(inside),
+                total=sum(inside),
+                avg_with=avg_with,
+                avg_without=avg_without,
+                cost=cost,
+            )
+    return worst
 
 
 def month_of(value: object) -> str | None:

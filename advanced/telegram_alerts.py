@@ -30,6 +30,8 @@ import requests
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "bot"))
 from strategy import detect_signals, prepare_dataframe  # noqa: E402
 
+from forex_toolkit.fx_math import normalize_pair, pip_size  # noqa: E402
+
 
 def send_telegram(message: str, token: str, chat_id: str) -> bool:
     url = f"https://api.telegram.org/bot{token}/sendMessage"
@@ -47,15 +49,22 @@ def send_telegram(message: str, token: str, chat_id: str) -> bool:
 
 
 def fetch_data(symbol: str, days: int = 30):
-    """Скачивает свечи H1 через yfinance."""
+    """Скачивает закрытые свечи H1 через yfinance."""
     import yfinance as yf
-    ticker = yf.Ticker(f"{symbol.upper().replace('/', '')}=X")
+    ticker = yf.Ticker(f"{normalize_pair(symbol)}=X")
     df = ticker.history(period=f"{days}d", interval="1h")
     if df.empty:
         raise RuntimeError(f"Не удалось скачать {symbol}")
 
     df.columns = [c.lower() for c in df.columns]
-    return df[["open", "high", "low", "close"]]
+    return closed_candles(df[["open", "high", "low", "close"]])
+
+
+def closed_candles(
+    df: pd.DataFrame, now: pd.Timestamp | None = None
+) -> pd.DataFrame:
+    """Без текущей часовой свечи: пока час идёт, сигнал на ней может исчезнуть."""
+    return df[[signal_age(opened, now) >= timedelta(hours=1) for opened in df.index]]
 
 
 def signal_age(
@@ -114,8 +123,7 @@ def main() -> int:
     print(f"  {len(df)} свечей, последняя: {df.index[-1]}")
 
     df = prepare_dataframe(df)
-    pip_size = 0.01 if "JPY" in args.symbol.upper() else 0.0001
-    signals = detect_signals(df, pip_size=pip_size)
+    signals = detect_signals(df, pip_size=pip_size(args.symbol))
     print(f"  Сигналов всего: {len(signals)}")
 
     if not signals:

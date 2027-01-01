@@ -17,8 +17,11 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "bot"))
 
+from backtest import simulate, stats  # noqa: E402
+from forex_toolkit.fx_math import pip_size  # noqa: E402
 from strategy import detect_signals, prepare_dataframe  # noqa: E402
 
 PAIRS = [
@@ -27,7 +30,7 @@ PAIRS = [
 ]
 
 DATA = ROOT / "data"
-OUT_IMG = ROOT / "docs" / "images" / "multi-pair-backtest.png"
+OUT_IMG = ROOT / "_mkdocs" / "docs" / "images" / "multi-pair-backtest.png"
 
 
 @dataclass
@@ -57,79 +60,24 @@ def load(pair: str, tf: str = "1h") -> pd.DataFrame:
     return df[["open", "high", "low", "close"]].astype(float)
 
 
-def simulate(df: pd.DataFrame, signals, max_bars: int = 30) -> list[dict]:
-    trades = []
-    busy = -1
-    for s in signals:
-        if s.bar_index <= busy:
-            continue
-        risk = abs(s.entry - s.stop)
-        if risk == 0:
-            continue
-        end = min(s.bar_index + max_bars, len(df) - 1)
-        exit_idx = end
-        exit_price = df.iloc[end]["close"]
-        outcome = "timeout"
-        for j in range(s.bar_index + 1, end + 1):
-            high, low = df.iloc[j]["high"], df.iloc[j]["low"]
-            bar_open = df.iloc[j]["open"]  # гэп за стоп: исполнение по открытию
-            if s.direction.value == "long":
-                if low <= s.stop:
-                    exit_idx, exit_price, outcome = j, min(s.stop, bar_open), "loss"
-                    break
-                if high >= s.take:
-                    exit_idx, exit_price, outcome = j, s.take, "win"; break
-            else:
-                if high >= s.stop:
-                    exit_idx, exit_price, outcome = j, max(s.stop, bar_open), "loss"
-                    break
-                if low <= s.take:
-                    exit_idx, exit_price, outcome = j, s.take, "win"; break
-        pnl = ((exit_price - s.entry) if s.direction.value == "long"
-               else (s.entry - exit_price)) / risk
-        trades.append({"pnl_r": pnl, "outcome": outcome})
-        busy = exit_idx
-    return trades
-
-
 def run_pair(pair: str, tf: str) -> PairResult | None:
     df = load(pair, tf)
     if df.empty or len(df) < 250:
         return None
 
-    # Для JPY-пар нужно учесть размер пипса
-    pip_size = 0.01 if "JPY" in pair else 0.0001
-
-    df_prep = prepare_dataframe(df)
-    signals = detect_signals(df_prep, pip_size=pip_size)
-    trades = simulate(df, signals)
-
-    if not trades:
-        return PairResult(pair, tf, len(df), len(signals), 0, 0, 0,
-                          0.0, 0.0, 0.0, 0.0, 0.0)
-
-    wins = sum(1 for t in trades if t["pnl_r"] > 0)
-    losses = sum(1 for t in trades if t["pnl_r"] < 0)
-    win_pnl = sum(t["pnl_r"] for t in trades if t["pnl_r"] > 0)
-    loss_pnl = -sum(t["pnl_r"] for t in trades if t["pnl_r"] < 0)
-    pf = win_pnl / loss_pnl if loss_pnl > 0 else (99 if win_pnl else 0)
-
-    equity = np.cumsum([t["pnl_r"] for t in trades])
-    peak = 0.0  # от стартового баланса
-    dd = 0.0
-    for e in equity:
-        peak = max(peak, e)
-        dd = max(dd, peak - e)
+    pip = pip_size(pair)
+    signals = detect_signals(prepare_dataframe(df), pip_size=pip)
+    numbers = stats(simulate(df, signals, pip_size=pip))
 
     return PairResult(
         pair=pair, timeframe=tf, bars=len(df),
-        n_signals=len(signals), n_trades=len(trades),
-        wins=wins, losses=losses,
-        win_rate=wins / len(trades) * 100,
-        profit_factor=pf,
-        total_r=sum(t["pnl_r"] for t in trades),
-        avg_r=sum(t["pnl_r"] for t in trades) / len(trades),
-        max_dd=dd,
+        n_signals=len(signals), n_trades=numbers["total"],
+        wins=numbers["wins"], losses=numbers["losses"],
+        win_rate=numbers["win_rate"] * 100,
+        profit_factor=min(numbers["profit_factor"], 99),
+        total_r=numbers["total_r"],
+        avg_r=numbers["expectancy_r"],
+        max_dd=numbers["max_drawdown_r"],
     )
 
 
