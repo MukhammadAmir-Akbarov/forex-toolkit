@@ -73,10 +73,10 @@
     },
     "docs/strategy-details.md": {
       "locales": {
-        "en": "4bca299c15ee1ed2c76923e253355491f8a69e81402c70c8b40011f9d82b2a39",
-        "uz": "4bca299c15ee1ed2c76923e253355491f8a69e81402c70c8b40011f9d82b2a39"
+        "en": "a696df3770e7d661b3fdba44f179bd9089d7853eb56e4c653c288110ecab5b76",
+        "uz": "a696df3770e7d661b3fdba44f179bd9089d7853eb56e4c653c288110ecab5b76"
       },
-      "ru_sha256": "4bca299c15ee1ed2c76923e253355491f8a69e81402c70c8b40011f9d82b2a39"
+      "ru_sha256": "a696df3770e7d661b3fdba44f179bd9089d7853eb56e4c653c288110ecab5b76"
     },
     "docs/technical-analysis.md": {
       "locales": {
@@ -584,10 +584,10 @@
     },
     "tools/strategy-ranking.md": {
       "locales": {
-        "en": "d25535d0e61aa4a6778dc04de6c94e9f1687d6b93698e1b734396549554c4954",
-        "uz": "d25535d0e61aa4a6778dc04de6c94e9f1687d6b93698e1b734396549554c4954"
+        "en": "dc766c312d6c6d9b07baebd92e247f4a60006b064f8e57108ab3f2608fafd009",
+        "uz": "dc766c312d6c6d9b07baebd92e247f4a60006b064f8e57108ab3f2608fafd009"
       },
-      "ru_sha256": "d25535d0e61aa4a6778dc04de6c94e9f1687d6b93698e1b734396549554c4954"
+      "ru_sha256": "dc766c312d6c6d9b07baebd92e247f4a60006b064f8e57108ab3f2608fafd009"
     },
     "tools/trade-desk.md": {
       "locales": {

@@ -6,6 +6,7 @@
 
 from __future__ import annotations
 
+import sys
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -410,58 +411,69 @@ def chart_patterns():
 
 
 # ---------- 10. Иллюстрация стратегии ----------
+def strategy_example():
+    """Свечи и сигнал для картинки. Точку входа выбирает детектор стратегии.
+
+    Раньше номер свечи был вписан руками, и вход стоял в 65 пипсах над EMA50 —
+    картинка противоречила правилу, которое объясняет.
+    """
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "bot"))
+    from strategy import detect_signals, prepare_dataframe
+
+    df = synthetic_ohlc(330, seed=1201, start=1.0820, vol=0.0006, drift=0.00006)
+    df = prepare_dataframe(df.set_axis(["open", "high", "low", "close"], axis=1))
+    # Первые 200 свечей — разгон EMA200, на картинку они не попадают.
+    signal = next(s for s in detect_signals(df) if s.bar_index > 200)
+    return df, signal
+
+
 def chart_strategy_example():
-    df = synthetic_ohlc(80, seed=99, start=1.0820, vol=0.0006, drift=0.00012)
-    df["ema50"] = df["c"].ewm(span=50, adjust=False).mean()
-    df["ema200"] = df["c"].ewm(span=200, adjust=False).mean()
+    df, signal = strategy_example()
+    start = signal.bar_index - 55
+    df = df.iloc[start : start + 82].reset_index(drop=True)
+    entry_idx = signal.bar_index - start
+    risk, goal = signal.stop_pips, signal.stop_pips * signal.rr
 
     fig, ax = plt.subplots(figsize=(13, 7))
     for i, row in df.iterrows():
-        draw_candle(ax, i, row.o, row.h, row.l, row.c, width=0.6)
+        draw_candle(ax, i, row.open, row.high, row.low, row.close, width=0.6)
     ax.plot(df.index, df["ema50"], color="#2563eb", linewidth=2, label="EMA 50")
     ax.plot(df.index, df["ema200"], color="#dc2626", linewidth=2, label="EMA 200")
 
-    # Точка входа
-    entry_idx = 55
-    entry_price = df.loc[entry_idx, "c"]
-    sl = entry_price - 0.0025
-    tp = entry_price + 0.005
-
-    ax.axhline(
-        entry_price,
-        color="#10b981",
-        linewidth=1.3,
-        linestyle=":",
-        xmin=0.65,
-        label=f"Вход (long) {entry_price:.4f}",
-    )
-    ax.axhline(
-        sl,
-        color="#ef4444",
-        linewidth=1.3,
-        linestyle="--",
-        xmin=0.65,
-        label=f"Stop Loss {sl:.4f} (риск 25 пипсов)",
-    )
-    ax.axhline(
-        tp,
-        color="#22c55e",
-        linewidth=1.3,
-        linestyle="--",
-        xmin=0.65,
-        label=f"Take Profit {tp:.4f} (цель 50 пипсов, R:R 1:2)",
-    )
+    for price, color, style, label in (
+        (signal.entry, "#10b981", ":", f"Вход (long) {signal.entry:.4f}"),
+        (
+            signal.stop,
+            "#ef4444",
+            "--",
+            f"Stop Loss {signal.stop:.4f} (риск {risk:.0f} пипсов)",
+        ),
+        (
+            signal.take,
+            "#22c55e",
+            "--",
+            f"Take Profit {signal.take:.4f} (цель {goal:.0f} пипса, R:R 1:2)",
+        ),
+    ):
+        ax.plot(
+            [entry_idx, len(df)],
+            [price, price],
+            color=color,
+            linewidth=1.5,
+            linestyle=style,
+            label=label,
+        )
 
     ax.annotate(
-        "Откат к EMA50\n+ бычья свеча\n→ ВХОД LONG",
-        xy=(entry_idx, entry_price),
-        xytext=(entry_idx - 25, entry_price + 0.004),
+        "Откат к EMA50\n+ молот\n→ ВХОД LONG",
+        xy=(entry_idx, signal.entry),
+        xytext=(entry_idx - 14, signal.entry - 0.0045),
         fontsize=10,
         weight="bold",
         arrowprops=dict(arrowstyle="->", color="black", lw=1.4),
     )
 
-    ax.legend(loc="upper left", fontsize=10)
+    ax.legend(loc="lower right", fontsize=10)
     ax.set_title(
         "Учебный пример сигнала: откат к EMA50 по тренду", fontsize=13, weight="bold"
     )

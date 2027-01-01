@@ -76,16 +76,17 @@ def _overfitting_rows() -> list[dict]:
 CLAIMS = [
     (
         "tools/strategy-ranking.md",
-        "Худшая на прошлом стала **первой**",
+        "**предпоследняя на прошлом**",
         lambda: (
-            page_numbers.value("strategies.rows").splitlines()[-1].endswith("→ 1 |")
+            page_numbers.value("strategies.rows").splitlines()[-2].endswith("→ 1 |")
         ),
     ),
     (
         "tools/strategy-ranking.md",
-        "Своё место не сохранила ни одна",
+        "Своё место сохранила только одна стратегия",
         lambda: (
-            not re.search(r"\| (\d+) → \1 \|", page_numbers.value("strategies.rows"))
+            len(re.findall(r"\| (\d+) → \1 \|", page_numbers.value("strategies.rows")))
+            == 1
         ),
     ),
     (
@@ -148,11 +149,10 @@ CLAIMS = [
     ),
     (
         "tools/strategy-ranking.md",
-        "оказалась худшей на прошлом и лучшей на будущем",
-        lambda: (
-            page_numbers.value("strategies.rows")
-            .splitlines()[-1]
-            .startswith("| London")
+        "она в минусе на обеих частях: последняя на прошлом, третья на\nбудущем",
+        lambda: re.fullmatch(
+            r"\| London Open Range \| \*\*−[\d.]+R\*\* \| −[\d.]+R \| 6 → 3 \|",
+            page_numbers.value("strategies.rows").splitlines()[-1],
         ),
     ),
     (

@@ -239,18 +239,19 @@ A textbook example with a clear signal:
 
 **What we see:**
 
-1. **Uptrend:** price moves from 1.0820 toward 1.097+, EMA50 (blue) and EMA200 (red) diverge upward — classic trend structure.
-2. **Pullback to EMA50:** on candles 52–55 price pulled back to EMA50 after a bullish impulse.
-3. **Bullish confirmation candle** on candle 55.
-4. **Entry point:** 1.0961 (after the signal candle closes).
-5. **Stop Loss:** 1.0936 (25 pips of risk, behind the last swing low).
-6. **Take Profit:** 1.1011 (50 pips, R:R = 1:2).
+1. **Uptrend:** price rose from 1.106 to 1.115, EMA50 (blue) is rising and stays above EMA200 (red) the whole time.
+2. **Pullback to EMA50:** after the peak on candle 44, price came back to EMA50 within 11 candles.
+3. **Bullish confirmation candle** on candle 55: a hammer whose lower wick almost touches EMA50 and whose close is only 8 pips away from it (the rule allows 10 at most).
+4. **Entry point:** 1.1118 (after the signal candle closes).
+5. **Stop Loss:** 1.1106 (12 pips of risk: the pullback low minus 5 pips).
+6. **Take Profit:** 1.1142 (24 pips, R:R = 1:2).
 
-With a 0.5% risk on a $1,000 deposit (= $5) and a 25-pip stop:
+With a 0.5% risk on a $1,000 deposit (= $5) and a 12-pip stop:
 ```
-Position size = 5 / (25 × 10) = 0.02 lots
-Potential profit = 50 × 10 × 0.02 = $10
-Ratio = $5 risk / $10 profit = 1:2 ✓
+Position size = 5 / (12 × 10) = 0.0417 → 0.04 lots (round down)
+Risk = 12 × 10 × 0.04 = $4.80
+Potential profit = 24 × 10 × 0.04 = $9.60
+Ratio = $4.80 risk / $9.60 profit = 1:2 ✓
 ```
 
 ---
