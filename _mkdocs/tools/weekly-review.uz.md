@@ -1,5 +1,5 @@
 ---
-widgets: [weekly-review]
+widgets: [_ics, weekly-review]
 ---
 
 # 📅 Bozorda hafta: uchta eng katta harakat
@@ -44,6 +44,12 @@ va ulardagi uchta «turli» bitim bitta garov bo'lardi.
 
 Haftada shunday 15 daqiqalik tahlil «grafik ko'rish»ni bozorni tushunishdan
 ajratadi.
+
+Eslatma har seshanba soat 19:00 da keladi: bu paytga kelib sahifada o'tgan hafta hisoblangan bo'ladi. Kun va soatni taqvimning o'zida o'zgartirsa bo'ladi.
+
+<div class="fx-tool-actions">
+  <button type="button" class="calc-button" data-ics="week">📅 Har hafta eslatib tursin</button>
+</div>
 
 ## Yangilash
 

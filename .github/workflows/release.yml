@@ -37,12 +37,13 @@ jobs:
       - name: Build wheel + sdist
         run: python -m build
 
-      - name: Build PDF and DOCX handbooks (из _mkdocs/)
+      - name: Build PDF, DOCX and EPUB handbooks (из _mkdocs/)
         run: |
           # --lang all: RU/EN/UZ. Раньше собирался только русский, хотя
           # переводы всех глав лежат рядом в _mkdocs/.
           python tools/build_pdf.py --lang all
           python tools/build_docx.py --lang all
+          python tools/build_epub.py --lang all
 
       - name: Publish to PyPI (Trusted Publisher / OIDC)
         if: startsWith(github.ref, 'refs/tags/')
@@ -62,5 +63,8 @@ jobs:
             forex-guide-rus.docx \
             forex-guide-en.docx \
             forex-guide-uz.docx \
+            forex-handbook.epub \
+            forex-handbook-en.epub \
+            forex-handbook-uz.epub \
             --title "${{ github.ref_name }}" \
             --generate-notes

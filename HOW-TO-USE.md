@@ -34,8 +34,7 @@ forex-toolkit/
 │   │   ├── strategy-details.md     ← a specific trading strategy
 │   │   └── images/                 ← pictures for the textbooks
 │   └── journal/
-│       ├── README.md               ← journal instructions
-│       └── trading-journal-template.md ← template for Notion/Obsidian
+│       └── README.md               ← journal instructions
 │
 ├── 📝 journal/                     ← trade table
 │   └── trading-journal-template.csv← template for Google Sheets

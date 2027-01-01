@@ -29,7 +29,7 @@
 | Tool | Where | What it does |
 |---|---|---|
 | 📊 WinRate × RR calculator | [tools/winrate-rr-calculator](../tools/winrate-rr-calculator.md) | Shows whether your strategy is profitable by the math |
-| 📅 Weekly report template | [journal/weekly-report-template](../journal/weekly-report-template.md) | A ready-made weekly reporting format |
+| 📅 Weekly report template | [journal/README](../journal/README.md#week) | A ready-made weekly reporting format |
 
 ---
 
@@ -47,7 +47,7 @@ Haven't traded yet? Do the [First 15 minutes](../first-15.md) first.
 
 1. [The safe (BE)](breakeven-protocol.md) — protect what you earn
 2. [Scaling in](scaling-in.md) — separate it from averaging down
-3. [Report template](../journal/weekly-report-template.md) — start seeing your own statistics
+3. [Report template](../journal/README.md#week) — start seeing your own statistics
 
 ### If you trade gold:
 

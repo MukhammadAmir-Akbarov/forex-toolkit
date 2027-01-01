@@ -559,12 +559,12 @@ widgets: [exam]
 ## Keyingi qadam
 
 Imtihondan o'tdingizmi? Tabriklaymiz — siz asoslarni o'zlashtirgansiz. Lekin haqiqiy
-imtihon — **bozor**. [Demo](../forex-guide.md#6-demo-hisob--majburiy-bosqich) dan boshlang, [jurnal](../journal/trading-journal-template.md)
+imtihon — **bozor**. [Demo](../forex-guide.md#6-demo-hisob--majburiy-bosqich) dan boshlang, [jurnal](../journal/web-journal.md)
 yuritib boring, riskni [pozitsiya kalkulyatori](position-calculator.md) bilan hisoblang
 va realga **kichik** hajm bilan o'ting.
 
 O'ta olmadingizmi? Muammo yo'q — [asosiy qo'llanmaga](../index.md) va
-[savdo oldidan chek-listga](../extras/pre-trade-check.md) qaytib, keyin qaytadan urinib ko'ring.
+[savdo oldidan chek-listga](trade-desk.md) qaytib, keyin qaytadan urinib ko'ring.
 
 ---
 

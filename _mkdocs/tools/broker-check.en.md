@@ -1,14 +1,15 @@
 ---
 widgets: [broker-check]
-verified: 2026-08-06
+verified: 2027-01-01
 ---
 
 # Broker check
 
 !!! abstract "What this tool does"
-    It builds direct links to the official registries of five regulators, shows
-    historical licence data from the project reference, and helps you tick off
-    red flags. You make the decision — the site approves nothing.
+    It gives you buttons to the official warning lists and direct links to the
+    registries of five regulators, shows historical licence data from the project
+    reference, and helps you tick off red flags. You make the decision — the site
+    approves nothing.
 
 !!! danger "A beginner's most expensive mistake is not a bad trade"
     A bad trade costs one risk unit. A firm you cannot withdraw from costs the
@@ -16,6 +17,37 @@ verified: 2026-08-06
     your first withdrawal problem.
 
 <div id="broker-check-widget"></div>
+
+## First, the warning lists {#warning-lists}
+
+Regulators publish the names of firms that work without permission or pretend to be
+another company. It is the quickest check, so start here.
+
+| List | Who is on it | How to search from the widget |
+|---|---|---|
+| [IOSCO I-SCAN](https://www.iosco.org/i-scan/) | warnings from regulators in different countries in one place | the name is filled in for you |
+| [FCA Warning List](https://www.fca.org.uk/consumers/warning-list-unauthorised-firms) | firms without permission in the UK and clones of real ones | paste the name into the search |
+| [CySEC](https://www.cysec.gov.cy/en-GB/investor-protection/non-approved-domains/) | websites with no Cyprus-licensed firm behind them | paste the website address into the search |
+| [FSMA](https://www.fsma.be/en/warnings/companies-operating-unlawfully-in-belgium) | firms operating unlawfully in Belgium | the name is filled in for you |
+| [CFTC RED List](https://www.cftc.gov/LearnAndProtect/Resources/Check/redlist.htm) | foreign firms that seek US clients without registration | the name is filled in for you |
+
+Every EU country has its own regulator and its own list. ESMA, the EU-wide regulator,
+[advises](https://www.esma.europa.eu/investor-corner/is-the-firm-regulated) looking for such firms on those regulators' websites and on the IOSCO portal.
+
+!!! warning "Not on a list does not mean safe"
+    - A new firm does not get listed at once, and scammers change names quickly.
+    - Search different spellings of the name and the website address: IOSCO advises this too.
+    - Found the name? Compare the website address. Clones of honest firms get listed as well.
+    - After the lists, still check the licence in a registry.
+
+**Uzbekistan.** We found no list of dishonest forex firms on the website of NAPP (the
+National Agency of Perspective Projects): we looked on 1 January 2027. It does have registers of those who are allowed to work:
+[securities market participants](https://napp.uz/en/pages/qimmatli-qog-ozlar-bozori-professional-ishtirokchilarining-reestri)
+and [crypto providers](https://napp.uz/en/pages/erlsp). For forex licensing in the
+country, see the [questions about the law](../uz/law-faq.md).
+
+**Who sees the firm's name.** Nobody until you press a link. After that, only the
+regulator whose website you opened.
 
 ## Why one licence is not enough
 

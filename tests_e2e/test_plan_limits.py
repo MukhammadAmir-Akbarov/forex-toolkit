@@ -39,16 +39,12 @@ def test_cent_account_keeps_the_sum_and_shrinks_the_lot(pw_page, site_url):
     assert page.inner_text("#pc-out-actual").startswith("50¢")
 
 
-def test_plan_limits_reach_the_checklist_and_the_desk(pw_page, site_url):
+def test_plan_limits_reach_the_desk(pw_page, site_url):
     page = pw_page
     page.goto(f"{site_url}/extras/trading-plan-template/")
     for name, number in (("perTrade", "0.4"), ("daily", "1.5"), ("maxTrades", "2")):
         page.fill(f"#pl-{name}", number)
         page.press(f"#pl-{name}", "Tab")
-
-    page.goto(f"{site_url}/extras/pre-trade-check/")
-    assert "0.4%" in page.inner_text("#pt-title-1")
-    assert "меньше 2, " in page.inner_text("#pt-title-7")
 
     page.evaluate(
         """() => localStorage.setItem('forex_trade_drafts_v1', JSON.stringify(

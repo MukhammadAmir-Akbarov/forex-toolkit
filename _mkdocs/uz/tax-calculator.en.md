@@ -1,6 +1,6 @@
 ---
 verified: 2027-01-01
-widgets: [tax]
+widgets: [_ics, tax]
 ---
 
 # 🧾 Tax Calculator (Uzbekistan)
@@ -177,6 +177,13 @@ In UZS          =  Amount ($) × USD→UZS rate
 - **How much:** personal income tax (NDFL) **12%** of net profit — for both 2026 and 2027.
 - **When:** tax return due **by April 1** of the year following the reporting year, tax paid **by June 1**. For 2026 that means April 1 and June 1, 2027.
 - **Where:** personal account at [my.soliq.uz](https://my.soliq.uz) or a local tax office.
+
+No need to keep the deadlines in your head: add them to your phone's calendar. The alert comes two weeks before and the day before.
+
+<div class="fx-tool-actions">
+  <button type="button" class="calc-button" data-ics="declaration">📅 File the return</button>
+  <button type="button" class="calc-button" data-ics="payment">📅 Pay the tax</button>
+</div>
 
 Sources: the [Tax Code](https://lex.uz/docs/4674893), Art. 381 (rate), 393 (foreign income), 397 (filing deadline), 398 (payment deadline),
 and the [Tax Committee notice for the 2025 return](https://gov.uz/ru/soliq/news/view/144996).

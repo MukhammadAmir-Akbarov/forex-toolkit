@@ -198,7 +198,7 @@ MT5 hisobotida savdo riski yo'q, shuning uchun bunday savdolarning o'rtacha R qi
 noma'lum: jadvalda chiziqcha turadi. R kerak bo'lsa, `risk_usd` ustuni bor CSV yuriting.
 
 Real hisobda natija yomonroq chiqsa nima qilish kerakligi
-[Demo vs Real](demo-vs-real-comparison.md) sahifasida.
+[«Demo va real hisob»](README.md#demo-real) sahifasida.
 
 ## Haftalik va oylik hisobot
 

@@ -15,6 +15,7 @@ widgets: [risk-profile]
 !!! danger "Answer honestly"
     Only you see the result. It stays in your browser and is never sent anywhere.
     Fooling the test is easy — but you would pay for it with your money, not points.
+    Take it again later and the test shows what was before and what is now.
 
 The [roadmap](../roadmap.md) puts this test in week one. A result below 50% is
 not a ban: it is a reason to close the weak areas first — a six-month cushion,

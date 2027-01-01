@@ -1,0 +1,35 @@
+name: Weekly report
+
+# Раз в неделю читает статистику сайта через API GoatCounter и присылает отчёт
+# владельцу в Telegram. Нужны секреты GOATCOUNTER_TOKEN (право «Read statistics»),
+# TELEGRAM_BOT_TOKEN и TELEGRAM_OWNER_CHAT_ID — номер личного чата, а не канала.
+# Самих чисел в журнале запуска нет: репозиторий открыт, его видят все.
+on:
+  schedule:
+    - cron: "17 1 * * 1" # понедельник, 06:17 по Ташкенту: неделя в UTC закончилась
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      # Нет GOATCOUNTER_TOKEN — скрипт пишет notice и выходит без ошибки.
+      - name: Send the report
+        env:
+          GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_OWNER_CHAT_ID: ${{ secrets.TELEGRAM_OWNER_CHAT_ID }}
+        run: |
+          pip install --quiet "requests>=2.28,<3"
+          python tools/funnel_report.py --week

@@ -29,7 +29,7 @@
 | Vosita | Qayerda | Nima qiladi |
 |---|---|---|
 | 📊 WinRate × RR kalkulyatori | [tools/winrate-rr-calculator](../tools/winrate-rr-calculator.md) | Strategiyangiz matematik jihatdan foydalimi — ko'rsatadi |
-| 📅 Haftalik hisobot shabloni | [journal/weekly-report-template](../journal/weekly-report-template.md) | Tayyor haftalik hisobot formati |
+| 📅 Haftalik hisobot shabloni | [journal/README](../journal/README.md#week) | Tayyor haftalik hisobot formati |
 
 ---
 
@@ -47,7 +47,7 @@ Hali savdo qilmagan bo'lsangiz — avval [Dastlabki 15 daqiqa](../first-15.md).
 
 1. [Seyf (BE)](breakeven-protocol.md) — topayotganingizni himoya qiling
 2. [Qo'shimcha kirish](scaling-in.md) — uni o'rtachalashdan ajrating
-3. [Hisobot shabloni](../journal/weekly-report-template.md) — o'z statistikangizni ko'ra boshlang
+3. [Hisobot shabloni](../journal/README.md#week) — o'z statistikangizni ko'ra boshlang
 
 ### Agar oltin savdosi bilan shug'ullansangiz:
 

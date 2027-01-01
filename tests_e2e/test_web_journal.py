@@ -345,6 +345,5 @@ def test_manual_trade_marks_and_accounts_survive_a_second_import(pw_page, site_u
     ]
     assert {row["account"] for row in rows} == {"real"}
 
-    page.goto(f"{site_url}/journal/demo-vs-real-comparison/")
     cells = page.locator("#account-compare tbody tr").first.locator("td")
     assert cells.all_inner_texts() == ["1", "3"]

@@ -413,7 +413,7 @@
   ];
 
   /* ─────────── персональные карточки из ошибок ─────────── */
-  // Промахи экзамена и мини-квизов глав (javascripts/widgets/_mistake-cards.js).
+  // Промахи экзамена, квизов и тренажёров (javascripts/widgets/_mistake-cards.js).
   // Прогресс — ftk-flash-m-<id>, а не по индексу: индексы базовой колоды не сдвигаются.
   // Инлайн-скрипт выполняется раньше глобальных скриптов, поэтому ключ читаем сами.
   var mistakes = [];
@@ -770,6 +770,15 @@
 
 !!! tip "Next step after flashcards"
     Once you know all the terms, move on to the [WinRate × RR Calculator](winrate-rr-calculator.md) to understand the math behind a strategy.
+
+!!! tip "The “🔁 My mistakes” filter"
+    Miss a question in the exam, a chapter quiz or a trainer, and a card with the
+    right answer appears here by itself. After the first miss the topic list gets a
+    “🔁 My mistakes” filter. The trainers that send cards are the
+    [news simulator](news-simulator.md), [candlestick patterns](pattern-trainer.md),
+    [lot in 20 seconds](sizing-drill.md) and [Place the stop](stop-trainer.md).
+    The [order book trainer](dom-trainer.md) sends none: there you guess a
+    probability, and there is no right answer worth memorising.
 
 !!! tip "Review reminder"
     The **“🔔 Remind me to review”** button above the trainer enables a daily

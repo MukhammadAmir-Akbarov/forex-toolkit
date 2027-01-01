@@ -35,6 +35,7 @@ monthly-report-*.html
 forex-handbook.pdf
 forex-handbook-*.pdf
 forex-guide-*.docx
+forex-handbook*.epub
 
 # MkDocs build output (деплоится автоматически в gh-pages через GitHub Actions)
 site/

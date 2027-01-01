@@ -38,6 +38,10 @@
       score: function (hits, done) { return "Счёт: " + hits + " из " + done; },
       best: function (v) { return "🏆 Лучшая серия: " + v + " из 10"; },
       again: "↻ Новая серия",
+      mistakes: "🔁 Формула лота добавлена во флеш-карточки.",
+      cardQ: "Известны депозит, риск и стоп по EUR/USD. Как посчитать лот?",
+      cardA: "Риск в долларах ÷ (стоп в пипсах × $10), округлить вниз до 0.01",
+      mistakesLink: "Повторить →",
     },
     en: {
       intro: "10 problems, 20 seconds each: deposit, risk and stop — name the lot size. Mental math, like on a live market.",
@@ -60,6 +64,10 @@
       score: function (hits, done) { return "Score: " + hits + " of " + done; },
       best: function (v) { return "🏆 Best series: " + v + " of 10"; },
       again: "↻ New series",
+      mistakes: "🔁 The lot formula is added to your flashcards.",
+      cardQ: "You know the balance, the risk and the stop on EUR/USD. How do you work out the lot?",
+      cardA: "Risk in dollars ÷ (stop in pips × $10), rounded down to 0.01",
+      mistakesLink: "Review them →",
     },
     uz: {
       intro: "10 ta masala, har biri 20 soniya: depozit, risk va stop — lotni ayting. Jonli bozordagidek, yoddan hisoblaymiz.",
@@ -82,6 +90,10 @@
       score: function (hits, done) { return done + " tadan " + hits + " ball"; },
       best: function (v) { return "🏆 Eng yaxshi seriya: 10 tadan " + v; },
       again: "↻ Yangi seriya",
+      mistakes: "🔁 Lot formulasi flesh-kartochkalarga qo'shildi.",
+      cardQ: "EUR/USD bo'yicha depozit, xavf va stop ma'lum. Lot qanday hisoblanadi?",
+      cardA: "Dollardagi xavf ÷ (stop, pip × $10), 0.01 gacha pastga yaxlitlanadi",
+      mistakesLink: "Takrorlash →",
     },
   });
 
@@ -172,6 +184,8 @@
   }
 
   function startQuestion() {
+    // Серия кончилась — только итог: иначе таймер дошёл бы до нуля и на нём.
+    if (state.q > QUESTIONS) return render();
     state.problem = makeProblem();
     state.left = SECONDS;
     render();
@@ -196,6 +210,7 @@
     var problem = state.problem;
     var hit = choice === problem.lot;
     if (hit) state.hits++;
+    else state.missed = T.formula(problem.riskUsd, problem.stop, fmtLot(problem.lot));
     state.last = { hit: hit, timeout: choice === null };
     state.phase = "feedback";
     render();
@@ -210,10 +225,16 @@
         best = state.hits;
         try { localStorage.setItem(STORE_KEY, String(best)); } catch (e) {}
       }
+      // Одна карточка-правило с последним примером. Задачи случайные: карточка на
+      // каждый промах вытеснила бы из колоды ошибки экзамена.
+      var saved = state.missed && window.FXMistakes
+        ? window.FXMistakes.add([{ q: T.cardQ, a: T.cardA, explain: state.missed, src: "sizing" }]) : 0;
       var verdict = state.hits >= 9 ? T.verdictGreat : state.hits >= 6 ? T.verdictOk : T.verdictBad;
       root.innerHTML =
         '<div class="sd-status">' + F.escape(T.score(state.hits, QUESTIONS)) + "</div>" +
         '<div class="sd-verdict">' + F.escape(verdict) + "</div>" +
+        (saved ? "<p>" + F.escape(T.mistakes) + ' <a href="' + F.escape(window.FXMistakes.deckUrl()) + '">' +
+          F.escape(T.mistakesLink) + "</a></p>" : "") +
         '<div class="sd-meta"><span>' + (best ? F.escape(T.best(best)) : "") + "</span></div>" +
         '<button type="button" class="sd-btn" id="sd-again">' + F.escape(T.again) + "</button>";
       document.getElementById("sd-again").addEventListener("click", startSeries);
@@ -273,7 +294,7 @@
 
   function startSeries() {
     stopTimer();
-    state = { q: 1, hits: 0, phase: "ask", left: SECONDS, last: null, lastChoice: null };
+    state = { q: 1, hits: 0, phase: "ask", left: SECONDS, last: null, lastChoice: null, missed: "" };
     startQuestion();
   }
 

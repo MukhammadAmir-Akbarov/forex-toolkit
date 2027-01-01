@@ -1,15 +1,15 @@
 ---
 widgets: [broker-check]
-verified: 2026-08-06
+verified: 2027-01-01
 ---
 
 # Brokerni tekshirish
 
 !!! abstract "Bu vosita nima qiladi"
-    Beshta regulyatorning rasmiy reyestrlariga to'g'ridan-to'g'ri havolalar
-    tuzadi, loyiha ma'lumotnomasidagi litsenziya tarixini ko'rsatadi va qizil
-    bayroqlarni belgilashga yordam beradi. Qarorni siz qabul qilasiz — sayt
-    hech kimni "tasdiqlamaydi".
+    Rasmiy ogohlantirish ro'yxatlariga tugmalar va beshta regulyator reyestriga
+    to'g'ridan-to'g'ri havolalar beradi, loyiha ma'lumotnomasidagi litsenziya
+    tarixini ko'rsatadi va qizil bayroqlarni belgilashga yordam beradi. Qarorni
+    siz qabul qilasiz — sayt hech kimni "tasdiqlamaydi".
 
 !!! danger "Yangi boshlovchining eng qimmat xatosi — yomon savdo emas"
     Yomon savdo bitta risk turadi. Pulni yechib bo'lmaydigan kontora esa butun
@@ -17,6 +17,38 @@ verified: 2026-08-06
     birinchi muammodan keyin emas.
 
 <div id="broker-check-widget"></div>
+
+## Avval — ogohlantirish ro'yxatlari {#warning-lists}
+
+Regulyatorlar ruxsatsiz ishlaydigan yoki o'zini boshqa kompaniya qilib ko'rsatadigan
+firmalar nomini e'lon qiladi. Bu eng tez tekshiruv, shundan boshlang.
+
+| Ro'yxat | Unda kimlar bor | Vidjet orqali qanday qidiriladi |
+|---|---|---|
+| [IOSCO I-SCAN](https://www.iosco.org/i-scan/) | turli davlatlar regulyatorlarining ogohlantirishlari bir joyda | nom o'zi qo'yiladi |
+| [FCA Warning List](https://www.fca.org.uk/consumers/warning-list-unauthorised-firms) | Britaniyada ruxsatsiz ishlaydigan firmalar va haqiqiylarining soxta nusxalari | nomni qidiruvga qo'ying |
+| [CySEC](https://www.cysec.gov.cy/en-GB/investor-protection/non-approved-domains/) | ortida Kipr litsenziyasi bor firma turmagan saytlar | sayt manzilini qidiruvga qo'ying |
+| [FSMA](https://www.fsma.be/en/warnings/companies-operating-unlawfully-in-belgium) | Belgiyada noqonuniy ishlayotgan firmalar | nom o'zi qo'yiladi |
+| [CFTC RED List](https://www.cftc.gov/LearnAndProtect/Resources/Check/redlist.htm) | ro'yxatdan o'tmay AQSh mijozlarini chaqiradigan xorijiy firmalar | nom o'zi qo'yiladi |
+
+Yevropa Ittifoqining har bir davlatida o'z regulyatori va o'z ro'yxati bor. Umumyevropa
+regulyatori ESMA bunday firmalarni shu regulyatorlar saytlaridan va IOSCO portalidan
+qidirishni [maslahat beradi](https://www.esma.europa.eu/investor-corner/is-the-firm-regulated).
+
+!!! warning "Ro'yxatda yo'qligi hali xavfsiz degani emas"
+    - Yangi firma ro'yxatga darrov tushmaydi, firibgarlar esa nomini tez almashtiradi.
+    - Nomning turli yozilishlarini va sayt manzilini qidiring: IOSCO ham shunday maslahat beradi.
+    - Nomni topsangiz, sayt manzilini solishtiring. Ro'yxatga halol firmalarning soxta nusxalari ham kiritiladi.
+    - Ro'yxatlardan keyin ham litsenziyani reyestrda tekshiring.
+
+**O'zbekiston.** NAPP (Istiqbolli loyihalar milliy agentligi) saytida insofsiz
+forex-firmalar ro'yxatini topmadik: 2027-yil 1-yanvarda qaradik. U yerda ishlashga ruxsat olganlarning reyestrlari bor:
+[qimmatli qog'ozlar bozori ishtirokchilari](https://napp.uz/oz/pages/qimmatli-qog-ozlar-bozori-professional-ishtirokchilarining-reestri)
+va [kripto-provayderlar](https://napp.uz/oz/pages/erlsp). Mamlakatda forex litsenziyasi
+bilan ahvol qandayligi — [qonun haqidagi savollarda](../uz/law-faq.md).
+
+**Firma nomini kim ko'radi.** Havolani bosmaguningizcha — hech kim. Bosganingizdan keyin —
+faqat sayti ochilgan regulyator.
 
 ## Nega bitta litsenziya yetarli emas
 

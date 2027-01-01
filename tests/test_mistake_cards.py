@@ -1,4 +1,4 @@
-"""Карточки из ошибок: хранилище, связь экзамена/квизов с тренажёром карточек.
+"""Карточки из ошибок: хранилище, связь экзамена, квизов и тренажёров с колодой.
 
 Слияние (``window.__fxMistakeMerge`` в _mistake-cards.js) выполняется в
 Node-песочнице; связку страниц проверяем по исходникам.
@@ -80,11 +80,21 @@ def test_deck_mixes_in_mistakes_with_own_progress_keys(deck: Path) -> None:
     assert src.count("stateKey(") == 4
 
 
-@pytest.mark.parametrize("widget", ["exam.js", "chapter-quiz.js"])
-def test_exam_and_quizzes_feed_the_deck(widget: str) -> None:
-    src = (WIDGETS / widget).read_text(encoding="utf-8")
-    assert "window.FXMistakes ? window.FXMistakes.add(" in src or (
-        "window.FXMistakes\n      ? window.FXMistakes.add(" in src
-    )
-    assert src.count("mistakes: function") == 3, "нужны RU/EN/UZ"
-    assert "a: q.options[q.answer]" in src
+# Тренажёра стакана здесь нет нарочно: у прогноза на 5 тиков нет верного ответа.
+@pytest.mark.parametrize(
+    "widget",
+    (
+        "exam",
+        "chapter-quiz",
+        "news-sim",
+        "pattern-trainer",
+        "sizing-drill",
+        "stop-trainer",
+    ),
+)
+def test_exam_quizzes_and_trainers_feed_the_deck(widget: str) -> None:
+    src = (WIDGETS / f"{widget}.js").read_text(encoding="utf-8")
+    assert re.search(r"window\.FXMistakes\s*\? window\.FXMistakes\.add\(", src)
+    assert src.count("      mistakes: ") == 3, "нужны RU/EN/UZ"
+    if widget in ("exam", "chapter-quiz"):
+        assert "a: q.options[q.answer]" in src

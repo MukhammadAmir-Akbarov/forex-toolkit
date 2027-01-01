@@ -134,7 +134,7 @@ This is the same [learning roadmap](../roadmap.md), just split by days. Pick one
 ### Days 51–57
 - [ ] **No trading this week.** Analysis only.
 - [ ] Load your journal into the [web journal](../journal/web-journal.md) — review metrics
-- [ ] Open `journal/mistakes-log.md` — write out **5 main mistakes**
+- [ ] Open the [mistakes review](../journal/README.md#month) — write out **5 main mistakes**
 - [ ] For each mistake — a **systemic solution** (not "I'll try harder")
 - [ ] Re-read `extras/psychology.md` — which patterns do I recognise in myself?
 
@@ -176,7 +176,7 @@ This is the same [learning roadmap](../roadmap.md), just split by days. Pick one
 ### Days 85–91
 - [ ] Build the monthly report: `.venv/bin/python journal/monthly_report.py --month 2026-05` (use your own month)
 - [ ] Compare with the first 30 trades — is there progress?
-- [ ] Read `journal/demo-vs-real-comparison.md` (preparing for live)
+- [ ] Read [“Demo and live account”](../journal/README.md#demo-real) (preparing for live)
 
 ### Days 92–95
 - [ ] Download the history: `.venv/bin/python advanced/data_downloader.py --symbol EURUSD`

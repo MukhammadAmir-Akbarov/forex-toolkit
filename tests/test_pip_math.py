@@ -127,6 +127,7 @@ def test_helper_is_declared_before_the_calculators() -> None:
         "cost",
         "trade-desk",
         "risk-exposure",
+        "stop-trainer",
     }
     pages = 0
     for page in DOCS.rglob("*.md"):
@@ -137,7 +138,8 @@ def test_helper_is_declared_before_the_calculators() -> None:
         for user in users & set(names):
             assert "_pip-math" in names[: names.index(user)], page
             pages += 1
-    assert pages == len(users) * 3
+    # Калькулятор позиции стоит ещё и в мини-приложении Telegram.
+    assert pages == (len(users) + 1) * 3
 
     offline = (DOCS / "service-worker.js").read_text(encoding="utf-8")
     assert '"./javascripts/widgets/_pip-math.js"' in offline

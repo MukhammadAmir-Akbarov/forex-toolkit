@@ -1,10 +1,13 @@
-"""Воронка по экспорту GoatCounter: подсчёт, обрывы и устойчивость к форматам."""
+"""Воронка и недельный отчёт GoatCounter: подсчёт, обрывы, разбор CSV и API."""
 
 from __future__ import annotations
 
+import datetime as dt
 from pathlib import Path
 
+import funnel_report
 import pytest
+import requests
 from funnel_report import (
     DEFAULT_STAGES,
     build_funnel,
@@ -121,3 +124,76 @@ def test_custom_stages_override_the_default_route(tmp_path, capsys) -> None:
 
 def test_default_route_starts_from_the_first_fifteen_minutes() -> None:
     assert DEFAULT_STAGES[0][0] == "first15_completed"
+
+
+# ── Недельный отчёт из API ──────────────────────────────────────────────────
+# Поля ответов — из https://www.goatcounter.com/api.json
+
+
+def fake_fetch(path: str, token: str, **params) -> dict:
+    if path == "stats/total":
+        last_week = params["start"] == "2026-12-25T00:00:00Z"
+        return {"total": 150 if last_week else 110, "total_events": 30}
+    if "include_paths" in params:
+        names = {"first15_completed": 20, "calculator_completed": 5}
+        assert set(names) < set(params["include_paths"].split(","))
+        return {"hits": [{"path": p, "count": n} for p, n in names.items()]}
+    return {
+        "hits": [
+            {"path": "/uz/%D0%9A-1/", "count": 70, "event": False},
+            {"path": "first15_completed", "count": 20, "event": True},
+            {"path": "/```\n::error::<b>", "count": 1, "event": False},
+        ]
+    }
+
+
+def test_weekly_report_reads_the_api_answer(monkeypatch) -> None:
+    monkeypatch.setattr(funnel_report, "fetch", fake_fetch)
+    text = funnel_report.weekly_report("t", dt.date(2027, 1, 1))
+    assert "25.12 – 31.12.2026" in text
+    assert "Посещений страниц: 120 (неделей раньше 80, +50%)" in text
+    assert "Действий в инструментах: 30" in text
+    assert "70 — /uz/К-1/\n1 — /??????error???b?\n" in text, "событие или разметка"
+    assert "5 — Посчитал позицию (-75%)" in text
+
+
+def test_week_without_a_token_is_a_quiet_skip(monkeypatch, capsys) -> None:
+    monkeypatch.delenv("GOATCOUNTER_TOKEN", raising=False)
+    monkeypatch.setattr(funnel_report, "fetch", None)
+    assert main(["--week"]) == 0
+    assert capsys.readouterr().out.startswith("::notice::")
+
+
+@pytest.mark.parametrize(
+    ("bot", "chat", "code", "sent"),
+    [("", "", 0, 0), ("b", "", 0, 0), ("b", "42", 0, 1), ("b", "@kanal", 1, 0)],
+)
+def test_report_goes_only_to_a_personal_chat(
+    monkeypatch, capsys, bot: str, chat: str, code: int, sent: int
+) -> None:
+    """Канал показал бы статистику подписчикам, журнал Actions — всем на свете."""
+    calls = []
+    for name, value in {
+        "GOATCOUNTER_TOKEN": "t",
+        "GITHUB_ACTIONS": "true",
+        "TELEGRAM_BOT_TOKEN": bot,
+        "TELEGRAM_OWNER_CHAT_ID": chat,
+    }.items():
+        monkeypatch.setenv(name, value)
+    monkeypatch.setattr(funnel_report, "weekly_report", lambda *_: "a < b\n")
+    monkeypatch.setattr("daily_card.send_message", lambda *args: calls.append(args))
+    assert main(["--week"]) == code
+    assert "a < b" not in capsys.readouterr().out
+    assert calls == [("a &lt; b\n", bot, chat)] * sent
+
+
+def test_api_error_does_not_print_the_token(monkeypatch, capsys) -> None:
+    def get(url, headers, **_):
+        raise requests.ConnectionError(f"{url} {headers}")
+
+    monkeypatch.setenv("GOATCOUNTER_TOKEN", "SECRET")
+    monkeypatch.setattr(requests, "get", get)
+    assert main(["--week"]) == 1
+    captured = capsys.readouterr()
+    assert "GoatCounter недоступен" in captured.err
+    assert "SECRET" not in captured.out + captured.err

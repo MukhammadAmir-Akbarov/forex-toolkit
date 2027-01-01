@@ -31,6 +31,48 @@
 {% endblock %}
 
 {#-
+  «Открой в браузере» для пришедших из Telegram: у его окна своя память, и
+  прогресс не виден ни в Chrome, ни в Safari.
+
+  Признак — window.TelegramWebviewProxy: Telegram сам добавляет его на Android
+  и на iOS. По User-Agent не узнать: слово «Telegram-Android» есть только у
+  мини-приложений. Такой же объект есть и у мини-приложения, его выдаёт
+  tgWebApp… в адресе; на следующие страницы это переносит sessionStorage —
+  туда пишет telegram-web-app.js.
+-#}
+{% block header %}
+  {% set lang_code = config.theme.language %}
+  <aside class="md-banner" id="ftk-tg-banner" hidden>
+    <div class="md-banner__inner md-grid md-typeset">
+      <button type="button" class="md-banner__button md-icon" aria-label="{{ {'en': 'Close', 'uz': 'Yopish'}.get(lang_code, 'Закрыть') }}">{% include ".icons/material/close.svg" %}</button>
+      {% if lang_code == "en" %}
+        <strong>Open the site in your browser</strong>: pick “Open in Browser” in this window's menu. Otherwise your progress stays inside Telegram.
+      {% elif lang_code == "uz" %}
+        <strong>Saytni brauzerda oching</strong>: shu oyna menyusida «Brauzerda ochish»ni tanlang. Aks holda natijalaringiz Telegram ichida qolib ketadi.
+      {% else %}
+        <strong>Открой сайт в браузере</strong>: выбери «Открыть в браузере» в меню этого окна. Иначе прогресс останется в Telegram.
+      {% endif %}
+    </div>
+  </aside>
+  <script>
+    (function () {
+      var key = "ftk-tg-banner", banner = document.getElementById(key), launch = location.hash, closed;
+      try {
+        launch += sessionStorage.getItem("__telegram__initParams");
+        closed = localStorage.getItem(key);
+      } catch (e) {}
+      if (!window.TelegramWebviewProxy || closed || launch.indexOf("tgWebApp") >= 0) return;
+      banner.hidden = false;
+      banner.querySelector("button").addEventListener("click", function () {
+        banner.hidden = true;
+        try { localStorage.setItem(key, "1"); } catch (e) {}
+      });
+    })();
+  </script>
+  {{ super() }}
+{% endblock %}
+
+{#-
   Постраничные виджеты.
 
   Тяжёлые виджеты (журнал, Replay, кабинет, «Перед сделкой») нужны каждый

@@ -114,7 +114,7 @@
 
 ### Четверг: глубокий анализ
 - `journal_analyzer.py` на всём журнале
-- Заполнить [mistakes-log.md](https://github.com/MukhammadAmir-Akbarov/forex-toolkit/blob/main/journal/mistakes-log.md) для себя:
+- Заполнить [разбор ошибок](https://github.com/MukhammadAmir-Akbarov/forex-toolkit/blob/main/_mkdocs/journal/README.md) для себя:
   - Какие 3 ошибки повторял?
   - Какие правила Trading Plan нарушил?
 

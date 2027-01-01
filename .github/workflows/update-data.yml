@@ -39,8 +39,8 @@ jobs:
         run: python tools/fetch_quotes.py
 
       # Пересобираем только «живые» страницы: неделя, теплокарта, сезонность.
-      # Страницы-уроки (overfitting, multipair, strategies) и банк эпизодов
-      # заморожены: их числа залочены тестами на вывод урока, и молчаливое
+      # Страницы-уроки (overfitting, multipair, strategies, long-history) и банк
+      # эпизодов заморожены: их числа залочены тестами на вывод урока, и молчаливое
       # обновление меняло бы сам урок. Пересчёт уроков — руками и глазами.
       - name: Rebuild showcases
         run: python tools/rebuild_showcase_data.py --only market-analytics,weekly-review,seasonality

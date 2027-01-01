@@ -26,7 +26,7 @@ natijalarni yangi natijalar bilan aralashtirmaydi.
 
 !!! note "Sonlar qayerdan olinadi"
     - **Stop.** Faqat narxlarni bilsangiz, stop maydoni ostidagi qatorni ochib, kirish va stop narxini yozing: pip o'zi hisoblanadi.
-    - **Limitlar.** Bitta savdoga risk, kunlik limit va savdolar soni [savdo rejasidan](../extras/trading-plan-template.md) olinadi. Ularni shu yerda «Limit sozlamalari»da o'zgartirish mumkin: reja va [tekshiruv ro'yxati](../extras/pre-trade-check.md) ham o'sha sonlarni ko'radi.
+    - **Limitlar.** Bitta savdoga risk, kunlik limit va savdolar soni [savdo rejasidan](../extras/trading-plan-template.md) olinadi. Ularni shu yerda «Limit sozlamalari»da o'zgartirish mumkin: reja ham o'sha sonlarni ko'radi.
     - **Sent hisobi.** Depozitni dollarda yozing, juftlikni tanlang, so'ng «1 lot uchun USD/pip»ni 100 ga bo'ling: EUR/USD uchun 0.1 bo'ladi. Natija — sent hisobining loti. Sent hisobida oltinni [pozitsiya kalkulyatorida](position-calculator.md#sent-hisobi) hisoblang: bu yerda pip qiymati uning o'lchamini ham belgilaydi.
 
 Bir nechta savdo uchun avval [umumiy risk kalkulyatoridan](risk-exposure-calculator.md) foydalaning.

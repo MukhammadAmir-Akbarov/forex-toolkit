@@ -488,7 +488,7 @@ widgets: [roadmap-diag]
 | 2. **Anti-Tilt protocol** — what to do when you lose control | [extras/anti-tilt-protocol.md](extras/anti-tilt-protocol.md) | 30 min |
 | 3. Fill in your **personal trading plan** | [extras/trading-plan-template.md](extras/trading-plan-template.md) | 1 hour |
 | 4. Master the **position calculator** | [Calculator](tools/position-calculator.md) | 15 min |
-| 5. **Daily routine** for a trader | [extras/daily-routine.md](extras/daily-routine.md) | 30 min |
+| 5. **Daily routine** for a trader | [journal/README.md](journal/README.md#day) | 30 min |
 | 6. **Market data sources** — what to monitor | [extras/market-data-sources.md](extras/market-data-sources.md) | 1 hour |
 
 ### ✅ Checkpoint
@@ -541,7 +541,7 @@ widgets: [roadmap-diag]
 | Step | Where | Time |
 |---|---|---|
 | 1. **Journal analyzer** for insights | `python tools/journal_analyzer.py` | 30 min |
-| 2. **Mistakes log** — list what repeats | [journal/mistakes-log.md](journal/mistakes-log.md) | 1 hour |
+| 2. **Mistakes log** — list what repeats | [journal/README.md](journal/README.md#month) | 1 hour |
 | 3. Read **strategy comparison** | `python strategies/compare.py` | 1 hour |
 | 4. **Walk-forward optimization** — robustness check | `python advanced/walk_forward.py` | 30 min |
 | 5. **Monte Carlo** — risk of ruin | `python tools/monte_carlo.py --winrate 0.5 --rr 2` | 15 min |
@@ -568,7 +568,7 @@ widgets: [roadmap-diag]
 
 | Step | Where | Time |
 |---|---|---|
-| 1. Read **Demo vs Real** | [journal/demo-vs-real-comparison.md](journal/demo-vs-real-comparison.md) | 30 min |
+| 1. Read **Demo and live account** | [journal/README.md](journal/README.md#demo-real) | 30 min |
 | 2. **Open a real account**: a cent one for $100-300 or a standard one from $500 | Same broker as your demo | 1-2 days (KYC) |
 | 3. On a standard account, **micro lots only** (0.01) | Terminal | — |
 | 4. **0.5% risk per trade**, 1% at most — no exceptions | Position calculator | every trade |

@@ -17,6 +17,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import handbook_chapters
+import pandas as pd
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -73,6 +74,15 @@ def _overfitting_rows() -> list[dict]:
     return page_numbers._load("overfitting")["rows"]
 
 
+def _history() -> dict:
+    return page_numbers._load("long-history")
+
+
+def _year(key: str, pick) -> str:
+    """Год, где поле самое маленькое (pick=min) или самое большое (pick=max)."""
+    return pick(_history()["years"], key=lambda row: row[key])["period"]
+
+
 # (страница, фраза из русского текста, условие)
 CLAIMS = [
     (
@@ -111,6 +121,74 @@ CLAIMS = [
         "tools/strategy-ranking.md",
         "Шесть стратегий",
         lambda: number("strategies.count") == 6,
+    ),
+    (
+        "tools/strategy-ranking.md",
+        "**на будущем — ни\nодной**",
+        lambda: number("strategies.paid.future") == 0,
+    ),
+    (
+        "tools/strategy-ranking.md",
+        "**больше всех сделок**",
+        lambda: (
+            max(
+                page_numbers._load("strategies")["strategies"],
+                key=lambda s: s["past"]["trades"] + s["future"]["trades"],
+            )["name"]
+            == "Breakout"
+        ),
+    ),
+    (
+        "tools/strategy-ranking.md",
+        "забирает десятую часть риска",
+        lambda: number("strategies.spread") == 1.5,
+    ),
+    (
+        "tools/long-history.md",
+        "Десять лет работы ушли **в ноль**",
+        lambda: (
+            abs(number("history.total")) < 3
+            and number("history.to") - number("history.from") == 9
+        ),
+    ),
+    (
+        "tools/long-history.md",
+        "**нового так и не было**",
+        lambda: not _history()["no_high"]["ended"],
+    ),
+    (
+        "tools/long-history.md",
+        "**Худший год — 2019, самый тихий**",
+        lambda: _year("total_r", min) == _year("day_range", min) == "2019",
+    ),
+    (
+        "tools/long-history.md",
+        "**вместе около нуля**",
+        lambda: abs(number("history.march.r")) < 0.3,
+    ),
+    (
+        "tools/long-history.md",
+        "дала {{history.march.worst}}, обычный убыток по\nстопу",
+        lambda: abs(number("history.march.worst") + 1) < 0.1,
+    ),
+    (
+        "tools/long-history.md",
+        "**в феврале 2025**: после выходных цена открылась сразу за стопом",
+        lambda: _year("worst_r", min) == "2025" and number("history.worst") < -1.5,
+    ),
+    (
+        "tools/long-history.md",
+        "евро стал дешевле доллара",
+        lambda: number("history.fall.low") < 1 and number("history.y2022.r") < 0,
+    ),
+    (
+        "tools/long-history.md",
+        "**больше четырёх лет**",
+        lambda: (
+            pd.Timestamp(_history()["drawdown"]["to"])
+            - pd.Timestamp(_history()["drawdown"]["from"])
+            > pd.Timedelta(days=4 * 365.25)
+        ),
     ),
     (
         "tools/overfitting.md",

@@ -24,12 +24,36 @@ widgets: [strategy-ranking]
 
 Slippage is included: if price opened beyond the stop (a gap), the exit is counted
 at the open, not at the stop. If one candle touched both the stop and the target,
-it counts as a stop. Spread and commission are not deducted, and they would make
-every row worse.
+it counts as a stop. Spread and commission are not deducted in this table.
 
 The best of the past **ranked {{strategies.best_past_rank}} out of {{strategies.count}}** on the future. First place
 went to the one that was **second to last on the past**. Not one strategy kept
 its place. Order agreement: **{{strategies.correlation}}**.
+
+## Now add the spread
+
+Pick a strategy at the top of the page, and a slider appears above the table. Move it
+and watch the results and places change.
+
+Below is the spread at which a strategy's profit runs out. A dash means it loses even
+with no spread.
+
+| Strategy | Past, pips | Future, pips |
+|---|---|---|
+{{strategies.zero.rows}}
+
+At a spread of {{strategies.spread}} pips, {{strategies.paid.past}} out of {{strategies.count}} stay in profit on the past and **none on the
+future**. EUR/USD can easily cost that much on a standard account with no commission.
+
+**The more trades and the closer the stop, the more the spread costs.** With a 15-pip
+stop, a spread of {{strategies.spread}} pips takes a tenth of the risk, from a winning trade and a losing
+one alike. Breakout opened **the most trades**, {{strategies.breakout.trades}}, and such a spread would cost it
+{{strategies.breakout.cost}}. Work out your own spread in the
+[cost calculator](cost-calculator.md).
+
+The slider simplifies things: its spread never changes. In reality it is wider at night
+and around news. A wide spread also hits the stop more often, and the calculation
+leaves that out.
 
 ## What this means and what it does not
 
@@ -102,6 +126,7 @@ profit. Now the entry candle counts, and the profit has turned into a loss.
 
 ## Next
 
+- [Ten years and two crises](long-history.md) — Breakout on daily candles since 2017.
 - [Why a backtest lies](overfitting.md) — the same trap on parameters.
 - [Carrying over to other pairs](multipair.md) — the same on markets.
 - [Skill or luck](monte-carlo.md) — a check on your own series.

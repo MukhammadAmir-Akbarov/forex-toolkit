@@ -15,8 +15,11 @@
 * часовой таймфрейм отдают максимум за ~730 дней → качаем ``729d``;
 * дневной — за всю историю (``max``), сезонность любит длинные ряды.
 
-Слияние с уже лежащими CSV — по ключу времени: строки с совпадающим
-таймстампом перезаписываются свежими, остальные сохраняются. Поэтому локальный
+Закрытие дневной свечи в источнике повторяет её открытие. Где оно важно,
+бери открытие следующей свечи: см. load_daily в tools/long_history_scan.py.
+
+Слияние с уже лежащими CSV — по моменту времени: совпадающие строки
+перезаписываются свежими, остальные сохраняются. Поэтому локальный
 архив с длинной историей не схлопывается до «последних двух лет», а каталог
 data/ в гит не коммитится: CI скачивает всё с нуля за один прогон.
 """
@@ -26,6 +29,7 @@ from __future__ import annotations
 import argparse
 import csv
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -52,18 +56,28 @@ TIMEFRAMES = {
 COLUMNS = ["open", "high", "low", "close"]
 
 
-def merge_rows(existing: list[dict], fresh: list[dict], key: str) -> list[dict]:
-    """Склеивает старые и новые строки по ключу времени.
+def _moment(stamp: str, key: str) -> str | datetime:
+    """Одна свеча — один ключ, в каком бы поясе ни была записана.
 
-    Свежая строка с уже известным таймстампом перезаписывает старую (источник
+    Старые архивы лежат в «+01:00», свежие строки — в UTC или без пояса: по
+    тексту одна и та же свеча попадала в архив дважды.
+    """
+    if key == "Date":
+        return stamp[:10]
+    moment = datetime.fromisoformat(stamp)
+    return moment if moment.tzinfo else moment.replace(tzinfo=timezone.utc)
+
+
+def merge_rows(existing: list[dict], fresh: list[dict], key: str) -> list[dict]:
+    """Склеивает старые и новые строки по моменту времени.
+
+    Свежая строка с уже известным временем перезаписывает старую (источник
     иногда правит последнюю свечу задним числом), остальное сохраняется как
     есть. Результат отсортирован по времени — гарантия порядка, даже если
     источник прислал куски не по порядку.
     """
-    merged = {row[key]: row for row in existing}
-    for row in fresh:
-        merged[row[key]] = row
-    return [merged[stamp] for stamp in sorted(merged)]
+    merged = {_moment(row[key], key): row for row in [*existing, *fresh]}
+    return [merged[moment] for moment in sorted(merged)]
 
 
 def normalize_frame(frame, time_column: str) -> list[dict]:

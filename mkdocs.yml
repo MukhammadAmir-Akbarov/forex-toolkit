@@ -25,6 +25,8 @@ hooks:
   - hooks/list_gaps.py
   # Структурированные данные schema.org (JSON-LD) для SEO rich-результатов.
   - hooks/structured_data.py
+  # Старые адреса объединённых страниц. До кириллицы: она копирует и их.
+  - hooks/redirects.py
   # Статическое кириллическое зеркало /uz-cyrl/ (post-build, серверный рендер).
   # Должен идти ПОСЛЕ structured_data.py, чтобы JSON-LD уже был в <head>.
   - hooks/translit_cyrl.py
@@ -175,13 +177,11 @@ plugins:
             "🆘 Ответственная торговля": "🆘 Responsible trading"
             "Anti-Tilt протокол": "Anti-Tilt protocol"
             "Emergency card": "Emergency card"
-            "Daily routine": "Daily routine"
-            "🚦 Предторговый чек-лист": "🚦 Pre-trade checklist"
             "Trading Plan": "Trading Plan"
             "First 100 Days": "First 100 Days"
             "🏆 Мой прогресс": "🏆 My progress"
             "🧭 Личный кабинет": "🧭 Student Dashboard"
-            "Чек-лист": "Checklist"
+            "🖨️ Лист для печати": "🖨️ Print sheet"
             "FAQ": "FAQ"
             "Глоссарий": "Glossary"
             "Сравнение брокеров": "Broker comparison"
@@ -190,13 +190,11 @@ plugins:
             "🎥 Видео-скрипты для самозаписи": "🎥 Video scripts to record yourself"
             "🎥 Скрипт 1 целиком": "🎥 Script 1 in full"
             "🎥 Скрипт 4 целиком": "🎥 Script 4 in full"
-            "Шаблон": "Template"
-            "Расширенный": "Extended"
-            "📅 Еженедельный отчёт": "📅 Weekly report"
-            "Demo vs Real": "Demo vs Real"
-            "Mistakes log": "Mistakes log"
             "📊 Веб-журнал": "📊 Web journal"
-            "README": "README"
+            "📒 Журнал и режим": "📒 Journal and routine"
+            "🛑 Тренажёр «Поставь стоп»": "🛑 Place-the-stop trainer"
+            "🕰️ Десять лет и два кризиса": "🕰️ Ten years and two crises"
+            "📱 Мини-приложение": "📱 Mini app"
             "📐 Калькулятор позиции": "📐 Position calculator"
             "💰 Калькулятор маржи": "💰 Margin calculator"
             "💲 Калькулятор пипса": "💲 Pip calculator"
@@ -321,13 +319,11 @@ plugins:
             "🆘 Ответственная торговля": "🆘 Mas'uliyatli savdo"
             "Anti-Tilt протокол": "Anti-Tilt protokoli"
             "Emergency card": "Favqulodda karta"
-            "Daily routine": "Kunlik tartib"
-            "🚦 Предторговый чек-лист": "🚦 Savdo oldidan checklist"
             "Trading Plan": "Savdo rejasi"
             "First 100 Days": "Birinchi 100 kun"
             "🏆 Мой прогресс": "🏆 Mening progressim"
             "🧭 Личный кабинет": "🧭 O'quvchi kabineti"
-            "Чек-лист": "Checklist"
+            "🖨️ Лист для печати": "🖨️ Chop etish varag'i"
             "FAQ": "Savol-javob"
             "Глоссарий": "Lug'at"
             "Сравнение брокеров": "Brokerlarni taqqoslash"
@@ -336,13 +332,11 @@ plugins:
             "🎥 Видео-скрипты для самозаписи": "🎥 O'zingiz yozish uchun video-skriptlar"
             "🎥 Скрипт 1 целиком": "🎥 1-skript to'liq"
             "🎥 Скрипт 4 целиком": "🎥 4-skript to'liq"
-            "Шаблон": "Shablon"
-            "Расширенный": "Kengaytirilgan"
-            "📅 Еженедельный отчёт": "📅 Haftalik hisobot"
-            "Demo vs Real": "Demo vs Real"
-            "Mistakes log": "Xatolar jurnali"
             "📊 Веб-журнал": "📊 Veb-jurnal"
-            "README": "README"
+            "📒 Журнал и режим": "📒 Jurnal va tartib"
+            "🛑 Тренажёр «Поставь стоп»": "🛑 «Stopni qo'ying» trenajyori"
+            "🕰️ Десять лет и два кризиса": "🕰️ O'n yil va ikki inqiroz"
+            "📱 Мини-приложение": "📱 Mini-ilova"
             "📐 Калькулятор позиции": "📐 Pozitsiya kalkulyatori"
             "💰 Калькулятор маржи": "💰 Marja kalkulyatori"
             "💲 Калькулятор пипса": "💲 Pip kalkulyatori"
@@ -499,14 +493,12 @@ nav:
       - Я слил депозит — что делать: extras/lost-deposit.md
       - Anti-Tilt протокол: extras/anti-tilt-protocol.md
       - Emergency card: extras/emergency-card.md
-      - Daily routine: extras/daily-routine.md
-      - 🚦 Предторговый чек-лист: extras/pre-trade-check.md
   - Шаблоны:
       - Trading Plan: extras/trading-plan-template.md
       - First 100 Days: extras/first-100-days.md
       - 🏆 Мой прогресс: extras/progress.md
       - 🧭 Личный кабинет: extras/dashboard.md
-      - Чек-лист: extras/checklist-printable.md
+      - 🖨️ Лист для печати: extras/checklist-printable.md
       - FAQ: extras/faq.md
       - Глоссарий: extras/glossary.md
       - Сравнение брокеров: extras/brokers-comparison.md
@@ -519,12 +511,7 @@ nav:
       - 🎥 Скрипт 4 целиком: extras/video-script-4-full.md
   - Журнал:
       - 📊 Веб-журнал: journal/web-journal.md
-      - Шаблон: journal/trading-journal-template.md
-      - Расширенный: journal/journal-extended.md
-      - 📅 Еженедельный отчёт: journal/weekly-report-template.md
-      - Demo vs Real: journal/demo-vs-real-comparison.md
-      - Mistakes log: journal/mistakes-log.md
-      - README: journal/README.md
+      - 📒 Журнал и режим: journal/README.md
   - Инструменты:
       - 🧭 Тест готовности: tools/risk-profile.md
       - "🚦 Готов ли я к реалу?": tools/demo-readiness.md
@@ -546,6 +533,7 @@ nav:
       - 🩹 Восстановление просадки: tools/drawdown-recovery.md
       - 💼 Жить с трейдинга: tools/living-capital.md
       - 🎮 Тренажёр Replay: tools/replay-trainer.md
+      - 🛑 Тренажёр «Поставь стоп»: tools/stop-trainer.md
       - 🕯️ Тренажёр паттернов: tools/pattern-trainer.md
       - 📰 Симулятор новостей: tools/news-simulator.md
       - 🎣 Почему бэктест врёт: tools/overfitting.md
@@ -556,8 +544,10 @@ nav:
       - 🧱 Тренажёр DOM/ленты: tools/dom-trainer.md
       - ⏱️ Дрель сайзинга: tools/sizing-drill.md
       - 🏁 Какая стратегия лучше: tools/strategy-ranking.md
+      - 🕰️ Десять лет и два кризиса: tools/long-history.md
       - 🎚️ Ведение открытой позиции: tools/position-management.md
       - 🎓 Итоговый экзамен: tools/exam.md
+      - 📱 Мини-приложение: tools/mini-app.md
       - Tools README: tools/README.md
       - Bot README: bot/README.md
   - Продвинутое:
@@ -601,13 +591,15 @@ extra:
     category: Announcements
     category_id: DIC_kwDOSi9ouM4C9qBu
 
+  # Канал в Telegram, например "@my_channel". Пока пусто, последний значок в
+  # подвале ведёт на GitHub Discussions; впишешь канал — на него
+  # (overrides/partials/social.html).
+  telegram_channel: ""
+
   social:
     - icon: fontawesome/brands/github
       link: https://github.com/MukhammadAmir-Akbarov/forex-toolkit
       name: GitHub
-    - icon: fontawesome/brands/telegram
-      link: https://github.com/MukhammadAmir-Akbarov/forex-toolkit/discussions
-      name: Discussions
   # Виджет «Была ли страница полезна?» включён. Чтобы данные собирались в
   # Google Analytics — заведи бесплатный GA4 и добавь сюда:
   #   analytics: { provider: google, property: G-XXXXXXXXXX, feedback: {...} }

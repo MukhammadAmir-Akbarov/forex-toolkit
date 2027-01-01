@@ -68,6 +68,23 @@ def test_merge_sorts_even_if_source_sent_chunks_out_of_order():
     ]
 
 
+def test_merge_sees_one_candle_behind_different_time_zones():
+    """Старый архив записан в +01:00, свежие строки — в UTC или без пояса."""
+    hours = merge_rows(
+        [_row("2026-05-19 01:00:00+01:00")],
+        [_row("2026-05-19 00:00:00+00:00")],
+        "Datetime",
+    )
+    days = merge_rows(
+        [{"Date": "2026-05-19 00:00:00+01:00"}],
+        [{"Date": "2026-05-19 00:00:00"}],
+        "Date",
+    )
+
+    assert [r["Datetime"] for r in hours] == ["2026-05-19 00:00:00+00:00"]
+    assert [r["Date"] for r in days] == ["2026-05-19 00:00:00"]
+
+
 def test_normalize_flat_columns_drops_nan_candles():
     frame = pd.DataFrame(
         {

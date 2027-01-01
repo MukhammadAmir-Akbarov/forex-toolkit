@@ -11,7 +11,7 @@ widgets: [onboarding]
   <div class="fx-blob fx-blob--2" aria-hidden="true"></div>
   <div class="fx-blob fx-blob--3" aria-hidden="true"></div>
   <p class="fx-hero__eyebrow">O'quv loyihasi · Bepul · MIT litsenziyasi</p>
-  <p class="fx-hero__subtitle">Forexni noldan o'rganish uchun to'liq kurs — nazariya, Python-asboblar,<br>savdo strategiyalari va amaliyot bir joyda.</p>
+  <p class="fx-hero__subtitle">Forexni noldan o'rganish uchun to'liq kurs — nazariya, Python-asboblar, <br>savdo strategiyalari va amaliyot bir joyda.</p>
   <div class="fx-hero__cta">
     <a href="first-15/" class="md-button md-button--primary">Men yangiman — noldan boshlash →</a>
     <a href="roadmap/#roadmap-diag" class="md-button">Men allaqachon savdo qilaman →</a>

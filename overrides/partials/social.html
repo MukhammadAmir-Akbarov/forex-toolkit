@@ -1,0 +1,19 @@
+{#-
+  Значки в подвале: список extra.social и последний значок по настройке
+  extra.telegram_channel. Канал задан — ведём в Telegram, нет — в Discussions.
+-#}
+{% macro icon(link, name, file) %}
+  <a href="{{ link }}" target="_blank" rel="noopener" title="{{ name | e }}" class="md-social__link">
+    {% include ".icons/" ~ file ~ ".svg" %}
+  </a>
+{% endmacro %}
+<div class="md-social">
+  {% for social in config.extra.social %}
+    {{ icon(social.link, social.name, social.icon) }}
+  {% endfor %}
+  {% if config.extra.telegram_channel %}
+    {{ icon("https://t.me/" ~ config.extra.telegram_channel | replace("@", ""), "Telegram", "fontawesome/brands/telegram") }}
+  {% else %}
+    {{ icon(config.repo_url ~ "/discussions", "GitHub Discussions", "octicons/comment-discussion-16") }}
+  {% endif %}
+</div>

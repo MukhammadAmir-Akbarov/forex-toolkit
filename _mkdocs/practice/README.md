@@ -29,7 +29,7 @@
 | Инструмент | Где | Что делает |
 |---|---|---|
 | 📊 WinRate × RR калькулятор | [tools/winrate-rr-calculator](../tools/winrate-rr-calculator.md) | Покажет, прибыльна ли твоя стратегия по математике |
-| 📅 Шаблон еженедельного отчёта | [journal/weekly-report-template](../journal/weekly-report-template.md) | Готовый формат недельной отчётности |
+| 📅 Шаблон еженедельного отчёта | [journal/README](../journal/README.md#week) | Готовый формат недельной отчётности |
 
 ---
 
@@ -47,7 +47,7 @@
 
 1. [Сейф (BU)](breakeven-protocol.md) — защити то, что зарабатываешь
 2. [Доливка](scaling-in.md) — отделяй её от усреднения
-3. [Шаблон отчёта](../journal/weekly-report-template.md) — начни видеть свою статистику
+3. [Шаблон отчёта](../journal/README.md#week) — начни видеть свою статистику
 
 ### Если ты торгуешь золото:
 
