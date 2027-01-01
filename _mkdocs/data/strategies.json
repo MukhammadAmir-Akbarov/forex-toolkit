@@ -10,7 +10,7 @@
   "split_at": "2025-07-30 14:00:00+00:00",
   "to": "2026-05-19 20:00:00+00:00",
   "min_trades": 20,
-  "generated_at": "2026-12-23"
+  "generated_at": "2027-01-01"
  },
  "strategies": [
   {
@@ -101,18 +101,18 @@
   {
    "name": "London Open Range",
    "past": {
-    "total_r": -40.069,
-    "trades": 256,
-    "win_rate": 30.08,
-    "profit_factor": 0.768,
-    "max_dd": 56.293
+    "total_r": -12.86,
+    "trades": 249,
+    "win_rate": 34.54,
+    "profit_factor": 0.918,
+    "max_dd": 33.639
    },
    "future": {
-    "total_r": 12.344,
-    "trades": 174,
-    "win_rate": 40.8,
-    "profit_factor": 1.118,
-    "max_dd": 14.555
+    "total_r": -4.21,
+    "trades": 161,
+    "win_rate": 37.27,
+    "profit_factor": 0.957,
+    "max_dd": 18.062
    }
   }
  ]

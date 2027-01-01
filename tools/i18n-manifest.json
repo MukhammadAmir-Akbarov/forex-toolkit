@@ -584,10 +584,10 @@
     },
     "tools/strategy-ranking.md": {
       "locales": {
-        "en": "d25535d0e61aa4a6778dc04de6c94e9f1687d6b93698e1b734396549554c4954",
-        "uz": "d25535d0e61aa4a6778dc04de6c94e9f1687d6b93698e1b734396549554c4954"
+        "en": "dc766c312d6c6d9b07baebd92e247f4a60006b064f8e57108ab3f2608fafd009",
+        "uz": "dc766c312d6c6d9b07baebd92e247f4a60006b064f8e57108ab3f2608fafd009"
       },
-      "ru_sha256": "d25535d0e61aa4a6778dc04de6c94e9f1687d6b93698e1b734396549554c4954"
+      "ru_sha256": "dc766c312d6c6d9b07baebd92e247f4a60006b064f8e57108ab3f2608fafd009"
     },
     "tools/trade-desk.md": {
       "locales": {
