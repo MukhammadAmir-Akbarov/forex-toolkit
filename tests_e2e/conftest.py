@@ -102,10 +102,12 @@ def pw_page(_browser):
     crashes: list[str] = []
 
     def remember(error) -> None:
-        # Не наше: внешние адреса режет сам тест (mermaid с unpkg), а __md_get —
-        # чтение настроек темой, при запрете хранилища она бросает сама.
+        # Не наше: внешние адреса режет сам тест (mermaid с unpkg); __md_get —
+        # чтение настроек темой, при запрете хранилища она бросает сама;
+        # importScripts — поиск темы без сети, когда тест её отключил.
         text = f"{error}\n{error.stack}"
-        if "Invalid script: https://" not in text and "__md_get" not in text:
+        foreign = ("Invalid script: https://", "__md_get", "'importScripts'")
+        if not any(mark in text for mark in foreign):
             crashes.append(f"{page.url}: {error}")
 
     page.on("pageerror", remember)
