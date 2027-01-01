@@ -235,18 +235,19 @@ Aniq signal bo'lgan o'quv misoli:
 
 **Ko'rganlarimiz:**
 
-1. **Yuqoriga trend:** narx 1.0820 dan 1.097+ ga harakat qilmoqda, EMA50 (ko'k) va EMA200 (qizil) yuqoriga qarab ajralyapti — klassik trend tuzilmasi.
-2. **EMA50 ga orqaga qaytish:** 52–55-shamlarda narx yuqoriga impulsdan keyin EMA50 ga tushdi.
-3. **Tasdiqlash buqali shami** 55-shamda.
-4. **Kirish nuqtasi:** 1.0961 (signal shami yopilgandan keyin).
-5. **Stop Loss:** 1.0936 (25 pips xavf, oxirgi swing-minimumdan past).
-6. **Take Profit:** 1.1011 (50 pips, R:R = 1:2).
+1. **Yuqoriga trend:** narx 1.106 dan 1.115 gacha ko'tarildi, EMA50 (ko'k) o'smoqda va doim EMA200 (qizil) dan yuqorida.
+2. **EMA50 ga orqaga qaytish:** 44-shamdagi cho'qqidan keyin narx 11 ta shamda EMA50 ga qaytdi.
+3. **Tasdiqlash buqali shami** 55-shamda: bolg'a, pastki soyasi EMA50 ga deyarli tegadi, yopilishi esa undan atigi 8 pips uzoqda (qoida — 10 pipsdan oshmasin).
+4. **Kirish nuqtasi:** 1.1118 (signal shami yopilgandan keyin).
+5. **Stop Loss:** 1.1106 (12 pips xavf: qaytish minimumidan 5 pips past).
+6. **Take Profit:** 1.1142 (24 pips, R:R = 1:2).
 
-$1000 depozitdan 0.5% xavf (= $5) va 25 pips stop bilan:
+$1000 depozitdan 0.5% xavf (= $5) va 12 pips stop bilan:
 ```
-Pozitsiya hajmi = 5 / (25 × 10) = 0.02 lot
-Potensial foyda = 50 × 10 × 0.02 = $10
-Nisbat = $5 xavf / $10 foyda = 1:2 ✓
+Pozitsiya hajmi = 5 / (12 × 10) = 0.0417 → 0.04 lot (pastga yaxlitlaymiz)
+Xavf = 12 × 10 × 0.04 = $4.80
+Potensial foyda = 24 × 10 × 0.04 = $9.60
+Nisbat = $4.80 xavf / $9.60 foyda = 1:2 ✓
 ```
 
 ---
