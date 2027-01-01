@@ -127,8 +127,8 @@ Steps:
 ```
 Steps:
 1. Find yesterday's VAH and VAL
-2. If price approaches VAL from below and bounces → long
-3. If price approaches VAH from above and bounces → short
+2. If price comes down to VAL from above and bounces up → long
+3. If price comes up to VAH from below and bounces down → short
 4. Stop outside the VA
 5. Target — POC
 ```
@@ -265,10 +265,10 @@ prediction, and an honest score against a coin flip.
   {
     "q": "POC (Point of Control) is…",
     "options": [
-      "The level where price opened",
+      "The level where the session opened",
       "The level with the highest traded volume",
-      "The midpoint of the daily candle",
-      "The trend breakout point"
+      "The midpoint between the day's high and low",
+      "The level whose breakout started the trend"
     ],
     "answer": 1,
     "explain": "POC is the period's most 'honest' price by volume; strategies like POC Magnet are built around it."
@@ -276,10 +276,10 @@ prediction, and an honest score against a coin flip.
   {
     "q": "Why can't retail forex traders see a real order book?",
     "options": [
-      "Forex is a decentralized OTC market — no single order book exists",
-      "Brokers deliberately hide it from clients",
-      "Only banks have an order book",
-      "MT5 does not support order books"
+      "The market is OTC: there is no single book",
+      "Brokers deliberately hide it from their clients",
+      "It exists, but only banks are given access",
+      "The MT5 terminal is not able to display it"
     ],
     "answer": 0,
     "explain": "Unlike crypto and stock exchanges. Proxies are used instead: tick volume or CME futures volume."
@@ -287,10 +287,10 @@ prediction, and an honest score against a coin flip.
   {
     "q": "An LVN (low volume node) usually means price will…",
     "options": [
-      "Get stuck in that zone for a long time",
-      "Reverse there, guaranteed",
-      "Wander randomly",
-      "Run through that zone fast"
+      "Get stuck in that zone for long",
+      "Bounce off it as if off support",
+      "Return to it before the day ends",
+      "Pass through that zone quickly"
     ],
     "answer": 3,
     "explain": "Low liquidity → price slips through the zone. An HVN works the opposite way — as support/resistance."

@@ -4,10 +4,6 @@ widgets: [chapter-quiz]
 
 # "EMA50 Pullback with Trend" Strategy — In-Depth Breakdown
 
-!!! info "🌐 Translation / Перевод"
-    This is the English version of the page. The original is in Russian; switch languages using the language selector at the top of the page.
-    *Это английская версия страницы; оригинал доступен на русском.*
-
 > **This is an educational strategy, not a Holy Grail.** The goal is to show the structure of a trading approach: rules, risk management, verification. You must **test any strategy on demo for at least 100 trades** before trading real money.
 
 ## Table of Contents
@@ -368,8 +364,8 @@ Sometimes the market shifts "character" — for example, a trend gives way to a 
     "options": [
       "0.2 lots",
       "0.02 lots",
-      "0.5 lots",
-      "2 lots"
+      "0.04 lots",
+      "0.5 lots"
     ],
     "answer": 1,
     "explain": "$5 risk ÷ (25 × $10) = 0.02 lots. Formula: (Balance × Risk%) / (Stop Distance × pip value)."
@@ -377,10 +373,10 @@ Sometimes the market shifts "character" — for example, a trend gives way to a 
   {
     "q": "Where does the strategy place the stop-loss?",
     "options": [
-      "At a fixed 20 pips from entry",
-      "At breakeven right after entry",
-      "Beyond the last swing extreme plus 5 pips",
-      "No stop needed if the trend is strong"
+      "Always 20 pips from entry, on any pair",
+      "Where the loss equals 1% of the account",
+      "Beyond the last swing plus 5 pips",
+      "Exactly on the EMA50 line you entered from"
     ],
     "answer": 2,
     "explain": "The stop is a technical level: breaking it means your trend hypothesis is wrong. '20 pips because I feel like it' is not a stop."
@@ -388,13 +384,13 @@ Sometimes the market shifts "character" — for example, a trend gives way to a 
   {
     "q": "Which sign tells you to pause the strategy in a range?",
     "options": [
-      "RSI above 65",
-      "Any red candle on H1",
-      "Two winning trades in a row",
-      "EMA200 on H4 runs almost flat (slope < 5°) for 2–3 days"
+      "RSI stays above 65 for several hours in a row",
+      "Two red candles in a row appear on H1",
+      "Two winning trades in a row within a week",
+      "EMA200 on H4 is almost flat for 2–3 days"
     ],
     "answer": 3,
-    "explain": "Trend-following produces a streak of false signals in a range. A flat EMA200 on H4 is the range marker."
+    "explain": "Trend-following produces a streak of false signals in a range. A flat EMA200 on H4 (slope < 5°) is the range marker."
   }
 ]
 </script>

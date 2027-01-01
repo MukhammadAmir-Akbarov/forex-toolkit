@@ -44,7 +44,7 @@ widgets: [news-sim]
     "event": "🇨🇭 EUR/CHF 1,20 «pol»i uch yildan beri ushlab turibdi",
     "situation": "Shveytsariya Milliy banki uch yildan beri EUR/CHF ni 1,20 dan pastga tushirmaslikka va'da bermoqda. Juftlik 1,2010 atrofida. G'oya: deyarli risksiz long — 1,20 dan pastga «qo'yishmaydi», stop 30 pipsda.",
     "options": [
-      {"text": "Yelkani kattaroq olish: risk atigi 30 pips", "verdict": "bad", "why": "30 pipsli stop faqat oddiy bozorda himoya qiladi. Pol bekor qilinsa, narx stopdan sakrab o'tadi va zarar hisoblanganidan o'nlab baravar ko'p bo'ladi."},
+      {"text": "Kredit yelkasini kattaroq olish: risk atigi 30 pips", "verdict": "bad", "why": "30 pipsli stop faqat oddiy bozorda himoya qiladi. Pol bekor qilinsa, narx stopdan sakrab o'tadi va zarar hisoblanganidan o'nlab baravar ko'p bo'ladi."},
       {"text": "30 pipsli stop bilan odatiy 1% risk", "verdict": "ok", "why": "Intizomli, lekin hisob faqat narx bo'shlig'isiz to'g'ri: pol buzilsa, stop ancha pastda bajariladi va 1% ko'p marta katta zararga aylanadi."},
       {"text": "Narx bo'shlig'iga zaxirali kichik hajm va manfiy balansdan himoyasi bor broker", "verdict": "best", "why": "Markaziy bank va'dasi — kafolat emas. Hajm faqat stop ishga tushishiga emas, narx bo'shlig'iga ham bardosh beradigan qilib hisoblanadi."},
       {"text": "Stopsiz — 1,20 dan pastga baribir qo'yishmaydi", "verdict": "bad", "why": "Bu butun depozitni Markaziy bank so'ziga tikish. So'z esa ogohlantirishsiz o'zgaradi."}
@@ -78,12 +78,12 @@ widgets: [news-sim]
   },
   {
     "event": "📱 Telegram-kanaldagi «insayd»",
-    "situation": "Mashhur kanal yozadi: «Shoshilinch! Fed bir soatdan keyin favqulodda stavkani tushiradi». Iqtisodiy kalendarda hech narsa yo'q, Fed sayti jim.",
+    "situation": "Mashhur kanal yozadi: «Shoshilinch! Fed bir soatdan keyin favqulodda stavkani tushiradi». Iqtisodiy taqvimda hech narsa yo'q, Fed sayti jim.",
     "options": [
       {"text": "Hamma bilib olmasidan oldin darhol dollarni sotish", "verdict": "bad", "why": "Siz manbasiz mish-mishni savdo qilyapsiz. Soxta bo'lsa, harakat daqiqalar ichida sizga qarshi aylanadi."},
-      {"text": "Rasmiy manbalarni tekshirib, tasdiq bo'lmaguncha hech narsa qilmaslik", "verdict": "best", "why": "Tasdiqlangan ma'lumotlar savdo qilinadi: kalendar, markaziy bank sayti, yirik agentliklar. Manbasiz mish-mish — signal emas."},
+      {"text": "Rasmiy manbalarni tekshirib, tasdiq bo'lmaguncha hech narsa qilmaslik", "verdict": "best", "why": "Tasdiqlangan ma'lumotlar savdo qilinadi: taqvim, markaziy bank sayti, yirik agentliklar. Manbasiz mish-mish — signal emas."},
       {"text": "Kirmaslik, lekin har ehtimolga qarshi o'z pozitsiyalarini yopish", "verdict": "ok", "why": "Ehtiyotkor, lekin asossiz: siz mish-mishga reaksiya uchun spred to'laysiz. Avval manbani tekshiring."},
-      {"text": "Kech bo'lmasidan katta yelka bilan pozitsiya ochish", "verdict": "bad", "why": "Tekshirilmagan mish-mishda maksimal hajm — soxta yangiliklar hisoblarni aynan shunday bo'shatadi."}
+      {"text": "Kech bo'lmasidan katta kredit yelkasi bilan pozitsiya ochish", "verdict": "bad", "why": "Tekshirilmagan mish-mishda maksimal hajm — soxta yangiliklar hisoblarni aynan shunday bo'shatadi."}
     ],
     "reaction": "Yolg'on yangilik narxni soniyalar yoki daqiqalarga siljitadi — u rad etilguncha. Keyin harakat orqaga qaytadi va oxirgi bo'lib sakragan treyderlar eng yomon narxlarda chiqadi.",
     "history": "2013-yil 23-aprelda xakerlar AP agentligining Twitter-akkauntini buzib, «Oq uydagi portlashlar» haqida yozdi. Dow Jones indeksi daqiqalar ichida taxminan 140–150 punktga (≈1%) tushdi, S&P 500 bir lahza ≈$135 mlrd kapitalizatsiyani yo'qotdi — bozor esa pasayishni bir necha daqiqada qaytarib oldi."
@@ -106,7 +106,7 @@ yangiliklarda hali erta: avval demo va kuzatuv. Xavfli yurishlar avtomatik
 ravishda «🔁 Mening xatolarim» filtri bilan [flesh-kartochkalarga](flashcards.md)
 tushadi — ularni takrorlang.
 
-## Barcha stsenariylar tayanadigan uchta qoida
+## Barcha ssenariylar tayanadigan uchta qoida
 
 1. **Qizil yangilik oldidan pozitsiya yopiladi** yoki hech bo'lmasa
    breakevenga o'tkaziladi — va relizda stop slippage bilan bajarilishi

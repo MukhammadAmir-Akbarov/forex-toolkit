@@ -30,9 +30,9 @@ Let's go.
 
 First, in plain language: **what is forex**.
 
-**Forex** is the currency exchange market. The **largest financial market** in the world. Every day, **seven and a half trillion dollars** flows through it.
+**Forex** is the currency exchange market. The **largest financial market** in the world. Every day, **more than nine trillion dollars** flows through it — that's from the BIS survey for April 2025.
 
-For comparison: Apple's entire market capitalisation is around **three trillion**. And on forex, that kind of money moves between currencies **every single day**.
+For comparison: the whole of Apple, one of the most valuable companies in the world, is worth **a few trillion**. On forex, more than that changes hands **in a single day**.
 
 [*show an EUR/USD chart on screen*]
 
@@ -56,9 +56,9 @@ Think about it: you're entering an arena where **95 percent of the money** is mo
 
 Now for the uncomfortable part. **Why do most people lose?**
 
-I found the statistics. According to the **European regulator ESMA**, **between 74 and 89 percent** of retail traders **lose money**. That means **more than 8 out of 10**.
+I found the statistics. According to the **European regulator ESMA**, **between 74 and 89 percent** of retail traders **lose money**. That means **seven to nine people out of ten**.
 
-According to **NFA in the USA** — the average lifespan of a retail forex account is **four months**. After four months the account hits zero.
+And it's no secret: in Europe a broker is **required** to state on its website what percentage of its clients lose money. Go and look.
 
 [*pause, look directly into the camera*]
 

@@ -8,7 +8,7 @@ widgets: [onboarding]
   <div class="fx-blob fx-blob--1" aria-hidden="true"></div>
   <div class="fx-blob fx-blob--2" aria-hidden="true"></div>
   <div class="fx-blob fx-blob--3" aria-hidden="true"></div>
-  <p class="fx-hero__eyebrow">O'quv loyihasi · Bepul · MIT litsenziya</p>
+  <p class="fx-hero__eyebrow">O'quv loyihasi · Bepul · MIT litsenziyasi</p>
   <p class="fx-hero__subtitle">Forexni noldan o'rganish uchun to'liq kurs — nazariya, Python-asboblar,<br>savdo strategiyalari va amaliyot bir joyda.</p>
   <div class="fx-hero__cta">
     <a href="forex-guide/" class="md-button md-button--primary">O'qishni boshlash →</a>
@@ -30,7 +30,7 @@ widgets: [onboarding]
   <div class="fx-feature-card">
     <div class="fx-feature-card__icon">📚</div>
     <div class="fx-feature-card__title">Nazariya</div>
-    <p>25+ qo'llanma: «forex nima»dan boshlab texnik tahlil, savdo psixologiyasi va risk-menejmentgacha.</p>
+    <p>25+ qo'llanma: «forex nima» degan savoldan tortib texnik tahlil, savdo psixologiyasi va xavfni boshqarishgacha.</p>
     <a href="forex-guide/">Darslikni o'qish →</a>
   </div>
   <div class="fx-feature-card">
@@ -42,43 +42,43 @@ widgets: [onboarding]
   <div class="fx-feature-card">
     <div class="fx-feature-card__icon">🎯</div>
     <div class="fx-feature-card__title">Amaliyot</div>
-    <p>Unit-testli 6 ta strategiya, tarix bo'yicha mashq uchun Replay Trainer, yakuniy imtihon va savdo jurnali.</p>
+    <p>Unit-testlari bor 6 ta strategiya, bozor tarixida mashq qilish uchun Replay Trainer, yakuniy imtihon va savdo jurnali.</p>
     <a href="practice/trading-sessions/">Amaliyotni boshlash →</a>
   </div>
 </div>
 
-## Noldan treyderlik yo'li
+## Treyderlik yo'li: noldan boshlab
 
 <div class="fx-path">
   <div class="fx-path__step">
     <div class="fx-path__num">1</div>
     <div class="fx-path__icon">📖</div>
-    <div class="fx-path__title">O'qi</div>
-    <p>Nazariyani o'rgan — valyuta bozori asoslaridan strategiya va risk-menejmentgacha.</p>
+    <div class="fx-path__title">O'qing</div>
+    <p>Nazariyani o'rganing — valyuta bozori asoslaridan strategiya va xavfni boshqarishgacha.</p>
     <a href="forex-guide/">Darslikni ochish →</a>
   </div>
   <div class="fx-path__arrow">›</div>
   <div class="fx-path__step">
     <div class="fx-path__num">2</div>
     <div class="fx-path__icon">🔢</div>
-    <div class="fx-path__title">Hisobla</div>
-    <p>Lot hajmi, marja va risk/foyda nisbatini hisoblash uchun kalkulyatorlardan foydalaning.</p>
+    <div class="fx-path__title">Hisoblang</div>
+    <p>Lot hajmi, marja, xavf va foyda nisbatini kalkulyatorlarda hisoblang.</p>
     <a href="tools/position-calculator/">Kalkulyatorni ochish →</a>
   </div>
   <div class="fx-path__arrow">›</div>
   <div class="fx-path__step">
     <div class="fx-path__num">3</div>
     <div class="fx-path__icon">🎮</div>
-    <div class="fx-path__title">Mashq qil</div>
-    <p>Replay Trainer yordamida tarixiy ma'lumotlarda haqiqiy pul xavfisiz ko'nikmalaringizni sinab ko'ring.</p>
+    <div class="fx-path__title">Mashq qiling</div>
+    <p>Replay Trainer'da bozor tarixi bilan mashq qiling: haqiqiy pulingiz xavf ostida qolmaydi.</p>
     <a href="tools/replay-trainer/">Trenajyorni ochish →</a>
   </div>
   <div class="fx-path__arrow">›</div>
   <div class="fx-path__step">
     <div class="fx-path__num">4</div>
     <div class="fx-path__icon">📓</div>
-    <div class="fx-path__title">Yozib bor</div>
-    <p>Savdo kundaligini yuring — natijalarni tahlil qiling va strategiyangizni doimiy takomillashtiring.</p>
+    <div class="fx-path__title">Yozib boring</div>
+    <p>Savdo jurnalini yuriting — natijalarni tahlil qiling va strategiyangizni izchil yaxshilab boring.</p>
     <a href="journal/web-journal/">Jurnalni ochish →</a>
   </div>
 </div>
@@ -87,23 +87,23 @@ widgets: [onboarding]
 
 <div class="grid cards" markdown>
 
--   📕 **PDF-darslik** (1.1 MB)
+-   📕 **PDF-darslik** (~1.3 MB)
 
     ---
 
-    Chop etish va oflayn o'qish uchun to'liq darslik PDF formatida, hozircha rus tilida.
+    To'liq darslik PDF formatida: chop etish va internetsiz o'qish uchun. Hozircha rus tilida.
 
     [📥 PDF yuklab olish (rus tilida)](https://github.com/MukhammadAmir-Akbarov/forex-toolkit/releases/latest/download/forex-handbook.pdf){ .md-button .md-button--primary }
 
--   📄 **Word-versiyasi** (962 KB)
+-   📄 **Word versiyasi** (~0.9 MB)
 
     ---
 
-    O'sha darslikning tahrirlanadigan `.docx` formatidagi versiyasi, faqat rus tilida.
+    Xuddi shu darslik, tahrirlash mumkin bo'lgan `.docx` formatida. Hozircha rus tilida.
 
     [📥 DOCX yuklab olish (rus tilida)](https://github.com/MukhammadAmir-Akbarov/forex-toolkit/releases/latest/download/forex-guide-rus.docx){ .md-button }
 
--   🛠️ **Manba kodi**
+-   🛠️ **Dastur kodi**
 
     ---
 
@@ -115,14 +115,14 @@ widgets: [onboarding]
 
 !!! warning "⚠️ MUHIM OGOHLANTIRISH"
     Bu hujjat — **o'quv materiali**, moliyaviy maslahat emas.
-    Forex — yuqori xavfli faoliyat. ESMA ma'lumotlariga ko'ra, **74–89%**
-    chakana treyderlar pul yo'qotadi. Hech qachon yo'qotishga tayyor
-    bo'lmagan pulingiz bilan savdo qilmang.
+    Forex — yuqori xavfli faoliyat. ESMA ma'lumotlariga ko'ra, chakana
+    treyderlarning **74–89%** i pul yo'qotadi. Yo'qotishga tayyor bo'lmagan
+    pulingiz bilan hech qachon savdo qilmang.
 
 !!! info "🌐 Til haqida"
     Barcha sahifalar o'zbek tilida bor. Tarjimada xato ko'rdingizmi?
     [GitHub'da yozib qoldiring](https://github.com/MukhammadAmir-Akbarov/forex-toolkit/issues).
 
-## 📜 Mas'uliyatdan ozod qilish
+## 📜 Mas'uliyat haqida
 
-Barcha materiallar o'quv mavzularidir. Muallif litsenziyalangan moliyaviy maslahatchi emas. Savdo qarorlarini o'zingiz, o'z mas'uliyatingiz ostida qabul qilasiz.
+Barcha materiallar o'quv maqsadida tayyorlangan. Muallif litsenziyalangan moliyaviy maslahatchi emas. Savdo bo'yicha qarorni o'zingiz, o'z mas'uliyatingiz ostida qabul qilasiz.

@@ -5,7 +5,7 @@
 Ishga tushirgandan so'ng **slayderlar bilan veb-sahifa** ochiladi, u yerda quyidagilarni amalga oshirish mumkin:
 
 - Strategiyani ochiladigan ro'yxatdan tanlash
-- R:R, win rate, shamlar soni slayderlarini harakatlatish
+- Slayderlarni surish: R:R, shamlar soni, savdodagi xavf
 - **Yangilangan** equity curve, metrikalar, savdolar jadvalini darhol ko'rish
 - Signal markerli narx grafigi
 
@@ -13,18 +13,22 @@ Bu turli parametrlar bilan Python-skriptni qayta ishga tushirishdan ancha qulay.
 
 ## 1-qadam: Streamlit o'rnatish
 
+Loyiha hali kompyuteringizda yo'qmi? Avval [uni yuklab oling va kutubxonalarni o'rnating](../КАК-ПОЛЬЗОВАТЬСЯ.md) — 5-bo'lim, bir marta qilinadi.
+
 ```bash
-cd /Users/mukhammadamir/Sites/WORK/trading
-.venv/bin/pip install streamlit plotly
+cd ~/forex-toolkit
+.venv/bin/pip install -e ".[web]"
 ```
 
-Bu Streamlit (~30 MB) ni o'rnatadi.
+Bu loyihaga Streamlit va Plotly'ni qo'shadi. Windows'da shu yerda va keyin ham `.venv/bin/streamlit` o'rniga `.venv\Scripts\streamlit` yozing.
 
 ## 2-qadam: Ishga tushirish
 
 ```bash
-.venv/bin/streamlit run advanced/streamlit_app.py
+.venv/bin/streamlit run advanced/streamlit_app.py --server.address localhost
 ```
+
+`--server.address localhost` — «faqat shu kompyuterda ko'rsat» degani. Bu parametrsiz panel butun tarmoqqa ko'rinadi, paroli esa yo'q.
 
 Nima bo'ladi:
 
@@ -44,7 +48,7 @@ Nima bo'ladi:
 - **Namunadagi shamlar soni** — qancha H1-sham generatsiya qilish (ko'proq = ko'proq savdo)
 - **R:R** — Risk/Reward nisbati (1.0–5.0)
 - **Random seed** — takrorlanish uchun (bir xil son = bir xil ma'lumotlar)
-- **Savdodagi xavf** — yakuniy % hisoblash uchun
+- **Savdodagi xavf** — yakuniy % hisoblash uchun (0.1–1.0, standart 0.5)
 
 ### Sahifaning asosiy qismi
 
@@ -95,7 +99,7 @@ Qayta ishga tushirish uchun — 2-qadamni takrorlang.
 Agar Streamlit doimo ishlashini istasangiz:
 
 ```bash
-.venv/bin/streamlit run advanced/streamlit_app.py &
+.venv/bin/streamlit run advanced/streamlit_app.py --server.address localhost &
 ```
 
 Kerak bo'lmaganda o'chirish uchun:
@@ -105,7 +109,7 @@ pkill -f streamlit
 
 ## Boshqa qurilmadan kirish (ixtiyoriy)
 
-Odatda Streamlit faqat o'z kompyuteringizda ko'rinadi. Bir xil Wi-Fi tarmog'idagi telefondan ochish uchun:
+2-qadamdagi buyruq panelni faqat o'z kompyuteringizda ko'rsatadi. Uni shu **uydagi** Wi-Fi tarmog'iga ulangan telefondan ochish uchun:
 
 ```bash
 .venv/bin/streamlit run advanced/streamlit_app.py --server.address 0.0.0.0
@@ -113,19 +117,21 @@ Odatda Streamlit faqat o'z kompyuteringizda ko'rinadi. Bir xil Wi-Fi tarmog'idag
 
 Keyin telefonda quyidagini oching:
 ```
-http://<Mac-ning-IP-manzili>:8501
+http://<kompyuteringizning-IP-manzili>:8501
 ```
 
-IP manzilini bilish: `ifconfig | grep "inet 192"`
+IP manzilini bilish: `ifconfig | grep "inet 192"` (macOS), `hostname -I` (Linux), `ipconfig` (Windows).
+
+**⚠️** Begona tarmoqda (kafe, ishxona) va serverda bunday ishga tushirmang: istalgan odam kira oladi. Server uchun [SSH-tunnel](SETUP-vps-deployment.md) bor.
 
 ## Bulutda joylashtirish (ilg'or foydalanuvchilar uchun)
 
-Streamlit Cloud (bepul) yoki Render / Railway:
+Streamlit Community Cloud (bepul):
 
-1. Loyihani GitHub ga yuklang
-2. streamlit.io/cloud saytida ro'yxatdan o'ting
-3. Repozitoriyni ulang → `advanced/streamlit_app.py` ni tanlang
-4. Ommaviy URL olasiz
+1. **Fork** tugmasi bilan [repozitoriy](https://github.com/MukhammadAmir-Akbarov/forex-toolkit) nusxasini oling
+2. Nusxaning ildiziga to'rt qatorli `requirements.txt` faylini qo'shing: `streamlit`, `plotly`, `numpy`, `pandas`
+3. [share.streamlit.io](https://share.streamlit.io) saytida ro'yxatdan o'ting, nusxani ulang → `advanced/streamlit_app.py` ni tanlang
+4. Ommaviy URL olasiz — uni istalgan odam ocha oladi
 
 **⚠️** Haqiqiy ma'lumotlar bilan savdolar jurnalini ommaviy repozitoriyga joylamang.
 
@@ -142,14 +148,14 @@ Qo'lda oching: http://localhost:8501
 ### 8501-port band
 
 ```bash
-.venv/bin/streamlit run advanced/streamlit_app.py --server.port 8502
+.venv/bin/streamlit run advanced/streamlit_app.py --server.address localhost --server.port 8502
 ```
 
 ### Streamlit import xatosi bilan ishlamayapti
 
 Barcha bog'liqliklar o'rnatilganligini tekshiring:
 ```bash
-.venv/bin/pip install streamlit plotly pandas numpy matplotlib
+.venv/bin/pip install -e ".[web]"
 ```
 
 ### Grafiklar yangilanmayapti

@@ -18,16 +18,16 @@
 
 MetaTrader 5 for Mac comes in two variants:
 
-**Option A: native (recommended)**
+**Option A: from the broker's website (recommended)**
 1. Open your broker's website → **"Download MT5"** section → **Mac**
 2. A `.dmg` file (~60 MB) will download
 3. Open it → drag MT5 into Applications
 4. Launch it → if macOS blocks it, allow it in System Settings
 
-**Option B: via WINE (if the native version doesn't work)**
-1. Download **MetaTrader 5** from metaquotes.net
-2. Install Wine: `brew install --cask wine-stable`
-3. Open the .exe file through Wine
+**Option B: from the MetaTrader website (if the broker has no Mac version)**
+1. Open [metatrader5.com](https://www.metatrader5.com/en/download) → download the **macOS** version
+2. Run the installer — it sets up everything it needs, including Wine
+3. In the app choose your broker by the server name from the email
 
 ### Windows
 1. Broker's website → Download → Windows
@@ -142,7 +142,7 @@ It is worth **also** copying this history into your own Markdown/CSV journal, be
 | **Ctrl+T** | Terminal panel at the bottom |
 | **Ctrl+N** | Navigator window |
 | **+** / **−** | Zoom in / out |
-| **PageDown** | Jump to the latest candles |
+| **End** | Jump to the latest candles |
 
 ## Step 10: Installing Our Expert Advisor
 

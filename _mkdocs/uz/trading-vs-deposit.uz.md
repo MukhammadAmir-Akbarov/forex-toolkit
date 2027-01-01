@@ -46,7 +46,7 @@ quyidagi hamma narsa shu bilan taqqoslanadi.
 |---|---|---|
 | 1 yildan keyin | +213% | ~31 mln so'm |
 | 2 yildan keyin | +885% | ~98 mln so'm |
-| 3 yildan keyin | +2986% | ~309 mln so'm |
+| 3 yildan keyin | +2991% | ~309 mln so'm |
 
 Dunyoda **hech kim** bunga barqaror asosda erisha olmaydi. Eng yaxshi xedj-
 fondlar **yiliga** 20–30% qiladi. Uorren Baffett — investitsiyalar afsonasi —
@@ -65,7 +65,7 @@ oching va oyiga `10%` kiriting — u «haqiqiy emas» va yillik ekvivalentni ko'
 ## Realistik treyding aslida nima beradi
 
 - Barqaror savdo qiladigan ozchilik uchun **yiliga 20–40%** (oyiga 1.5–3%) —
-  allaqachon kuchli natija: drawdownlar, yomon oylar bilan va hech qanday kafolatsiz.
+  allaqachon kuchli natija: cho'kishlar (drawdown), yomon oylar bilan va hech qanday kafolatsiz.
 - Birinchi yildagi yangi boshlovchi: **ko'pincha minusda**. ESMA ma'lumotlariga
   ko'ra, **chakana treyderlarning 74–89% pul yo'qotadi**.
 - Hatto 50% vinreyt va 1:1 xavf/foyda nisbati bilan yaxshi strategiya ham
@@ -80,7 +80,7 @@ Ya'ni treyding — depozitni **ortda qoldirish imkoniyati uchun olingan xavf**,
 | | 🏦 So'mdagi depozit | 📈 Realistik treyding | 🚩 «Treyderlar» va'dalari |
 |---|---|---|---|
 | **Daromadlilik** | ~18% / yil | zarardan +20–40% / yilgacha | «10% / oy» = +213% / yil |
-| **Xavf** | deyarli yo'q | yuqori, drawdownlar bor | 100% gacha yo'qotish |
+| **Xavf** | deyarli yo'q | yuqori, cho'kishlar bor | 100% gacha yo'qotish |
 | **Kafolat** | ha (sug'urta) | yo'q | «ha» — bu yolg'on |
 | **Harakat** | ro'yxatdan o'tish uchun 5 daqiqa | yillar davomida o'rganish va amaliyot | «hech narsa qilma» |
 | **Daromadni kim to'laydi** | bank o'z marjasidan | bozor (siz to'g'ri bo'lsangiz) | yangi qurbonlar (piramida) |

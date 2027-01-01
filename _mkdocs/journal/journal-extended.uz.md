@@ -1,8 +1,4 @@
-# Kengaytirilgan savdo jurnali — psychology tracking
-
-!!! info "🌐 Tarjima / Перевод"
-    Bu — sahifaning o'zbekcha versiyasi. Asl nusxasi rus tilida; tilni sahifa yuqorisidagi til tanlagich orqali almashtirish mumkin.
-    *Это узбекская версия страницы; оригинал доступен на русском.*
+# Kengaytirilgan savdo jurnali — psixologiyani kuzatish
 
 > Psixologik omillarni batafsil kuzatish uchun versiya. Savdolaringiz sifatiga nima ta'sir qilishini aniqlashni istasangiz, oddiy shablonning o'rniga shuni ishlating.
 

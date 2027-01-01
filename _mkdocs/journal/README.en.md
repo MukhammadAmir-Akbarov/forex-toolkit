@@ -9,10 +9,10 @@ Two template formats are available:
 
 ### Option 1: Google Sheets (recommended for beginners)
 
-1. Open [sheets.google.com](https://sheets.google.com)
+1. Open [sheets.google.com](https://sheets.google.com), create a spreadsheet and choose the "United States" locale in **File → Settings** — otherwise numbers with a dot (`1.0852`) may turn into text and the formulas below will not work
 2. File → Import → Upload → select `trading-journal-template.csv`
-3. Import type: "Replace sheet"
-4. Add formula headers on the second tab for analytics:
+3. Import type: "Replace sheet". Then rename this sheet to `Trades` — the formulas look for it by this name
+4. On the second tab enter the analytics formulas (without the notes after `//`):
 
 ```
 B2: =COUNTIF(Trades!U:U,"Win")                 // number of wins

@@ -24,7 +24,7 @@ Yirik brokerlarda odatda bir necha yuridik shaxs bo'ladi:
 
 | Yuridik shaxs | Kimlar uchun | Himoya |
 |---|---|---|
-| Yevropa / Britaniya | YeI va Buyuk Britaniya mijozlari | qat'iy: kompensatsiya fondlari, yelka chegarasi |
+| Yevropa / Britaniya | YeI va Buyuk Britaniya mijozlari | qat'iy: kompensatsiya fondlari, kredit yelkasi chegarasi |
 | Ofshor | ko'pincha bizning mintaqa mijozlari | zaif: nizolar ofshor qonuni bo'yicha hal qilinadi |
 
 Broker sayti FCA haqida gapirishi mumkin, hisobingiz esa ofshor kompaniyada

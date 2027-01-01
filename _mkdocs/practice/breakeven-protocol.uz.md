@@ -27,7 +27,7 @@ Bu — «seyf», zararsiz pozitsiya.
 ```
 
 !!! tip "Psixologik samara"
-    BU ga ko'chirgandan so'ng **mutlaqo xotirjamsan**. Savdo yangi stop narxida kichik foydada yopilishi yoki to'liq TP ga yetishi mumkin. Minus endi kam ehtimolli va kichik, lekin **mumkin**: gep yoki yangilikda stop o'z narxidan yomonroq bajariladi, spred va svop ham saqlanib qoladi.
+    Zararsizlikka ko'chirgandan so'ng **mutlaqo xotirjamsiz**. Savdo yangi stop narxida kichik foydada yopilishi yoki to'liq TP ga yetishi mumkin. Minus endi kam ehtimolli va kichik, lekin **mumkin**: gep yoki yangilikda stop o'z narxidan yomonroq bajariladi, spred va svop ham saqlanib qoladi.
 
     Bu katta stressni olib tashlaydi va keyingi savdolarga e'tibor qaratishga imkon beradi.
 
@@ -42,25 +42,25 @@ Kirish: 1.0850
 SL: 1.0800 (50 pip xavf)
 TP: 1.0950 (100 pip maqsad)
 
-→ Narx 1.0900 ga yetganda (TP yo'lining 50%) — SL ni BU ga ko'chir
+→ Narx 1.0900 ga yetganda (TP yo'lining 50%) — SL ni zararsizlikka ko'chiring
 ```
 
 ### 2-qoida: 1:1 RR darajasiga yetildi
 
-Foyda dastlabki xavf hajmiga tenglaship ketishi bilanoq (RR=1), BU ga ko'chir.
+Foyda dastlabki xavf hajmiga tenglaship ketishi bilanoq (RR=1), zararsizlikka ko'chiring.
 
 ```
-Agar SL = 30 pip bo'lsa, +30 pip foydadan keyin BU ga ko'chir
-Agar SL = 50 pip bo'lsa, +50 pip foydadan keyin BU ga ko'chir
+Agar SL = 30 pip bo'lsa, +30 pip foydadan keyin zararsizlikka ko'chiring
+Agar SL = 50 pip bo'lsa, +50 pip foydadan keyin zararsizlikka ko'chiring
 ```
 
 ### 3-qoida: Narx eng yaqin qarshilik darajasiga yetdi
 
-TP yo'lida **kuchli qarshilik** (BUY uchun) yoki **qo'llab-quvvatlash** (SELL uchun) mavjud bo'lsa — undan oldin albatta BU ga ko'chir. Narxning orqaga qaytish ehtimoli yuqori.
+TP yo'lida **kuchli qarshilik** (BUY uchun) yoki **qo'llab-quvvatlash** (SELL uchun) mavjud bo'lsa — undan oldin albatta zararsizlikka ko'chiring. Narxning orqaga qaytish ehtimoli yuqori.
 
 ### 4-qoida: Qizil yangilikdan oldin
 
-**Muhim yangilikdan 15-30 daqiqa oldin** (NFP, CPI, FOMC) — barcha ochiq pozitsiyalarni albatta BU ga ko'chiring yoki qisman yoping.
+**Muhim yangilikdan 15-30 daqiqa oldin** (NFP, CPI, FOMC) — barcha ochiq pozitsiyalarni albatta zararsizlikka ko'chiring yoki qisman yoping.
 
 ---
 
@@ -68,7 +68,7 @@ TP yo'lida **kuchli qarshilik** (BUY uchun) yoki **qo'llab-quvvatlash** (SELL uc
 
 ### ❌ Juda erta
 
-SL ni BU ga narx TP ga boradigan yo'lning atigi 10-20% ni bosib o'tganda ko'chirsangiz — **orqaga qaytishda chiqarib yuboradi** va siz o'sishni o'tkazib yuborasiz.
+SL ni zararsizlikka narx TP ga boradigan yo'lning atigi 10-20% ni bosib o'tganda ko'chirsangiz — **orqaga qaytishda chiqarib yuboradi** va siz o'sishni o'tkazib yuborasiz.
 
 Bozor nafas oladi. **Unga orqaga qaytish uchun joy bering.**
 
@@ -78,7 +78,7 @@ Narx +20 pip o'tib, konsolidatsiyada (flat) to'xtab qolgan bo'lsa — darhol ko'
 
 ### ❌ Strukturaviy jihatdan savdo harakatni hali isbotlamagan bo'lsa
 
-BU ga ko'chirish kirish nuqtasidan kamida bitta HH (BUY uchun Higher High) yoki LL (SELL uchun Lower Low) shakllanganidan **keyin** bo'lishi kerak.
+Zararsizlikka ko'chirish kirish nuqtasidan kamida bitta HH (BUY uchun Higher High) yoki LL (SELL uchun Lower Low) shakllanganidan **keyin** bo'lishi kerak.
 
 ---
 
@@ -100,11 +100,11 @@ Jami: +5%
 
 ```
 10 ta savdo, xavf 1%, RR = 1:2, TP ga +50% da seyf
-5 «g'alaba»dan — 2 tasi BU ga chiqdi (seyfdan keyin qaytdi) = +0%
-5 «mag'lubiyat»dan — 0 ta zarar (ba'zilari ham BU ga chiqdi)
+5 «g'alaba»dan — 2 tasi zararsizlikka chiqdi (seyfdan keyin qaytdi) = +0%
+5 «mag'lubiyat»dan — 1 tasi +50% ga yetib, zararsizlikka chiqdi, 4 tasi stopda yopildi
 
 3 g'alaba × 2% = +6%
-3 BU × 0% = 0%
+3 zararsizlik × 0% = 0%
 4 mag'lubiyat × 1% = -4%
 Jami: +2%
 
@@ -117,7 +117,7 @@ Jami: +2%
 
 ## 🎯 Seyf vs Trailing Stop
 
-| Parametr | Seyf (qat'iy BU) | Trailing Stop (suruvchi) |
+| Parametr | Seyf (qat'iy zararsizlik) | Trailing Stop (suruvchi) |
 |---|---|---|
 | Murakkablik | ✅ Oddiy | ⚠️ Sozlash talab etadi |
 | Qachon ishga tushadi | Oldindan belgilangan darajadan keyin | Narx ortidan doimo siljib turadi |
@@ -131,13 +131,13 @@ Jami: +2%
 
 ## 📋 «Seyf qilsa bo'ladimi?» tekshiruv ro'yxati
 
-SL ni BU ga ko'chirishdan oldin tekshiring:
+SL ni zararsizlikka ko'chirishdan oldin tekshiring:
 
 - [ ] Kirishdan TP gacha bo'lgan yo'lning kamida 50% bosib o'tildi
 - [ ] Narx yumaloq raqamda emas (1.0900, 2000.00) — u yerda tez-tez orqaga qaytishlar bo'ladi
 - [ ] Orqamda yaqin qarshilik/qo'llab-quvvatlash yo'q
 - [ ] Qizil yangilikgacha 30 daqiqadan ko'proq vaqt bor (yoki yangilik SABABLI ko'chirilyapman)
-- [ ] SL ni ortiqcha foydaga ko'chirmayman (ya'ni «BU dan yaxshiroq») — faqat BU ga
+- [ ] SL ni ortiqcha foydaga ko'chirmayman (ya'ni «zararsizlikdan yaxshiroq») — faqat zararsizlikka
 - [ ] Broker SL o'zgartirishga ruxsat beradi (Trading Halt emas)
 
 ---
@@ -161,10 +161,10 @@ G'oya: **sessiya almashinuvi (London → NY, NY → Osiyo) = narx burilish xavfi
   {
     "q": "«Seyf» (zararsizlikka o'tkazish) nima?",
     "options": [
-      "Pozitsiyani qo'lda nolga yopish",
-      "Stop Lossni kirish narxiga ko'chirish — pozitsiya bo'yicha xavf deyarli yo'qoladi",
-      "Pozitsiyani brokerda sug'urtalash",
-      "Foydadan keyin lotni ikki baravar qilish"
+      "Pozitsiyaning yarmini foydada yopish",
+      "Stop Lossni kirish narxiga ko'chirish",
+      "Take Profitni narxga yaqinroq ko'chirish",
+      "Savdoni qo'lda nolga yopish"
     ],
     "answer": 1,
     "explain": "SL kirish nuqtasiga ko'chgach, narx qaytishi mumkin, lekin bitim nolga yaqin yopiladi. Spred, svop yoki gep tufayli kichik minus bo'lishi mumkin."
@@ -172,10 +172,10 @@ G'oya: **sessiya almashinuvi (London → NY, NY → Osiyo) = narx burilish xavfi
   {
     "q": "Stopni zararsizlikka qachon ko'chirish to'g'ri?",
     "options": [
-      "Bitim ochilishi bilanoq",
+      "Ochilishi bilanoq, riskni yo'qotish uchun",
       "Narx TPgacha yo'lning 10%ini o'tganda",
-      "1:1 RRga yetganda, TPgacha yo'lning 50%ida yoki kuchli daraja oldida",
-      "Faqat savdo kuni oxirida"
+      "1:1 RR yoki TPgacha yarim yo'ldan keyin",
+      "Savdo ozgina foydaga chiqishi bilanoq"
     ],
     "answer": 2,
     "explain": "Juda erta ko'chirish pozitsiyani oddiy korreksiya bilan urib tashlaydi. Mo'ljallar: TPgacha 50% yo'l, foyda = risk (1:1), kuchli daraja yoki oldinda qizil yangilik."
@@ -183,20 +183,20 @@ G'oya: **sessiya almashinuvi (London → NY, NY → Osiyo) = narx burilish xavfi
   {
     "q": "Nega stopni zararsizlikka juda erta ko'chirmaslik kerak?",
     "options": [
-      "Broker erta ko'chirishni taqiqlaydi",
-      "Bozor «nafas oladi»: korreksiya asosiy harakatgacha pozitsiyani urib tashlaydi",
-      "Ko'chirish komissiyasi oshadi",
-      "Take-profit bekor qilinadi"
+      "Broker har bir ko'chirish uchun haq oladi",
+      "Stop ko'chirilsa, take-profit bekor bo'ladi",
+      "Broker kirish narxidagi stopni bajarmaydi",
+      "Oddiy korreksiya savdoni erta yopib qo'yadi"
     ],
-    "answer": 1,
+    "answer": 3,
     "explain": "Narxga erk bering: ko'chirish struktura harakatni tasdiqlagach (kirish nuqtasidan yangi HH/LL) amalga oshiriladi."
   }
 ]
 </script>
 
-## 🔗 Keyingi nima o'qish kerak
+## 🔗 Endi nimani o'qish kerak
 
 - [Qo'shimcha kirish](scaling-in.md) — teskari texnika: foydali pozitsiyaga qo'shilish
-- [LOT-disciplina](lot-discipline.md) — hamma narsaning asosi
-- [Treyding psixologiyasi](../extras/psychology.md) — nega BU ga juda erta ko'chirishdan qo'rqasan
+- [LOT-intizomi](lot-discipline.md) — hamma narsaning asosi
+- [Treyding psixologiyasi](../extras/psychology.md) — nega zararsizlikka juda erta ko'chirishdan qo'rqasiz
 - [Pozitsiya kalkulyatori](../tools/position-calculator.md) — to'g'ri hisoblangan pozitsiya seyf bo'yicha qarorlarni osonlashtiradi

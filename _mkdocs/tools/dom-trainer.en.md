@@ -24,8 +24,21 @@ widgets: [dom-trainer]
 
 ## What counts as skill
 
-**7+ out of 10** — you read imbalance better than a coin. **5–6 out of 10** —
+One series is only 10 predictions, and luck is easy to mistake for skill. Here is
+how often a plain coin gets the same score or better:
+
+| Score | A coin gets this or more |
+|---|---|
+| 7 out of 10 | 17.2% — every sixth series |
+| 8 out of 10 | 5.5% — one series in 18 |
+| 9 out of 10 | 1.1% — one series in 93 |
+| 20 out of 30, three series in a row | 4.9% — one case in 20 |
+
+So **9+ out of 10**, or **20+ out of 30** over three series in a row, looks like
+skill, while **7–8 out of 10** is a good score but not proof yet. **5–6 out of 10** —
 coin-flip level: don't be discouraged, that's the trainer's main lesson.
+Count every series in a row, not just your best one.
+
 The book gives a **probability, not an answer**, and the signal is weak by
 design — on a real market, spread and noise eat even more of it.
 

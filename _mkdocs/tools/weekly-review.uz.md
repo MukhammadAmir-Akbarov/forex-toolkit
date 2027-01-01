@@ -25,7 +25,7 @@ dan oshgan harakat — taqvimdan sabab izlash uchun turtki. Lekin bunday hol juf
 taxminan har yettinchi haftasida uchraydi va sabab har doim ham topilavermaydi.
 
 **Pik kuni sababni qayerdan izlashni ko'rsatadi.** Butun xod bitta kunda
-bo'lgan bo'lsa — o'sha kunning yangiliklar kalendarini oching: stavkalar, CPI,
+bo'lgan bo'lsa — o'sha kunning yangiliklar taqvimini oching: stavkalar, CPI,
 NFP. Haftaga yoyilgan xod ko'pincha bitta yangilik emas, trend bo'yicha
 pozitsiyalarni qayta joylashtirishdir.
 
@@ -36,7 +36,7 @@ va ulardagi uchta «turli» bitim bitta garov bo'lardi.
 
 ## Sababni qanday izlash kerak
 
-1. Pik kunidagi iqtisodiy kalendarni oching (havolalar —
+1. Pik kunidagi iqtisodiy taqvimni oching (havolalar —
    [ma'lumot manbalari](../extras/market-data-sources.md) sahifasida).
 2. Juftlikning ikkala valyutasi bo'yicha qizil hodisalarni belgilang.
 3. [Yangiliklarda savdo protokoli](../practice/news-trading-protocol.md) bilan

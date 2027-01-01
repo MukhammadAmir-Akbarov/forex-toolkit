@@ -81,13 +81,13 @@ Uning o'z so'zlari bilan aniq formula:
 
 **Katta lot → vahimali qarorlar → siljitilgan stop → halokat.**
 
-### 2. Drawdown bardoshli bo'lishi kerak
+### 2. Cho'kish (drawdown) chidab bo'ladigan darajada bo'lishi kerak
 
 Ketma-ket 5 ta zararli savdo — yaxshi strategiya uchun ham **normal** holat.
 
-- 0.01 lotda (risk 1%): drawdown = -5% → omon qolasan, savdoni davom ettirasan
-- 0.05 lotda (risk 5%): drawdown = -25% → psixologik jihatdan og'ir, qoidalarni buza boshlaysan
-- 0.1 lotda (risk 10%): drawdown = -50% → depozit deyarli yo'q qilingan
+- 0.01 lotda (risk 1%): cho'kish = -5% → omon qolasan, savdoni davom ettirasan
+- 0.05 lotda (risk 5%): cho'kish = -25% → psixologik jihatdan og'ir, qoidalarni buza boshlaysan
+- 0.1 lotda (risk 10%): cho'kish = -50% → depozit deyarli yo'q qilingan
 
 ---
 
@@ -134,9 +134,9 @@ Har bir savdodan oldin o'zingni tekshir:
     "q": "Bob statistikasiga ko'ra ko'pchilik treyderlar zararining asosiy sababi:",
     "options": [
       "Yomon kirish nuqtalari",
-      "Sekin internet",
-      "Lotning oshirib yuborilishi",
-      "Noto'g'ri broker tanlovi"
+      "Juda tez-tez savdo qilish",
+      "Haddan tashqari katta lot",
+      "Brokerni noto'g'ri tanlash"
     ],
     "answer": 2,
     "explain": "68% lotni oshirib yuborganligi uchun minusda: sentlar foyda haftalar davomida yig'iladi, bitta katta lotli bitim esa oyni nolga tushiradi."
@@ -144,21 +144,21 @@ Har bir savdodan oldin o'zingni tekshir:
   {
     "q": "Depozit $100, oltin 0.1 lot, stop 50 pips. Stopdagi zarar qancha?",
     "options": [
-      "$1",
-      "$50 — depozitning yarmi",
-      "$5",
-      "$10"
+      "$1 — depozitning 1% i",
+      "$5 — depozitning 5% i",
+      "$10 — depozitning 10% i",
+      "$50 — depozitning 50% i"
     ],
-    "answer": 1,
+    "answer": 3,
     "explain": "0.1 lot oltin uchun pips ≈ $1: 50 pips = $50 = bitta bitimda depozitning 50%i. Bu savdo emas, lotereya."
   },
   {
     "q": "Loyiha qoidasiga ko'ra pozitsiya hajmi nimadan hisoblanadi?",
     "options": [
-      "Balansdan",
-      "Signalga ishonchdan",
+      "Balansdan: hisob katta bo'lsa, lot ham katta",
+      "Signalga ishonch va trend kuchidan",
       "Puldagi risk va stop hajmidan",
-      "Haftadagi signallar sonidan"
+      "Erkin marja va mavjud kredit yelkasidan"
     ],
     "answer": 2,
     "explain": "risk ($) = lot × stop (pips) × pips narxi. «Lot vs balans» jadvali — risk hisobidan keyingi yuqori chegara."
@@ -166,7 +166,7 @@ Har bir savdodan oldin o'zingni tekshir:
 ]
 </script>
 
-## 🔗 Keyingi nima o'qish kerak
+## 🔗 Endi nimani o'qish kerak
 
 - [Pozitsiya kalkulyatori](../tools/position-calculator.md) — to'g'ri lotingni hisoblang
 - [Win Rate × Risk-Reward](../tools/winrate-rr-calculator.md) — qanday matematikaga rioya qilishingiz kerak

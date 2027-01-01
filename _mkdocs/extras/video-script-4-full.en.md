@@ -101,7 +101,7 @@ What did I learn from this trade?
 
 **One.** The checklist **works**. When I physically ticked all 10 boxes — I had **complete confidence** in the entry. No "what if I missed something."
 
-**Two.** The position calculator is **non-negotiable**. I would have set a volume **3–4× larger** by eye. In that case the loss would have been **2–3% of the deposit** instead of 0.5%.
+**Two.** The position calculator is **non-negotiable**. I would have set a volume **3–4× larger** by eye. In that case the loss would have been **1.5–2% of the deposit** instead of 0.5%.
 
 **Three.** The hardest part is **not pressing the button**, but **waiting**. The trade ran for **[N hours]**. During that time I **3 times** thought "I'll close it for a small profit / loss." But I **held**.
 

@@ -438,30 +438,32 @@ function ftkSetDone(id, val) {
 }
 
 /* ── STREAK ─────────────────────────────────────────────────── */
-function ftkGetStreak() {
-  return parseInt(ftkGet('progress-streak') || '0', 10);
+// Местная дата YYYY-MM-DD: по UTC новый день в Ташкенте начинался бы только в 5 утра.
+function ftkLocalDay(shift) {
+  var d = new Date();
+  d.setDate(d.getDate() + shift);
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' +
+    String(d.getDate()).padStart(2, '0');
 }
 function ftkGetLastDay() {
   return ftkGet('progress-lastday') || '';
 }
+// Прерванная серия — это ноль, а не последнее число.
+function ftkGetStreak() {
+  var last = ftkGetLastDay();
+  if (last !== ftkLocalDay(0) && last !== ftkLocalDay(-1)) return 0;
+  return parseInt(ftkGet('progress-streak') || '0', 10);
+}
 
 function ftkMarkDay() {
-  var today = new Date().toISOString().slice(0, 10); // YYYY-MM-DD
-  var last  = ftkGetLastDay();
-  var streak = ftkGetStreak();
+  var today = ftkLocalDay(0);
 
-  if (last === today) {
+  if (ftkGetLastDay() === today) {
     ftkShowToast('Сегодня уже отмечено. Возвращайся завтра!');
     return;
   }
 
-  var yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
-  if (last === yesterday) {
-    streak = streak + 1;
-  } else {
-    streak = 1; // streak broken or first time
-  }
-
+  var streak = ftkGetStreak() + 1;
   ftkSet('progress-streak', String(streak));
   ftkSet('progress-lastday', today);
   ftkRender();
@@ -493,23 +495,18 @@ function ftkRender() {
   document.getElementById('ftk-bar-pct-txt').textContent = done + ' / ' + FTK_TOTAL;
 
   // Streak
-  var streak = ftkGetStreak();
-  var last   = ftkGetLastDay();
-  document.getElementById('ftk-streak').textContent = streak;
+  var last = ftkGetLastDay();
+  document.getElementById('ftk-streak').textContent = ftkGetStreak();
 
-  var today = new Date().toISOString().slice(0, 10);
   var streakMsg;
-  if (last === today) {
+  if (last === ftkLocalDay(0)) {
     streakMsg = 'Сегодня уже отмечено. Отличная работа!';
-  } else if (streak === 0) {
+  } else if (!last) {
     streakMsg = 'Нажми «Отметить день», чтобы начать стрик.';
+  } else if (last === ftkLocalDay(-1)) {
+    streakMsg = 'Не забудь отметить сегодня, иначе стрик сгорит!';
   } else {
-    var yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
-    if (last === yesterday) {
-      streakMsg = 'Не забудь отметить сегодня, иначе стрик сгорит!';
-    } else {
-      streakMsg = 'Стрик прервался. Начни заново — нажми «Отметить день».';
-    }
+    streakMsg = 'Стрик прервался. Начни заново — нажми «Отметить день».';
   }
   document.getElementById('ftk-streak-msg').textContent = streakMsg;
 

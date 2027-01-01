@@ -1,4 +1,4 @@
-# Video-stsenariy №4: «Birinchi savdoimni tahlil qilish»
+# Video-ssenariy №4: «Birinchi savdoimni tahlil qilish»
 
 > Kamera uchun to'liq matn — ~5–7 daqiqa. Demoda birinchi ongli savdoni yopgandan **keyin darhol** yozing — hissiyotlar hali yangi ekan.
 
@@ -26,7 +26,7 @@
 
 ---
 
-## 🎥 STSENARIY
+## 🎥 SSENARIY
 
 ### [0:00 — BOSHLANISH]
 
@@ -48,13 +48,13 @@ Grafikda nima ko'rdim:
 
 **H4 da** — narx **[daraja]** atrofidagi qo'llab-quvvatlash zonasiga orqaga qaytdi. Bu zonadan bozor so'nggi **[davr]** ichida allaqachon **2 marta** sakragan.
 
-**H1 da** — **EMA50 ga pastdan tegib**, **buqali yutib olish** (bullish engulfing) bilan yopilgan sham keldi. Yashil shamning tanasi oldingi qizil shamning tanasini **to'liq qopladi**.
+**H1 da** — **EMA50 ga pastdan tegib**, **buqali qamrab olish** (bullish engulfing) bilan yopilgan sham keldi. Yashil shamning tanasi oldingi qizil shamning tanasini **to'liq qopladi**.
 
 [*skrinshottagi doiralangan elementlarni ko'rsating*]
 
 Kirish paytida RSI(14) **[qiymat]** edi — na haddan tashqari sotib olingan, na haddan tashqari sotilgan holat. Bu mening **filtrimga mos: RSI 40 dan 65 gacha**.
 
-**Forex Factory kalendarini** tekshirdim — kirishdan 30 daqiqa oldin va keyin **qizil yangiliklar yo'q edi**. Hafta kuni — **[juma kechqurun emas]**.
+**Forex Factory taqvimini** tekshirdim — kirishdan 30 daqiqa oldin va keyin **qizil yangiliklar yo'q edi**. Hafta kuni — **[juma kechqurun emas]**.
 
 Tekshiruv ro'yxatidan o'tdim — **barcha 10 ta band bajarildi**.
 
@@ -101,7 +101,7 @@ Bu savdodan nima angladim?
 
 **Birinchi.** Tekshiruv ro'yxati **ishlaydi**. Barcha 10 ta bandni jismonan belgilaganimda — kirishga **to'liq ishonchim** bor edi. «Biror narsani o'tkazib yubordimmi» degan shubha yo'q edi.
 
-**Ikkinchi.** Pozitsiya kalkulyatori — **majburiy**. Men «ko'zga baholab» **3–4 marta kattaroq** hajm qo'ygan bo'lardim. U holda zarar **0.5% o'rniga depozitning 2–3%** bo'lar edi.
+**Ikkinchi.** Pozitsiya kalkulyatori — **majburiy**. Men «ko'zga baholab» **3–4 marta kattaroq** hajm qo'ygan bo'lardim. U holda zarar **0.5% o'rniga depozitning 1.5–2%** bo'lar edi.
 
 **Uchinchi.** Eng qiyini — tugmani bosish emas, balki **kutish**. Savdo **[N soat]** davom etdi. Shu vaqt ichida men **3 marta** «kichik foyda/zarar bilan yopaman» deb o'yladim. Lekin **bardosh berdim**.
 
@@ -170,4 +170,4 @@ Bu aynan **o'tmishdagi o'zingizdan hozirgi o'zingizga qaytgan aloqa**. Bebaho.
 
 ---
 
-[← Stsenariylar ro'yxatiga](video-scripts.md)
+[← Ssenariylar ro'yxatiga](video-scripts.md)

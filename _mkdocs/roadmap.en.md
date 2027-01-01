@@ -24,8 +24,8 @@ widgets: [roadmap-diag]
     "options": [
       "0.01 — the second decimal place",
       "0.0001 — the fourth decimal place",
-      "One cent of price movement",
-      "1% of the price"
+      "0.001 — the third decimal place",
+      "0.00001 — the fifth decimal place"
     ],
     "answer": 1
   },
@@ -33,10 +33,10 @@ widgets: [roadmap-diag]
     "level": 0,
     "q": "The spread is…",
     "options": [
-      "a broker's withdrawal fee",
+      "the broker's commission for opening a trade",
       "the charge for holding a position overnight",
-      "the difference between the buy (Ask) and sell (Bid) price",
-      "leverage that multiplies your deposit"
+      "the difference between the Ask and Bid price",
+      "the distance between the entry and the stop"
     ],
     "answer": 2
   },
@@ -45,8 +45,8 @@ widgets: [roadmap-diag]
     "q": "Deposit $1000, leverage 1:100. What position size does the broker allow?",
     "options": [
       "Up to $100,000",
+      "Up to $1,000,000",
       "Up to $10,000",
-      "Up to $1,100",
       "Up to $1,000"
     ],
     "answer": 0
@@ -55,21 +55,21 @@ widgets: [roadmap-diag]
     "level": 0,
     "q": "A standard lot in forex is…",
     "options": [
+      "1,000 units of the base currency",
       "10,000 units of the base currency",
-      "100,000 units of the base currency",
-      "$100",
-      "1,000 ounces"
+      "100,000 US dollars, whatever the pair",
+      "100,000 units of the base currency"
     ],
-    "answer": 1
+    "answer": 3
   },
   {
     "level": 1,
     "q": "An uptrend is a series of…",
     "options": [
       "lower highs and lower lows",
-      "equal-sized candles",
+      "rising candles without any pullback",
       "higher highs and higher lows",
-      "rising volumes"
+      "higher highs and lower lows"
     ],
     "answer": 2
   },
@@ -77,10 +77,10 @@ widgets: [roadmap-diag]
     "level": 1,
     "q": "A support level is an area where price previously…",
     "options": [
-      "stopped and reversed upward",
-      "always sat on a round number",
-      "set its all-time high",
-      "crossed an indicator"
+      "stopped and turned upward",
+      "stopped and turned downward",
+      "moved through fast without stopping",
+      "broke the previous high and sped up"
     ],
     "answer": 0
   },
@@ -88,10 +88,10 @@ widgets: [roadmap-diag]
     "level": 1,
     "q": "Price is above a rising EMA 50. How is this usually read?",
     "options": [
-      "Bearish backdrop — look for sells",
-      "Bullish backdrop — buys have priority",
-      "A guaranteed flat market",
-      "An immediate sell signal"
+      "Bearish backdrop: sells have priority",
+      "Bullish backdrop: buys have priority",
+      "Flat market: price will return to the line",
+      "Overheated: time to sell away from the EMA"
     ],
     "answer": 1
   },
@@ -99,10 +99,10 @@ widgets: [roadmap-diag]
     "level": 1,
     "q": "A candle with a long lower wick at a support level most often means…",
     "options": [
-      "sellers fully control the market",
-      "volume has left the market",
+      "sellers are in control of the market",
+      "the level is broken, price goes lower",
       "buyers fought off the decline",
-      "a gap is coming"
+      "there is almost no volume in the market"
     ],
     "answer": 2
   },
@@ -110,10 +110,10 @@ widgets: [roadmap-diag]
     "level": 2,
     "q": "Ten losses in a row at 1% risk per trade take roughly…",
     "options": [
-      "the whole account",
-      "half the account",
+      "about 50% of the account",
+      "about 20% of the account",
       "about 10% of the account",
-      "exactly 1% of the account"
+      "about 1% of the account"
     ],
     "answer": 2
   },
@@ -132,10 +132,10 @@ widgets: [roadmap-diag]
     "level": 2,
     "q": "FOMO in trading is…",
     "options": [
-      "the fear of missing a move, entering without a signal",
-      "a type of pending order",
-      "an overnight position fee",
-      "broker greed"
+      "the fear of missing out on a move",
+      "the fear of closing a losing trade",
+      "the urge to win back a loss at once",
+      "the habit of taking profit too early"
     ],
     "answer": 0
   },
@@ -143,10 +143,10 @@ widgets: [roadmap-diag]
     "level": 2,
     "q": "Why do you need a trading plan?",
     "options": [
-      "To impress the broker",
-      "So decisions are made before the trade, not in emotion",
-      "To pay less tax",
-      "To guess the news"
+      "To guess the direction of price better",
+      "To decide before the trade, not on emotion",
+      "To make every single trade close in profit",
+      "To raise the lot size after every winning trade"
     ],
     "answer": 1
   },
@@ -154,10 +154,10 @@ widgets: [roadmap-diag]
     "level": 3,
     "q": "A backtest is…",
     "options": [
-      "trading on a demo account",
-      "checking a strategy's rules on historical data",
-      "tuning parameters for maximum profit",
-      "trading micro lots on a real account"
+      "trading by the rules on a demo account",
+      "checking the rules on historical data",
+      "trading micro lots on a live account",
+      "tuning parameters for the best result"
     ],
     "answer": 1
   },
@@ -165,10 +165,10 @@ widgets: [roadmap-diag]
     "level": 3,
     "q": "Why are “perfect” backtest parameters dangerous?",
     "options": [
-      "The broker will ban them",
-      "They are fitted to the past and may not survive the future",
-      "The spread will break them",
-      "They take too much terminal memory"
+      "The broker sees them and trades against you",
+      "They are fitted to past data",
+      "Live, they need a bigger deposit",
+      "They go out of date in exactly a month"
     ],
     "answer": 1
   },
@@ -176,10 +176,10 @@ widgets: [roadmap-diag]
     "level": 3,
     "q": "Why trade 50+ demo trades before going live?",
     "options": [
-      "To build statistics instead of judging a strategy by five trades",
-      "To “warm up” the terminal",
-      "It is a broker requirement",
-      "To raise the leverage"
+      "To collect statistics on the strategy",
+      "So the broker unlocks the live account",
+      "To get used to high leverage",
+      "To find settings with no losses at all"
     ],
     "answer": 0
   },
@@ -187,10 +187,10 @@ widgets: [roadmap-diag]
     "level": 3,
     "q": "What makes a good first strategy?",
     "options": [
-      "Ten indicators for reliability",
-      "One from a paid signal chat",
-      "Martingale — you win back any loss",
-      "Clear written rules for entry, stop and exit"
+      "One with ten indicators for reliability",
+      "One from a paid chat with a high win rate",
+      "One that doubles the lot after each loss",
+      "One with written entry and exit rules"
     ],
     "answer": 3
   },
@@ -199,9 +199,9 @@ widgets: [roadmap-diag]
     "q": "Why keep a trading journal?",
     "options": [
       "To spot recurring mistakes",
-      "Only for the tax report",
-      "To make pretty screenshots",
-      "To sell signals"
+      "To have something for the tax office",
+      "To remember the good entry points",
+      "To see the total profit for the month"
     ],
     "answer": 0
   },
@@ -209,10 +209,10 @@ widgets: [roadmap-diag]
     "level": 4,
     "q": "WinRate 40%, average RR 1:2. What kind of system is this?",
     "options": [
-      "Losing: wins are below half",
-      "Break-even",
-      "Impossible to tell",
-      "Profitable: expectancy +0.2R per trade"
+      "Losing: −0.2R per trade",
+      "Break-even: gains equal losses",
+      "Losing: fewer than half the trades win",
+      "Profitable: +0.2R per trade"
     ],
     "answer": 3
   },
@@ -220,10 +220,10 @@ widgets: [roadmap-diag]
     "level": 4,
     "q": "Why does average R matter more than one trade's result?",
     "options": [
-      "One trade is noise; a series shows the system",
-      "It is faster to compute",
-      "The journal requires it",
-      "Stops become shorter"
+      "A series shows the system, a trade is noise",
+      "Average R is always above a single result",
+      "The broker uses it to calculate your margin",
+      "It shows where price is going to move next"
     ],
     "answer": 0
   },
@@ -231,12 +231,12 @@ widgets: [roadmap-diag]
     "level": 4,
     "q": "The same mistake shows up in the journal a third time. What do you change?",
     "options": [
-      "The process and the checklist — not “try to be more careful”",
-      "Increase risk to compensate",
-      "Switch the currency pair",
-      "Quit learning — not for me"
+      "The risk: raise it to recover the losses",
+      "The currency pair: this one isn't working",
+      "The strategy: it has clearly stopped working",
+      "The checklist: add a check for this mistake"
     ],
-    "answer": 0
+    "answer": 3
   }
 ]
 </script>

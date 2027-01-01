@@ -139,12 +139,12 @@ O'z lotingizni [pozitsiya kalkulyatorida](../tools/position-calculator.md) hisob
 
 **Tamoyillar (amaliyotdan chiqarilgan):**
 
-1. **Katta taymfremdagi (H4) trendga qarshi savdo qilma**
+1. **Katta taymfreymdagi (H4) trendga qarshi savdo qilma**
 2. **Tasdiqlashni kut** — «chiroyli pattern ko'ryapman» da kirma
 3. **Stop har doim oxirgi muhim ekstremumdan yuqorida/pastda**, «yumaloq son» emas
 4. **Risk-Reward minimum 1:1.5**, yaxshisi 1:2
 5. **Yarmini 1-TP da yop**, ikkinchi TP — «bepul» pozitsiya
-6. **SL ni BU (seyf) ga ko'chirish** — 30+ pip foydaga harakat qilgandan keyin
+6. **SL ni zararsizlikka (seyf) ko'chirish** — 30+ pip foydaga harakat qilgandan keyin
 
 📘 Batafsil protokol: [Seyf (move to BE)](breakeven-protocol.md) | [Qo'shimcha kirish](scaling-in.md)
 
@@ -192,21 +192,21 @@ Batafsil: [Ma'lumot va signal manbalari](../extras/market-data-sources.md)
   {
     "q": "Nega oltinda «full margin» bilan kirish — hisobni yo'q qilish yo'li?",
     "options": [
-      "Kunlik yurish 150–500 pips: pozitsiyaga qarshi bitta harakat hisobni nolga tushiradi",
-      "Oltin tunda savdo qilinmaydi",
-      "Oltinda spred nol",
-      "Brokerlar katta lotlarni taqiqlaydi"
+      "Sizga qarshi bitta kunlik harakat hisobni nolga tushiradi",
+      "Tunda oltin savdo qilinmaydi va stop ishlamaydi",
+      "Oltin spredi butun depozitni bir kunda yeb qo'yadi",
+      "Brokerlar oltinni kredit yelkasi bilan ochishni taqiqlaydi"
     ],
     "answer": 0,
-    "explain": "Hech qanday «instrument xarakterini bilish» matematikani bekor qilmaydi: risk ≤ depozitning 1%, hajm stop-lossdan hisoblanadi."
+    "explain": "Oltinning kunlik yurishi — 150–500 pips. Hech qanday «instrument xarakterini bilish» matematikani bekor qilmaydi: risk ≤ depozitning 1%, hajm stop-lossdan hisoblanadi."
   },
   {
     "q": "Oltin qaysi soatlarda (UTC, qishda) eng faol?",
     "options": [
-      "00:00–06:00",
-      "13:00–17:00 — London va Nyu-York kesishmasi",
-      "22:00–07:00",
-      "Kun bo'yi bir xil"
+      "00:00–06:00 — Osiyo sessiyasi",
+      "13:00–17:00 — London va Nyu-York",
+      "07:00–11:00 — Londonda ertalab",
+      "20:00–23:00 — Nyu-York yopilishi"
     ],
     "answer": 1,
     "explain": "Oltinning asosiy harakatlari Londonda va ayniqsa Nyu-York kesishmasida bo'ladi (yozda u bir soat oldin: 12:00–16:00 UTC)."
@@ -214,12 +214,12 @@ Batafsil: [Ma'lumot va signal manbalari](../extras/market-data-sources.md)
 ]
 </script>
 
-## 📚 Keyingi nima o'qish kerak
+## 📚 Endi nimani o'qish kerak
 
 - [Pozitsiya kalkulyatori](../tools/position-calculator.md) — XAUUSD uchun o'z depozitingiz bo'yicha lot hisoblang
 - [LOT-disciplina](lot-discipline.md) — asosiy risk tamoyili
 - [Bozor sikllari](cycle-theory.md) — nega oltin sikllar bilan harakat qiladi
-- [Seyf / BU ga ko'chirish](breakeven-protocol.md) — pozitsiyani qachon va qanday himoyalash
+- [Seyf / zararsizlikka ko'chirish](breakeven-protocol.md) — pozitsiyani qachon va qanday himoyalash
 - [Qo'shimcha kirish](scaling-in.md) — pozitsiyani qachon kattalashtirish
 
 ---

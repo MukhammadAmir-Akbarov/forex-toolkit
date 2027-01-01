@@ -62,7 +62,8 @@ money.
 1. **Do not quit your income.** Until the capital is there, trading is not a
    replacement for a salary but a skill you learn alongside one.
 2. **Count the time honestly.** The calculator shows how many months the goal
-   takes at your savings rate. It is usually years, and that is normal.
+   takes at your savings rate, with income tax taken out of the profit along the
+   way. It is usually years, and that is normal.
 3. **Learn not to lose first.** Capital without a working strategy simply
    shrinks faster. Check yourself with the [readiness test](risk-profile.md)
    and the [journal](../journal/web-journal.md).

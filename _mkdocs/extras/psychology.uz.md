@@ -24,16 +24,16 @@ Texnik tahlilni bir oyda o'zlashtirasiz. Psixologiyani — yillar davomida. Ushb
 
 ## 1. Nima uchun psixologiya texnikadan muhimroq
 
-Tasavvur qiling: sizda **foydali strategiya** bor — win rate 50% va R:R 1:2. 100 savdoda bu +50R foyda (50 g'alaba × 2R − 50 yutqiziq × 1R = +50R). Depozitning 1% xavf ostiga qo'yilsa — bu **seriya davomida +50%**.
+Tasavvur qiling: sizda **foydali strategiya** bor — win rate 50% va R:R 1:2. 100 savdoda bu +50R foyda (50 g'alaba × 2R − 50 yutqiziq × 1R = +50R). Har savdoda depozitning 1% i risk qilinsa — bu **butun seriya uchun +50%**.
 
-**Lekin bu faqat qoidalarni buzmagan holda ishlaydi.**
+**Lekin bu faqat qoidalarni buzmasangiz ishlaydi.**
 
 Natijani buzadigan narsalar:
-- Qo'rquvdan foydali savdoni erta yopdingiz = +2R o'rniga +0.5R oldingiz
+- Qo'rqib, foydali savdoni erta yopdingiz = +2R o'rniga +0.5R oldingiz
 - Stopni «imkon berish uchun» uzoqlashtirdingiz = −1R o'rniga −3R oldingiz
-- FOMO dan signal bo'lmay kirdingiz = tasodifiy zarar qo'shdingiz
+- FOMO tufayli signalsiz kirdingiz = tasodifiy zarar qo'shdingiz
 
-**Bir hissiyotli oy** olti oylik intizomli ishni yo'q qiladi. Bu — matematika.
+**Hissiyotga berilgan bir oy** olti oylik intizomli ishni yo'q qiladi. Bu — matematika.
 
 ### Asosiy fikr
 
@@ -46,34 +46,34 @@ Natijani buzadigan narsalar:
 
 | Tuzoq | Nima bu | Qanday namoyon bo'ladi |
 |---|---|---|
-| **Confirmation bias** | O'z g'oyangizni tasdiqlaydigan narsani qidirasiz | Savdo minusda → «u hali buriladi» uchun sabablar qidirasiz |
-| **Loss aversion** | Zarar og'rig'i teng foydadan ko'ra kuchliroq | +1R ni erta yopasiz, −3R ni uzoq ushlab turasiz |
-| **Recency bias** | So'nggi tajriba idrokga bosim o'tkazadi | 3 foydali savdodan so'ng «men ustaman» deb o'ylaydi, xavfni oshirasiz |
+| **Confirmation bias** | O'z g'oyangizni tasdiqlaydigan narsani qidirasiz | Savdo minusda → «hali burilib qoladi» deyishga sabab qidirasiz |
+| **Loss aversion** | Zarar og'rig'i xuddi shuncha foyda quvonchidan kuchliroq | +1R ni erta yopasiz, −3R ni uzoq ushlab turasiz |
+| **Recency bias** | So'nggi tajriba idrokka bosim o'tkazadi | 3 foydali savdodan so'ng «men ustaman» deb o'ylaysiz va riskni oshirasiz |
 | **Sunk cost fallacy** | Allaqachon sarflangan narsaga afsus qilasiz | «$50 yo'qotdim, qaytarib olish uchun yana qo'shaman» |
-| **Overconfidence** | O'z imkoniyatlaringizni oshirib baholaysiz | «Bozor qayerga borishini bilaman» o'rniga «men ehtimollar bilan ishlayman» |
-| **Hindsight bias** | Voqeadan keyin hamma narsa aniq bo'lib ko'rinadi | «Tubida kirish kerak edi, u aniq ko'rinib turardi-ku!» |
+| **Overconfidence** | O'z imkoniyatlaringizni oshirib baholaysiz | «Men ehtimollar bilan ishlayman» o'rniga «bozor qayerga borishini bilaman» deysiz |
+| **Hindsight bias** | Voqeadan keyin hamma narsa aniq bo'lib ko'rinadi | «Eng tubida kirish kerak edi, aniq ko'rinib turgandi-ku!» |
 
-Bu tuzoqlar **miyaga evolyutsiya tomonidan o'rnatilgan**. Hech kim ulardan butunlay xoli emas. Vazifa — ularni o'sha onda **tanib**, ular bo'yicha harakat qilmaslikdir.
+Bu tuzoqlar **miyamizga evolyutsiya davomida singib qolgan**. Hech kim ulardan butunlay xoli emas. Vazifa — ularni o'sha onda **tanib olish** va ularga ergashmaslik.
 
 ---
 
 ## 3. Tilt — depozitning asosiy qotili
 
 **Tilt** — zarardan keyin yuzaga keladigan holat, bunda:
-- Ichingizda qaynaydi, «qaytarib olmoqchi» bo'lasiz
+- Ichingiz qaynaydi, pulni «qaytarib olgingiz» keladi
 - O'z qoidalaringizni ongli ravishda buzasiz
 - Kattaroq hajmdagi savdolar ochasiz
-- Signal bo'lmay kirasiz
+- Signalsiz kirasiz
 - Stoplarni uzoqlashtirasiz
 
 ### Tiltning fiziologiyasi
 
 Zarardan so'ng organizm **kortizol** (stress gormoni) ajratadi. Kortizol:
 - Ko'rish doirasini toraytiradi
-- «Urish yoki qochish» reaksiyasini kuchaytiradi
-- Ratsional fikrlashni bostiradi
+- «Jang qil yoki qoch» reaksiyasini kuchaytiradi
+- Aql bilan fikrlashni susaytiradi
 
-Shuning uchun «shunchaki o'zingizni ushlab oling» deb bo'lmaydi. **Bu — miya kimyosi.**
+Shuning uchun «shunchaki o'zini qo'lga olish» ish bermaydi. **Bu — miya kimyosi.**
 
 ### Yaqinlashib kelayotgan tiltning belgilari
 
@@ -81,20 +81,20 @@ Shuning uchun «shunchaki o'zingizni ushlab oling» deb bo'lmaydi. **Bu — miya
 - ⚠ Darhol keyingi savdoni ochmoqchi bo'lasiz
 - ⚠ Chek-listni e'tiborsiz qoldirasiz
 - ⚠ «Tezroq qaytarib olish uchun» pozitsiya hajmini oshirasiz
-- ⚠ Kichikroq taymfremlarni ko'rasiz
+- ⚠ Tobora kichikroq taymfreymlarga o'tasiz
 
 ### Tiltdan qanday chiqish kerak
 
-**Eng yaxshi yo'l — kirmang.** Qoida: **ketma-ket 3 zarar → kun uchun to'xtatish. Istisnosiz.**
+**Eng yaxshi yo'l — tiltga tushmaslik.** Qoida: **ketma-ket 3 zarar → shu kunga savdo tugadi. Istisnosiz.**
 
-Agar tiltdasiz allaqachon:
+Agar allaqachon tiltda bo'lsangiz:
 1. **Terminalni yoping** — darhol
 2. 30–60 daqiqa sayrga chiqing
-3. Hech qanday grafik, hech qanday Telegram
+3. Grafik ham, Telegram ham yo'q
 4. Jurnalingizga yozing: «X dan keyin tilt bo'ldi»
 5. **Ertaga qadar savdo qilmang**
 
-Tiltdagi depozit ishlangandan **10 marta tezroq** yo'qotiladi. Bu — eng qimmat hissiyot.
+Tiltda depozit ishlab topilganidan **10 baravar tezroq** yo'qotiladi. Bu — eng qimmat hissiyot.
 
 ---
 
@@ -104,22 +104,22 @@ Tiltdagi depozit ishlangandan **10 marta tezroq** yo'qotiladi. Bu — eng qimmat
 
 ### Qanday ko'rinadi
 
-- EUR/USD ning keskin o'sishini sizsiz ko'rasiz
+- EUR/USD sizsiz keskin o'sayotganini ko'rasiz
 - «Hamma pul topayapti, men esa chetdaman!»
-- Signal bo'lmay **harakatning oxirida** kirasiz
+- Signalsiz, **harakatning oxirida** kirasiz
 - Keyingi shamda burilish — zarar
 
 ### Nima uchun bu halokatli
 
-FOMO bilan kirganda, **harakat allaqachon tugagan bo'ladi**. Sotib olmoqchi bo'lganlar sotib olgan. Keyingisi — pullback. **Eng qulay bo'lmagan narxda kirasiz.**
+FOMO bilan kirganingizda **harakat allaqachon kuchini yo'qotgan bo'ladi**. Sotib olmoqchi bo'lganlar sotib olib bo'lgan. Keyin narx orqaga qaytadi (pullback). **Siz eng noqulay narxda kirasiz.**
 
 ### Davo
 
-> **Savdolar har doim etarli bo'ladi.**
+> **Savdo imkoniyati har doim yetarli bo'ladi.**
 
-Bozor haftada 5 kun, sutkada 24 soat ishlaydi. Yiliga minglab setaplar. Bir harakatni o'tkazib yuborish — **hech nima anglatmaydi**.
+Bozor haftada 5 kun, sutkada 24 soat ishlaydi. Yiliga minglab setaplar. Bir harakatni o'tkazib yuborish — **hech narsani anglatmaydi**.
 
-**Qoida:** agar siz signalni harakat boshlanishidan OLDIN belgilamagan bo'lsangiz — bu sizning savdoingiz emas, nima bo'lishidan qat'i nazar.
+**Qoida:** agar siz signalni harakat boshlanishidan OLDIN belgilamagan bo'lsangiz — bu sizning savdongiz emas, nima bo'lishidan qat'i nazar.
 
 ---
 
@@ -127,23 +127,23 @@ Bozor haftada 5 kun, sutkada 24 soat ishlaydi. Yiliga minglab setaplar. Bir hara
 
 Paradoks: ochko'zlik ko'pincha «ko'proq olishga urinish» sifatida emas, balki **juda erta chiqish** sifatida namoyon bo'ladi.
 
-### Senariy
+### Ssenariy
 
 Savdo +1R ga chiqdi. Siz o'ylaysiz:
-- «Agar burilsa-chi? Yaxshisi yopaman, $5 ham $5»
-- «Foydani uzoq kutdim, nihoyat, olaman»
+- «Burilib ketsa-chi? Yaxshisi yopaman, $5 ham $5-da»
+- «Foydani uzoq kutdim, nihoyat olib qo'yay»
 
-Yopdingiz. Narx TP gacha yana +1R bordi. +2R o'rniga +1R oldingiz. **Rejalashtirilgan foydaning −50%** ini qildingiz.
+Yopasiz. Narx esa TP gacha yana +1R yuradi. +2R o'rniga +1R oldingiz, ya'ni **rejadagi foydadan −50%**.
 
 ### Nima uchun bu ochko'zlik
 
-Paradoks: siz **kichik foydani hoziroq ochko'zlik bilan urasiz**, chunki uni tortib olishlaridan qo'rqasiz. **Zudlik bilan mukofot olishga bo'lgan ochko'zlik** uzoq muddatli natijalarni yo'q qiladi.
+Paradoks: siz **hozirgi kichik foydaga ochko'zlik bilan yopishasiz**, chunki uni tortib olishlaridan qo'rqasiz. **Mukofotni darhol olishga bo'lgan ochko'zlik** uzoq muddatli natijalarni yo'q qiladi.
 
 ### Davo
 
-**TP savdodan oldin belgilanadi. Foydada uni harakatlatish mumkin emas. Qo'lda yopish mumkin emas.**
+**TP savdodan oldin belgilanadi. Savdo plusda turganda uni siljitish mumkin emas. Qo'lda yopish ham mumkin emas.**
 
-Agar ketma-ket 5 savdo TP oldida burilsa — strategiyangizda TP ni qayta ko'ring, yo'lda emas.
+Agar ketma-ket 5 savdo TP oldida burilsa — TP ni strategiyaning o'zida qayta ko'rib chiqing, ochiq savdoda emas.
 
 ---
 
@@ -151,24 +151,24 @@ Agar ketma-ket 5 savdo TP oldida burilsa — strategiyangizda TP ni qayta ko'rin
 
 ### Qanday namoyon bo'ladi
 
-- Ideal setapni ko'rasiz, lekin **bosmaysiz** «sotib ol»
-- Bosgandan so'ng — darhol −5 pipda **yopasiz**
-- Stopni **juda yaqin** qo'yasiz «og'riq bo'lmasin deb»
-- Yoki **juda uzoq** «savdoga imkon berish uchun»
+- Ideal setapni ko'rasiz, lekin «sotib olish» tugmasini **bosmaysiz**
+- Bosganingizdan keyin esa −5 pipsda **darhol yopasiz**
+- «Og'ritmasin» deb stopni **juda yaqin** qo'yasiz
+- Yoki «savdoga imkon berish uchun» **juda uzoq** qo'yasiz
 
 ### Qo'rquvning ildizi
 
-**Zarar og'rig'i** teng foydadan 2–2.5 marta kuchliroq (loss aversion, Kahneman tadqiqotlari).
+**Zarar og'rig'i** xuddi shuncha foyda quvonchidan 2–2.5 baravar kuchliroq (loss aversion, Kahneman tadqiqotlari).
 
-Ongsiz ravishda **zarar his qilmaslikni xohlaysiz**, shuning uchun:
-- Umuman xavf olmaslik uchun savdoni ochmaysiz
-- Minimal zararni qulflash uchun darhol yopasiz
-- «Chiqarilmasin» uchun uzoq stop qo'yasiz (illyuziya)
+Ongsiz ravishda **zararni his qilishni istamaysiz**, shuning uchun:
+- Umuman tavakkal qilmaslik uchun savdo ochmaysiz
+- Zarar kichikligida qolsin deb darhol yopasiz
+- «Urib ketmasin» deb uzoq stop qo'yasiz (bu illyuziya)
 
 ### Davo
 
-1. **Pozitsiya hajmini kamaytiring** — zarar qulay bo'lgan darajaga qadar
-2. Har bir zararni **«o'yinga kirish chipta narxi»** deb qabul qiling
+1. **Pozitsiya hajmini kamaytiring** — zarar og'ritmaydigan darajagacha
+2. Har bir zararni **«o'yinga kirish chiptasining narxi»** deb qabul qiling
 3. Statistikani qayta o'qing: R:R 1:2 va win rate 40% da siz foydadasiz
 4. Savdodan oldin **ovoz chiqarib ayting**: «Men $X yo'qotishga tayyorman, bu jarayonning bir qismi»
 
@@ -176,34 +176,34 @@ Ongsiz ravishda **zarar his qilmaslikni xohlaysiz**, shuning uchun:
 
 ## 7. Tasdiqlash — yopmaslik uchun sabab qidirish
 
-Savdodasiz. Savdo siz qarshi bormoqda. Stop yaqin.
+Savdongiz ochiq. Narx sizga qarshi ketmoqda. Stop yaqin.
 
-Odatdagi treyder nima qiladi: **Twitter / YouTube / TradingView ideas ni ochadi**, o'z pozitsiyasini **tasdiqlaydiganlikni qidiradi**.
+Odatdagi treyder nima qiladi: **Twitter / YouTube / TradingView ideas ni ochadi**, **o'z pozitsiyasini tasdiqlaydigan** tahlilni qidiradi.
 
-«Mana mutaxassis EUR yuqoriga boradi deyapti. Demak, men to'g'riman. Stopni suraman.»
+«Mana mutaxassis EUR yuqoriga boradi deyapti. Demak, men haqman. Stopni suraman.»
 
 ### Nima uchun bu halokatli
 
-1. Siz **allaqachon qaror qabul qilgansiz** — haqiqat qidirmayapsiz, oqlash qidiraysiz
+1. Siz **allaqachon qaror qabul qilgansiz** — haqiqatni emas, o'zingizni oqlashni qidiryapsiz
 2. Har bir fikrga qarama-qarshi fikr bor — keragini tanlab olasiz
-3. Stopni **bir marta** surdingiz — ishlamay qolganda **ikkinchi marta** ham surasiz
+3. Stopni **bir marta** surdingiz — yana chiqmay qolsa, **ikkinchi marta** ham surasiz
 
 ### Davo
 
 **Stop — o'zingiz bilan tuzilgan shartnoma**, savdodan oldin imzolangan. Shartnomani buzish = halokat. Buzmang. Hech qachon.
 
-Agar o'sha onda fikringizni o'zgartirmoqchi bo'lsangiz — 10 daqiqa terminalni tark eting. Keyin ham fikringizni o'zgartirmoqchi bo'lsangiz — **hozir qo'lda savdoni yoping** (stopni surmang). Va jurnalingizga «qoida buzilishi» deb yozing.
+Savdo paytida fikringizdan qaytgingiz kelsa — terminaldan 10 daqiqaga chiqing. Shundan keyin ham fikringizdan qaytgingiz kelsa — savdoni **hozir qo'lda yoping** (stopni surmang). Va jurnalingizga «qoida buzilishi» deb yozing.
 
 ---
 
 ## 8. Nazorat illyuziyasi
 
-Agar quyidagilarni qilsangiz bozorni nazorat qilayotgandek **ko'rinadi**:
-- Grafik uzoq qaraysiz
-- Ko'p tahlil varag'ini ochasiz
+Quyidagi hollarda bozorni nazorat qilayotgandek **tuyuladi**:
+- Grafikka uzoq tikilib o'tirasiz
+- Brauzerda tahlillar bilan ko'p varaq ochasiz
 - Barcha indikatorlarni bilasiz
 
-**Aslida** faqat quyidagilarni nazorat qilasiz:
+**Aslida** siz faqat quyidagilarni nazorat qilasiz:
 - **Kirish** yoki kirmaslik qaroringizni
 - Pozitsiya hajmini
 - Stop-loss va take-profit darajalarini
@@ -212,7 +212,7 @@ Agar quyidagilarni qilsangiz bozorni nazorat qilayotgandek **ko'rinadi**:
 ### Nazorat QILMAYDIGAN narsalaringiz
 
 - Narx qayerga borishi
-- Savdolaringizning necha % foydali bo'lishi
+- Savdolaringizning necha foizi foydali bo'lishi
 - Stoplar qachon ishlashi
 - Boshqa ishtirokchilarning hissiyotlari
 
@@ -226,21 +226,22 @@ Bu — **ehtimoliy fikrlash**.
 
 ## 9. Ehtimoliy fikrlash tushunchasi
 
-Har bir savdo — bu **50/50 ehtimollik bilan tanga tashlash** (taxminan). Lekin R:R 1:2 da — bu **«yoz» $2 to'laydigan, «quyosh» $1 oladigan tanga**.
+Har bir savdo — bu **50/50 ehtimollik bilan tanga tashlash** (taxminan). Lekin R:R 1:2 da — bu **gerb tushsa $2 beradigan, raqam tushsa $1 oladigan tanga**.
 
-Bunday tanganing 100 tashlovi:
+Bunday tangani 100 marta tashlasangiz:
 - Kutilayotgan foyda: +$50
-- Lekin **kelishi mumkin** 60 marta «yoz» ketma-ket → +$120
-- Yoki **kelishi mumkin** boshida 10 marta «quyosh» ketma-ket → seriya uchun −$10
+- Lekin 100 tadan 60 marta gerb **tushishi mumkin** → +$80 (60 × $2 − 40 × $1)
+- Yoki 100 tadan 40 marta gerb **tushishi mumkin** → atigi +$20
+- Yoki eng boshida ketma-ket 10 marta raqam **tushishi mumkin** → seriya uchun −$10
 
 **Taqsimotning qaysi qismida ekanligingizni bilmaysiz.**
 
 ### Ehtimoliy fikrlash tamoyillari
 
-1. **Har bir savdo teng muhim — va teng muhim emas**. Foydadan xursand bo'lmang, zarardan ezilmang. Bu — katta taqsimotdagi bitta nuqta.
+1. **Har bir savdo bir xil muhim — va bir xil ahamiyatsiz**. Foydadan boshingiz aylanmasin, zarardan ezilmang. Bu — katta taqsimotdagi bitta nuqta.
 2. **Yaxshi savdo — qoidalar bo'yicha olingan savdo**, natijadan qat'i nazar. Yomon savdo — qoida buzilishi, hatto tasodifan foydali bo'lsa ham.
 3. **30–50 savdolik seriyalar bilan o'ylang**, alohida savdolar bilan emas.
-4. **Bozorni shaxsiylashtirmang.** Bozor «sizdan pul olmadi». Bozor shunchaki siljidi. Bu — statistika.
+4. **Bozorni shaxsiylashtirmang.** Bozor «pulingizni tortib olmadi». Bozor shunchaki siljidi. Bu — statistika.
 
 ---
 
@@ -250,14 +251,14 @@ Intizom — **ko'nikma**, u muskul kabi mashq qilinadi.
 
 ### 1-daraja: Tashqi tuzilma
 
-- ✅ Chek-listni chop eting (`extras/checklist-printable.md`) va yoniga osilating
-- ✅ Har bir savdodan oldin **jismonan** belgilar qo'yasiz
-- ✅ Bo'sh belgilar bilan savdoni **ochmaysiz**
+- ✅ Chek-listni chop eting (`extras/checklist-printable.md`) va yoningizga osib qo'ying
+- ✅ Har bir savdodan oldin belgilarni **qo'lda** qo'yasiz
+- ✅ Belgilanmagan band qolsa, savdoni **ochmaysiz**
 - ✅ Savdodan keyin **darhol** jurnalingizni to'ldirasiz
 
 ### 2-daraja: O'zingizdan himoya qiladigan chegaralar
 
-- ✅ Broker **kunlik zarar limitini** o'rnatishga imkon beradi. Depozitning 3% ini o'rnating. Broker erishganda avtomatik ravishda hammasini yopadi.
+- ✅ Broker **kunlik zarar limitini** o'rnatishga imkon beradi. Depozitning 3% ini qo'ying. Limitga yetganda broker hammasini avtomatik yopadi.
 - ✅ **Kuniga maksimal savdo soni** o'rnating: 3–5
 - ✅ Savdo uchun **alohida hisob** ishlating, shaxsiy pul bilan aralashtirmang
 
@@ -271,18 +272,18 @@ Intizom — **ko'nikma**, u muskul kabi mashq qilinadi.
 
 - ✅ **Sessiyadan oldin:** 5 daqiqa grafiklar, yangiliklar, chek-listni ko'rish
 - ✅ **Sessiyadan keyin:** 5 daqiqa jurnalingizga yozish
-- ✅ **Yotishdan oldin:** kun savdolarini ko'rish, hissiyotlar haqida eslatmalar
+- ✅ **Yotishdan oldin:** kun savdolarini ko'rish, hissiyotlar haqida qaydlar
 
 ---
 
 ## 11. Mental Game — treyderning kun tartibi
 
 ### Uyqu
-- **Minimum 7 soat**. Uyqusizlik intizomni har qanday bozor omillaridan kuchliroq pasaytiradi.
+- **Minimum 7 soat**. Uyqusizlik intizomni har qanday bozor omilidan kuchliroq pasaytiradi.
 
 ### Ovqatlanish
 - **Och** yoki to'yib yegandan keyin savdo qilmang
-- Savdo davomida minimal qahva (tashvishni oshiradi)
+- Savdo paytida qahvani kam iching (xavotirni oshiradi)
 
 ### Sport
 - Kuniga 30 daqiqa faollik. **Kardio kortizolni pasaytiradi.**
@@ -291,12 +292,12 @@ Intizom — **ko'nikma**, u muskul kabi mashq qilinadi.
 - Savdo davomida **hech qachon**. Yomon sessiyadan keyin — ayniqsa hech qachon.
 
 ### Dam olish
-- **Haftada 1–2 kun grafiklarsiz.** Istisnosiz. Miya almashishi kerak.
+- **Haftada 1–2 kun grafiklarsiz.** Istisnosiz. Miya boshqa narsaga o'tib, dam olishi kerak.
 
 ### Ijtimoiy tarmoqlar
-- «Signallar» bilan Telegram-kanallarni **o'chirib tashlang**
-- Hissiyotli analitiklar bilan Twitter-akkauntlarni **o'chirib tashlang**
-- **2–3 sokin** manbaga obuna bo'ling (Forex Factory yangiliklari, ta'lim resurslari)
+- «Signal» tarqatadigan Telegram-kanallarni **o'chirib tashlang**
+- Hissiyotga beriladigan tahlilchilarning Twitter-akkauntlarini **o'chirib tashlang**
+- **2–3 ta xotirjam** manbaga obuna bo'ling (Forex Factory yangiliklari, ta'lim resurslari)
 
 ---
 
@@ -305,17 +306,17 @@ Intizom — **ko'nikma**, u muskul kabi mashq qilinadi.
 ### Ruhiy holat
 
 - 😡 G'azablangan, asabiylashgan
-- 😰 Tashvishli, nerv
+- 😰 Xavotirli, asablari tarang
 - 😴 Uyquchan, charchagan
-- 🎉 Katta foydadan keyin eyforik
-- 💔 Hayotiy stresslar (ajralish, ish yo'qotish)
+- 🎉 Katta foydadan keyin eyforiyada
+- 💔 Hayotiy stresslar (ajralish, ishdan ayrilish)
 
 ### Tashqi sharoitlar
 
 - 📅 **Sezilarli** foyda yoki zarardan keyingi kun
-- 📅 Juma kechqurun (likvidlik kam, gap xavfi)
+- 📅 Juma kechqurun (likvidlik kam, gep xavfi)
 - 📅 Bayram kunlari
-- 📅 Yirik yangiliklar oldidan / davomida / keyin (NFP, FOMC)
+- 📅 Yirik yangiliklardan oldin / paytida / keyin (NFP, FOMC)
 
 ### Texnik sharoitlar
 
@@ -323,7 +324,7 @@ Intizom — **ko'nikma**, u muskul kabi mashq qilinadi.
 - 📊 Anormal darajada **yuqori spred** (ko'pincha Osiyo sessiyasida va yopilish oldidan)
 - 📊 Internet aloqasi beqaror
 
-**Qoida:** shubha bo'lsa — o'tkazib yuboring. Savdolar har doim etarli bo'ladi.
+**Qoida:** shubha bo'lsa — o'tkazib yuboring. Savdo imkoniyati har doim yetarli bo'ladi.
 
 ---
 
@@ -331,13 +332,13 @@ Intizom — **ko'nikma**, u muskul kabi mashq qilinadi.
 
 ### 1-mashq: «Hissiyotlar kundaligi»
 
-Savdolar jurnalida **«Savdo oldidagi hissiyot»** maydonini qo'shing (0–10 tinchlik shkalasi). Bir oydan so'ng qarang — past baho va zararlar o'rtasida korrelyatsiya bormi?
+Savdolar jurnalida **«Savdo oldidagi hissiyot»** maydonini qo'shing (0–10 xotirjamlik shkalasi). Bir oydan so'ng qarang — past baho bilan zararlar o'rtasida bog'liqlik bormi?
 
 ### 2-mashq: «5 soniyalik pauza»
 
 «Savdo ochish» tugmasini bosishdan oldin — **5 gacha ovoz chiqarib sanaing**. Agar shu 5 soniyada shubha paydo bo'lsa — ochmang.
 
-### 3-mashq: «Senariy yozish»
+### 3-mashq: «Ssenariy yozish»
 
 Savdodan oldin qog'ozga **yozing**:
 - +TP da chiqqanda nima bo'ladi?
@@ -348,15 +349,15 @@ Agar birorta savolga aniq javob bo'lmasa — **savdoni ochmang**.
 
 ### 4-mashq: «Bir kun — bir savdo»
 
-Birinchi oyda **kuniga maksimal 1 savdo** qiling. Agar u zararli bo'lsa — hammasi, kun tugadi. Bu sabr-toqatni mashq qildiradi.
+Birinchi oyda **kuniga maksimal 1 savdo** qiling. Agar u zararli bo'lsa — bo'ldi, kun tugadi. Bu sabrni chiniqtiradi.
 
 ### 5-mashq: «30 kunlik chek-list»
 
-30 kun ketma-ket chek-listda **jismonan** belgilar qo'ying. Belgilar yo'q — savdo yo'q. Bu odatni shakllantiradi.
+30 kun ketma-ket chek-listda belgilarni **qo'lda** qo'ying. Belgilar yo'q — savdo yo'q. Bu odatni shakllantiradi.
 
 ### 6-mashq: «Video yozib olish»
 
-Haftada bir marta savdolaringizning **video-tahlilini** yozing (o'zingiz uchun). Xatolarni ovoz chiqarib aytish yozishdan kuchliroq.
+Haftada bir marta savdolaringizning **video-tahlilini** yozing (o'zingiz uchun). Xatolarni ovoz chiqarib aytish yozishdan kuchliroq ta'sir qiladi.
 
 ---
 
@@ -364,19 +365,19 @@ Haftada bir marta savdolaringizning **video-tahlilini** yozing (o'zingiz uchun).
 
 | Agar xohlasangiz… | Shuni qiling |
 |---|---|
-| Tiltda yo'qotmaslik | Ketma-ket 3 zarar → kun uchun to'xtatish |
+| Tiltda depozitni kuydirmaslik | Ketma-ket 3 zarar → shu kunga savdo tugadi |
 | FOMO bilan kirmaslik | Signal harakat boshlanishidan OLDIN belgilangan yoki savdo yo'q |
-| Erta yopmaslik | TP savdodan oldin belgilanadi va qimirlamaydi |
-| Stopni surtmaslik | Stop = o'zingiz bilan shartnoma |
-| Tinch yutqizish | Pozitsiya hajmi = og'riq qilmaydigan xavf |
-| Professional kabi qilish | Alohida savdo emas, seriyalar bilan o'ylash |
+| Erta yopmaslik | TP savdodan oldin belgilanadi va siljitilmaydi |
+| Stopni surmaslik | Stop = o'zingiz bilan shartnoma |
+| Xotirjam yutqizish | Pozitsiya hajmi = og'ritmaydigan risk |
+| Professional kabi ishlash | Alohida savdo bilan emas, seriyalar bilan o'ylash |
 | Kuyib ketmaslik | Uyqu, sport, dam olish kunlari majburiy |
 
 ---
 
 ## Yakuniy iqtibos
 
-> «Barchamiz ideal nuqtada kirmoqchi, maksimumda chiqmoqchi, hech qachon zarar ko'rmaslikni xohlaymiz. Bu mumkin emas. Lekin mumkin bo'lgani — o'z qoidalaringizga rioya qilish va uzoq muddatda foydada bo'lish. **Mana shunisi — mahorat.**»
+> «Barchamiz ideal nuqtada kirishni, maksimumda chiqishni va hech qachon zarar ko'rmaslikni xohlaymiz. Buning iloji yo'q. Lekin o'z qoidalariga rioya qilib, uzoq masofada plusda bo'lish mumkin. **Mahorat — mana shu.**»
 >
 > — Mark Duglas, «Intizomli treyder»
 

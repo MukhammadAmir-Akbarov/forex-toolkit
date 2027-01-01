@@ -73,7 +73,7 @@
 #### Yangiliklar vaqtida savdo
 - **Sana:** ___
 - **Nima bo'ldi:** 30 daqiqadan keyin NFP borligini sezmasdan savdo ochdim
-- **Dars:** har savdodan OLDIN forex-factory kalendarini tekshirish
+- **Dars:** har savdodan OLDIN forex-factory taqvimini tekshirish
 
 #### Charchagan holda savdo
 - **Sana:** ___

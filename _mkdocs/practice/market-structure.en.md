@@ -46,10 +46,10 @@ They do **not trade every minute**, but their decisions move the entire market:
 |---|---|---|
 | **Federal Reserve (Fed)** | USD | Federal funds rate, FOMC meetings |
 | **European Central Bank (ECB)** | EUR | Refinancing rate, QE |
-| **Bank of Japan (BoJ)** | JPY | YCC (Yield Curve Control), interventions |
+| **Bank of Japan (BoJ)** | JPY | Policy rate, interventions (Yield Curve Control, YCC, was [dropped in March 2024](https://www.boj.or.jp/en/mopo/mpmdeci/state_2024/k240319a.htm)) |
 | **Bank of England (BoE)** | GBP | Rate, inflation targeting |
 | **Swiss National Bank (SNB)** | CHF | Direct interventions |
-| **People's Bank of China (PBoC)** | CNY | Fixed exchange rate |
+| **People's Bank of China (PBoC)** | CNY | Daily reference rate for the yuan and a narrow band around it |
 
 !!! warning "When the central bank speaks — the market listens"
     If the Fed announces an unexpected rate change, the price of gold can jump 300+ pips **in 1 second**. **No stop-loss will trigger without slippage.**
@@ -60,7 +60,7 @@ They do **not trade every minute**, but their decisions move the entire market:
 
 ## 2️⃣ Interbank — the primary "engine"
 
-Here the largest banks **trade with each other** in real time. Volumes are enormous: **$7+ trillion a day** flows through the forex market.
+Here the largest banks **trade with each other** in real time. Volumes are enormous: about **$9.6 trillion a day** flows through the forex market.
 
 ### Who dominates the interbank (2024-2026 data):
 
@@ -151,7 +151,7 @@ This is **legal**, but it is precisely why you must **be able to make money** �
 | Parameter | Smart Money | Retail trader |
 |---|---|---|
 | Capital | $100M–$10B | $100–$100K |
-| News access | Seconds before release (paid feeds) | After public release |
+| News access | The same instant: programs read the release in a fraction of a second | A few seconds later, when price has already moved |
 | Spread | Micro (0.0–0.1 pip) | 1–3+ pips |
 | Slippage | Minimal | Frequent |
 | Analysis | Quant models, AI, proprietary data | TA, public news |
@@ -211,7 +211,7 @@ More detail: [Order Flow / Volume Profile](../growth/order-flow-volume-profile.m
 ## ✅ Checklist "Do I understand market structure?"
 
 - [ ] I know that my broker is **not the market itself**, but an intermediary
-- [ ] I understand that the **spread is not a broker fee**, but a reflection of real interbank movement
+- [ ] I understand what the **spread** is made of: the base comes from the interbank market, and the broker adds its own markup on top — that is how it earns
 - [ ] I know that trading manually **30 minutes before FOMC** is extremely risky
 - [ ] I understand that a **stop at an obvious level** often gets triggered by a Smart Money trap
 - [ ] I know that **low liquidity** = high risk (Sundays, overnight, public holidays)
@@ -226,32 +226,32 @@ More detail: [Order Flow / Volume Profile](../growth/order-flow-volume-profile.m
   {
     "q": "What does the chain that delivers the price to you look like?",
     "options": [
-      "You → broker → interbank",
-      "Central banks → interbank → liquidity providers → broker → you",
-      "Broker → central bank → you",
-      "You → the central bank directly"
+      "Exchange → central bank → broker → you",
+      "Interbank → liquidity provider → broker → you",
+      "Broker → liquidity provider → interbank → you",
+      "Central bank → broker → interbank → you"
     ],
     "answer": 1,
-    "explain": "A retail trader is the last link: central banks set direction, the interbank market ($7+ trn a day) moves price, LPs pass quotes to the broker."
+    "explain": "A retail trader is the last link: central banks set direction, the interbank market (about $9.6 trn a day) moves price, LPs pass quotes to the broker."
   },
   {
     "q": "Why close positions 30 minutes before/after FOMC/ECB meetings?",
     "options": [
-      "Brokers shut down their servers",
-      "Price can jump hundreds of pips in a second — the stop fills with slippage",
-      "Trading then is illegal",
-      "Spreads disappear"
+      "Brokers switch stop-losses off for that time",
+      "The market freezes and the trade just sits idle",
+      "The broker closes all positions itself then",
+      "Price jumps and the stop fills at a worse price"
     ],
-    "answer": 1,
+    "answer": 3,
     "explain": "On a surprise central-bank decision price jumps instantly; the stop-loss fills, but at a worse price — slippage is unavoidable."
   },
   {
     "q": "What is slippage?",
     "options": [
-      "Order execution at a worse price than requested",
-      "The broker cancelling the order",
-      "A commission refund",
-      "Opening a position twice"
+      "A fill at a worse price than requested",
+      "An order rejected for lack of margin",
+      "A sharp widening of the spread on news",
+      "A chart delay caused by a bad connection"
     ],
     "answer": 0,
     "explain": "When news hits, liquidity vanishes and a market order fills 5–30 pips worse than expected."

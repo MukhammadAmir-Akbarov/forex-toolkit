@@ -53,7 +53,7 @@ In brief:
 - **Visa/Mastercard**: works both ways, fee 1–3%
 - **USDT (Tether)**: fast, but not always the cheapest; exchange to soums only via NAPP-licensed providers (see the [withdrawal guide](withdrawal-guide.md)); P2P is illegal
 - **Wise / Payeer**: intermediary, limits apply
-- **SWIFT transfer**: only for large amounts ($5,000+)
+- **SWIFT transfer**: the fee does not depend on the amount (usually $30–75), so it pays off from about $2,600 — [the maths](withdrawal-guide.md#method-2-swift-to-uzbekistan-bank)
 
 ### Taxation
 

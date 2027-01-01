@@ -5,7 +5,7 @@ widgets: [chapter-quiz]
 
 # Guide to Withdrawing Money from a Broker to Uzbekistan
 
-> ⚠️ This information is general, as of the date of compilation (verified 2026-11-01). Specific fees, timelines and **legal status** change — verify before making any transaction.
+> ⚠️ This information is general, as of the date of compilation (fees — 2026-11-01, taxes and the crypto-exchange registry — 2027-01-01). Specific fees, timelines and **legal status** change — verify before making any transaction.
 
 !!! danger "Important: P2P crypto exchange is illegal in Uzbekistan"
     Since **26 May 2025** Binance has disabled P2P for Uzbekistan residents, and the National
@@ -16,9 +16,9 @@ widgets: [chapter-quiz]
 
     **The only legal way to exchange USDT for soums is through** NAPP-licensed providers:
     Binance — via partner **CoinPay** ([coinpay.uz](https://coinpay.uz)),
-    **Wallet in Telegram**, and the **Asterium** exchange and licensed
-    crypto shops. **UzNEX (Kobea) lost its licence on 25 May 2026** —
-    the registry changes; check the current list at [napp.uz](https://napp.uz).
+    **Wallet in Telegram**, and the **Asterium** and **T-FIRM** exchanges (the latter licensed on
+    16 December 2026) and licensed crypto shops. **UzNEX (Kobea) lost its licence on 25 May 2026**,
+    and four crypto shops had theirs suspended in autumn — open the [NAPP registry](https://napp.uz/ru/pages/erlsp) before you exchange.
     Crypto-asset transactions are not taxed until 1 January 2029
     ([PP-3832, clause 2](https://lex.uz/docs/3806048), checked in January 2027).
     **This does not exempt forex profit**: you earned it at a broker, not on crypto.
@@ -128,7 +128,7 @@ widgets: [chapter-quiz]
       feePct: 0,
       exchangeSpread: 0,
       speed: '3–7 business days',
-      note: 'Fixed amount: broker $0–30 + correspondent bank $15–25 + your bank $0–20. Midpoint $52 used.'
+      note: 'Fixed amount: broker $0–30 + correspondent bank $15–25 + your bank $0–20, usually $30–75 in total. Midpoint $52 used.'
     },
     wise: {
       label: 'Wise',
@@ -255,7 +255,7 @@ widgets: [chapter-quiz]
 | Method | Speed | Fee | Amount | Complexity | Legal in UZ |
 |---|---|---|---|---|---|
 | 💳 Visa/Mastercard USD | 1–5 days | 1–3% | up to $5k | 🟢 easy | ✅ bank channel |
-| 🏦 SWIFT to UZ bank | 3–7 days | $25–50 | $1k+ | 🟡 moderate | ✅ bank channel |
+| 🏦 SWIFT to UZ bank | 3–7 days | $30–75, whatever the amount | from ~$2,600 | 🟡 moderate | ✅ bank channel |
 | 📲 Wise | 1–3 days | 1–2% | up to $10k | 🟡 moderate | ✅ bank channel |
 | 💵 Skrill / Neteller | 1–2 days | 2–3% | up to $5k | 🟢 easy | ⚠️ confirm with your bank upon deposit in UZ |
 | 💰 USDT → licensed exchange | 15–60 min | ~2% + $4 | no limit | 🟡 moderate | ✅ only via CoinPay/Asterium |
@@ -327,9 +327,18 @@ Example withdrawal of $1,000:
 - Broker fee: $0–30 (depends on broker)
 - Correspondent bank fee: $15–25
 - Your bank fee: $0–20
-- **Total: $30–75** regardless of amount (fixed)
+- **Usually $30–75 in total** regardless of amount (fixed)
 
-**Cost-effective for amounts of $2,000+.**
+**From what amount it pays off.** SWIFT has no minimum, but the fee is the same for $500 and for $5,000. Take $52, as in the calculator above:
+
+| Withdrawal | SWIFT | Card, 2% |
+|---|---|---|
+| $500 | $52 (10.4%) | $10 |
+| $1,000 | $52 (5.2%) | $20 |
+| $2,600 | $52 (2%) | $52 |
+| $5,000 | $52 (1%) | $100 |
+
+Below **$2,600** the card is cheaper, above it SWIFT (52 ÷ 0.02 = 2,600). Put in your own broker's and bank's fees: the threshold will shift.
 
 ### Cons
 - Slow
@@ -398,12 +407,12 @@ Keep for a **minimum of 3 years** in case of questions from the tax authority.
 
 ## Taxes — Brief Overview
 
-See [tax-calculator.py](https://github.com/MukhammadAmir-Akbarov/forex-toolkit/blob/main/uz/tax-calculator.py) for calculations.
+Work out the amount: [tax calculator](tax-calculator.md).
 
 Key points:
 - **Net annual income** is declared (profits − losses)
-- Personal income tax 12% (as of 2026)
-- Tax return filed by 1 April of the following year, tax paid by 1 June
+- Personal income tax 12%, unchanged in 2027
+- Tax return filed by 1 April of the following year, tax paid by 1 June. For 2026 that is 1 April and 1 June 2027
 - Paid on the **annual total**, not on each individual trade
 - The withdrawal method changes nothing: card, SWIFT or USDT — forex profit is declared the same way
 - The [PP-3832](https://lex.uz/docs/3806048) exemption is only for transactions with crypto assets themselves. We found no separate clarification on forex profit withdrawn in USDT: if in doubt, ask the tax authority — [1198](tel:1198)
@@ -440,10 +449,10 @@ Source: [Tax Code](https://lex.uz/docs/4674893), Art. 381, 393, 397, 398 (checke
   {
     "q": "How can you legally convert USDT to soums in Uzbekistan?",
     "options": [
-      "Via P2P on Binance",
-      "Via NAPP-licensed providers from the register",
-      "Via a Telegram exchanger",
-      "Via any middleman"
+      "Through the P2P section of a big exchange",
+      "Through a provider from the NAPP register",
+      "Through an exchanger with good reviews",
+      "Through a friend who has a bank card"
     ],
     "answer": 1,
     "explain": "P2P is unlawful for Uzbekistan residents; only providers from the NAPP register are legal (current list at napp.uz)."
@@ -451,10 +460,10 @@ Source: [Tax Code](https://lex.uz/docs/4674893), Art. 381, 393, 397, 398 (checke
   {
     "q": "If you'd rather avoid crypto, which withdrawal channels are legal?",
     "options": [
-      "SWIFT / Visa-Mastercard / Wise",
-      "Crypto only",
-      "Cash through acquaintances",
-      "There are no legal ways"
+      "SWIFT, Visa/Mastercard cards, Wise",
+      "Cash through acquaintances abroad",
+      "A transfer to someone else's card",
+      "None of them: only crypto is legal"
     ],
     "answer": 0,
     "explain": "Banking channels (SWIFT, cards, Wise) are legal and simpler for reporting — the guide recommends them to anyone not using crypto."
@@ -462,12 +471,12 @@ Source: [Tax Code](https://lex.uz/docs/4674893), Art. 381, 393, 397, 398 (checke
   {
     "q": "You made a profit on forex and withdrew it in USDT via a licensed provider. What about tax?",
     "options": [
-      "No tax: crypto is exempt",
-      "Forex profit is declared: 12% personal income tax",
-      "You only pay if the bank asks",
-      "50% tax"
+      "No tax: crypto operations are exempt",
+      "The provider already withheld the tax",
+      "You pay only if the bank asks about it",
+      "The profit is declared: 12% income tax"
     ],
-    "answer": 1,
+    "answer": 3,
     "explain": "The exemption covers crypto-asset transactions, while the profit was earned at a broker. The withdrawal method does not change the duty to declare it."
   }
 ]

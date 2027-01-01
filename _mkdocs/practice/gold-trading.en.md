@@ -192,21 +192,21 @@ More detail: [Data and signal sources](../extras/market-data-sources.md)
   {
     "q": "Why is going 'full margin' on gold a road to blowing up?",
     "options": [
-      "A 150–500 pip daily range: one move against the position wipes the account",
-      "Gold doesn't trade at night",
-      "Gold has a zero spread",
-      "Brokers forbid large lots"
+      "One daily move against you wipes the account",
+      "Gold does not trade at night, so stops fail",
+      "The gold spread eats the deposit in a day",
+      "Brokers forbid trading gold with leverage"
     ],
     "answer": 0,
-    "explain": "No 'feel for the instrument' cancels the math: risk ≤ 1% of the deposit, position size is calculated from the stop-loss."
+    "explain": "Gold's daily range is 150–500 pips. No 'feel for the instrument' cancels the math: risk ≤ 1% of the deposit, position size is calculated from the stop-loss."
   },
   {
     "q": "During which hours (UTC, winter) is gold most active?",
     "options": [
-      "00:00–06:00",
-      "13:00–17:00 — the London/New York overlap",
-      "22:00–07:00",
-      "The same around the clock"
+      "00:00–06:00 — the Asian session",
+      "13:00–17:00 — London and New York",
+      "07:00–11:00 — the London morning",
+      "20:00–23:00 — the end of New York"
     ],
     "answer": 1,
     "explain": "Gold's main moves happen in London and especially during the New York overlap (one hour earlier in summer: 12:00–16:00 UTC)."

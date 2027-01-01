@@ -13,7 +13,7 @@ widgets: [chapter-quiz]
 | Nima sotib olasiz | Kurs farqiga huquq | Kompaniyada ulush | Aksiyalar savati |
 | Dividendlar | Yo'q | Ba'zida | Ko'pincha |
 | Gorizont | Kunlar-haftalar | Oylar-yillar | **Yillar-o'nlab yillar** |
-| Richag | 1:30-500 | 1:5 max | 1:5 max |
+| Kredit yelkasi | 1:30-500 | 1:5 max | 1:5 max |
 | Barbod bo'lish xavfi | Yuqori | O'rtacha | Past |
 | Faol boshqaruv | Doimiy | Muntazam | **Minimal** |
 | Yangi boshlovchiga mos | ❌ | ⚠️ Faqat tajribalilarga | ✅ Ha |
@@ -210,10 +210,10 @@ Shunda pulning asosiy qismi keng bozorga qo'yiladi, faol treydingga esa faqat yo
   {
     "q": "Dollar Cost Averaging (DCA) strategiyasining mohiyati:",
     "options": [
-      "Bozorni bashorat qilmasdan oyiga bir marta qattiq summaga sotib olish",
-      "Faqat bozor tushganda sotib olish",
-      "Butun summani eng past nuqtada bir yo'la kiritish",
-      "Har 10% o'sishda sotish"
+      "Har oy bir xil summaga sotib olish",
+      "Narx har 10% tushganda qo'shib olish",
+      "Bozor tubini kutib, hammasini birdan kiritish",
+      "Har tushishdan keyin xaridni ikki baravar oshirish"
     ],
     "answer": 0,
     "explain": "Muntazamlik hisobiga kirish narxi o'rtachalanadi; «tubni tutish» hech kimga barqaror chiqmaydi."
@@ -221,10 +221,10 @@ Shunda pulning asosiy qismi keng bozorga qo'yiladi, faol treydingga esa faqat yo
   {
     "q": "Nima uchun yangi boshlovchilarga alohida aksiyalar o'rniga ETF bilan boshlash maslahat beriladi?",
     "options": [
-      "ETF har qanday aksiyadan tez o'sadi",
-      "ETF larda komissiya yo'q",
-      "Bir zumlik diversifikatsiya: bitta xarid — yuzlab kompaniyalar, kamroq hissiyot",
-      "ETF lar davlat tomonidan sugʻurtalangan"
+      "ETF alohida aksiyalardan tezroq o'sadi",
+      "ETF uchun komissiya ham, soliq ham yo'q",
+      "Bitta xarid yuzlab kompaniyani beradi",
+      "ETF tushmaydi: uni davlat sug'urtalaydi"
     ],
     "answer": 2,
     "explain": "VOO — AQSH ning 500 yirik kompaniyasi bir klikda; aktiv treyderlarning 80% S&P 500 dan yutqazadi."
@@ -232,10 +232,10 @@ Shunda pulning asosiy qismi keng bozorga qo'yiladi, faol treydingga esa faqat yo
   {
     "q": "Gid ko'pchilikka pulni qanday taqsimlashni taklif qiladi?",
     "options": [
-      "Barchasi forexga — eng yuqori daromad u yerda",
-      "50/50 forex va ETF",
-      "Barchasi kriptoga",
-      "80% ETF, 15% yostiq, 5% — «qorxmaysiz» degan aktiv treydingga"
+      "50% ETF, 50% treyding, zaxirasiz",
+      "5% ETF, 15% zaxira, 80% treyding",
+      "Hisob o'sguncha 100% treyding",
+      "80% ETF, 15% zaxira, 5% treyding"
     ],
     "answer": 3,
     "explain": "Asosiy qism keng bozorda, aktiv savdo xavfi esa 5% bilan cheklangan. Lekin o'sishni hech kim kafolatlamaydi."

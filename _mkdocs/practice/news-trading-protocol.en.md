@@ -265,10 +265,10 @@ Then price fell to 1.0760 — but you're already out
   {
     "q": "A position is open and a 'red' release hits in 20 minutes. What does the protocol say?",
     "options": [
-      "Double the lot",
-      "Do nothing",
-      "Exit the position or move it to breakeven",
-      "Reverse to the other side"
+      "Move the stop further away so it isn't hit",
+      "Add in the direction of the expected news",
+      "Close the position or move it to breakeven",
+      "Change nothing: the stop already limits the loss"
     ],
     "answer": 2,
     "explain": "Red events move the market 50–300+ pips with widening spreads — close the position or move it to breakeven, and don't open new ones."
@@ -276,10 +276,10 @@ Then price fell to 1.0760 — but you're already out
   {
     "q": "What happens to the spread during a major release?",
     "options": [
-      "Tightens to zero",
-      "Widens: from fractions of a pip to 20–50 pips",
-      "Stays the same",
-      "Disappears entirely"
+      "Narrows: many orders come into the market",
+      "Widens: from under a pip to 20–50 pips",
+      "Stays the same: the broker has fixed it",
+      "Widens, but by no more than one pip"
     ],
     "answer": 1,
     "explain": "Liquidity vanishes, brokers pull orders from the book — the spread spikes and market orders fill with slippage."
@@ -287,10 +287,10 @@ Then price fell to 1.0760 — but you're already out
   {
     "q": "The recommendation for beginners on major news trading:",
     "options": [
-      "Trade the maximum lot — the move is guaranteed",
-      "SELL only on NFP",
-      "Enter the very second of the release while price is fast",
-      "Don't open trades within 30 minutes before and 30 minutes after the release"
+      "Enter in the first second while price is fast",
+      "Place orders on both sides of price in advance",
+      "Trade the usual lot with a wider stop-loss",
+      "Open no trades 30 minutes before and 30 after"
     ],
     "answer": 3,
     "explain": "News means extreme volatility, gaps and slippage. First comes demo and observation, not battle."

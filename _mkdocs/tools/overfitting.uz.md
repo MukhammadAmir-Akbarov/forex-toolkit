@@ -41,6 +41,9 @@ yaxshi» emas, deyarli har qanday parametrda zarar keltirgan. Bundan strategiya
 yomon degan xulosa **chiqmaydi**, yaxshi degan ham chiqmaydi — davr qisqa,
 juftlik bitta.
 
+Spred va komissiya ayirilmagan — ular bilan barcha birikmalar natijasi yomonroq
+bo'ladi.
+
 Sahifaning xulosasi boshqa va u davrga bog'liq emas: **parametrlarni saralash
 natijani yaxshilamadi.** O'tmishdagi eng yaxshisi kelajakdagi eng yaxshisi
 bo'lmadi.

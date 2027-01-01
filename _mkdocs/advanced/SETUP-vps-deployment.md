@@ -6,24 +6,26 @@
 
 - ✅ Telegram-бот, который должен слать сигналы 24/7
 - ✅ MT5 EA, который должен торговать ночью когда ты спишь
-- ✅ Streamlit-приложение с публичным доступом
+- ✅ Streamlit-панель, на которую ты заходишь с любого своего компьютера
 - ✅ Cron-задачи (бэктест каждый день, отчёт каждую неделю)
 
 ## Когда НЕ нужен
 
 - ❌ Только демо-обучение
 - ❌ Торгуешь руками (ноут всегда с тобой)
-- ❌ Менее 100 USD/мес готов тратить (VPS — это инфраструктурная статья)
+- ❌ Не готов платить $5–15 каждый месяц (для MT5 на Windows — $16–50)
 
 ## Сколько стоит
 
 | Провайдер | Цена | Что подходит |
 |---|---|---|
-| **Hetzner CX22** | ~€4/мес | Telegram-бот, Streamlit |
+| **Hetzner CX23** | ~€6/мес | Telegram-бот, Streamlit |
 | **DigitalOcean Basic** | $6/мес | Любой Python-скрипт |
 | **AWS EC2 t4g.small** | ~$15/мес | Производительность |
 | **Contabo VPS S** | €5/мес | Бюджетный вариант |
 | **Российские провайдеры** | $3-10/мес | Для CIS, но санкции |
+
+Цены примерные и меняются — сверь на сайте провайдера.
 
 **Рекомендую:** Hetzner или DigitalOcean. Простые, надёжные.
 
@@ -40,12 +42,12 @@
 3. **Add Server**:
    - Location: **Helsinki** (быстрее для Узбекистана) или **Falkenstein**
    - OS: **Ubuntu 24.04**
-   - Type: **CX22** (€4.51/мес: 2 vCPU, 4GB RAM, 40GB SSD)
+   - Type: **CX23** (~€6/мес: 2 vCPU, 4GB RAM, 40GB SSD)
    - Authentication: **Add SSH key** (создай локально, см. ниже)
-   - Name: `forex-bot-server`
+   - Name: `my-bot-server`
 4. Жми **Create** → через 30 сек сервер готов
 
-#### Генерация SSH ключа (на твоём Mac)
+#### Генерация SSH ключа (на своём компьютере)
 
 ```bash
 ssh-keygen -t ed25519 -C "your_email@example.com"
@@ -56,10 +58,10 @@ cat ~/.ssh/id_ed25519.pub
 
 ### Шаг 2: Подключение к серверу
 
-После создания получишь **IP-адрес**, например `116.203.45.67`.
+После создания получишь **IP-адрес**. Дальше в примерах стоит `203.0.113.10` — подставь свой.
 
 ```bash
-ssh root@116.203.45.67
+ssh root@203.0.113.10
 # первый раз спросит подтверждение, ответь yes
 ```
 
@@ -82,15 +84,15 @@ cp ~/.ssh/authorized_keys /home/trader/.ssh/
 chown -R trader:trader /home/trader/.ssh
 chmod 700 /home/trader/.ssh
 
-# Запретить root-вход (безопасность)
+# Проверь в НОВОМ окне терминала, что вход работает: ssh trader@203.0.113.10
+# Только после этого запрещай root-вход:
 nano /etc/ssh/sshd_config
 # Найди и измени: PermitRootLogin no
 systemctl restart ssh
 
-# Файрвол
+# Файрвол: снаружи открыт только SSH
 apt install ufw -y
 ufw allow OpenSSH
-ufw allow 8501  # streamlit (если нужен)
 ufw enable
 
 # Выйти из root
@@ -99,7 +101,7 @@ exit
 
 С этого момента подключайся как `trader`:
 ```bash
-ssh trader@116.203.45.67
+ssh trader@203.0.113.10
 ```
 
 ### Шаг 4: Деплой бота
@@ -107,30 +109,35 @@ ssh trader@116.203.45.67
 ```bash
 # На VPS
 cd ~
-git clone https://github.com/yourusername/trading.git
-# ИЛИ скопируй файлы через scp с твоего Mac:
-# scp -r /Users/mukhammadamir/Sites/WORK/trading trader@116.203.45.67:~/
-
-cd trading
+git clone https://github.com/MukhammadAmir-Akbarov/forex-toolkit.git
+cd forex-toolkit
 
 # Окружение
 python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt  # см. ниже
-# Или вручную:
-.venv/bin/pip install matplotlib numpy pandas python-docx jinja2 \
-    yfinance requests beautifulsoup4 reportlab
+.venv/bin/pip install -e .           # хватит для бота
+.venv/bin/pip install -e ".[web]"    # если нужна ещё и панель Streamlit
 ```
 
-Создай `requirements.txt`:
-
-```bash
-cd /Users/mukhammadamir/Sites/WORK/trading
-.venv/bin/pip freeze > requirements.txt
-```
+Список библиотек уже записан в `pyproject.toml`, отдельный файл создавать не надо.
 
 ### Шаг 5: Запуск Telegram-бота как сервиса
 
-Создай systemd-юнит — это сервис, который перезапускается при сбое и стартует при ребуте:
+Сначала положи токены в файл, который может прочитать только его владелец:
+
+```bash
+cd ~/forex-toolkit
+touch .env && chmod 600 .env
+nano .env
+```
+
+```ini
+TELEGRAM_BOT_TOKEN=123456789:ABCdef...
+TELEGRAM_CHAT_ID=123456789
+```
+
+`.env` уже в `.gitignore`, в Git он не попадёт. Не пиши токен прямо в юнит: файлы юнитов может прочитать любой пользователь сервера.
+
+Теперь создай systemd-юнит — описание сервиса. Бот работает от обычного пользователя `trader`, не от root:
 
 ```bash
 sudo nano /etc/systemd/system/telegram-alerts.service
@@ -145,10 +152,10 @@ After=network.target
 [Service]
 Type=oneshot
 User=trader
-WorkingDirectory=/home/trader/trading
-Environment="TELEGRAM_BOT_TOKEN=YOUR_TOKEN_HERE"
-Environment="TELEGRAM_CHAT_ID=YOUR_CHAT_ID"
-ExecStart=/home/trader/trading/.venv/bin/python advanced/telegram_alerts.py --symbol EURUSD
+NoNewPrivileges=true
+WorkingDirectory=/home/trader/forex-toolkit
+EnvironmentFile=/home/trader/forex-toolkit/.env
+ExecStart=/home/trader/forex-toolkit/.venv/bin/python advanced/telegram_alerts.py --symbol EURUSD
 
 [Install]
 WantedBy=multi-user.target
@@ -196,8 +203,9 @@ After=network.target
 [Service]
 Type=simple
 User=trader
-WorkingDirectory=/home/trader/trading
-ExecStart=/home/trader/trading/.venv/bin/streamlit run advanced/streamlit_app.py --server.address 0.0.0.0 --server.port 8501
+NoNewPrivileges=true
+WorkingDirectory=/home/trader/forex-toolkit
+ExecStart=/home/trader/forex-toolkit/.venv/bin/streamlit run advanced/streamlit_app.py --server.address 127.0.0.1 --server.port 8501 --server.headless true
 Restart=always
 
 [Install]
@@ -205,11 +213,44 @@ WantedBy=multi-user.target
 ```
 
 ```bash
+sudo systemctl daemon-reload
 sudo systemctl enable streamlit-forex.service
 sudo systemctl start streamlit-forex.service
 ```
 
-Открой в браузере: `http://116.203.45.67:8501`
+⚠️ **У панели нет пароля.** Поэтому она слушает только сам сервер (`127.0.0.1`), и из интернета её не открыть. Заходи через SSH-туннель — набери на **своём компьютере**:
+
+```bash
+ssh -N -L 8501:127.0.0.1:8501 trader@203.0.113.10
+```
+
+Команда молчит — это нормально: туннель работает, пока открыто окно. Открой в браузере http://localhost:8501, а в конце нажми Ctrl+C.
+
+#### Если нужен вход без SSH: HTTPS и пароль
+
+Понадобится свой домен, направленный на IP сервера. Caddy сам получит сертификат HTTPS и будет спрашивать пароль:
+
+```bash
+sudo apt install caddy -y
+caddy hash-password    # спросит пароль и покажет его хеш
+sudo nano /etc/caddy/Caddyfile
+```
+
+```text
+panel.example.com {
+    basicauth {
+        trader СЮДА_ХЕШ
+    }
+    reverse_proxy 127.0.0.1:8501
+}
+```
+
+```bash
+sudo ufw allow 80,443/tcp
+sudo systemctl reload caddy
+```
+
+В Caddy 2.8 и новее вместо `basicauth` пишут `basic_auth`. Порт 8501 в файрволе не открывай: через него войдут мимо пароля.
 
 ---
 
@@ -268,19 +309,21 @@ sudo systemctl start streamlit-forex.service
 #### Cron-бэкап на тот же VPS
 
 ```bash
-# В crontab -e
-0 3 * * * tar -czf ~/backups/trading-$(date +\%Y\%m\%d).tar.gz ~/trading
+mkdir -p ~/backups
+
+# В crontab -e (без библиотек и без токенов)
+0 3 * * * tar -czf ~/backups/forex-$(date +\%Y\%m\%d).tar.gz --exclude=.venv --exclude=.env -C ~ forex-toolkit
 ```
 
 #### Бэкап в S3 / Backblaze (off-site)
 
 ```bash
 # Установка rclone
-curl https://rclone.org/install.sh | sudo bash
+sudo apt install rclone -y
 rclone config  # настройка Backblaze B2 / AWS S3
 
 # В cron
-0 4 * * * rclone sync ~/trading/journal/ remote:forex-backup/journal/
+0 4 * * * rclone sync ~/forex-toolkit/journal/ remote:forex-backup/journal/
 ```
 
 ### Мониторинг uptime
@@ -293,8 +336,8 @@ rclone config  # настройка Backblaze B2 / AWS S3
 
 Настройка UptimeRobot:
 1. Регистрация
-2. Add monitor → HTTP
-3. URL: `http://YOUR_IP:8501` (Streamlit)
+2. Add monitor → **Ping** (панель снаружи закрыта, проверяем сам сервер)
+3. Адрес: IP твоего сервера
 4. Interval: 5 минут
 5. Alert: email / Telegram
 
@@ -318,7 +361,7 @@ journalctl --since "24 hours ago" -u telegram-alerts.service
 
 ### Главные правила
 
-1. **Никаких паролей в коде.** Используй `.env`-файлы или systemd Environment.
+1. **Никаких паролей в коде.** Токены — в файле `.env` с правами `600`.
 2. **SSH только по ключу.** Отключи пароли:
    ```bash
    sudo nano /etc/ssh/sshd_config
@@ -352,17 +395,17 @@ journalctl --since "24 hours ago" -u telegram-alerts.service
 
 ### Как платить меньше
 
-1. **Hetzner**: оплата за час → выключаешь когда не нужно
+1. **Hetzner**: оплата за час. Выключенный сервер тоже стоит денег — ненужный **удаляй**
 2. **DigitalOcean credits** — есть промокоды на $100-200 для новых пользователей
-3. **AWS Free Tier** — 1 год бесплатно (t2.micro)
-4. **Oracle Free Tier** — ARM-сервер бесплатно навсегда (4 CPU, 24GB RAM!)
+3. **AWS Free Tier** — новым до $200 кредитов на 6 месяцев
+4. **Oracle Free Tier** — ARM-сервер бесплатно (2 CPU, 12 GB RAM), но простаивающий могут забрать
 
 ### Минимальная конфигурация для Telegram-бота
 
 - 1 vCPU
 - 512 MB RAM (хватает)
 - 10 GB SSD
-- = **$3-5/мес**
+- = **$4–6/мес**
 
 Для MT5 нужно больше:
 - 2+ vCPU
@@ -377,22 +420,20 @@ journalctl --since "24 hours ago" -u telegram-alerts.service
 
 | Сервис | Что | Ограничения |
 |---|---|---|
-| **GitHub Actions** | Cron-задачи | 2000 мин/мес |
+| **GitHub Actions** | Cron-задачи | Приватный репозиторий — 2000 мин/мес |
 | **Railway.app** | Контейнеры | $5/мес кредитов |
-| **Render.com** | Сервисы | Free tier с засыпанием |
-| **PythonAnywhere** | Python-скрипты | $5/мес для постоянного запуска |
+| **Render.com** | Сервисы | Задачи по расписанию — от $1/мес |
+| **PythonAnywhere** | Python-скрипты | Задачи по расписанию — от $10/мес |
 | **Replit** | Любой код | Платно для всегда-онлайн |
 
 ### Если только Telegram-бот
 
-Можешь даже не покупать VPS — используй **GitHub Actions**:
-
-`.github/workflows/telegram-alerts.yml`:
+Можешь даже не покупать VPS — используй **GitHub Actions**. Сделай свою копию [репозитория](https://github.com/MukhammadAmir-Akbarov/forex-toolkit) кнопкой **Fork**, во вкладке **Actions** разреши запуск и добавь в копию файл `.github/workflows/telegram-alerts.yml`:
 ```yaml
 name: Telegram Alerts
 on:
   schedule:
-    - cron: '0 * * * *'  # каждый час
+    - cron: '5 * * * *'  # каждый час
   workflow_dispatch:
 
 jobs:
@@ -402,15 +443,15 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
-      - run: pip install -r requirements.txt
+          python-version: '3.12'
+      - run: pip install -e .
       - env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python advanced/telegram_alerts.py
 ```
 
-Положи в GitHub → Settings → Secrets → добавь токены → готово, бесплатно.
+Токены добавь в **Settings → Secrets and variables → Actions** — готово, бесплатно. В публичном репозитории GitHub выключает расписание после 60 дней без изменений; включить снова можно во вкладке **Actions**.
 
 ---
 
@@ -423,7 +464,8 @@ jobs:
 ☐ Firewall (ufw / Windows Firewall) настроен
 ☐ Проект склонирован
 ☐ venv создан, зависимости установлены
-☐ .env файл с токенами на месте (не в Git!)
+☐ .env файл с токенами на месте, права 600 (не в Git!)
+☐ Панель слушает 127.0.0.1, порт 8501 в файрволе закрыт
 ☐ Systemd-сервис настроен и запущен
 ☐ Логи проверены
 ☐ UptimeRobot настроен

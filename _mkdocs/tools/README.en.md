@@ -74,7 +74,7 @@ Minimum 0.01 lots. If the calculation yields less (small deposit + large stop), 
 
 ## chart_generator.py
 
-Generates PNG images for the documentation. It is run once — all images are already generated in `docs/images/`. Re-running is only needed if you want to change the visual style or add new illustrations.
+Generates PNG images for the documentation. It is run once — all images are already generated in `_mkdocs/docs/images/`. Re-running is only needed if you want to change the visual style or add new illustrations.
 
 ```bash
 .venv/bin/python tools/chart_generator.py

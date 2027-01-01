@@ -108,10 +108,10 @@ will only cost you **more**.
   {
     "q": "What is a swap?",
     "options": [
-      "A fee for opening a trade",
-      "A charge/credit for holding a position overnight (the rate difference of the pair)",
-      "A broker's tax",
-      "A withdrawal fee"
+      "The broker's commission for opening a trade",
+      "A charge or credit for holding overnight",
+      "The difference between the buy and sell price",
+      "A fee for withdrawing money from the account"
     ],
     "answer": 1,
     "explain": "A swap is the interest-rate difference between the two currencies; it accrues for every night the position stays open."
@@ -119,24 +119,24 @@ will only cost you **more**.
   {
     "q": "A swap-free (Islamic) account means:",
     "options": [
-      "Trading with no costs at all",
-      "No swap — but costs may be hidden in the spread or a commission",
-      "A ban on overnight positions",
-      "A broker bonus"
+      "No swap, no spread and no commission at all",
+      "Positions may not be held open overnight",
+      "There is a swap, but it is refunded monthly",
+      "No swap, but the cost may sit in the spread"
     ],
-    "answer": 1,
+    "answer": 3,
     "explain": "'Swap-free' ≠ 'free': the broker makes it up with a wider spread or a fixed commission — count the full cost."
   },
   {
     "q": "How do you check whether a swap-free account is worth it?",
     "options": [
-      "Trust the broker's advertising",
-      "Ask the broker's manager",
-      "Calculate all costs for a month/year in the trade-cost calculator",
-      "Compare spreads only"
+      "Compare only the spreads of both accounts",
+      "Ask the broker's manager about the benefit",
+      "Add up all the costs for a month",
+      "See whether the swap is equal to zero"
     ],
     "answer": 2,
-    "explain": "You compare the full cost of holding a position, not a single line of the tariff."
+    "explain": "You compare the full cost of holding a position, not a single line of the tariff — the trade-cost calculator does this."
   }
 ]
 </script>

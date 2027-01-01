@@ -101,7 +101,6 @@ Round            ←  down to 0.01 (broker minimum) so actual risk never
 .pc-headline {
   font-size: 2.2rem;
   font-weight: 700;
-  color: var(--md-primary-fg-color);
   text-align: center;
   margin: 0.5rem 0 1rem;
   font-family: var(--md-code-font-family);

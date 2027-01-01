@@ -41,6 +41,9 @@ lost money under almost any parameters, not only the "best" ones. That does **no
 mean the strategy is bad, and it does not mean it is good — the period is short
 and there is one pair.
 
+Spread and commission are not deducted, and they would make every combination
+worse.
+
 The lesson of this page is different and does not depend on the period:
 **tuning the parameters did not improve the outcome.** The best of the past did
 not become the best of the future.

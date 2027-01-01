@@ -24,12 +24,13 @@ widgets: [strategy-ranking]
 {{strategies.rows}}
 
 Sirpanish hisobga olingan: narx stopdan narida ochilsa (gep), chiqish stop bo'yicha
-emas, ochilish narxi bo'yicha hisoblanadi. Spred va komissiya ayirilmagan — ular
-bilan barcha qatorlar yomonroq bo'ladi.
+emas, ochilish narxi bo'yicha hisoblanadi. Bitta sham ham stopga, ham maqsadga
+tegsa, stop deb hisoblanadi. Spred va komissiya ayirilmagan — ular bilan barcha
+qatorlar yomonroq bo'ladi.
 
 O'tmishdagi eng yaxshisi kelajakda **{{strategies.count}} tadan {{strategies.best_past_rank}}-o'rinni** oldi. Birinchi
-o'ringa **o'tmishda oxiridan ikkinchi** bo'lgan strategiya chiqdi. Faqat bitta
-strategiya o'z o'rnini saqladi. Tartib mosligi —
+o'ringa **o'tmishda oxiridan ikkinchi** bo'lgan strategiya chiqdi. Birorta ham
+strategiya o'z o'rnini saqlab qolmadi. Tartib mosligi —
 **{{strategies.correlation}}**.
 
 ## Bu nimani anglatadi va nimani anglatmaydi
@@ -68,9 +69,9 @@ xossasidan ko'ra ko'proq o'lchovning buzilishi.**
 `test_every_strategy_actually_traded` testi endi biror strategiya kerakli
 ma'lumotni olmay qolsa yiqiladi.
 
-## Men baribir chop etgan xato
+## Men baribir chop etgan ikki xato
 
-London Open Range **Londonning birinchi soati** diapazoni yorilishini savdo
+**Birinchisi — soatda.** London Open Range **Londonning birinchi soati** diapazoni yorib o'tilishini savdo
 qiladi, kod esa 10:00 UTC ni olgan. London mahalliy vaqt bilan 08:00 da
 ochiladi, demak bu qishda sessiyaning uchinchi, yozda to'rtinchi soati edi.
 Noto'g'ri soat bilan strategiya o'tmishda eng yomon, kelajakda eng yaxshi bo'lib
@@ -84,8 +85,15 @@ Endi soat London vaqti bo'yicha hisoblanadi:
 | Yozda | 07:00–08:00 | 12:00–13:00 |
 
 To'g'ri soat bilan u ikkala qismda ham zararda: o'tmishda oxirgi, kelajakda
-uchinchi. Sahifaning xulosasi saqlanib qoldi, eng ta'sirli misoli esa soatdagi
-xato bo'lib chiqdi. **Chiroyli natijani ham nol natija kabi qattiq tekshiring.**
+ikkinchi. Sahifaning xulosasi saqlanib qoldi, eng ta'sirli misoli esa soatdagi
+xato bo'lib chiqdi.
+
+**Ikkinchisi — simulyatorda.** Three Soldiers to'rtinchi sham ochilishida savdoga
+kiradi, stop esa faqat beshinchi shamdan boshlab tekshirilgan. Kirish shamining
+o'zida yuz bergan zararlar hisobdan tushib qolgan va strategiya kelajakda foydada
+ko'ringan. Endi kirish shami ham hisobga olinadi, foyda esa zararga aylandi.
+
+**Chiroyli natijani ham nol natija kabi qattiq tekshiring.**
 
 ## Bu bilan nima qilish kerak
 

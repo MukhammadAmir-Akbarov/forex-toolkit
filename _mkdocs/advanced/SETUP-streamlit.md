@@ -4,7 +4,7 @@
 
 После запуска ты получишь **веб-страницу со слайдерами**, где можешь:
 - Выбрать стратегию из выпадающего списка
-- Двигать слайдер R:R, win rate, число свечей
+- Двигать слайдеры: R:R, число свечей, риск на сделку
 - Сразу видеть **обновлённую** equity curve, метрики, таблицу сделок
 - График цены с маркерами сигналов
 
@@ -12,18 +12,22 @@
 
 ## Шаг 1: Установка Streamlit
 
+Проекта ещё нет на компьютере? Сначала [скачай его и поставь библиотеки](../КАК-ПОЛЬЗОВАТЬСЯ.md) — раздел 5, делается один раз.
+
 ```bash
-cd /Users/mukhammadamir/Sites/WORK/trading
-.venv/bin/pip install streamlit plotly
+cd ~/forex-toolkit
+.venv/bin/pip install -e ".[web]"
 ```
 
-Это установит Streamlit (~30 МБ).
+Это добавит к проекту Streamlit и Plotly. На Windows здесь и дальше пиши `.venv\Scripts\streamlit` вместо `.venv/bin/streamlit`.
 
 ## Шаг 2: Запуск
 
 ```bash
-.venv/bin/streamlit run advanced/streamlit_app.py
+.venv/bin/streamlit run advanced/streamlit_app.py --server.address localhost
 ```
+
+`--server.address localhost` значит «показывать только на этом компьютере». Без этого параметра панель видна всей сети, а пароля у неё нет.
 
 Что произойдёт:
 1. В терминале появится сообщение:
@@ -42,7 +46,7 @@ cd /Users/mukhammadamir/Sites/WORK/trading
 - **Свечей в выборке** — сколько H1-свечей сгенерировать (больше = больше сделок)
 - **R:R** — соотношение Risk/Reward (1.0–5.0)
 - **Random seed** — для воспроизводимости (одно и то же число = одни и те же данные)
-- **Риск на сделку** — для расчёта итогового %
+- **Риск на сделку** — для расчёта итогового % (0.1–1.0, по умолчанию 0.5)
 
 ### Главная часть страницы
 
@@ -90,7 +94,7 @@ cd /Users/mukhammadamir/Sites/WORK/trading
 Если хочешь, чтобы Streamlit работал постоянно:
 
 ```bash
-.venv/bin/streamlit run advanced/streamlit_app.py &
+.venv/bin/streamlit run advanced/streamlit_app.py --server.address localhost &
 ```
 
 И закроешь, когда не нужно:
@@ -100,7 +104,7 @@ pkill -f streamlit
 
 ## Доступ с другого устройства (опционально)
 
-По умолчанию Streamlit виден только на твоём ноуте. Чтобы открыть с телефона в той же Wi-Fi сети:
+Команда из шага 2 показывает панель только на твоём компьютере. Чтобы открыть её с телефона в той же **домашней** Wi-Fi сети:
 
 ```bash
 .venv/bin/streamlit run advanced/streamlit_app.py --server.address 0.0.0.0
@@ -108,18 +112,20 @@ pkill -f streamlit
 
 Затем на телефоне открой:
 ```
-http://<IP-твоего-Mac>:8501
+http://<IP-твоего-компьютера>:8501
 ```
 
-IP узнать: `ifconfig | grep "inet 192"`
+IP узнать: `ifconfig | grep "inet 192"` (macOS), `hostname -I` (Linux), `ipconfig` (Windows).
+
+**⚠️** Не запускай так в чужой сети (кафе, работа) и на сервере: войти сможет любой. Для сервера есть [SSH-туннель](SETUP-vps-deployment.md).
 
 ## Развёртывание в облаке (для продвинутых)
 
-Streamlit Cloud (бесплатно) или Render / Railway:
-1. Загрузи проект на GitHub
-2. Зарегистрируйся на streamlit.io/cloud
-3. Подключи репозиторий → выбери `advanced/streamlit_app.py`
-4. Получишь публичный URL
+Streamlit Community Cloud (бесплатно):
+1. Сделай свою копию [репозитория](https://github.com/MukhammadAmir-Akbarov/forex-toolkit) кнопкой **Fork**
+2. Добавь в корень копии файл `requirements.txt`, в нём четыре строки: `streamlit`, `plotly`, `numpy`, `pandas`
+3. Зарегистрируйся на [share.streamlit.io](https://share.streamlit.io), подключи копию → выбери `advanced/streamlit_app.py`
+4. Получишь публичный URL — его сможет открыть любой
 
 **⚠️** Не выкладывай журнал сделок с реальными данными в публичный репозиторий.
 
@@ -133,13 +139,13 @@ Streamlit Cloud (бесплатно) или Render / Railway:
 
 ### Порт 8501 занят
 ```bash
-.venv/bin/streamlit run advanced/streamlit_app.py --server.port 8502
+.venv/bin/streamlit run advanced/streamlit_app.py --server.address localhost --server.port 8502
 ```
 
 ### Streamlit падает с ошибкой импорта
 Проверь, что все зависимости установлены:
 ```bash
-.venv/bin/pip install streamlit plotly pandas numpy matplotlib
+.venv/bin/pip install -e ".[web]"
 ```
 
 ### Графики не обновляются

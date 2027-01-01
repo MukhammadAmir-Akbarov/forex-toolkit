@@ -55,9 +55,9 @@ aynan shu haqda.
 
 ## Buning bilan nima qilish kerak
 
-1. **Strategiyangiz soatlarida savdo qiling.** Proboy — sessiyalar
-   kesishmasida, otkat sokin soatlarda ham yashay oladi. Xarita qaysi
-   qayerda ekanini ko'rsatadi.
+1. **Strategiyangiz soatlarida savdo qiling.** Daraja yorib o'tilishiga
+   savdo sessiyalar ustma-ust tushganda ishlaydi, orqaga chekinishga savdo esa
+   sokin soatlarda ham bo'ladi. Qaysi soat qanaqaligini xarita ko'rsatadi.
 2. **Korrelyatsiyalashgan pozitsiyalarni bitta deb hisoblang.** EUR/USD +
    GBP/USD ({{analytics.corr.EURUSD.GBPUSD}}) — bu diversifikatsiya emas, ko'paytirish.
 3. **Xaritaga qaytib turing.** Bu sahifadagi ma'lumot va raqamlarni skript har

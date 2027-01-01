@@ -87,7 +87,7 @@ widgets: [onboarding]
 
 <div class="grid cards" markdown>
 
--   📕 **PDF handbook** (1.1 MB)
+-   📕 **PDF handbook** (~1.3 MB)
 
     ---
 
@@ -95,7 +95,7 @@ widgets: [onboarding]
 
     [📥 Download PDF](https://github.com/MukhammadAmir-Akbarov/forex-toolkit/releases/latest/download/forex-handbook-en.pdf){ .md-button .md-button--primary }
 
--   📄 **Word version** (962 KB)
+-   📄 **Word version** (~0.9 MB)
 
     ---
 

@@ -213,9 +213,9 @@ If **3+ questions are unanswered** — close the chart. Read first, then trade.
     "q": "Which three cycle types does the chapter cover?",
     "options": [
       "Trend, fundamental, psychological",
-      "Daily, weekly, monthly",
-      "Bull, bear, sideways",
-      "Fast, medium, slow"
+      "Short-term, medium-term, long-term",
+      "Accumulation, markup, distribution",
+      "Asian, London and New York sessions"
     ],
     "answer": 0,
     "explain": "The technical cycle (trend ↔ consolidation), the macroeconomic one (central-bank rates) and the emotional one (euphoria → panic)."
@@ -223,10 +223,10 @@ If **3+ questions are unanswered** — close the chart. Read first, then trade.
   {
     "q": "What most often precedes a true trend change?",
     "options": [
-      "An instant vertical reversal",
-      "A broad consolidation on a higher timeframe (H4, D1)",
-      "A broker fee increase",
-      "The exchange closing for the weekend"
+      "A sharp vertical move against the trend",
+      "A broad range on a higher timeframe",
+      "One big candle against the trend on M5",
+      "A moving average cross on a low timeframe"
     ],
     "answer": 1,
     "explain": "A vertical move the other way is usually a correction inside the trend. A phase change starts with a wide sideways range on H4/D1."
@@ -234,12 +234,12 @@ If **3+ questions are unanswered** — close the chart. Read first, then trade.
   {
     "q": "What does the crowd do in the panic phase of the psychological cycle?",
     "options": [
-      "Buys everything",
-      "Sells en masse",
+      "Buys en masse",
       "Waits on the sidelines",
-      "Increases lot sizes"
+      "Increases lot sizes",
+      "Sells en masse"
     ],
-    "answer": 1,
+    "answer": 3,
     "explain": "The emotion cycle: euphoria → confidence → fear → panic. Panic means mass selling at the bottom."
   }
 ]

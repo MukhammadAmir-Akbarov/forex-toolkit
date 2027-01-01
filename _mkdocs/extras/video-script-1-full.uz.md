@@ -1,4 +1,4 @@
-# Video-stsenariy №1: «Forex nima va nima uchun 80% yo'qotadi»
+# Video-ssenariy №1: «Forex nima va nima uchun 80% yo'qotadi»
 
 > Kamera uchun to'liq matn — taxminan 8 daqiqa. Teleprompter sifatida to'g'ridan-to'g'ri o'qish mumkin.
 
@@ -14,7 +14,7 @@
 
 ---
 
-## 🎥 STSENARIY (ohang bilan o'qing)
+## 🎥 SSENARIY (ohang bilan o'qing)
 
 ### [0:00 — BOSHLASH, KAMERAGA QARANG]
 
@@ -30,9 +30,9 @@ Ketdik.
 
 Avval oddiy so'zlar bilan: **forex nima**.
 
-**Forex** — bu valyutalar almashtirish bozori. Dunyodagi eng **katta moliyaviy bozor**. Har kuni bu yerda **yetti yarim trillion dollar** aylanadi.
+**Forex** — bu valyutalar almashtirish bozori. Dunyodagi eng **katta moliyaviy bozor**. Har kuni bu yerda **to'qqiz trillion dollardan ko'proq** aylanadi — bu BIS ning 2025-yil aprelidagi so'rovi ma'lumoti.
 
-Taqqoslash uchun: Apple ning butun kapitalizatsiyasi — taxminan **uch trillion**. Forex da esa bunday summa valyutalar o'rtasida **har kuni** o'tib turadi.
+Taqqoslash uchun: dunyodagi eng qimmat kompaniyalardan biri bo'lgan Apple ning butun qiymati — **bir necha trillion**. Forexda esa bundan ko'proq pul **bir kunda** qo'ldan qo'lga o'tadi.
 
 [*ekranda EUR/USD grafigini ko'rsating*]
 
@@ -56,9 +56,9 @@ O'ylab ko'ring: siz bir maydonga kirasiz, bu yerda **pullarning 95 foizini** tex
 
 Endi eng noqulay narsa. **Nima uchun ko'pchilik yo'qotadi?**
 
-Men statistika topdim. **Yevropaning ESMA regulyatori** ma'lumotlariga ko'ra, chakana treyderlarning **74 dan 89 foizigacha pul yo'qotadi**. Ya'ni **10 tadan 8 tasidan ko'prog'i**.
+Men statistika topdim. **Yevropaning ESMA regulyatori** ma'lumotlariga ko'ra, chakana treyderlarning **74 dan 89 foizigacha pul yo'qotadi**. Ya'ni **o'n kishidan yetti-to'qqiztasi**.
 
-**AQSh dagi NFA** ma'lumotlariga ko'ra — chakana forex-hisobining o'rtacha umri **to'rt oy**. To'rt oydan so'ng hisob nolga tushadi.
+Bu sir ham emas: Yevropada broker mijozlarining necha foizi pul yo'qotishini o'z saytida yozib qo'yishga **majbur**. Kirib ko'ring.
 
 [*pauza, kameraga to'g'ri qarang*]
 
@@ -68,9 +68,9 @@ Odamlar **5 sababga ko'ra** yo'qotadi, men har birini tahlil qilaman.
 
 **Sabab birinchi: hissiyotlar.** Odam savdo ochadi — u minusga ketadi — u vahimaga tushadi. **Stopni** «imkon berish uchun» uzoqlashtiradi. Narx yana minusga ketadi. Yana uzoqlashtiradi. Natijada **5 pips xavf** **50 pips zarariga** aylanadi. Bunday bitta epizod — va oylik foyda nolga tushadi.
 
-**Sabab ikkinchi: yuqori leverage.** Brokerlar **1 ga 500 gacha leverage** taklif qiladi. 100 dollarlik depozitga siz **50 000 dollarlik** pozitsiya ochishingiz mumkin. Ajoyib eshitiladi? Bu degani sizga qarshi **0.2% harakat** — va **depozit nol**. Mutaxassislar **1 ga 3** yoki **1 ga 10** leverage ishlatadi. 500 emas.
+**Sabab ikkinchi: yuqori kredit yelkasi (leverage).** Brokerlar **1 ga 500 gacha kredit yelkasi** taklif qiladi. 100 dollarlik depozitga siz **50 000 dollarlik** pozitsiya ochishingiz mumkin. Ajoyib eshitiladi? Bu degani sizga qarshi **0.2% harakat** — va **depozit nol**. Mutaxassislar **1 ga 3** yoki **1 ga 10** kredit yelkasi ishlatadi. 500 emas.
 
-**Sabab uchinchi: risk-menedzhment yo'q.** Odam depozitning **20 foiziga** savdo ochadi. Savdo minusda — 20 foiz yo'qotdi. Yana bittasini ochdi — yana 20. Besh muvaffaqiyatsiz savdodan so'ng depozit **nolga tushgan**. To'g'risi esa — bir savdoda **1 foizdan ko'p bo'lmagan** xavf.
+**Sabab uchinchi: risk-menejment yo'q.** Odam depozitning **20 foiziga** savdo ochadi. Savdo minusda — 20 foiz yo'qotdi. Yana bittasini ochdi — yana 20. Besh muvaffaqiyatsiz savdodan so'ng depozit **nolga tushgan**. To'g'risi esa — bir savdoda **1 foizdan ko'p bo'lmagan** xavf.
 
 **Sabab to'rtinchi: Telegram dagi «signallar»da** savdo qilish. Minglab kanallar «100 foiz foyda» va'da beradi. **Bu ishlamaydi.** Agar kimdir haqiqatan ham 100 foiz foydali tizimga ega bo'lganda — ular **signallarni oyiga 50 dollardan sotmasdi**. O'zlari savdo qilib, milliardlar ishlardilar.
 
@@ -115,7 +115,7 @@ Ko'rganingiz uchun rahmat. **Omad.**
 ## 📝 YOZUVdan OLDINGI TAYYORGARLIK
 
 ```
-☐ Stsenariyni 2 marta ovoz chiqarib o'qidim
+☐ Ssenariyni 2 marta ovoz chiqarib o'qidim
 ☐ Ikkinchi ekranda EUR/USD bilan TradingView ochiq
 ☐ ESMA statistikasini qog'ozga yozdim (74–89%)
 ☐ Qoralama yozuvda vaqtni belgiladim — ~8 daqiqa bo'lishi kerak
@@ -140,4 +140,4 @@ Ko'rganingiz uchun rahmat. **Omad.**
 
 ---
 
-[← Video-stsenariylar ro'yxatiga qaytish](video-scripts.md)
+[← Video-ssenariylar ro'yxatiga qaytish](video-scripts.md)

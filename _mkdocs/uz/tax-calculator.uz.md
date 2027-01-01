@@ -1,5 +1,5 @@
 ---
-verified: 2026-11-01
+verified: 2027-01-01
 widgets: [tax]
 ---
 
@@ -14,7 +14,7 @@ widgets: [tax]
     Hisob **soddalashtirilgan va o'quv maqsadli**. Stavkalar va deklaratsiya tartibi o'zgarib turadi —
     dolzarb ma'lumotni [soliq.uz](https://soliq.uz) va shaxsiy kabinetingizda
     [my.soliq.uz](https://my.soliq.uz) tekshiring; katta summalar bo'lsa — buxgalterga murojaat qiling.
-    JShDS stavkasi 12% — tekshirildi 2026-11-01.
+    JShDS stavkasi 12% — tekshirildi 2027-01-01.
 
 ## Formula
 
@@ -173,15 +173,30 @@ So'mda           =  Summa ($) × USD→UZS kursi
 ## Nima deklaratsiya qilish kerak
 
 - **Kim:** O'zbekiston soliq rezidenti (yilda 183+ kun mamlakatda yashaydigan).
-- **Nima:** xorijiy broker orqali savdodan olingan yillik sof daromad (kalendar yil uchun foydalar − zararlar).
-- **Qancha:** sof foydadan JShDS **12%** (tekshirildi 2026).
-- **Qachon:** deklaratsiya — hisobot yilidan keyingi yilning **1 aprelgacha**.
+- **Nima:** xorijiy broker orqali savdodan olingan yillik sof daromad (taqvim yili uchun foydalar − zararlar).
+- **Qancha:** sof foydadan JShDS **12%** — 2026-yil uchun ham, 2027-yil uchun ham.
+- **Qachon:** deklaratsiya — hisobot yilidan keyingi yilning **1-apreligacha**, soliq — **1-iyunigacha**. 2026-yil uchun bu 2027-yil 1-aprel va 1-iyun.
 - **Qayerda:** [my.soliq.uz](https://my.soliq.uz) shaxsiy kabineti yoki soliq inspeksiyasi bo'limi.
 
-Rasmiy tekshiruv manbalari: Soliq qo'mitasining [2025 yil deklaratsiyasi haqidagi xabari](https://gov.uz/ru/soliq/news/view/144996)
-va [12% stavka bo'yicha tushuntirishi](https://gov.uz/ru/soliq/news/view/42496).
+Manbalar: [Soliq kodeksi](https://lex.uz/docs/4674902), 381-modda (stavka), 393-modda (chet eldagi daromad), 397-modda (topshirish muddati), 398-modda (to'lash muddati)
+va Soliq qo'mitasining [2025-yil deklaratsiyasi haqidagi xabari](https://gov.uz/oz/soliq/news/view/144996).
+
+## 2027-yilda nima o'zgardi
+
+Xorijiy brokerdan olingan daromad uchun asosiysi o'zgarmadi: **12%**, topshirish 1-aprelgacha, to'lash 1-iyungacha.
+
+- **Ortiqcha to'langan soliq tezroq qaytariladi:** 15 emas, 10 ish kunida. Bu 2026-yil 29-dekabrdagi O'RQ-1216-son qonun ([Zamon.uz](https://zamon.uz/uz/2026/12/31/jismoniy-shaxslar-uchun-soliq-tartibi-ozgaradi-ayrim-daromadlar-soliqdan-ozod-etiladi)).
+- **Tekshiruvdan oldingi solishtirish:** soliq idorasi hisobotni avtomatik tahlil qiladi va farq chiqsa, shaxsiy kabinetga xabar yuboradi. Unga javob bering yoki aniqlashtirilgan deklaratsiya topshiring.
+- **Navoiy va Chirchiq:** u yerda doimiy ro'yxatda turganlar 2026 va 2027-yillar uchun barcha daromad va xarajatlarini deklaratsiya qiladi, muddat o'sha — 1-aprel ([Vazirlar Mahkamasining 19.10.2026 dagi 574-son qarori](https://lex.uz/uz/docs/8545680)). Xorijiy brokerdan olingan daromad solig'i bundan qat'i nazar to'lanadi.
+
+!!! info "Nimani tasdiqlay olmadik"
+    2027-yil 1-yanvar holatida O'RQ-1216 matnini lex.uz da topmadik, shuning uchun matbuot xabarlariga tayanamiz. Xorijiy forex
+    brokeridagi zararli savdolarni qanday ayirish haqida alohida tushuntirish ham topmadik. Kalkulyator yillik sof natijani hisoblaydi;
+    topshirishdan oldin soliq idorasidan so'rang: [1198](tel:1198).
 
 ## Nima saqlash kerak (kamida 3 yil)
+
+Soliq yili tugaganidan keyin uch yil — soliq idorasi deklaratsiyani tekshirishi mumkin bo'lgan muddat ([Soliq kodeksi](https://lex.uz/docs/4674902), 88-modda).
 
 - 📄 Brokerning yillik foyda/zarar hisoboti (statement).
 - 📄 Mablag' kiritish va yechib olishlarni tasdiqlovchi hujjatlar.

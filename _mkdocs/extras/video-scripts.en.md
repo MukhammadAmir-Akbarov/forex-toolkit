@@ -24,8 +24,8 @@
 > "Hi, my name is [name]. I've been studying forex for [N] weeks/months. Today I'll explain what it is and why most people lose money here."
 
 **What is forex (2 min):**
-- Market volume: $7.5 trillion per day
-- Who trades: banks, funds, corporations, and… us (5%)
+- Market volume: $9.6 trillion per day (BIS survey, April 2025)
+- Who trades: banks, funds, corporations, and… us (less than 5%)
 - How people profit: exchange-rate differences
 - Show an EUR/USD chart and explain what "buy" and "sell" mean
 

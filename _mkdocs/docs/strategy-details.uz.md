@@ -4,10 +4,6 @@ widgets: [chapter-quiz]
 
 # «EMA50 ga orqaga qaytish trend bo'yicha» strategiyasi — batafsil tahlil
 
-!!! info "🌐 Tarjima / Перевод"
-    Bu — sahifaning oʻzbekcha versiyasi. Asl nusxasi rus tilida; tilni sahifa yuqorisidagi til tanlagich orqali almashtirish mumkin.
-    *Это узбекская версия страницы; оригинал доступен на русском.*
-
 > **Bu o'quv strategiyasi, Graal emas.** Maqsad — savdo yondashuvining tuzilishini ko'rsatish: qoidalar, risk-menejment, tekshirish. Har qanday strategiyani real savdodan oldin **demoda kamida 100 ta savdoda** sinab ko'rishingiz shart.
 
 ## Mundarija
@@ -83,7 +79,7 @@ Risk-menejment:
   - R:R kamida 1:1.5, maqsad 1:2
   - Bir vaqtda maksimal 2 ta ochiq savdo
   - Kunda maksimal 3 ta zarar → kun uchun to'xtatish
-  - Haftada maksimal 6% drawdown → dushanbagacha pauza
+  - Haftada maksimal 6% cho'kish → dushanbagacha pauza
 ```
 
 > **Kod nimani tekshiradi.** Bektester (`bot/strategy.py`) kun vaqtiga, hafta kuniga va yangiliklarga qaramaydi: u har bir shamda signal qidiradi. Soatlarni, jumani va taqvimni o'zingiz tekshirasiz.
@@ -280,7 +276,7 @@ Demoda savdo qilishdan oldin, strategiyani tarix bo'ylab ishga tushiring.
 | **Avg Loss** | Zararlar yig'indisi / Zarar savdolar soni | — |
 | **Profit Factor** | Foydalar yig'indisi / Zararlar yig'indisi | ≥ 1.5 |
 | **Expectancy** | (Win Rate × Avg Win) − (Loss Rate × Avg Loss) | > 0 |
-| **Max Drawdown** | Cho'qqidan maksimal drawdown | Depozitning < 15% |
+| **Max Drawdown** | Cho'qqidan maksimal cho'kish | Depozitning < 15% |
 
 Agar **Profit Factor < 1.2 yoki Expectancy < 0** — strategiya joriy ko'rinishda ishlamayapti, qayta ishlang.
 
@@ -306,7 +302,7 @@ Yaxshi bektest dan keyin:
 
 ### Yangiliklar kunlari (FOMC, NFP)
 - Minutda 50–100 pips keskin harakatlar
-- Stoplar spayklar bilan urib chiqariladi
+- Keskin sakrashlar stoplarni urib yuboradi
 - Spredlar 3–5 marta kengayadi
 
 **Yechim:** qizil yangiliklardan 30 daqiqa oldin va 30 daqiqa keyin yangi savdo ochmang. Allaqachon ochiq pozitsiyani NFP oldidan yoping yoki kamaytiring, stopni uzoqlashtirmang.
@@ -352,7 +348,7 @@ Ba'zan bozor «xarakter» ini o'zgartiradi — masalan, trend bo'lgan, shovqinli
 
 - Oydan oyga barqaror win rate ± 5%
 - Profit Factor barqaror ≥ 1.3
-- Drawdown nazorat ostida (−15% «muvaffaqiyatsizlik oyi» yo'q)
+- Cho'kish nazorat ostida (−15% «muvaffaqiyatsizlik oyi» yo'q)
 - Savdo «ideal emas» bo'lsa, uni tinch o'tkazib yuborishingiz mumkin
 
 ---
@@ -368,8 +364,8 @@ Ba'zan bozor «xarakter» ini o'zgartiradi — masalan, trend bo'lgan, shovqinli
     "options": [
       "0.2 lot",
       "0.02 lot",
-      "0.5 lot",
-      "2 lot"
+      "0.04 lot",
+      "0.5 lot"
     ],
     "answer": 1,
     "explain": "$5 risk ÷ (25 × $10) = 0.02 lot. Formula: (Depozit × Risk%) / (Stop masofasi × pip narxi)."
@@ -377,10 +373,10 @@ Ba'zan bozor «xarakter» ini o'zgartiradi — masalan, trend bo'lgan, shovqinli
   {
     "q": "Strategiya stop-lossni qayerga qo'yishni buyuradi?",
     "options": [
-      "Kirishdan qattiq 20 pip uzoqlikka",
-      "Kirishdan so'ng darhol zararsizlik nuqtasiga",
-      "Oxirgi swing ekstremum ortiga plus 5 pip",
-      "Trend kuchli bo'lsa stop kerak emas"
+      "Har qanday juftlikda kirishdan 20 pip nariga",
+      "Zarar depozitning 1% iga teng bo'ladigan joyga",
+      "Oxirgi swing ortiga plus 5 pip",
+      "Aynan kirish qilingan EMA50 chizig'iga"
     ],
     "answer": 2,
     "explain": "Stop — texnik daraja: buzilishi trend gipotezasi noto'g'ri degani. «Xohlaganim uchun 20 pip» — stop emas."
@@ -388,13 +384,13 @@ Ba'zan bozor «xarakter» ini o'zgartiradi — masalan, trend bo'lgan, shovqinli
   {
     "q": "Qaysi belgi fleyt vaqtida strategiyani pauzaga qo'yishni aytadi?",
     "options": [
-      "RSI 65 dan yuqori",
-      "H1 dagi har qanday qizil svecha",
-      "Ketma-ket ikkita foydali savdo",
-      "EMA200 H4 da 2–3 kun deyarli gorizontal (qiyalik < 5°)"
+      "RSI bir necha soat 65 dan yuqorida turibdi",
+      "H1 da ketma-ket ikkita qizil sham chiqdi",
+      "Bir haftada ketma-ket ikkita foydali savdo",
+      "H4 da EMA200 2–3 kun deyarli gorizontal"
     ],
     "answer": 3,
-    "explain": "Fleytda trend-following yolg'on signallar seriyasini beradi. Fleyt belgisi — H4 dagi yotiq EMA200."
+    "explain": "Fleytda trend-following yolg'on signallar seriyasini beradi. Fleyt belgisi — H4 dagi yotiq EMA200 (qiyalik < 5°)."
   }
 ]
 </script>

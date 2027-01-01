@@ -19,7 +19,7 @@ widgets: [chapter-quiz]
 1. [Valyutani nima harakatlantiradi — uch manba](#1-valyutani-nima-harakatlantiradi--uch-manba)
 2. [Foiz stavkalari — asosiy harakatlantirgich](#2-foiz-stavkalari--asosiy-harakatlantirgich)
 3. [Markaziy bank sikli](#3-markaziy-bank-sikli)
-4. [Iqtisodiy kalendarni o'qish usuli](#4-iqtisodiy-kalendarni-oqish-usuli)
+4. [Iqtisodiy taqvimni o'qish usuli](#4-iqtisodiy-taqvimni-oqish-usuli)
 5. [Inflyatsiya va uning Forexga ta'siri](#5-inflyatsiya-va-uning-forexga-tasiri)
 6. [Mehnat bozori — NFP va ishsizlik](#6-mehnat-bozori--nfp-va-ishsizlik)
 7. [YIM — iqtisodiy salomatlikning aksi](#7-yim--iqtisodiy-salomatlikning-aksi)
@@ -51,7 +51,7 @@ Kuchli iqtisodiyot → kompaniyalar investitsiya qiladi → mahalliy valyutaga t
 Investorlar ishonchli bo'lganda → «xavfli» aktivlar (yuqori daromadli valyutalar, aksiyalar) oladi.
 Qo'rquv bo'lganda → «xavfsiz» aktivlarga qochadi.
 
-| Stsenariy | Risk ON | Risk OFF |
+| Ssenariy | Risk ON | Risk OFF |
 |---|---|---|
 | Kuchayadi | AUD, NZD, CAD, EUR | USD, JPY, CHF |
 | Zaiflashadi | USD, JPY, CHF | AUD, NZD, yuqori daromadlilar |
@@ -76,12 +76,18 @@ Qo'rquv (inqiroz) bo'lganda → barcha «carry ni yopadi» → AUD qulaydi, JPY 
 
 ```
 EUR/USD va stavkalar (soddalashtirilib):
-2022–2023: Fed ECB dan tezroq stavkani oshirdi
-→ differentsial: 5,5% (USD) vs 4,0% (EUR) = USD foydasiga +1,5%
-→ EUR/USD 1,11 dan 2022 yilda 0,96 gacha tushdi
-2024–2025: Fed ECB dan tezroq tushirishni boshladi
-→ differentsial torayadi → EUR/USD tiklanadi
+2022: Fed stavkani mart oyida oshira boshladi, ECB esa faqat iyulda
+→ yil oxirida 4,5% (USD) vs 2,0% (EUR) = USD foydasiga +2,5%
+→ EUR/USD yanvardagi 1,14 dan sentabrda 0,96 gacha tushdi
+2023: ECB yetib olayotgan edi → 5,5% vs 4,0% = +1,5%
+→ EUR/USD 1,10 ga qaytdi
+2024: ECB iyunda, Fed esa sentabrda tushira boshladi
+→ EUR/USD yil oxirida 1,04 gacha pasaydi
+2025: yozga kelib ECB da 2,0%, Fed da hali ham 4,5%
+→ lekin EUR/USD 1,17 gacha ko'tarildi: stavkalar muhim, ammo hammasini faqat ular hal qilmaydi
 ```
+
+Stavkalar: [Fed](https://www.federalreserve.gov/monetarypolicy/openmarket.htm) (yuqori chegara) va [ECB](https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html) (depozit stavkasi); kurs — [ECB ning rasmiy kursi](https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html).
 
 ### Haqiqiy stavka vs Nominal stavka
 
@@ -122,7 +128,7 @@ MB ritorikasidagi kalit so'zlar:
 
 ---
 
-## 4. Iqtisodiy kalendarni o'qish usuli
+## 4. Iqtisodiy taqvimni o'qish usuli
 
 ### Voqea yozuvining tuzilishi
 
@@ -141,6 +147,19 @@ Juma, 7 iyun, 12:30 UTC (Toshkentda 17:30)
 3. **Ko'rsatkich trendi** — so'nggi 3–4 oy davomida yaxshilanmoqdami yoki yomonlashmoqdami?
 4. **Prognoz va haqiqiy** — kutilmagan natija mutlaq qiymatdan muhimroq.
 5. **Oldingi qayta ko'rib chiqish** — avvalgi qiymat ko'pincha o'zgartiriladi; bozor buni sezadi.
+
+### Kompleks tahlil misoli
+
+```
+2023-yil 14-noyabr:
+AQSh CPI (inflyatsiya) oktyabr uchun kutilganidan past chiqdi (3,2% vs 3,3%)
+Bozor buni shunday tushundi: inflyatsiya pasaymoqda → Fed tez orada stavkani tushira boshlaydi
+EUR/USD: e'londan sal oldin 1,0724 → bir sutkadan keyin 1,0868 (+144 pips)
+S&P 500 bir kunda 1,9% o'sdi
+(Risk On: iqtisodiyotga bosim yengillashganidan bozor xursand bo'ldi)
+```
+
+Manbalar: [CPI e'loni](https://www.bls.gov/news.release/archives/cpi_11142023.htm), [3,3% prognoz](https://www.cnbc.com/2023/11/14/cpi-inflation-report-october-2023.html), [S&P 500](https://www.cnbc.com/2023/11/13/stock-market-today-live-updates.html), [YeMB kursi](https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html).
 
 ---
 
@@ -185,6 +204,13 @@ Bir oyda **nechta ish o'rni yaratilganini** ko'rsatadi (qishloq xo'jaligisiz).
 < 100K → zaif bozor → Fed tushirishi mumkin → USD zaiflashadi
 ```
 
+### Ishsizlik darajasi (Unemployment Rate)
+
+```
+3,9% → tarixan past → iqtisodiyot sog'lom
+5%+ → yuqori → iste'mol kamayadi → stavka tushirilishi mumkin
+```
+
 ### O'rtacha soatlik ish haqi
 
 Ko'pincha NFP dan muhimroq! Ish haqi → iste'molchi xarajatlari → inflyatsiya.
@@ -221,11 +247,22 @@ YIM ard. 2 chorak < 0% → texnik retsessiya → valyuta zaiflashadi
 | **USD** | Fed stavkasi, NFP, CPI, YIM, geopolitika (xavfsiz boshpana) |
 | **EUR** | ECB stavkasi, Yevrohudud CPI, Germaniya PMI (yirik iqtisodiyot) |
 | **GBP** | BoE stavkasi, Brexit oqibatlari, UK CPI va chakana savdo |
-| **JPY** | BoJ stavkasi (an'anaviy 0%), risk ishtahasi (xavfsiz boshpana), interventsiyalar |
+| **JPY** | BoJ stavkasi (2024-yil martgacha nolga yaqin, keyin oshirila boshladi), risk ishtahasi (xavfsiz boshpana), interventsiyalar |
 | **CHF** | Risk ishtahasi (xavfsiz boshpana), SNB stavkasi, geopolitika |
 | **AUD** | RBA stavkasi, tovar narxlari (temir rudasi, ko'mir), Xitoy iqtisodiyoti |
 | **NZD** | RBNZ stavkasi, sut mahsulotlari narxlari, risk ishtahasi |
 | **CAD** | Neft (WTI), BoC stavkasi, AQSh–Kanada savdosi |
+
+### Xomashyo valyutalari (AUD, NZD, CAD)
+
+Bu valyutalar **xomashyo bozorlari bilan bog'liq** harakatlanadi:
+
+```
+AUD/USD va temir rudasi narxi: korrelyatsiya ~0,7
+CAD/USD (USD/CAD teskarisi) va WTI nefti: korrelyatsiya ~0,75
+```
+
+Neft qimmatlashsa → CAD odatda mustahkamlanadi → USD/CAD tushadi.
 
 ---
 
@@ -257,7 +294,7 @@ Eng yaxshi shart — **ikki tahlil ham rozi** bo'lganda:
 Fundamental deydi: USD ko'tarilishi kerak (Fed hawk, CPI yuqori)
 Texnik deydi: EUR/USD asosiy qarshilikda, RSI haddan tashqari sotib olingan
 → Qarshilik darajasidan EUR/USD SELL izlaymiz
-→ Fundamental «yelkama-yelka shamol» beradi, texnik kirish nuqtasini beradi
+→ Fundamental «orqadan esgan shamol» beradi, texnik kirish nuqtasini beradi
 ```
 
 ### Fundamental uchun vaqt oralig'i
@@ -284,10 +321,10 @@ Texnik deydi: EUR/USD asosiy qarshilikda, RSI haddan tashqari sotib olingan
   {
     "q": "AQSHda inflyatsiya 2% maqsaddan barqaror yuqori. Bob mantiq'iga ko'ra USD bilan nima bo'lishi ehtimoli yuqori?",
     "options": [
-      "Susayadi — yuqori inflyatsiya valyuta uchun har doim yomon",
-      "Mustahkamlanadi: bozor FRS stavka oshirishini kutadi, yuqori stavkali valyuta jozibadorroq",
-      "O'zgarmaydi — fundamental kurslarni harakatlantirmaydi",
-      "Xarid qobiliyati yemirilishi tufayli o'sha haftada tushadi"
+      "Zaiflashadi: yuqori inflyatsiya valyuta uchun doim yomon",
+      "Mustahkamlanadi: bozor FRS stavkani oshirishini kutadi",
+      "O'zgarmaydi: iqtisodiy yangiliklar kursga ta'sir qilmaydi",
+      "Bir haftada tushadi: dollarning xarid qobiliyati kamayadi"
     ],
     "answer": 1,
     "explain": "Qisqa muddatda foreks stavka kutilmalarini savdo qiladi: inflyatsiya maqsaddan yuqori → MB oshirishga intiladi → valyuta o'sadi. Yemirilish — haftalar emas, yillar effekti."
@@ -296,9 +333,9 @@ Texnik deydi: EUR/USD asosiy qarshilikda, RSI haddan tashqari sotib olingan
     "q": "NFP (Non-Farm Payrolls) qachon chiqadi?",
     "options": [
       "Har oyning birinchi juma kuni",
-      "Har dushanba ertalab",
-      "Har chorakda bir marta",
-      "Oyning oxirgi savdo kunida"
+      "Har chorshanba, neft zaxiralari bilan birga",
+      "Har chorakda, YaIM ma'lumotlari bilan birga",
+      "Har oyning oxirgi savdo kunida"
     ],
     "answer": 0,
     "explain": "NFP — oyning birinchi jumasida: qishda 13:30 UTC (Toshkentda 18:30), yozda 12:30 UTC (17:30). AQSH iqtisodiyoti oy davomida qancha ish o'rni yaratganini ko'rsatadi."
@@ -307,8 +344,8 @@ Texnik deydi: EUR/USD asosiy qarshilikda, RSI haddan tashqari sotib olingan
     "q": "Bozorda Risk OFF rejimi (qo'rquv, riskdan qochish). Odatda nima mustahkamlanadi?",
     "options": [
       "AUD, NZD, CAD",
-      "Yuqori daromadli valyutalar",
-      "Hech narsa — valyutalar risk-appetitga javob bermaydi",
+      "GBP, NOK, SEK",
+      "MXN, ZAR, TRY",
       "USD, JPY, CHF"
     ],
     "answer": 3,

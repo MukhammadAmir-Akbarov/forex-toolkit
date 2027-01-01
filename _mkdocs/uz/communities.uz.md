@@ -118,7 +118,7 @@ Ruscha top kitoblar (Asaxiy, Kitobxon, BookHouse'da bor):
 
 1. **Aleksandr Elder** — «Birjada qanday o'ynash va g'alaba qozonish» / «Doktor Elder bilan treyding»
 2. **Jon Merfi** — «Moliyaviy bozorlarning texnik tahlili»
-3. **Stiv Nison** — «Yapon shamchalari» / «Yapon shamchalari orqasida»
+3. **Stiv Nison** — «Yapon shamlari» / «Yapon shamlari orqasida»
 4. **Mark Duglas** — «Intizomli treyder» / «Zona treydingisi»
 5. **Maykl Lyuis** — «Yolg'onchilar pokeri» (forex haqida emas, lekin moliya madaniyati haqida)
 

@@ -5,7 +5,7 @@ widgets: [_pip-math, pip]
 # 💲 Pip Value Calculator
 
 !!! abstract "Why it matters"
-    A pip is the **smallest unit of price movement**. How much money you win or lose per pip depends on your **position size** and the **pair**. Without understanding pip value, you can't correctly calculate risk.
+    A pip is the **standard step for measuring price movement** (the only smaller one is the pipette, a tenth of a pip). How much money you win or lose per pip depends on your **position size** and the **pair**. Without understanding pip value, you can't correctly calculate risk.
 
 ## Formula
 
@@ -15,6 +15,8 @@ Pip size       =  0.0001 for most pairs, 0.01 for JPY pairs, 0.10 for gold
 Pip value (USD)=  pip_size × lot_size          (USD is second: EUR/USD, XAU/USD)
                   pip_size × lot_size / rate   (USD is first: USD/JPY)
 ```
+
+If there is no dollar in the pair, the pip first comes out in the second currency, and that is converted to dollars: for EUR/JPY divide by the **USD/JPY** rate, for EUR/GBP multiply by the **GBP/USD** rate. The pair's own rate is not needed for this.
 
 ---
 
@@ -86,7 +88,7 @@ Pip value (USD)=  pip_size × lot_size          (USD is second: EUR/USD, XAU/USD
 | GBP/USD | $1.00 | $10.00 |
 | USD/JPY (rate ~150) | $0.67 | $6.67 |
 | USD/CHF (rate ~0.88) | $1.14 | $11.36 |
-| EUR/JPY (rate EUR/JPY ~162) | $0.67 | $6.67 |
+| EUR/JPY (USD/JPY rate ~150) | $0.67 | $6.67 |
 | EUR/GBP (GBP/USD ~1.27) | $1.27 | $12.70 |
 | XAU/USD (gold) | $1.00 | $10.00 |
 

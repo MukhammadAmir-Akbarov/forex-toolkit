@@ -64,7 +64,7 @@ Kripto — bu forexdan ham **xavfliroq**:
 |---|---|---|
 | Tartibga solish | FCA, CySEC, ASIC | CFTC (AQSh), MAS (Singapur) |
 | Mablag' saqlash | Brokerda hisobda | Birjada (xavfli!) yoki sovuq hamyonda |
-| Richag | 1:30 gacha (EU), 1:500 (offshore) | Fyuchersda 1:5 - 1:125 |
+| Kredit yelkasi | 1:30 gacha (EU), 1:500 (offshore) | Fyuchersda 1:5 - 1:125 |
 | O'zbekistondan kirish | OK | Ko'pchiligi qabul qiladi |
 | Eng ishonchlilari | IC Markets, Pepperstone | Binance, Bybit, OKX, Coinbase |
 
@@ -80,14 +80,14 @@ Kripto — bu forexdan ham **xavfliroq**:
 - Meme-tokenlar (DOGE, SHIB, PEPE) — lotereya
 - Yaqinda listingga kiritilgan tokenlar
 - Mikro-kapitalizatsiya (< $1B)
-- Richag > 1:10 bo'lgan fyucherslar (yangi boshlovchi uchun)
+- Kredit yelkasi > 1:10 bo'lgan fyucherslar (yangi boshlovchi uchun)
 
 ## Qayerda savdo qilish kerak
 
 ### Spot trading (yangi boshlovchiga tavsiya etiladi)
 
 Tokeni USDT evaziga sotib olasiz — ushlab turing → qimmatroq/arzonroq sotsiz.
-- **Richag yo'q** = bir zumda hisob nolga tushmaydi
+- **Kredit yelkasi yo'q** = bir zumda hisob nolga tushmaydi
 - **Uzoq ushlab turish** mumkin (HODL)
 - Trend bo'yicha savdo uchun mos
 
@@ -106,7 +106,7 @@ Tokeni USDT evaziga sotib olasiz — ushlab turing → qimmatroq/arzonroq sotsiz
 
 ### Futures trading (tajribalilar uchun)
 
-1:5 - 1:125 richagdagi kontraktlar. Yangi boshlovchilar uchun **juda xavfli**.
+1:5 - 1:125 kredit yelkasidagi kontraktlar. Yangi boshlovchilar uchun **juda xavfli**.
 
 **1+ yil spot tajribasisiz bu yerga kirmang.**
 
@@ -136,12 +136,12 @@ Tokeni USDT evaziga sotib olasiz — ushlab turing → qimmatroq/arzonroq sotsiz
 - [ ] Faqat **Spot BTC/USDT**
 - [ ] Pozitsiya hajmi: savdo uchun **depozitning 0.5%**
 - [ ] Har bir savdoni jurnalga yozish
-- [ ] Hech qanday richag yo'q
+- [ ] Hech qanday kredit yelkasi yo'q
 
 ### 5. Kengaytirish (agar barqaror foyda bo'lsa)
 - [ ] ETH/USDT qo'shish
 - [ ] Ehtimol, Top-10 altcoinlarda kichik pozitsiyalar
-- [ ] Juda ehtiyotkorlik bilan — 1:3 richagdagi fyucherslarni sinab ko'rish
+- [ ] Juda ehtiyotkorlik bilan — 1:3 kredit yelkasidagi fyucherslarni sinab ko'rish
 
 ## Xavfsizlik
 
@@ -180,7 +180,7 @@ Kichik summalar (< $500) — savdo uchun birjada qoldiring.
 
 1. ❌ FOMO bilan pump ichida kirish (token allaqachon 50% o'sgan bo'lsa)
 2. ❌ Telegramdan «keyingi 100x» altcoinlarini sotib olish
-3. ❌ Birinchi kundan boshlab richag ishlatish
+3. ❌ Birinchi kundan boshlab kredit yelkasi ishlatish
 4. ❌ 2FA siz birjada hamma narsani saqlash
 5. ❌ Stop-losslarni e'tiborsiz qoldirish
 6. ❌ Discord/Telegramda Doxing (ochiq bo'lish)
@@ -223,21 +223,21 @@ Agar **kriptoda faol savdo** qilmoqchi bo'lsangiz — avval forexni o'rganing. I
   {
     "q": "Ro'yxatdan yangi boshlovchi uchun kripto savdosiga nima mos?",
     "options": [
-      "Meme-coinlar (DOGE, SHIB) — tez o'sish",
-      "1:50 leverejli fyucherslar",
-      "Faqat BTC/USDT va ETH/USDT — likvidlik va tor spredlar",
-      "Yangi listing qilingan coinlar"
+      "Meme-coinlar (DOGE, SHIB): tez o'sadi",
+      "Kredit yelkali fyucherslar: kichik depozit yetadi",
+      "BTC/USDT va ETH/USDT: spredi tor",
+      "Yangi listinglar: olomondan oldin kirasiz"
     ],
     "answer": 2,
-    "explain": "Maksimal likvidlik va minimal manipulyatsiya. Meme-coinlar va yangi listing — lotereya, leverej esa yangi boshlovchi uchun tez sliv yo'li."
+    "explain": "Maksimal likvidlik va minimal manipulyatsiya. Meme-coinlar va yangi listing — lotereya, kredit yelkasi esa yangi boshlovchi uchun depozitni tez kuydirish yo'li."
   },
   {
     "q": "Gid kripto uchun qanday risk tavsiya qiladi va nima uchun?",
     "options": [
-      "0.5% — yuqori volatillik tufayli forexga qaraganda qat'iyroq",
-      "5% — kripto tez o'sadi",
-      "10% — komissiyalarni qoplash uchun",
-      "Risk muhim emas, faqat stop muhim"
+      "0.5%: volatillik forexdagidan yuqori",
+      "1%: risk qoidasi barcha bozorlarda bir xil",
+      "3%: kripto valyuta juftliklaridan tez o'sadi",
+      "5%: kichikroq riskni birja komissiyasi yeb qo'yadi"
     ],
     "answer": 0,
     "explain": "Kriptoda kuniga 5–15% tebranish — norma, shuning uchun risk forexdagi 1% qoidadan qat'iyroq."
@@ -245,12 +245,12 @@ Agar **kriptoda faol savdo** qilmoqchi bo'lsangiz — avval forexni o'rganing. I
   {
     "q": "«Not your keys, not your coins» degani:",
     "options": [
-      "Birja parolini yodlab olish kerak",
-      "Birjadagi coinlar o'z hamyoningizga chiqarilmaguncha rasman sizniki emas",
-      "Seed-frazani bulutda saqlash kerak",
-      "Birjalar har doim hamyonlardan xavfsizroq"
+      "Parolsiz birja hisobga kirishni tiklab bermaydi",
+      "Seed-frazaning bulutdagi nusxasisiz coinlar yo'qoladi",
+      "Sotib olingan coinlarni boshqaga o'tkazib bo'lmaydi",
+      "Birjadagi coinlarni siz emas, birja nazorat qiladi"
     ],
-    "answer": 1,
+    "answer": 3,
     "explain": "Birja hisobni muzlatishi, bankrot bo'lishi yoki buzilishi mumkin; katta summalar — sovuq hamyonda."
   }
 ]

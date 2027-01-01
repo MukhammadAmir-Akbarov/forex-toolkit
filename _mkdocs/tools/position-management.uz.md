@@ -71,6 +71,10 @@ tartibi noma'lum, shuning uchun yomonrog'i olinadi. Reja ishga tushishi
 stopdan keyin tekshiriladi — aks holda bir vaqtda zararsizlikka ham, stopga
 ham yetgan sham yutuqday ko'rinardi.
 
+Agar sham stopdan narida ochilgan bo'lsa (bu gep, narx uzilishi), chiqish
+ochilish narxi bo'yicha hisoblanadi. Bunday zarar 1R dan katta bo'ladi — haqiqiy
+hisobda ham xuddi shunday.
+
 R dastlabki riskdan hisoblanadi: qisman yopish hajmni kamaytiradi, lekin
 bazani qayta hisoblamaydi.
 

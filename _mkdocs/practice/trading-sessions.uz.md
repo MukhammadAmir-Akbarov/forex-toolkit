@@ -80,11 +80,11 @@ juftliklar bo'yicha kunlik o'zgaruvchanlikning asosiy qismi aynan shu vaqtga to'
 
 ## Amaliy xulosalar
 
-1. **Osiyo sessiyasi EUR/GBP major juftliklari uchun tinch.** Flatni va soxta yorilishlarni
+1. **Osiyo sessiyasi EUR/GBP major juftliklari uchun tinch.** Flatni va soxta yorib o'tishlarni
    o'tkazib yuborishingiz mumkin.
 2. **Juma yopilishida va Dushanba ochilishida savdo qilmang** — spredlar kengroq, geplar
    bo'ladi.
-3. **AQSh yangiliklari Nyu-York sessiyasida chiqadi** — [kalendarni](news-trading-protocol.md#2-iqtisodiy-kalendar--oqish-usuli)
+3. **AQSh yangiliklari Nyu-York sessiyasida chiqadi** — [taqvimni](news-trading-protocol.md#2-iqtisodiy-taqvim--oqish-usuli)
    tekshiring va relizdan 30 daqiqa oldin va 30 daqiqa keyin savdo ochmang.
 4. **Tor spred = kam xarajat.** London/Nyu-York ga kirish tinch Osiyo sessiyasiga qaraganda
    arzonroq. Farqni [xarajat kalkulyatorida](../tools/cost-calculator.md) hisoblang.
@@ -103,32 +103,32 @@ juftliklar bo'yicha kunlik o'zgaruvchanlikning asosiy qismi aynan shu vaqtga to'
   {
     "q": "Qaysi sessiya kesishmasi hajm va volatillik bo'yicha asosiy oyna?",
     "options": [
-      "Tokio + Sidney",
-      "London + Nyu-York (qishda 13:00–17:00 UTC, yozda 12:00–16:00)",
+      "Tokio + London",
+      "London + Nyu-York",
       "Sidney + Tokio",
       "Nyu-York + Sidney"
     ],
     "answer": 1,
-    "explain": "London/Nyu-York kesishmasi — maksimal hajm, tor spredlar va EUR/USD, GBP/USD bo'yicha eng yaxshi likvidlik."
+    "explain": "London/Nyu-York kesishmasi (qishda 13:00–17:00 UTC, yozda 12:00–16:00) — maksimal hajm, tor spredlar va EUR/USD, GBP/USD bo'yicha eng yaxshi likvidlik."
   },
   {
     "q": "Nega London va Nyu-York soatlari ±1 soatga «suzadi»?",
     "options": [
-      "Brokerlar jadvalni o'zlari siljitadi",
-      "Oy fazalari",
-      "Yozgi/qishki vaqtga o'tish (O'zbekistonda yo'q)",
-      "Bayram kunlari"
+      "Brokerlar jadvalni o'zlari suradi",
+      "Toshkent vaqt mintaqasi o'zgaradi",
+      "Yozgi vaqtga o'tish tufayli",
+      "Birjalar bayramlarga moslashadi"
     ],
     "answer": 2,
-    "explain": "DST tufayli sessiyalar Toshkentga nisbatan bir soatga siljiydi: London qishda 13:00 da, yozda 12:00 da ochiladi."
+    "explain": "DST tufayli (O'zbekistonda u yo'q) sessiyalar Toshkentga nisbatan bir soatga siljiydi: London qishda 13:00 da, yozda 12:00 da ochiladi."
   },
   {
     "q": "Osiyo sessiyasi uchun nima xos?",
     "options": [
-      "Tinch bozor, JPY va AUD juftliklari faol",
-      "EUR/USD bo'yicha maksimal volatillik",
-      "AQSHning asosiy yangiliklari",
-      "Bozor yopiq"
+      "Bozor tinch, JPY va AUD juftliklari harakatda",
+      "EUR/USD bo'yicha kunning eng yuqori volatilligi",
+      "Bu paytda AQSHning asosiy yangiliklari chiqadi",
+      "Barcha juftliklarda spred kun bo'yicha eng tor"
     ],
     "answer": 0,
     "explain": "Osiyo mo'tadil: JPY va AUD juftliklari harakatlanadi; yevropa valyutali majorlar ko'pincha joyida turadi."

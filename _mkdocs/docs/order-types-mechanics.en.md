@@ -297,10 +297,10 @@ Tip: place TP **3–5 pips below** the nearest resistance (for longs).
   {
     "q": "The main pitfall of the MT5 trailing stop:",
     "options": [
-      "It only works while the terminal is open — it is a local feature",
-      "It always fills exactly at the stated price",
-      "It cannot be used on EUR/USD",
-      "It widens the broker's spread"
+      "It works only while the terminal is running",
+      "It can also move back and increase the loss",
+      "It fills exactly at the price, but for a fee",
+      "It turns on only after the take-profit is hit"
     ],
     "answer": 0,
     "explain": "Close MT5 and the trailing freezes. On noisy markets it also gets shaken out early."

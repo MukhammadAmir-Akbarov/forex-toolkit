@@ -18,15 +18,21 @@
 
 ## Running
 
+No project on your computer yet? [Download it and install the libraries](../КАК-ПОЛЬЗОВАТЬСЯ.md) — section 5, you do it once. On Windows write `.venv\Scripts\python` instead of `.venv/bin/python`.
+
 ```bash
-# From the project root, after activating the venv
+# From the project folder
 .venv/bin/python bot/backtest.py
 
 # With trade list and chart saved
 .venv/bin/python bot/backtest.py --out my-curve.png --trades-csv my-trades.csv
 
-# On your own CSV data
-.venv/bin/python bot/backtest.py --csv ../data/eurusd_h1.csv
+# On real history: download the candles first, then run
+.venv/bin/python advanced/data_downloader.py --symbol EURUSD --interval 1h --years 2
+.venv/bin/python bot/backtest.py --csv data/EURUSD_1h.csv
+
+# With a 2-pip spread
+.venv/bin/python bot/backtest.py --spread-pips 2
 
 # With a different R:R
 .venv/bin/python bot/backtest.py --rr 3.0
@@ -35,28 +41,30 @@
 ## What the Output Means
 
 ```
-Total trades:         9
-Profitable:           5
-Losing:               4
-Win rate:             55.6%
-Average win:          +2.00R
+Total trades:         21
+Profitable:           12
+Losing:               9
+Win rate:             57.1%
+Average win:          +1.96R
 Average loss:         −1.00R
-Profit Factor:        2.50
-Expectancy:           +0.67R / trade
-Total:                +6.00R
-Max drawdown:         1.00R
+Profit Factor:        2.61
+Expectancy:           +0.69R / trade
+Total:                +14.52R
+Max drawdown:         2.00R
 ```
 
+⚠️ The numbers look nice because the candles here are **made up** and the spread is not subtracted. On real history the same strategy earns almost nothing — see the [real analysis](../docs/real-analysis.md).
+
 - **R** — unit of risk (1R = your stop). +2R means "took twice as much as you risked".
-- **Win rate 55.6%** — share of profitable trades.
-- **Profit Factor 2.50** — for every $1 lost, $2.50 was made. Good.
-- **Expectancy +0.67R** — expected result of **one** trade. Over 100 trades = +67R profit.
-- **Max drawdown 1.00R** — maximum decline from the peak.
+- **Win rate 57.1%** — share of profitable trades.
+- **Profit Factor 2.61** — for every $1 lost, $2.61 was made. Good.
+- **Expectancy +0.69R** — average result of **one** trade in this run.
+- **Max drawdown 2.00R** — maximum decline from the peak.
 
 ## Equity Curve
 
-After running, `bot/equity-curve.png` appears next to the script with the
-cumulative result. There is no picture here on purpose: the curve is computed
+After running, `equity-curve.png` with the cumulative result appears in the
+project folder (use `--out` for another place). There is no picture here on purpose: the curve is computed
 from your own data and is not committed to the repository — look at yours,
 not at someone else's.
 
@@ -66,7 +74,7 @@ A good equity curve **goes from bottom-left to top-right with manageable drawdow
 
 - ❌ Does not connect to MetaTrader / cTrader / broker API
 - ❌ Does not open real orders
-- ❌ Does not account for spread, commission, slippage, or swaps (simplified)
+- ❌ Does not account for commission, slippage, or swaps (simplified). Spread is subtracted only if you pass `--spread-pips`
 - ❌ Does not use multi-timeframe analysis (simplified — uses EMA200 on the current TF)
 - ❌ Has no news filter
 
@@ -77,10 +85,12 @@ These limitations matter: **real account results are always worse than a backtes
 1. **Do not fit parameters**. If you keep tweaking RSI thresholds until you get a perfect chart — that is **overfitting**, and it will not hold in live markets.
 2. **In-sample / out-of-sample**: tune on one half of the data, validate on the other.
 3. **Walk-forward**: test on sequential historical windows, not on a single one.
-4. **Account for spread**: subtract 1–2 pips from the profit of every trade.
+4. **Account for spread**: run with `--spread-pips 2` — the backtester subtracts it from every trade.
 5. **Real win rate on demo is typically 5–10% lower** than the backtest due to psychology and execution.
 
 ## CSV Format for Your Own Data
+
+Put the file into the `data/` folder and pass its path to `--csv`, for example `--csv data/my-data.csv`.
 
 Historical data can be downloaded for free from:
 - [Dukascopy Historical Data](https://www.dukascopy.com/swiss/english/marketwatch/historical/)

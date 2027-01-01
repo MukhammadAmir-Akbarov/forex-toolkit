@@ -4,9 +4,6 @@ widgets: [chapter-quiz]
 
 # Technical Analysis — Advanced Guide
 
-!!! info "🌐 Translation"
-    This is the English version of the page. The original is in Russian; switch languages using the language selector at the top of the page.
-
 > **Educational material.** All charts are synthetic data for illustrating concepts. These are not signals or forecasts for real markets.
 
 ## Table of Contents
@@ -490,8 +487,8 @@ Print this list and keep it by your computer for the first 6 months of trading.
     "options": [
       "A sequence of higher highs and higher lows",
       "A sequence of lower highs and lower lows",
-      "A horizontal corridor between levels",
-      "Any price rise during the day"
+      "A horizontal corridor between two levels",
+      "A day closing above the previous day's open"
     ],
     "answer": 0,
     "explain": "HH + HL = uptrend; LH + LL = downtrend. Until the structure breaks, trade only with the trend."
@@ -499,10 +496,10 @@ Print this list and keep it by your computer for the first 6 months of trading.
   {
     "q": "RSI climbs above 70 during a strong uptrend. What should you do?",
     "options": [
-      "Sell immediately — the market is overbought",
-      "Do not short: RSI can stay above 70 for weeks in a strong trend",
-      "Buy more — overbought confirms strength",
-      "Wait for a guaranteed reversal within a day"
+      "Sell at once: the market is already overbought",
+      "Don't short: RSI can stay above 70 for long",
+      "Buy more: being overbought confirms strength",
+      "Wait for the reversal: it comes within a day"
     ],
     "answer": 1,
     "explain": "'RSI > 70 = sell' against a strong trend is a near-certain loss. RSI works best as an overheat filter and for spotting divergences."

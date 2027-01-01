@@ -81,7 +81,7 @@ This is the backtest result of **one strategy (EMA50 pullback)** on 8 different 
 ![Equity curves 8 pairs](images/real/equity-multi-pair-real.png)
 
 !!! warning "Key Lesson"
-    Average Profit Factor = **1.07** — that is nearly break-even. Not a single pair produced PF ≥ 1.5.
+    Average Profit Factor = **1.06** — that is nearly break-even. Not a single pair produced PF ≥ 1.5.
     
     **Takeaway:** a strategy that works well on EUR/USD does not necessarily work on other pairs. This is exactly why you cannot trust a backtest run on a single pair only.
 
@@ -89,20 +89,20 @@ This is the backtest result of **one strategy (EMA50 pullback)** on 8 different 
 
 ## How to Run the Analysis Yourself
 
-All scripts are already in the project:
+All scripts are already in the project. [Download it and install the libraries](../КАК-ПОЛЬЗОВАТЬСЯ.md) (section 5), then run them from the project folder. On Windows write `.venv\Scripts\python` instead of `.venv/bin/python`.
 
 ```bash
 # Download fresh data (8 pairs × 2 timeframes)
-python advanced/download_all_pairs.py
+.venv/bin/python advanced/download_all_pairs.py
 
 # Regenerate all 6 charts on fresh data
-python tools/chart_generator_real.py
+.venv/bin/python tools/chart_generator_real.py
 
 # Run the multi-pair backtest
-python advanced/multi_pair_backtest.py
+.venv/bin/python advanced/multi_pair_backtest.py
 
 # Economic calendar for today (Forex Factory)
-python tools/news_scraper.py
+.venv/bin/python tools/news_scraper.py
 ```
 
 ---
@@ -113,13 +113,13 @@ We have a script `tools/news_scraper.py` that downloads the important events for
 
 ```bash
 # Show important events today
-python tools/news_scraper.py
+.venv/bin/python tools/news_scraper.py
 
 # Tomorrow
-python tools/news_scraper.py --date tomorrow
+.venv/bin/python tools/news_scraper.py --day tomorrow
 
 # This week
-python tools/news_scraper.py --date this-week
+.venv/bin/python tools/news_scraper.py --day this-week
 ```
 
 Events with a red icon (high impact) are the most important. These include:
@@ -137,23 +137,23 @@ Events with a red icon (high impact) are the most important. These include:
 <script type="application/json" id="chapter-quiz-questions">
 [
   {
-    "q": "Backtesting one strategy on 8 pairs gave an average Profit Factor of 1.07. The key takeaway?",
+    "q": "Backtesting one strategy on 8 pairs gave an average Profit Factor of 1.06. The key takeaway?",
     "options": [
       "The strategy works equally well on every pair",
-      "Results on one pair do not guarantee performance on others",
-      "Backtests are useless altogether",
-      "EUR/USD is the only pair worth trading"
+      "Success on one pair does not guarantee it on others",
+      "Backtests are useless: they say nothing about markets",
+      "Only EUR/USD is worth trading, the other pairs are noise"
     ],
     "answer": 1,
-    "explain": "PF 1.07 is near breakeven; no pair reached ≥ 1.5. That is why a single-pair backtest cannot be trusted."
+    "explain": "PF 1.06 is near breakeven; no pair reached ≥ 1.5. That is why a single-pair backtest cannot be trusted."
   },
   {
     "q": "Price touches the upper Bollinger Band. This is…",
     "options": [
-      "A sell signal",
-      "A guaranteed return to the middle line within an hour",
-      "A squeeze sign and an imminent volatility burst",
-      "A range extreme — it needs confirmation, not an entry"
+      "A sell signal: price has left its normal range",
+      "A guaranteed return to the middle line",
+      "The start of a squeeze and a sharp move",
+      "The edge of the range, not yet a signal"
     ],
     "answer": 3,
     "explain": "Touching the band ≠ signal. In a trend price can 'walk the band' — a sign of strength, not reversal."
@@ -161,10 +161,10 @@ Events with a red icon (high impact) are the most important. These include:
   {
     "q": "The beginner rule for red-folder news (NFP, CPI, rate decisions):",
     "options": [
-      "Stay flat 30 minutes before and 30 minutes after the event",
-      "Trade only the news — that is where the big moves are",
-      "Double the lot before NFP to capture the profit",
-      "News does not affect technical analysis"
+      "Open no trades 30 minutes before and 30 after",
+      "Enter a minute before with a wide stop-loss",
+      "Place pending orders on both sides of the price",
+      "Wait out the first minute, then follow the move"
     ],
     "answer": 0,
     "explain": "Red events spike volatility; a stop can be taken out by a spike without any real move."

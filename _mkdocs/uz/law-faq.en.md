@@ -6,7 +6,7 @@ widgets: [chapter-quiz]
 # Law and Forex in Uzbekistan: FAQ for Beginners
 
 > ⚠️ Educational material, **not legal or tax advice**.
-> Verified: **2026-11-01**. Laws and regulations change — before taking any
+> Verified: **2026-11-01**; taxes and the crypto-exchange registry — **2027-01-01**. Laws and regulations change — before taking any
 > action check primary sources: [lex.uz](https://lex.uz), [cbu.uz](https://cbu.uz),
 > [napp.uz](https://napp.uz), [soliq.uz](https://soliq.uz).
 
@@ -65,8 +65,8 @@ _Verified 2026-11-01 · sources: [cbu.uz](https://cbu.uz), [napp.uz](https://nap
 
 - Exchanging USDT for soums is **legal only through licensed NAPP providers**:
   CoinPay ([coinpay.uz](https://coinpay.uz)), Wallet in Telegram, the Asterium
-  exchange. UzNEX (Kobea) lost its licence on 25 May 2026.
-  Current registry — [napp.uz](https://napp.uz).
+  and T-FIRM exchanges (the latter licensed on 16 December 2026). UzNEX (Kobea) lost its
+  licence on 25 May 2026. Current list — the [NAPP registry](https://napp.uz/ru/pages/erlsp).
 - **P2P** (Binance and other platforms) for Uzbekistan residents has been
   **closed since 26 May 2025 and is outside the law** — according to NAPP
   clarifications, citizens' operations through P2P are illegal and carry
@@ -78,22 +78,25 @@ _Verified 2026-11-01 · sources: [cbu.uz](https://cbu.uz), [napp.uz](https://nap
 
 👉 Step-by-step (legal channels) — in the [Money Withdrawal Guide](withdrawal-guide.md).
 
-_Verified 2026-11-01 · sources: [napp.uz](https://napp.uz), [spot.uz](https://www.spot.uz/ru/2025/05/28/blocked-p2p/), [gazeta.uz](https://www.gazeta.uz/en/2025/01/17/binance/). Confidence: high._
+_Verified 2026-11-01, registry — 2027-01-01 · sources: [NAPP registry](https://napp.uz/ru/pages/erlsp), [spot.uz](https://www.spot.uz/ru/2025/05/28/blocked-p2p/), [gazeta.uz](https://www.gazeta.uz/en/2025/01/17/binance/). Confidence: high._
 
 ## Do I need to pay tax on trading income?
 
 Yes. In brief:
 
-- Rate — **personal income tax 12%** (current for 2026).
+- Rate — **personal income tax 12%**, unchanged in 2027.
 - You declare the **net annual result** (profits − losses), **not each trade**
   individually.
 - Filing deadline — **by April 1** of the following year, via the personal
-  account at [my.soliq.uz](https://my.soliq.uz). Tax authority contact centre — **1198**.
+  account at [my.soliq.uz](https://my.soliq.uz); payment **by June 1**. For 2026 that is
+  April 1 and June 1, 2027. Tax authority contact centre — **1198**.
+- Are you **permanently registered in Navoi or Chirchiq** (for six months or more)? For 2026 and 2027 residents there declare all
+  income and expenses — [details](tax-calculator.md#what-changed-in-2027).
 - Keep broker statements and transfer confirmations for **at least 3 years**.
 
 🧮 Calculate your tax amount: [Tax Calculator](tax-calculator.md).
 
-_Verified 2026-11-01 · sources: [soliq.uz](https://soliq.uz), [my.soliq.uz](https://my.soliq.uz). Always verify the rate and procedure at soliq.uz._
+_Verified 2027-01-01 · sources: [Tax Code](https://lex.uz/docs/4674893), Art. 381, 393, 397, 398; [soliq.uz](https://soliq.uz). Always verify the rate and procedure at soliq.uz._
 
 ## How to deposit and withdraw money legally?
 
@@ -151,10 +154,10 @@ _Verified 2026-11-01 · sources: [napp.uz](https://napp.uz), service 102._
   {
     "q": "What is the status of retail forex for individuals in Uzbekistan?",
     "options": [
-      "Completely banned",
-      "Not directly banned via a foreign regulated broker, but there are no local licences — a grey zone",
-      "Fully legalised with local licences",
-      "Allowed for banks only"
+      "Fully banned: any trade is punished with a fine",
+      "Not directly banned, but no local licences exist",
+      "Fully legalised: local brokers are given licences",
+      "Allowed only through banks in Uzbekistan"
     ],
     "answer": 1,
     "explain": "There is no dedicated Uzbek forex regulator; it is a grey zone — verify against primary sources (lex.uz, cbu.uz)."
@@ -162,21 +165,21 @@ _Verified 2026-11-01 · sources: [napp.uz](https://napp.uz), service 102._
   {
     "q": "Who regulates cryptoassets in Uzbekistan?",
     "options": [
-      "The Central Bank",
-      "NAPP — legal only via providers from its register",
-      "The Ministry of Finance",
-      "Nobody"
+      "The Central Bank — through bank licences",
+      "The Finance Ministry — through exchanges",
+      "Nobody — the market is not regulated",
+      "NAPP — through a register of providers"
     ],
-    "answer": 1,
+    "answer": 3,
     "explain": "NAPP keeps the register of licensed providers; P2P and operations outside it are unlawful, up to criminal liability."
   },
   {
     "q": "What tax and filing deadline apply to trading income?",
     "options": [
-      "12% personal income tax, filed by 1 April",
-      "20% VAT, by 1 May",
-      "0% tax, no return needed",
-      "30%, any day of the year"
+      "12% income tax, file by 1 April",
+      "20% income tax, file by 1 May",
+      "0% tax, no return is needed",
+      "12% income tax, the broker withholds it"
     ],
     "answer": 0,
     "explain": "Income is declared: 12% personal income tax, filed by 1 April of the following year at my.soliq.uz."

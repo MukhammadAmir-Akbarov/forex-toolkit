@@ -40,14 +40,14 @@
 const QUIZ = [
   {
     q: "What is the maximum acceptable risk per trade for a beginner?",
-    options: ["0.5–1% of deposit", "5–10% of deposit", "The entire free balance", "Depends on how confident you are in the trade"],
+    options: ["0.5–1% of the deposit", "5–10% of the deposit", "A sum I don't mind losing", "By confidence in the signal"],
     correct: 0,
     explain: "For a beginner — 0.5–1% per trade. At 1% risk, even 10 consecutive losses only take ~10% of the deposit, and the account survives a losing streak. 5–10% can kill a deposit in a single bad week."
   },
   {
     q: "What must you set BEFORE entering a trade?",
-    options: ["A bigger Take Profit — profit matters more", "A Stop Loss", "Position size, I will judge it as the trade goes", "The entry level; I will add a stop if it goes against me"],
-    correct: 1,
+    options: ["A take profit: gains matter more than losses", "The entry: I add a stop if price goes against", "The size: I can adjust it as the trade goes", "A stop loss: where you admit being wrong"],
+    correct: 3,
     explain: "A stop loss is a pre-made decision about where you admit you were wrong. Without it, a single market reversal can wipe the account. The stop is set BEFORE entry — not 'by feel'."
   },
   {
@@ -58,37 +58,37 @@ const QUIZ = [
   },
   {
     q: "Win Rate 45%, RR (risk-reward) 1:2. The strategy in the long run is…",
-    options: ["Unprofitable — too few wins", "Profitable mathematically", "Neutral", "Depends on luck"],
+    options: ["Losing: fewer than half the trades win", "Profitable: about +0.35R per trade", "Neutral: it comes out around zero", "Unpredictable: it depends on luck"],
     correct: 1,
     explain: "EV = 0.45×2 − 0.55×1 = +0.35R per trade. With RR 1:2 you only need to win ~34% of trades to be profitable. Win rate alone means nothing without RR."
   },
   {
     q: "A broker promises 'guaranteed profit of 30% per month'. This is…",
-    options: ["Possible, if they have their own trading system", "A sign of fraud", "Normal for managers with large capital", "Realistic with high leverage"],
-    correct: 1,
+    options: ["Possible, if they have their own trading system", "Normal for managers with large capital", "A sign of fraud: there are no guarantees", "Realistic, but only with high leverage"],
+    correct: 2,
     explain: "Guaranteed profit does not exist in the market. 74–89% of retail traders lose money. Any 'guaranteed return' is a red flag for fraud."
   },
   {
-    q: "What is high leverage (1:500) for?",
-    options: ["To earn more", "It is dangerous — it amplifies losses too", "It is required for trading", "It reduces risk"],
-    correct: 1,
+    q: "What does high leverage (1:500) actually give you?",
+    options: ["More profit with the risk unchanged", "Lower risk: less of your money is locked up", "Access: a small account can't open without it", "A bigger position, but a bigger loss too"],
+    correct: 3,
     explain: "Leverage amplifies BOTH profit AND losses. Risk is controlled by position size and the stop, not by leverage. High leverage only lets you open a position larger than your deposit — and lose it faster."
   },
   {
     q: "Price is almost at your stop but 'is about to reverse'. What do you do?",
-    options: ["Move the stop further away", "Nothing — a stop is a stop", "Add to the position (average down)", "Remove the stop manually"],
-    correct: 1,
+    options: ["Nothing: the stop stays where it is", "Move the stop another 10 pips away", "Add to the position at a better price", "Remove the stop and watch the price yourself"],
+    correct: 0,
     explain: "Moving your stop against yourself is the path to a large loss. Your stop is a pre-made rule. 'It's about to reverse' is hope, not analysis."
   },
   {
     q: "What is the main purpose of a trading journal?",
-    options: ["Recording trades for the tax return", "To find your own recurring mistakes", "Adding up the monthly profit", "Keeping screenshots of good entries"],
-    correct: 1,
+    options: ["To record trades for the tax return", "To add up the profit for the month", "To find your own recurring mistakes", "To keep screenshots of good entries"],
+    correct: 2,
     explain: "A journal reveals patterns: at what time, on which pairs, and in what mood you lose money. Without a journal you repeat the same mistakes without realising it."
   },
   {
     q: "You lost 3 trades in a row and want to 'get even' with a large position. This is…",
-    options: ["Logical: after a losing streak a win is more likely", "Tilt — a stop signal", "Acceptable as long as the risk stays 1%", "A working method if you scale up gradually"],
+    options: ["Logical: after a losing streak a win is more likely", "Tilt: time to stop, not to win it back", "Acceptable, if the stop is placed closer", "A working method if you scale up gradually"],
     correct: 1,
     explain: "The urge to get even (revenge trading) while on tilt blows up deposits. After a losing streak the correct response is to reduce size or take a break — not to increase the stake."
   },
@@ -100,14 +100,14 @@ const QUIZ = [
   },
   {
     q: "Before a major news release (NFP, Fed meeting) the spread widens and price spikes. A beginner should…",
-    options: ["Enter early in the expected direction", "Avoid entering", "Set a wider stop so it does not get hit", "Enter right after the numbers are released"],
-    correct: 1,
+    options: ["Stay out 30 minutes before and 30 after", "Enter early in the expected direction", "Set a wider stop so it does not get hit", "Enter right after the numbers are released"],
+    correct: 0,
     explain: "During news releases sharp moves and slippage knock out stops at the worst price. It is safer for beginners not to open trades within 30 minutes before and 30 minutes after major news events."
   },
   {
     q: "How do you choose a broker?",
-    options: ["By the lowest spread and commission", "By the presence of a regulator licence (FCA, CySEC, ASIC)", "By withdrawal speed mentioned in reviews", "By how convenient the platform and app are"],
-    correct: 1,
+    options: ["By the lowest spread and commission", "By the withdrawal speed in the reviews", "By how convenient the platform and app are", "By its licence in the regulator's register"],
+    correct: 3,
     explain: "The main factor is regulation. An FCA/CySEC/ASIC licence means client fund segregation and oversight. Bonuses and massive leverage are marketing — often used by unregulated firms."
   },
   {
@@ -118,32 +118,32 @@ const QUIZ = [
   },
   {
     q: "What is R (1R) in risk management?",
-    options: ["The size of the profit", "The amount of your risk per trade (distance to the stop)", "Leverage", "Spread size"],
+    options: ["Profit per trade: the gain at the target", "Risk per trade: the loss at the stop", "Total risk of all the open trades", "The reward-to-risk ratio of a trade"],
     correct: 1,
     explain: "1R is your unit of risk — your stop loss in dollars. It is convenient to measure profit in R: +2R means 'I made twice what I risked'. This makes trades comparable regardless of account size."
   },
   {
     q: "A backtest on historical data showed +200%. This means…",
-    options: ["Live results will be the same", "The past does not guarantee the future; live results are usually worse", "You can go live immediately", "The strategy is perfect"],
-    correct: 1,
+    options: ["Live results will most likely be worse", "Live results will be about the same", "The strategy can go live right away", "History understates it: live will be better"],
+    correct: 0,
     explain: "A backtest does not account for psychology, slippage, changing market conditions, or the risk of overfitting. Live results are almost always worse. A backtest filters bad ideas — it does not promise profit."
   },
   {
     q: "Can you trade with money set aside for rent or food?",
-    options: ["Yes, if you return it before the payment is due", "Absolutely not", "Part of it, if the risk stays at 1%", "If it is a one-off trade with a tight stop"],
-    correct: 1,
+    options: ["Yes, if you return it before it is due", "Yes, if it is a part and the risk is 1%", "Yes, if it is one trade with a tight stop", "No: this money must not be lost"],
+    correct: 3,
     explain: "Trade only with money whose loss you can absorb without affecting your daily life. 'Living-expense' money creates emotional pressure that destroys discipline."
   },
   {
     q: "A profitable trade is moving in your favour. When should you move the stop to break-even (BE)?",
-    options: ["Immediately upon entry", "Once price has moved a reasonable distance in your direction", "Never move it", "When you get scared"],
+    options: ["Right after entry, to remove the risk", "Once price has moved as far as the stop", "At the first pips of profit on the trade", "When you get scared for your profit"],
     correct: 1,
-    explain: "Moving to break-even after price passes a meaningful level protects profit and removes risk. But moving to BE too early (right at the start) gets you shaken out by normal price fluctuations."
+    explain: "The guide is a 1R move: price has travelled as far as the stop was away. It protects the trade from a full loss, but moving to BE too early (right at the start) gets you shaken out by normal price fluctuations."
   },
   {
     q: "The main reason beginners lose money is…",
-    options: ["Bad indicators", "Lack of discipline and risk management", "Too small a deposit", "Wrong broker"],
-    correct: 1,
+    options: ["A poor set of indicators on the chart", "A starting deposit that is too small", "Breaking their own rules and risk limits", "A wrong choice of broker and its spread"],
+    correct: 2,
     explain: "Not indicators, not a 'secret strategy'. People blow up by breaking their own rules: oversized risk, no stop loss, revenge trading, trading on emotions. Discipline matters more than any strategy."
   }
 ];
@@ -337,5 +337,5 @@ window.addEventListener("DOMContentLoaded", showBest);
 - [Trading psychology](../extras/psychology.md) — tilt, FOMO, revenge trading
 - [Position calculator](position-calculator.md) — how to size a lot from risk
 - [WinRate × RR](winrate-rr-calculator.md) — why the combination matters, not Win Rate alone
-- [Flashcard trainer](flashcards.md) — 105 terms to memorise
+- [Flashcard trainer](flashcards.md) — 104 terms to memorise
 - [Risk of ruin](risk-of-ruin.md) — Monte Carlo: chance of blowing the deposit
