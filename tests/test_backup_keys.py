@@ -15,6 +15,9 @@ JS = SITE / "javascripts"
 NOT_PROGRESS = {"fx_menu_seen_v1"}
 
 
+_SCRIPT = re.compile(r"<script\b[^>]*>(.*?)</script[^>]*>", re.S | re.I)
+
+
 def _keys(src: str) -> set[str]:
     """Ключи, которые пишет скрипт. Для «ftk-flash-<номер>» — общее начало."""
     if "localStorage.setItem(" not in src:
@@ -37,7 +40,7 @@ def _storage_keys() -> set[str]:
         keys |= _keys(path.read_text(encoding="utf-8"))
     for path in SITE.rglob("*.md"):
         text = path.read_text(encoding="utf-8")
-        script = "\n".join(re.findall(r"<script>(.*?)</script>", text, re.S))
+        script = "\n".join(_SCRIPT.findall(text))
         found = _keys(script)
         assert found or "localStorage.setItem(" not in script, (
             f"{path.name}: тест не понял, под каким ключом страница пишет"
