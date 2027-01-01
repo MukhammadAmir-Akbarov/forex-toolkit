@@ -57,18 +57,18 @@
       errDeposit: "Balans 0 dan katta bo'lishi kerak.",
       errLots: "Lotlar 0 dan katta bo'lishi kerak.",
       errPrice: "Narx 0 dan katta bo'lishi kerak.",
-      errLeverage: "Richak 0 dan katta bo'lishi kerak.",
+      errLeverage: "Kredit yelkasi 0 dan katta bo'lishi kerak.",
       dangerHigh: function (p) {
         return "⛔ Marja foydalanishi " + p + " — erkin marja juda kam qoldi. Bitta kuchli harakat va Margin Call bo'lishi mumkin.";
       },
       warnHigh: function (p) {
-        return "⚠️ Marja foydalanishi " + p + " — hisob yuqori yuklanganiga ehtiyot bo'ling. Pasayish uchun kam joy qoldi.";
+        return "⚠️ Marja foydalanishi " + p + " — hisob yuqori yuklanganiga ehtiyot bo'ling. Cho'kish uchun kam joy qoldi.";
       },
       negFree: function (m) {
         return "⛔ Erkin marja manfiy (" + m + ") — broker bu pozitsiyani ochishga ruxsat bermaydi.";
       },
       ok: function (p) {
-        return "✅ Marja yuklamasi normal (" + p + "). Pasayish uchun yetarli joy bor.";
+        return "✅ Marja yuklamasi normal (" + p + "). Cho'kish uchun yetarli joy bor.";
       },
     },
   });

@@ -24,7 +24,10 @@
         return "✅ За год убыток (" + net + ") — НДФЛ платить не нужно. Сохрани отчёт брокера минимум 3 года на случай вопросов.";
       },
       noteDeclare: function (y) {
-        return "📌 Задекларируй чистую прибыль до <strong>1 апреля " + y + "</strong> года в личном кабинете my.soliq.uz.";
+        return "📌 Чистую прибыль за " + y + " год задекларируй до <strong>1 апреля " + (y + 1) + "</strong> года в личном кабинете my.soliq.uz.";
+      },
+      noteLate: function (y) {
+        return "⏰ Если это прибыль за " + y + " год, срок подачи — 1 апреля " + (y + 1) + " года — уже прошёл. Подай декларацию как можно скорее.";
       },
       noteAnnual: "💡 Декларируется итог за год (прибыли − убытки), а не каждая сделка отдельно.",
       noteVerify: "⚠️ Ставку и порядок уточни на soliq.uz — это образовательная оценка, не налоговая консультация.",
@@ -43,7 +46,10 @@
         return "✅ Net loss for the year (" + net + ") — no NDFL is due. Keep your broker statement for at least 3 years in case of an audit.";
       },
       noteDeclare: function (y) {
-        return "📌 Declare your net profit by <strong>April 1, " + y + "</strong> in your my.soliq.uz personal account.";
+        return "📌 Declare your net profit for " + y + " by <strong>April 1, " + (y + 1) + "</strong> in your my.soliq.uz personal account.";
+      },
+      noteLate: function (y) {
+        return "⏰ If this is your profit for " + y + ", the deadline — April 1, " + (y + 1) + " — has already passed. File the declaration as soon as you can.";
       },
       noteAnnual: "💡 You declare the annual net result (profits − losses), not each trade individually.",
       noteVerify: "⚠️ Verify the rate and procedure at soliq.uz — this is an educational estimate, not tax advice.",
@@ -62,7 +68,10 @@
         return "✅ Yil davomida zarar (" + net + ") — JShDS to'lash shart emas. Broker hisobotini kamida 3 yil saqlang.";
       },
       noteDeclare: function (y) {
-        return "📌 Sof foydani <strong>" + y + "-yil 1-aprelgacha</strong> my.soliq.uz shaxsiy kabinetida deklaratsiya qiling.";
+        return "📌 " + y + "-yil sof foydasini <strong>" + (y + 1) + "-yil 1-aprelgacha</strong> my.soliq.uz shaxsiy kabinetida deklaratsiya qiling.";
+      },
+      noteLate: function (y) {
+        return "⏰ Agar bu " + y + "-yil foydasi bo'lsa, topshirish muddati — " + (y + 1) + "-yil 1-aprel — o'tib ketgan. Deklaratsiyani imkon qadar tezroq topshiring.";
       },
       noteAnnual: "💡 Har bir bitim emas, balki yillik natija (foydalar − zararlar) deklaratsiya qilinadi.",
       noteVerify: "⚠️ Stavka va tartibni soliq.uz da tekshiring — bu o'quv bahosi, soliq maslahati emas.",
@@ -76,6 +85,19 @@
     return today.getFullYear() + (passed ? 1 : 0);
   }
   window.__fxDeclarationYear = function (iso) { return declarationYear(new Date(iso + "T12:00:00")); };
+
+  // За какие годы назвать срок. Год дохода известен, только если итог пришёл из
+  // журнала. Иначе после 1 апреля называем оба: человек может считать и прошлый
+  // год, по которому срок уже прошёл, а не только текущий.
+  function deadlines(today, journalYear) {
+    var open = declarationYear(today) - 1;
+    if (journalYear) return [{ year: journalYear, late: journalYear < open }];
+    var list = [{ year: open, late: false }];
+    if (open === today.getFullYear()) list.push({ year: open - 1, late: true });
+    return list;
+  }
+  window.__fxTaxDeadlines = function (iso, year) { return deadlines(new Date(iso + "T12:00:00"), year); };
+  var journalYear = null;
 
   function fmtUZS(v) {
     return F.int(Math.round(v)) + T.uzs;
@@ -127,13 +149,14 @@
     result.style.display = "block";
     result.className = r.isLoss ? "ok" : "";
 
-    var nextYear = declarationYear(new Date());
     if (r.isLoss) {
       document.getElementById("tax-subhead").textContent = T.subheadLoss;
       warnings.innerHTML += '<div class="tax-note tax-ok">' + T.noteLoss(F.money(r.net)) + "</div>";
     } else {
       document.getElementById("tax-subhead").textContent = T.subheadTax;
-      warnings.innerHTML += '<div class="tax-note">' + T.noteDeclare(nextYear) + "</div>";
+      deadlines(new Date(), journalYear).forEach(function (item) {
+        warnings.innerHTML += '<div class="tax-note">' + (item.late ? T.noteLate : T.noteDeclare)(item.year) + "</div>";
+      });
       warnings.innerHTML += '<div class="tax-note">' + T.noteAnnual + "</div>";
     }
     warnings.innerHTML += '<div class="tax-note">' + T.noteVerify + "</div>";
@@ -159,6 +182,7 @@
 
     document.getElementById("tax-profit").value = Math.abs(summary.profit || 0).toFixed(2);
     document.getElementById("tax-loss").value = Math.abs(summary.loss || 0).toFixed(2);
+    journalYear = Number(summary.year) || null;
     recalc();
 
     var note = document.createElement("p");

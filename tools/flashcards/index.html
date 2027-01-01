@@ -4000,7 +4000,7 @@
 <h1 id="-тренажёр-карточек-форекс-термины">🎴 Тренажёр карточек (форекс-термины)</h1>
 <div class="admonition abstract">
 <p class="admonition-title">Как работает тренажёр</p>
-<p>Перед тобой 104 карточек по форексу: термины, паттерны, психология.
+<p>Перед тобой 104 карточки по форексу: термины, паттерны, психология.
 Нажимай <strong>«Показать ответ»</strong>, потом честно оцени — «Знал» или «Не знал».
 Программа запоминает твой прогресс в браузере и показывает сложные карточки чаще.</p>
 <p><strong>Цель:</strong> дойти до 104/104 выученных карточек (≥3 правильных подряд).</p>
@@ -4295,7 +4295,7 @@
   </div>
 
   <div class="ftk-empty" id="ftk-empty" style="display:none">
-    Все карточки по этой теме выучены! Выбери другую тему или сбрось прогресс.
+    Все карточки по этой теме выучены! Выбери другую тему или повторяй дальше, чтобы не забыть.
   </div>
 
 </div>
@@ -4450,6 +4450,14 @@
     try { localStorage.setItem('ftk-flash-session', JSON.stringify(obj)); } catch(e) {}
   }
 
+  // Местная дата: по UTC новый день в Ташкенте начинался бы только в 5 утра.
+  function localDay(shift) {
+    var d = new Date();
+    d.setDate(d.getDate() + shift);
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' +
+      String(d.getDate()).padStart(2, '0');
+  }
+
   function getStreak() {
     var streak = 0;
     var lastDay = '';
@@ -4457,15 +4465,16 @@
       streak = parseInt(localStorage.getItem('ftk-flash-streak') || '0', 10);
       lastDay = localStorage.getItem('ftk-flash-lastday') || '';
     } catch(e) {}
+    // Серия жива, если отмечались сегодня или вчера; прерванную не показываем.
+    if (lastDay !== localDay(0) && lastDay !== localDay(-1)) streak = 0;
     return {streak: streak, lastDay: lastDay};
   }
 
   function touchStreak() {
-    var today = new Date().toISOString().slice(0, 10);
+    var today = localDay(0);
     var s = getStreak();
     if (s.lastDay === today) return; // уже отметились сегодня
-    var yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
-    var newStreak = (s.lastDay === yesterday) ? s.streak + 1 : 1;
+    var newStreak = s.streak + 1;
     try {
       localStorage.setItem('ftk-flash-streak', String(newStreak));
       localStorage.setItem('ftk-flash-lastday', today);
@@ -4542,6 +4551,7 @@
   });
 
   var tagSelect = document.getElementById('ftk-tag-select');
+  tagSelect.options[0].textContent = tagSelect.options[0].textContent.replace(/\d+/, CARDS.length);
   Object.keys(tagSet).sort().forEach(function(t) {
     var count = CARDS.filter(function(c){ return c.tags.indexOf(t) !== -1; }).length;
     var opt = document.createElement('option');
@@ -4573,7 +4583,6 @@
   var elKnewBtn     = document.getElementById('ftk-knew-btn');
   var elDidntBtn    = document.getElementById('ftk-didnt-btn');
   var elEmpty       = document.getElementById('ftk-empty');
-  var elCardArea    = document.getElementById('ftk-card-area');
   var elLearnedCount= document.getElementById('ftk-learned-count');
   var elTotalCount  = document.getElementById('ftk-total-count');
   var elPct         = document.getElementById('ftk-pct');
@@ -4612,6 +4621,8 @@
       return getState(i).streak >= LEARNED_THRESHOLD;
     }).length;
     elRemaining.textContent = activeIndices.length - activeLearnedCount;
+    // Колода выучена — говорим об этом, но карточки остаются: их повторяют для закрепления.
+    elEmpty.style.display = activeLearnedCount === activeIndices.length ? 'block' : 'none';
 
     var s = getStreak();
     elStreakNum.textContent = s.streak;
@@ -4621,17 +4632,6 @@
 
   /* ─────────── показать карточку ─────────── */
   function showCard(idx) {
-    if (idx < 0) {
-      // пустой результат (все выучены в этой теме)
-      elCardArea.style.display = 'none';
-      document.getElementById('ftk-btn-row').style.display = 'none';
-      elEmpty.style.display = 'block';
-      return;
-    }
-    elCardArea.style.display = '';
-    document.getElementById('ftk-btn-row').style.display = '';
-    elEmpty.style.display = 'none';
-
     var card = CARDS[idx];
     var tagLabel = card.tags.map(function(t){ return tagLabelMap[t] || t; }).join(' · ');
     var s = getState(idx);
@@ -4839,7 +4839,7 @@
     <span class="md-icon" title="Последнее обновление">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="1 января 2027 г. 10:21:18 UTC">1 января 2027 г.</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="1 января 2027 г. 11:56:15 UTC">1 января 2027 г.</span>
   </span>
 
     
@@ -5053,7 +5053,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      &copy; 2026 <a href="https://github.com/MukhammadAmir-Akbarov" target="_blank">Mukhammad Amir Akbarov</a> &middot;
+      &copy; 2026–2027 <a href="https://github.com/MukhammadAmir-Akbarov" target="_blank">Mukhammad Amir Akbarov</a> &middot;
 Код — <a href="https://github.com/MukhammadAmir-Akbarov/forex-toolkit/blob/main/LICENSE" target="_blank">MIT</a>,
 контент — <a href="https://github.com/MukhammadAmir-Akbarov/forex-toolkit/blob/main/LICENSE-CONTENT.md" target="_blank">CC BY 4.0</a> &middot;
 Образовательный материал, не финансовый совет

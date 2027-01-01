@@ -5179,17 +5179,18 @@
 <p><img alt="Стратегия — иллюстрация" src="../images/strategy-example.png" /></p>
 <p><strong>Что видим:</strong></p>
 <ol>
-<li><strong>Восходящий тренд:</strong> цена движется от 1.0820 к 1.097+, EMA50 (синяя) и EMA200 (красная) расходятся вверх — классическая тренд-структура.</li>
-<li><strong>Откат к EMA50:</strong> на свечах 52–55 цена откатилась к EMA50 после восходящего импульса.</li>
-<li><strong>Бычья свеча подтверждения</strong> на свече 55.</li>
-<li><strong>Точка входа:</strong> 1.0961 (после закрытия сигнальной свечи).</li>
-<li><strong>Stop Loss:</strong> 1.0936 (25 <abbr title="Минимальное изменение цены (4-й знак; для JPY-пар — 2-й).">пипсов</abbr> риска, за последний свинг-минимум).</li>
-<li><strong>Take Profit:</strong> 1.1011 (50 <abbr title="Минимальное изменение цены (4-й знак; для JPY-пар — 2-й).">пипсов</abbr>, <abbr title="Соотношение риск/прибыль (1:2 — на $1 риска целишься в $2 прибыли).">R:R</abbr> = 1:2).</li>
+<li><strong>Восходящий тренд:</strong> цена поднялась с 1.106 до 1.115, EMA50 (синяя) растёт и всё время идёт выше EMA200 (красная).</li>
+<li><strong>Откат к EMA50:</strong> после вершины на свече 44 цена за 11 свечей вернулась к EMA50.</li>
+<li><strong>Бычья свеча подтверждения</strong> на свече 55: молот, нижняя тень почти касается EMA50, а закрытие всего в 8 пипсах от неё (правило — не дальше 10).</li>
+<li><strong>Точка входа:</strong> 1.1118 (после закрытия сигнальной свечи).</li>
+<li><strong>Stop Loss:</strong> 1.1106 (12 <abbr title="Минимальное изменение цены (4-й знак; для JPY-пар — 2-й).">пипсов</abbr> риска: минимум отката минус 5 <abbr title="Минимальное изменение цены (4-й знак; для JPY-пар — 2-й).">пипсов</abbr>).</li>
+<li><strong>Take Profit:</strong> 1.1142 (24 <abbr title="Минимальное изменение цены (4-й знак; для JPY-пар — 2-й).">пипса</abbr>, <abbr title="Соотношение риск/прибыль (1:2 — на $1 риска целишься в $2 прибыли).">R:R</abbr> = 1:2).</li>
 </ol>
-<p>При риске 0.5% от депозита $1000 (= $5) и стопе 25 <abbr title="Минимальное изменение цены (4-й знак; для JPY-пар — 2-й).">пипсов</abbr>:
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>Размер позиции = 5 / (25 × 10) = 0.02 лота
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>Потенциальная прибыль = 50 × 10 × 0.02 = $10
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>Соотношение = $5 риск / $10 прибыль = 1:2 ✓
+<p>При риске 0.5% от депозита $1000 (= $5) и стопе 12 <abbr title="Минимальное изменение цены (4-й знак; для JPY-пар — 2-й).">пипсов</abbr>:
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>Размер позиции = 5 / (12 × 10) = 0.0417 → 0.04 лота (округляем вниз)
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>Риск = 12 × 10 × 0.04 = $4.80
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>Потенциальная прибыль = 24 × 10 × 0.04 = $9.60
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>Соотношение = $4.80 риск / $9.60 прибыль = 1:2 ✓
 </code></pre></div></p>
 <hr />
 <h2 id="9-бэктест-и-форвард-тест">9. Бэктест и форвард-тест</h2>
@@ -5328,8 +5329,8 @@
     "options": [
       "0.2 лота",
       "0.02 лота",
-      "0.5 лота",
-      "2 лота"
+      "0.04 лота",
+      "0.5 лота"
     ],
     "answer": 1,
     "explain": "Риск $5 ÷ (25 × $10) = 0.02 лота. Формула: (Депозит × Риск%) / (Stop Distance × стоимость пипса)."
@@ -5337,10 +5338,10 @@
   {
     "q": "Где стратегия велит ставить стоп-лосс?",
     "options": [
-      "На фиксированные 20 пипсов от входа",
-      "Сразу в безубыток после входа",
-      "За последний свинг-экстремум плюс 5 пипсов",
-      "Стоп не нужен, если тренд сильный"
+      "Всегда в 20 пипсах от входа, на любой паре",
+      "Туда, где убыток равен 1% депозита",
+      "За последний свинг плюс 5 пипсов",
+      "Ровно на линию EMA50, от которой вошли"
     ],
     "answer": 2,
     "explain": "Стоп — технический уровень: его пробой означает, что гипотеза о тренде неверна. «20 пипсов, потому что захотелось» — не стоп."
@@ -5348,13 +5349,13 @@
   {
     "q": "Какой признак говорит поставить стратегию на паузу во флэте?",
     "options": [
-      "RSI выше 65",
-      "Любая красная свеча на H1",
-      "Две прибыльные сделки подряд",
-      "EMA200 на H4 идёт почти горизонтально (наклон < 5°) 2–3 дня"
+      "RSI держится выше 65 несколько часов подряд",
+      "На H1 появились две красные свечи подряд",
+      "Две прибыльные сделки подряд за неделю",
+      "EMA200 на H4 почти горизонтальна 2–3 дня"
     ],
     "answer": 3,
-    "explain": "В боковике trend-following даёт серию ложных сигналов. Признак флэта — пологая EMA200 на H4."
+    "explain": "В боковике trend-following даёт серию ложных сигналов. Признак флэта — пологая EMA200 на H4 (наклон < 5°)."
   }
 ]
 </script>
@@ -5382,7 +5383,7 @@
     <span class="md-icon" title="Последнее обновление">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="1 января 2027 г. 10:21:18 UTC">1 января 2027 г.</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="1 января 2027 г. 11:56:15 UTC">1 января 2027 г.</span>
   </span>
 
     
@@ -5596,7 +5597,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      &copy; 2026 <a href="https://github.com/MukhammadAmir-Akbarov" target="_blank">Mukhammad Amir Akbarov</a> &middot;
+      &copy; 2026–2027 <a href="https://github.com/MukhammadAmir-Akbarov" target="_blank">Mukhammad Amir Akbarov</a> &middot;
 Код — <a href="https://github.com/MukhammadAmir-Akbarov/forex-toolkit/blob/main/LICENSE" target="_blank">MIT</a>,
 контент — <a href="https://github.com/MukhammadAmir-Akbarov/forex-toolkit/blob/main/LICENSE-CONTENT.md" target="_blank">CC BY 4.0</a> &middot;
 Образовательный материал, не финансовый совет
@@ -5681,7 +5682,7 @@
       
     
   
-  <script src="../../javascripts/widgets/chapter-quiz.js?v=20270101120526"></script>
+  <script src="../../javascripts/widgets/chapter-quiz.js?v=20270101123941"></script>
   
 
   </body>

@@ -68,8 +68,8 @@
     uz: {
       fillAll: "Barcha maydonlarni to'ldiring",
       status: function (ev) {
-        if (ev > 0.5) return { t: "✅ Kuchli strategiya — barqaror plyus", c: "calc-ok" };
-        if (ev > 0.1) return { t: "🟡 Strategiya plyusda, lekin plyus kuchsiz", c: "calc-warn" };
+        if (ev > 0.5) return { t: "✅ Kuchli strategiya — barqaror ustunlik", c: "calc-ok" };
+        if (ev > 0.1) return { t: "🟡 Strategiya foydada, lekin ustunligi kuchsiz", c: "calc-warn" };
         if (ev > -0.1) return { t: "🟠 Strategiya chegarada — nolga yaqin", c: "calc-warn" };
         return { t: "🔴 Strategiya matematika bo'yicha ZARARLI", c: "calc-error" };
       },

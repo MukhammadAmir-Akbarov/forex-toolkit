@@ -4456,19 +4456,21 @@
 <p>После запуска ты получишь <strong>веб-страницу со слайдерами</strong>, где можешь:</p>
 <ul>
 <li>Выбрать стратегию из выпадающего списка</li>
-<li>Двигать слайдер <abbr title="Соотношение риск/прибыль (1:2 — на $1 риска целишься в $2 прибыли).">R:R</abbr>, win rate, число свечей</li>
+<li>Двигать слайдеры: <abbr title="Соотношение риск/прибыль (1:2 — на $1 риска целишься в $2 прибыли).">R:R</abbr>, число свечей, риск на сделку</li>
 <li>Сразу видеть <strong>обновлённую</strong> equity curve, метрики, таблицу сделок</li>
 <li>График цены с маркерами сигналов</li>
 </ul>
 <p>Это намного удобнее, чем перезапускать Python-скрипт с разными параметрами.</p>
 <h2 id="шаг-1-установка-streamlit">Шаг 1: Установка Streamlit</h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">cd</span><span class="w"> </span>/Users/mukhammadamir/Sites/WORK/trading
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>.venv/bin/pip<span class="w"> </span>install<span class="w"> </span>streamlit<span class="w"> </span>plotly
+<p>Проекта ещё нет на компьютере? Сначала <a href="../../%D0%9A%D0%90%D0%9A-%D0%9F%D0%9E%D0%9B%D0%AC%D0%97%D0%9E%D0%92%D0%90%D0%A2%D0%AC%D0%A1%D0%AF/">скачай его и поставь библиотеки</a> — раздел 5, делается один раз.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">cd</span><span class="w"> </span>~/forex-toolkit
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>.venv/bin/pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">".[web]"</span>
 </code></pre></div>
-<p>Это установит Streamlit (~30 МБ).</p>
+<p>Это добавит к проекту Streamlit и Plotly. На Windows здесь и дальше пиши <code>.venv\Scripts\streamlit</code> вместо <code>.venv/bin/streamlit</code>.</p>
 <h2 id="шаг-2-запуск">Шаг 2: Запуск</h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>.venv/bin/streamlit<span class="w"> </span>run<span class="w"> </span>advanced/streamlit_app.py
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>.venv/bin/streamlit<span class="w"> </span>run<span class="w"> </span>advanced/streamlit_app.py<span class="w"> </span>--server.address<span class="w"> </span>localhost
 </code></pre></div>
+<p><code>--server.address localhost</code> значит «показывать только на этом компьютере». Без этого параметра панель видна всей сети, а пароля у неё нет.</p>
 <p>Что произойдёт:</p>
 <ol>
 <li>В терминале появится сообщение:
@@ -4485,7 +4487,7 @@
 <li><strong>Свечей в выборке</strong> — сколько H1-свечей сгенерировать (больше = больше сделок)</li>
 <li><strong><abbr title="Соотношение риск/прибыль (1:2 — на $1 риска целишься в $2 прибыли).">R:R</abbr></strong> — соотношение Risk/Reward (1.0–5.0)</li>
 <li><strong>Random seed</strong> — для воспроизводимости (одно и то же число = одни и те же данные)</li>
-<li><strong>Риск на сделку</strong> — для расчёта итогового %</li>
+<li><strong>Риск на сделку</strong> — для расчёта итогового % (0.1–1.0, по умолчанию 0.5)</li>
 </ul>
 <h3 id="главная-часть-страницы">Главная часть страницы</h3>
 <ol>
@@ -4535,26 +4537,27 @@
 <p>Чтобы запустить снова — повторить шаг 2.</p>
 <h2 id="запуск-на-фоне-опционально">Запуск на фоне (опционально)</h2>
 <p>Если хочешь, чтобы Streamlit работал постоянно:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>.venv/bin/streamlit<span class="w"> </span>run<span class="w"> </span>advanced/streamlit_app.py<span class="w"> </span><span class="p">&amp;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>.venv/bin/streamlit<span class="w"> </span>run<span class="w"> </span>advanced/streamlit_app.py<span class="w"> </span>--server.address<span class="w"> </span>localhost<span class="w"> </span><span class="p">&amp;</span>
 </code></pre></div>
 <p>И закроешь, когда не нужно:
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>pkill<span class="w"> </span>-f<span class="w"> </span>streamlit
 </code></pre></div></p>
 <h2 id="доступ-с-другого-устройства-опционально">Доступ с другого устройства (опционально)</h2>
-<p>По умолчанию Streamlit виден только на твоём ноуте. Чтобы открыть с телефона в той же Wi-Fi сети:</p>
+<p>Команда из шага 2 показывает панель только на твоём компьютере. Чтобы открыть её с телефона в той же <strong>домашней</strong> Wi-Fi сети:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>.venv/bin/streamlit<span class="w"> </span>run<span class="w"> </span>advanced/streamlit_app.py<span class="w"> </span>--server.address<span class="w"> </span><span class="m">0</span>.0.0.0
 </code></pre></div>
 <p>Затем на телефоне открой:
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>http://&lt;IP-твоего-Mac&gt;:8501
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>http://&lt;IP-твоего-компьютера&gt;:8501
 </code></pre></div></p>
-<p>IP узнать: <code>ifconfig | grep "inet 192"</code></p>
+<p>IP узнать: <code>ifconfig | grep "inet 192"</code> (macOS), <code>hostname -I</code> (Linux), <code>ipconfig</code> (Windows).</p>
+<p><strong>⚠️</strong> Не запускай так в чужой сети (кафе, работа) и на сервере: войти сможет любой. Для сервера есть <a href="../SETUP-vps-deployment/">SSH-туннель</a>.</p>
 <h2 id="развёртывание-в-облаке-для-продвинутых">Развёртывание в облаке (для продвинутых)</h2>
-<p>Streamlit Cloud (бесплатно) или Render / Railway:</p>
+<p>Streamlit Community Cloud (бесплатно):</p>
 <ol>
-<li>Загрузи проект на GitHub</li>
-<li>Зарегистрируйся на streamlit.io/cloud</li>
-<li>Подключи репозиторий → выбери <code>advanced/streamlit_app.py</code></li>
-<li>Получишь публичный URL</li>
+<li>Сделай свою копию <a href="https://github.com/MukhammadAmir-Akbarov/forex-toolkit">репозитория</a> кнопкой <strong>Fork</strong></li>
+<li>Добавь в корень копии файл <code>requirements.txt</code>, в нём четыре строки: <code>streamlit</code>, <code>plotly</code>, <code>numpy</code>, <code>pandas</code></li>
+<li>Зарегистрируйся на <a href="https://share.streamlit.io">share.streamlit.io</a>, подключи копию → выбери <code>advanced/streamlit_app.py</code></li>
+<li>Получишь публичный URL — его сможет открыть любой</li>
 </ol>
 <p><strong>⚠️</strong> Не выкладывай журнал сделок с реальными данными в публичный репозиторий.</p>
 <h2 id="troubleshooting">Troubleshooting</h2>
@@ -4563,11 +4566,11 @@
 <h3 id="браузер-не-открылся">Браузер не открылся</h3>
 <p>Открой вручную: http://localhost:8501</p>
 <h3 id="порт-8501-занят">Порт 8501 занят</h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>.venv/bin/streamlit<span class="w"> </span>run<span class="w"> </span>advanced/streamlit_app.py<span class="w"> </span>--server.port<span class="w"> </span><span class="m">8502</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>.venv/bin/streamlit<span class="w"> </span>run<span class="w"> </span>advanced/streamlit_app.py<span class="w"> </span>--server.address<span class="w"> </span>localhost<span class="w"> </span>--server.port<span class="w"> </span><span class="m">8502</span>
 </code></pre></div>
 <h3 id="streamlit-падает-с-ошибкой-импорта">Streamlit падает с ошибкой импорта</h3>
 <p>Проверь, что все зависимости установлены:
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>.venv/bin/pip<span class="w"> </span>install<span class="w"> </span>streamlit<span class="w"> </span>plotly<span class="w"> </span>pandas<span class="w"> </span>numpy<span class="w"> </span>matplotlib
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>.venv/bin/pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">".[web]"</span>
 </code></pre></div></p>
 <h3 id="графики-не-обновляются">Графики не обновляются</h3>
 <ul>
@@ -4608,7 +4611,7 @@
     <span class="md-icon" title="Последнее обновление">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="29 мая 2026 г. 17:42:26 UTC">29 мая 2026 г.</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="1 января 2027 г. 11:56:15 UTC">1 января 2027 г.</span>
   </span>
 
     
@@ -4822,7 +4825,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      &copy; 2026 <a href="https://github.com/MukhammadAmir-Akbarov" target="_blank">Mukhammad Amir Akbarov</a> &middot;
+      &copy; 2026–2027 <a href="https://github.com/MukhammadAmir-Akbarov" target="_blank">Mukhammad Amir Akbarov</a> &middot;
 Код — <a href="https://github.com/MukhammadAmir-Akbarov/forex-toolkit/blob/main/LICENSE" target="_blank">MIT</a>,
 контент — <a href="https://github.com/MukhammadAmir-Akbarov/forex-toolkit/blob/main/LICENSE-CONTENT.md" target="_blank">CC BY 4.0</a> &middot;
 Образовательный материал, не финансовый совет

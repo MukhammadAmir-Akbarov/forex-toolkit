@@ -42,6 +42,7 @@
       label: "Название брокера", placeholder: "например, IC Markets",
       check: "Проверить", need: "Введи название брокера.",
       registries: "Открой реестры и найди брокера сам",
+      typeName: " — название введи в поиск на странице",
       knownTitle: "Есть в справочнике проекта",
       knownNote: "Это исторические ориентиры, а не текущий статус. Лицензию могли отозвать — проверь по ссылкам выше.",
       unknownTitle: "Брокера нет в справочнике",
@@ -82,6 +83,7 @@
       label: "Broker name", placeholder: "for example, IC Markets",
       check: "Check", need: "Enter the broker name.",
       registries: "Open the registries and look the broker up yourself",
+      typeName: " — type the name into the search on the page",
       knownTitle: "Listed in the project reference",
       knownNote: "These are historical reference points, not current status. A licence can be withdrawn — check the links above.",
       unknownTitle: "Not in the reference list",
@@ -122,6 +124,7 @@
       label: "Broker nomi", placeholder: "masalan, IC Markets",
       check: "Tekshirish", need: "Broker nomini kiriting.",
       registries: "Reyestrlarni oching va brokerni o'zingiz qidiring",
+      typeName: " — nomni sahifadagi qidiruvga kiriting",
       knownTitle: "Loyiha ma'lumotnomasida bor",
       knownNote: "Bu tarixiy ma'lumot, hozirgi holat emas. Litsenziya bekor qilingan bo'lishi mumkin — yuqoridagi havolalar orqali tekshiring.",
       unknownTitle: "Ma'lumotnomada yo'q",
@@ -201,7 +204,9 @@
     var links = REGULATORS.map(function (regulator) {
       var url = regulator.search.replace("{name}", encoded);
       return '<li>' + regulator.flag + ' <a href="' + F.escape(url) +
-        '" target="_blank" rel="noopener noreferrer">' + F.escape(regulator.id) + '</a></li>';
+        '" target="_blank" rel="noopener noreferrer">' + F.escape(regulator.id) + '</a>' +
+        // NFA и FINMA не берут название из ссылки.
+        (regulator.search.indexOf("{name}") < 0 ? F.escape(T.typeName) : "") + '</li>';
     }).join("");
 
     var known = match(name);

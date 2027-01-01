@@ -3506,10 +3506,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#генерация-ssh-ключа-на-твоём-mac" class="md-nav__link">
+  <a href="#генерация-ssh-ключа-на-своём-компьютере" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Генерация SSH ключа (на твоём Mac)
+        Генерация SSH ключа (на своём компьютере)
       
     </span>
   </a>
@@ -3573,6 +3573,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Шаг 6: Streamlit как сервис">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#если-нужен-вход-без-ssh-https-и-пароль" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Если нужен вход без SSH: HTTPS и пароль
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
         
@@ -4413,10 +4430,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#генерация-ssh-ключа-на-твоём-mac" class="md-nav__link">
+  <a href="#генерация-ssh-ключа-на-своём-компьютере" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Генерация SSH ключа (на твоём Mac)
+        Генерация SSH ключа (на своём компьютере)
       
     </span>
   </a>
@@ -4480,6 +4497,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Шаг 6: Streamlit как сервис">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#если-нужен-вход-без-ssh-https-и-пароль" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Если нужен вход без SSH: HTTPS и пароль
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
         
@@ -4783,14 +4817,14 @@
 <ul>
 <li>✅ Telegram-бот, который должен слать сигналы 24/7</li>
 <li>✅ MT5 EA, который должен торговать ночью когда ты спишь</li>
-<li>✅ Streamlit-приложение с публичным доступом</li>
+<li>✅ Streamlit-панель, на которую ты заходишь с любого своего компьютера</li>
 <li>✅ Cron-задачи (<abbr title="Проверка стратегии на исторических данных.">бэктест</abbr> каждый день, отчёт каждую неделю)</li>
 </ul>
 <h2 id="когда-не-нужен">Когда НЕ нужен</h2>
 <ul>
 <li>❌ Только демо-обучение</li>
 <li>❌ Торгуешь руками (ноут всегда с тобой)</li>
-<li>❌ Менее 100 USD/мес готов тратить (VPS — это инфраструктурная статья)</li>
+<li>❌ Не готов платить $5–15 каждый месяц (для MT5 на Windows — $16–50)</li>
 </ul>
 <h2 id="сколько-стоит">Сколько стоит</h2>
 <table>
@@ -4803,8 +4837,8 @@
 </thead>
 <tbody>
 <tr>
-<td><strong>Hetzner CX22</strong></td>
-<td>~€4/мес</td>
+<td><strong>Hetzner CX23</strong></td>
+<td>~€6/мес</td>
 <td>Telegram-бот, Streamlit</td>
 </tr>
 <tr>
@@ -4829,6 +4863,7 @@
 </tr>
 </tbody>
 </table>
+<p>Цены примерные и меняются — сверь на сайте провайдера.</p>
 <p><strong>Рекомендую:</strong> Hetzner или DigitalOcean. Простые, надёжные.</p>
 <hr />
 <h2 id="часть-1-linux-vps-для-python-ботов">Часть 1: Linux VPS для Python-ботов</h2>
@@ -4840,20 +4875,20 @@
 <li><strong>Add Server</strong>:</li>
 <li>Location: <strong>Helsinki</strong> (быстрее для Узбекистана) или <strong>Falkenstein</strong></li>
 <li>OS: <strong>Ubuntu 24.04</strong></li>
-<li>Type: <strong>CX22</strong> (€4.51/мес: 2 vCPU, 4GB RAM, 40GB SSD)</li>
+<li>Type: <strong>CX23</strong> (~€6/мес: 2 vCPU, 4GB RAM, 40GB SSD)</li>
 <li>Authentication: <strong>Add SSH key</strong> (создай локально, см. ниже)</li>
-<li>Name: <code>forex-bot-server</code></li>
+<li>Name: <code>my-bot-server</code></li>
 <li>Жми <strong>Create</strong> → через 30 сек сервер готов</li>
 </ol>
-<h4 id="генерация-ssh-ключа-на-твоём-mac">Генерация SSH ключа (на твоём Mac)</h4>
+<h4 id="генерация-ssh-ключа-на-своём-компьютере">Генерация SSH ключа (на своём компьютере)</h4>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>ssh-keygen<span class="w"> </span>-t<span class="w"> </span>ed25519<span class="w"> </span>-C<span class="w"> </span><span class="s2">"your_email@example.com"</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="c1"># Enter, Enter, Enter (пароль необязателен)</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>cat<span class="w"> </span>~/.ssh/id_ed25519.pub
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="c1"># Скопируй вывод → вставь в Hetzner при создании сервера</span>
 </code></pre></div>
 <h3 id="шаг-2-подключение-к-серверу">Шаг 2: Подключение к серверу</h3>
-<p>После создания получишь <strong>IP-адрес</strong>, например <code>116.203.45.67</code>.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>ssh<span class="w"> </span>root@116.203.45.67
+<p>После создания получишь <strong>IP-адрес</strong>. Дальше в примерах стоит <code>203.0.113.10</code> — подставь свой.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>ssh<span class="w"> </span>root@203.0.113.10
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="c1"># первый раз спросит подтверждение, ответь yes</span>
 </code></pre></div>
 <h3 id="шаг-3-базовая-настройка-сервера">Шаг 3: Базовая настройка сервера</h3>
@@ -4873,106 +4908,129 @@
 <a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>chown<span class="w"> </span>-R<span class="w"> </span>trader:trader<span class="w"> </span>/home/trader/.ssh
 <a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>chmod<span class="w"> </span><span class="m">700</span><span class="w"> </span>/home/trader/.ssh
 <a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>
-<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="c1"># Запретить root-вход (безопасность)</span>
-<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>nano<span class="w"> </span>/etc/ssh/sshd_config
-<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="c1"># Найди и измени: PermitRootLogin no</span>
-<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>systemctl<span class="w"> </span>restart<span class="w"> </span>ssh
-<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>
-<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a><span class="c1"># Файрвол</span>
-<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>apt<span class="w"> </span>install<span class="w"> </span>ufw<span class="w"> </span>-y
-<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>ufw<span class="w"> </span>allow<span class="w"> </span>OpenSSH
-<a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a>ufw<span class="w"> </span>allow<span class="w"> </span><span class="m">8501</span><span class="w">  </span><span class="c1"># streamlit (если нужен)</span>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="c1"># Проверь в НОВОМ окне терминала, что вход работает: ssh trader@203.0.113.10</span>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="c1"># Только после этого запрещай root-вход:</span>
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>nano<span class="w"> </span>/etc/ssh/sshd_config
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a><span class="c1"># Найди и измени: PermitRootLogin no</span>
+<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>systemctl<span class="w"> </span>restart<span class="w"> </span>ssh
+<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>
+<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a><span class="c1"># Файрвол: снаружи открыт только SSH</span>
+<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>apt<span class="w"> </span>install<span class="w"> </span>ufw<span class="w"> </span>-y
+<a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a>ufw<span class="w"> </span>allow<span class="w"> </span>OpenSSH
 <a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a>ufw<span class="w"> </span><span class="nb">enable</span>
 <a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a>
 <a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a><span class="c1"># Выйти из root</span>
 <a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a><span class="nb">exit</span>
 </code></pre></div>
 <p>С этого момента подключайся как <code>trader</code>:
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>ssh<span class="w"> </span>trader@116.203.45.67
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>ssh<span class="w"> </span>trader@203.0.113.10
 </code></pre></div></p>
 <h3 id="шаг-4-деплой-бота">Шаг 4: Деплой бота</h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># На VPS</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="nb">cd</span><span class="w"> </span>~
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/yourusername/trading.git
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="c1"># ИЛИ скопируй файлы через scp с твоего Mac:</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="c1"># scp -r /Users/mukhammadamir/Sites/WORK/trading trader@116.203.45.67:~/</span>
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="nb">cd</span><span class="w"> </span>trading
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>
-<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="c1"># Окружение</span>
-<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
-<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>.venv/bin/pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt<span class="w">  </span><span class="c1"># см. ниже</span>
-<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="c1"># Или вручную:</span>
-<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>.venv/bin/pip<span class="w"> </span>install<span class="w"> </span>matplotlib<span class="w"> </span>numpy<span class="w"> </span>pandas<span class="w"> </span>python-docx<span class="w"> </span>jinja2<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="w">    </span>yfinance<span class="w"> </span>requests<span class="w"> </span>beautifulsoup4<span class="w"> </span>reportlab
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/MukhammadAmir-Akbarov/forex-toolkit.git
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="nb">cd</span><span class="w"> </span>forex-toolkit
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="c1"># Окружение</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>.venv/bin/pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.<span class="w">           </span><span class="c1"># хватит для бота</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>.venv/bin/pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">".[web]"</span><span class="w">    </span><span class="c1"># если нужна ещё и панель Streamlit</span>
 </code></pre></div>
-<p>Создай <code>requirements.txt</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nb">cd</span><span class="w"> </span>/Users/mukhammadamir/Sites/WORK/trading
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>.venv/bin/pip<span class="w"> </span>freeze<span class="w"> </span>&gt;<span class="w"> </span>requirements.txt
-</code></pre></div>
+<p>Список библиотек уже записан в <code>pyproject.toml</code>, отдельный файл создавать не надо.</p>
 <h3 id="шаг-5-запуск-telegram-бота-как-сервиса">Шаг 5: Запуск Telegram-бота как сервиса</h3>
-<p>Создай systemd-юнит — это сервис, который перезапускается при сбое и стартует при ребуте:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>sudo<span class="w"> </span>nano<span class="w"> </span>/etc/systemd/system/telegram-alerts.service
+<p>Сначала положи токены в файл, который может прочитать только его владелец:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nb">cd</span><span class="w"> </span>~/forex-toolkit
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>touch<span class="w"> </span>.env<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>chmod<span class="w"> </span><span class="m">600</span><span class="w"> </span>.env
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>nano<span class="w"> </span>.env
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="na">TELEGRAM_BOT_TOKEN</span><span class="o">=</span><span class="s">123456789:ABCdef...</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="na">TELEGRAM_CHAT_ID</span><span class="o">=</span><span class="s">123456789</span>
+</code></pre></div>
+<p><code>.env</code> уже в <code>.gitignore</code>, в Git он не попадёт. Не пиши токен прямо в юнит: файлы юнитов может прочитать любой пользователь сервера.</p>
+<p>Теперь создай systemd-юнит — описание сервиса. Бот работает от обычного пользователя <code>trader</code>, не от root:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>sudo<span class="w"> </span>nano<span class="w"> </span>/etc/systemd/system/telegram-alerts.service
 </code></pre></div>
 <p>Вставь:
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">[Unit]</span>
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="na">Description</span><span class="o">=</span><span class="s">Forex Telegram Alerts</span>
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="na">After</span><span class="o">=</span><span class="s">network.target</span>
-<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>
-<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="k">[Service]</span>
-<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="na">Type</span><span class="o">=</span><span class="s">oneshot</span>
-<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="na">User</span><span class="o">=</span><span class="s">trader</span>
-<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="na">WorkingDirectory</span><span class="o">=</span><span class="s">/home/trader/trading</span>
-<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="na">Environment</span><span class="o">=</span><span class="s">"TELEGRAM_BOT_TOKEN=YOUR_TOKEN_HERE"</span>
-<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="na">Environment</span><span class="o">=</span><span class="s">"TELEGRAM_CHAT_ID=YOUR_CHAT_ID"</span>
-<a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a><span class="na">ExecStart</span><span class="o">=</span><span class="s">/home/trader/trading/.venv/bin/python advanced/telegram_alerts.py --symbol EURUSD</span>
-<a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a>
-<a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a><span class="k">[Install]</span>
-<a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a><span class="na">WantedBy</span><span class="o">=</span><span class="s">multi-user.target</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">[Unit]</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="na">Description</span><span class="o">=</span><span class="s">Forex Telegram Alerts</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="na">After</span><span class="o">=</span><span class="s">network.target</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="k">[Service]</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="na">Type</span><span class="o">=</span><span class="s">oneshot</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="na">User</span><span class="o">=</span><span class="s">trader</span>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="na">NoNewPrivileges</span><span class="o">=</span><span class="s">true</span>
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="na">WorkingDirectory</span><span class="o">=</span><span class="s">/home/trader/forex-toolkit</span>
+<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a><span class="na">EnvironmentFile</span><span class="o">=</span><span class="s">/home/trader/forex-toolkit/.env</span>
+<a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a><span class="na">ExecStart</span><span class="o">=</span><span class="s">/home/trader/forex-toolkit/.venv/bin/python advanced/telegram_alerts.py --symbol EURUSD</span>
+<a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a>
+<a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a><span class="k">[Install]</span>
+<a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a><span class="na">WantedBy</span><span class="o">=</span><span class="s">multi-user.target</span>
 </code></pre></div></p>
 <p>И таймер (запуск каждый час):
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>sudo<span class="w"> </span>nano<span class="w"> </span>/etc/systemd/system/telegram-alerts.timer
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>sudo<span class="w"> </span>nano<span class="w"> </span>/etc/systemd/system/telegram-alerts.timer
 </code></pre></div></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">[Unit]</span>
-<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="na">Description</span><span class="o">=</span><span class="s">Run Forex Telegram Alerts every hour</span>
-<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>
-<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="k">[Timer]</span>
-<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="na">OnCalendar</span><span class="o">=</span><span class="s">*-*-* *:05:00</span>
-<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="na">Persistent</span><span class="o">=</span><span class="s">true</span>
-<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>
-<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="k">[Install]</span>
-<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="na">WantedBy</span><span class="o">=</span><span class="s">timers.target</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">[Unit]</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="na">Description</span><span class="o">=</span><span class="s">Run Forex Telegram Alerts every hour</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="k">[Timer]</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="na">OnCalendar</span><span class="o">=</span><span class="s">*-*-* *:05:00</span>
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="na">Persistent</span><span class="o">=</span><span class="s">true</span>
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>
+<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="k">[Install]</span>
+<a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="na">WantedBy</span><span class="o">=</span><span class="s">timers.target</span>
 </code></pre></div>
 <p>Запуск:
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>daemon-reload
-<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>telegram-alerts.timer
-<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>start<span class="w"> </span>telegram-alerts.timer
-<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>
-<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="c1"># Проверка</span>
-<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>systemctl<span class="w"> </span>status<span class="w"> </span>telegram-alerts.timer
-<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>journalctl<span class="w"> </span>-u<span class="w"> </span>telegram-alerts.service<span class="w"> </span>-n<span class="w"> </span><span class="m">50</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>daemon-reload
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>telegram-alerts.timer
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>start<span class="w"> </span>telegram-alerts.timer
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="c1"># Проверка</span>
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>systemctl<span class="w"> </span>status<span class="w"> </span>telegram-alerts.timer
+<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>journalctl<span class="w"> </span>-u<span class="w"> </span>telegram-alerts.service<span class="w"> </span>-n<span class="w"> </span><span class="m">50</span>
 </code></pre></div></p>
 <h3 id="шаг-6-streamlit-как-сервис">Шаг 6: Streamlit как сервис</h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>sudo<span class="w"> </span>nano<span class="w"> </span>/etc/systemd/system/streamlit-forex.service
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>sudo<span class="w"> </span>nano<span class="w"> </span>/etc/systemd/system/streamlit-forex.service
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">[Unit]</span>
-<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="na">Description</span><span class="o">=</span><span class="s">Forex Streamlit App</span>
-<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="na">After</span><span class="o">=</span><span class="s">network.target</span>
-<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>
-<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="k">[Service]</span>
-<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="na">Type</span><span class="o">=</span><span class="s">simple</span>
-<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="na">User</span><span class="o">=</span><span class="s">trader</span>
-<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a><span class="na">WorkingDirectory</span><span class="o">=</span><span class="s">/home/trader/trading</span>
-<a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a><span class="na">ExecStart</span><span class="o">=</span><span class="s">/home/trader/trading/.venv/bin/streamlit run advanced/streamlit_app.py --server.address 0.0.0.0 --server.port 8501</span>
-<a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a><span class="na">Restart</span><span class="o">=</span><span class="s">always</span>
-<a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a>
-<a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a><span class="k">[Install]</span>
-<a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a><span class="na">WantedBy</span><span class="o">=</span><span class="s">multi-user.target</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="k">[Unit]</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="na">Description</span><span class="o">=</span><span class="s">Forex Streamlit App</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="na">After</span><span class="o">=</span><span class="s">network.target</span>
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="k">[Service]</span>
+<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="na">Type</span><span class="o">=</span><span class="s">simple</span>
+<a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="na">User</span><span class="o">=</span><span class="s">trader</span>
+<a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a><span class="na">NoNewPrivileges</span><span class="o">=</span><span class="s">true</span>
+<a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a><span class="na">WorkingDirectory</span><span class="o">=</span><span class="s">/home/trader/forex-toolkit</span>
+<a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a><span class="na">ExecStart</span><span class="o">=</span><span class="s">/home/trader/forex-toolkit/.venv/bin/streamlit run advanced/streamlit_app.py --server.address 127.0.0.1 --server.port 8501 --server.headless true</span>
+<a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a><span class="na">Restart</span><span class="o">=</span><span class="s">always</span>
+<a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a>
+<a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a><span class="k">[Install]</span>
+<a id="__codelineno-13-14" name="__codelineno-13-14" href="#__codelineno-13-14"></a><span class="na">WantedBy</span><span class="o">=</span><span class="s">multi-user.target</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>streamlit-forex.service
-<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>start<span class="w"> </span>streamlit-forex.service
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>daemon-reload
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>streamlit-forex.service
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>start<span class="w"> </span>streamlit-forex.service
 </code></pre></div>
-<p>Открой в браузере: <code>http://116.203.45.67:8501</code></p>
+<p>⚠️ <strong>У панели нет пароля.</strong> Поэтому она слушает только сам сервер (<code>127.0.0.1</code>), и из интернета её не открыть. Заходи через SSH-туннель — набери на <strong>своём компьютере</strong>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>ssh<span class="w"> </span>-N<span class="w"> </span>-L<span class="w"> </span><span class="m">8501</span>:127.0.0.1:8501<span class="w"> </span>trader@203.0.113.10
+</code></pre></div>
+<p>Команда молчит — это нормально: туннель работает, пока открыто окно. Открой в браузере http://localhost:8501, а в конце нажми Ctrl+C.</p>
+<h4 id="если-нужен-вход-без-ssh-https-и-пароль">Если нужен вход без SSH: HTTPS и пароль</h4>
+<p>Понадобится свой домен, направленный на IP сервера. Caddy сам получит сертификат HTTPS и будет спрашивать пароль:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>caddy<span class="w"> </span>-y
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>caddy<span class="w"> </span>hash-password<span class="w">    </span><span class="c1"># спросит пароль и покажет его хеш</span>
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>sudo<span class="w"> </span>nano<span class="w"> </span>/etc/caddy/Caddyfile
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>panel.example.com {
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>    basicauth {
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>        trader СЮДА_ХЕШ
+<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>    }
+<a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a>    reverse_proxy 127.0.0.1:8501
+<a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>}
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>sudo<span class="w"> </span>ufw<span class="w"> </span>allow<span class="w"> </span><span class="m">80</span>,443/tcp
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>reload<span class="w"> </span>caddy
+</code></pre></div>
+<p>В Caddy 2.8 и новее вместо <code>basicauth</code> пишут <code>basic_auth</code>. Порт 8501 в файрволе не открывай: через него войдут мимо пароля.</p>
 <hr />
 <h2 id="часть-2-vps-для-mt5-windows">Часть 2: VPS для MT5 (Windows)</h2>
 <p>⚠️ MT5 — Windows-приложение. Для запуска нужен <strong>Windows VPS</strong>, не Linux.</p>
@@ -5041,16 +5099,18 @@
 <h3 id="бэкапы">Бэкапы</h3>
 <p>Конфигурации и журналы важно бэкапить.</p>
 <h4 id="cron-бэкап-на-тот-же-vps">Cron-бэкап на тот же VPS</h4>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="c1"># В crontab -e</span>
-<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="m">0</span><span class="w"> </span><span class="m">3</span><span class="w"> </span>*<span class="w"> </span>*<span class="w"> </span>*<span class="w"> </span>tar<span class="w"> </span>-czf<span class="w"> </span>~/backups/trading-<span class="k">$(</span>date<span class="w"> </span>+<span class="se">\%</span>Y<span class="se">\%</span>m<span class="se">\%</span>d<span class="k">)</span>.tar.gz<span class="w"> </span>~/trading
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>~/backups
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="c1"># В crontab -e (без библиотек и без токенов)</span>
+<a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a><span class="m">0</span><span class="w"> </span><span class="m">3</span><span class="w"> </span>*<span class="w"> </span>*<span class="w"> </span>*<span class="w"> </span>tar<span class="w"> </span>-czf<span class="w"> </span>~/backups/forex-<span class="k">$(</span>date<span class="w"> </span>+<span class="se">\%</span>Y<span class="se">\%</span>m<span class="se">\%</span>d<span class="k">)</span>.tar.gz<span class="w"> </span>--exclude<span class="o">=</span>.venv<span class="w"> </span>--exclude<span class="o">=</span>.env<span class="w"> </span>-C<span class="w"> </span>~<span class="w"> </span>forex-toolkit
 </code></pre></div>
 <h4 id="бэкап-в-s3--backblaze-off-site">Бэкап в S3 / Backblaze (off-site)</h4>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="c1"># Установка rclone</span>
-<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>curl<span class="w"> </span>https://rclone.org/install.sh<span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>bash
-<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>rclone<span class="w"> </span>config<span class="w">  </span><span class="c1"># настройка Backblaze B2 / AWS S3</span>
-<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>
-<a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="c1"># В cron</span>
-<a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a><span class="m">0</span><span class="w"> </span><span class="m">4</span><span class="w"> </span>*<span class="w"> </span>*<span class="w"> </span>*<span class="w"> </span>rclone<span class="w"> </span>sync<span class="w"> </span>~/trading/journal/<span class="w"> </span>remote:forex-backup/journal/
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="c1"># Установка rclone</span>
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>rclone<span class="w"> </span>-y
+<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>rclone<span class="w"> </span>config<span class="w">  </span><span class="c1"># настройка Backblaze B2 / AWS S3</span>
+<a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a>
+<a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a><span class="c1"># В cron</span>
+<a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a><span class="m">0</span><span class="w"> </span><span class="m">4</span><span class="w"> </span>*<span class="w"> </span>*<span class="w"> </span>*<span class="w"> </span>rclone<span class="w"> </span>sync<span class="w"> </span>~/forex-toolkit/journal/<span class="w"> </span>remote:forex-backup/journal/
 </code></pre></div>
 <h3 id="мониторинг-uptime">Мониторинг uptime</h3>
 <p>Бесплатные сервисы, которые <strong>пингуют</strong> твой сервер и шлют алерт, если упал:</p>
@@ -5062,40 +5122,40 @@
 <p>Настройка UptimeRobot:</p>
 <ol>
 <li>Регистрация</li>
-<li>Add monitor → HTTP</li>
-<li>URL: <code>http://YOUR_IP:8501</code> (Streamlit)</li>
+<li>Add monitor → <strong>Ping</strong> (панель снаружи закрыта, проверяем сам сервер)</li>
+<li>Адрес: IP твоего сервера</li>
 <li>Interval: 5 минут</li>
 <li>Alert: email / Telegram</li>
 </ol>
 <h3 id="логи">Логи</h3>
 <p>Все логи системных сервисов:
-<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="c1"># Последние 100 строк</span>
-<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>journalctl<span class="w"> </span>-u<span class="w"> </span>telegram-alerts.service<span class="w"> </span>-n<span class="w"> </span><span class="m">100</span>
-<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>
-<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="c1"># Live tail (следить в реальном времени)</span>
-<a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>journalctl<span class="w"> </span>-u<span class="w"> </span>streamlit-forex.service<span class="w"> </span>-f
-<a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>
-<a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a><span class="c1"># За последние 24 часа</span>
-<a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a>journalctl<span class="w"> </span>--since<span class="w"> </span><span class="s2">"24 hours ago"</span><span class="w"> </span>-u<span class="w"> </span>telegram-alerts.service
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="c1"># Последние 100 строк</span>
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>journalctl<span class="w"> </span>-u<span class="w"> </span>telegram-alerts.service<span class="w"> </span>-n<span class="w"> </span><span class="m">100</span>
+<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>
+<a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a><span class="c1"># Live tail (следить в реальном времени)</span>
+<a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a>journalctl<span class="w"> </span>-u<span class="w"> </span>streamlit-forex.service<span class="w"> </span>-f
+<a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a>
+<a id="__codelineno-21-7" name="__codelineno-21-7" href="#__codelineno-21-7"></a><span class="c1"># За последние 24 часа</span>
+<a id="__codelineno-21-8" name="__codelineno-21-8" href="#__codelineno-21-8"></a>journalctl<span class="w"> </span>--since<span class="w"> </span><span class="s2">"24 hours ago"</span><span class="w"> </span>-u<span class="w"> </span>telegram-alerts.service
 </code></pre></div></p>
 <hr />
 <h2 id="часть-4-безопасность">Часть 4: Безопасность</h2>
 <h3 id="главные-правила">Главные правила</h3>
 <ol>
-<li><strong>Никаких паролей в коде.</strong> Используй <code>.env</code>-файлы или systemd Environment.</li>
+<li><strong>Никаких паролей в коде.</strong> Токены — в файле <code>.env</code> с правами <code>600</code>.</li>
 <li><strong>SSH только по ключу.</strong> Отключи пароли:
-   <div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>sudo<span class="w"> </span>nano<span class="w"> </span>/etc/ssh/sshd_config
-<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="c1"># PasswordAuthentication no</span>
-<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>ssh
+   <div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>sudo<span class="w"> </span>nano<span class="w"> </span>/etc/ssh/sshd_config
+<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="c1"># PasswordAuthentication no</span>
+<a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>ssh
 </code></pre></div></li>
 <li><strong>Fail2ban</strong> — блокирует IP после неудачных попыток:
-   <div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>fail2ban<span class="w"> </span>-y
+   <div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>fail2ban<span class="w"> </span>-y
 </code></pre></div></li>
 <li><strong>Регулярные обновления:</strong>
-   <div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>update<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>apt<span class="w"> </span>upgrade<span class="w"> </span>-y
+   <div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>update<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>apt<span class="w"> </span>upgrade<span class="w"> </span>-y
 </code></pre></div>
    Или автоматически:
-   <div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>unattended-upgrades<span class="w"> </span>-y
+   <div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>unattended-upgrades<span class="w"> </span>-y
 </code></pre></div></li>
 <li><strong>Не давай root-доступ</strong> никаким скриптам.</li>
 </ol>
@@ -5110,17 +5170,17 @@
 <h2 id="часть-5-экономия">Часть 5: Экономия</h2>
 <h3 id="как-платить-меньше">Как платить меньше</h3>
 <ol>
-<li><strong>Hetzner</strong>: оплата за час → выключаешь когда не нужно</li>
+<li><strong>Hetzner</strong>: оплата за час. Выключенный сервер тоже стоит денег — ненужный <strong>удаляй</strong></li>
 <li><strong>DigitalOcean credits</strong> — есть промокоды на $100-200 для новых пользователей</li>
-<li><strong>AWS Free Tier</strong> — 1 год бесплатно (t2.micro)</li>
-<li><strong>Oracle Free Tier</strong> — ARM-сервер бесплатно навсегда (4 CPU, 24GB RAM!)</li>
+<li><strong>AWS Free Tier</strong> — новым до $200 кредитов на 6 месяцев</li>
+<li><strong>Oracle Free Tier</strong> — ARM-сервер бесплатно (2 CPU, 12 GB RAM), но простаивающий могут забрать</li>
 </ol>
 <h3 id="минимальная-конфигурация-для-telegram-бота">Минимальная конфигурация для Telegram-бота</h3>
 <ul>
 <li>1 vCPU</li>
 <li>512 MB RAM (хватает)</li>
 <li>10 GB SSD</li>
-<li>= <strong>$3-5/мес</strong></li>
+<li>= <strong>$4–6/мес</strong></li>
 </ul>
 <p>Для MT5 нужно больше:</p>
 <ul>
@@ -5143,7 +5203,7 @@
 <tr>
 <td><strong>GitHub Actions</strong></td>
 <td>Cron-задачи</td>
-<td>2000 мин/мес</td>
+<td>Приватный репозиторий — 2000 мин/мес</td>
 </tr>
 <tr>
 <td><strong>Railway.app</strong></td>
@@ -5153,12 +5213,12 @@
 <tr>
 <td><strong>Render.com</strong></td>
 <td>Сервисы</td>
-<td>Free tier с засыпанием</td>
+<td>Задачи по расписанию — от $1/мес</td>
 </tr>
 <tr>
 <td><strong>PythonAnywhere</strong></td>
 <td>Python-скрипты</td>
-<td>$5/мес для постоянного запуска</td>
+<td>Задачи по расписанию — от $10/мес</td>
 </tr>
 <tr>
 <td><strong>Replit</strong></td>
@@ -5168,43 +5228,43 @@
 </tbody>
 </table>
 <h3 id="если-только-telegram-бот">Если только Telegram-бот</h3>
-<p>Можешь даже не покупать VPS — используй <strong>GitHub Actions</strong>:</p>
-<p><code>.github/workflows/telegram-alerts.yml</code>:
-<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Telegram Alerts</span>
-<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="nt">on</span><span class="p">:</span>
-<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="w">  </span><span class="nt">schedule</span><span class="p">:</span>
-<a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">cron</span><span class="p">:</span><span class="w"> </span><span class="s">'0</span><span class="nv"> </span><span class="s">*</span><span class="nv"> </span><span class="s">*</span><span class="nv"> </span><span class="s">*</span><span class="nv"> </span><span class="s">*'</span><span class="w">  </span><span class="c1"># каждый час</span>
-<a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a><span class="w">  </span><span class="nt">workflow_dispatch</span><span class="p">:</span>
-<a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a>
-<a id="__codelineno-21-7" name="__codelineno-21-7" href="#__codelineno-21-7"></a><span class="nt">jobs</span><span class="p">:</span>
-<a id="__codelineno-21-8" name="__codelineno-21-8" href="#__codelineno-21-8"></a><span class="w">  </span><span class="nt">alert</span><span class="p">:</span>
-<a id="__codelineno-21-9" name="__codelineno-21-9" href="#__codelineno-21-9"></a><span class="w">    </span><span class="nt">runs-on</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ubuntu-latest</span>
-<a id="__codelineno-21-10" name="__codelineno-21-10" href="#__codelineno-21-10"></a><span class="w">    </span><span class="nt">steps</span><span class="p">:</span>
-<a id="__codelineno-21-11" name="__codelineno-21-11" href="#__codelineno-21-11"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">actions/checkout@v4</span>
-<a id="__codelineno-21-12" name="__codelineno-21-12" href="#__codelineno-21-12"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">actions/setup-python@v5</span>
-<a id="__codelineno-21-13" name="__codelineno-21-13" href="#__codelineno-21-13"></a><span class="w">        </span><span class="nt">with</span><span class="p">:</span>
-<a id="__codelineno-21-14" name="__codelineno-21-14" href="#__codelineno-21-14"></a><span class="w">          </span><span class="nt">python-version</span><span class="p">:</span><span class="w"> </span><span class="s">'3.11'</span>
-<a id="__codelineno-21-15" name="__codelineno-21-15" href="#__codelineno-21-15"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pip install -r requirements.txt</span>
-<a id="__codelineno-21-16" name="__codelineno-21-16" href="#__codelineno-21-16"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">env</span><span class="p">:</span>
-<a id="__codelineno-21-17" name="__codelineno-21-17" href="#__codelineno-21-17"></a><span class="w">          </span><span class="nt">TELEGRAM_BOT_TOKEN</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${{ secrets.TELEGRAM_BOT_TOKEN }}</span>
-<a id="__codelineno-21-18" name="__codelineno-21-18" href="#__codelineno-21-18"></a><span class="w">          </span><span class="nt">TELEGRAM_CHAT_ID</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${{ secrets.TELEGRAM_CHAT_ID }}</span>
-<a id="__codelineno-21-19" name="__codelineno-21-19" href="#__codelineno-21-19"></a><span class="w">        </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">python advanced/telegram_alerts.py</span>
+<p>Можешь даже не покупать VPS — используй <strong>GitHub Actions</strong>. Сделай свою копию <a href="https://github.com/MukhammadAmir-Akbarov/forex-toolkit">репозитория</a> кнопкой <strong>Fork</strong>, во вкладке <strong>Actions</strong> разреши запуск и добавь в копию файл <code>.github/workflows/telegram-alerts.yml</code>:
+<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Telegram Alerts</span>
+<a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a><span class="nt">on</span><span class="p">:</span>
+<a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a><span class="w">  </span><span class="nt">schedule</span><span class="p">:</span>
+<a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">cron</span><span class="p">:</span><span class="w"> </span><span class="s">'5</span><span class="nv"> </span><span class="s">*</span><span class="nv"> </span><span class="s">*</span><span class="nv"> </span><span class="s">*</span><span class="nv"> </span><span class="s">*'</span><span class="w">  </span><span class="c1"># каждый час</span>
+<a id="__codelineno-26-5" name="__codelineno-26-5" href="#__codelineno-26-5"></a><span class="w">  </span><span class="nt">workflow_dispatch</span><span class="p">:</span>
+<a id="__codelineno-26-6" name="__codelineno-26-6" href="#__codelineno-26-6"></a>
+<a id="__codelineno-26-7" name="__codelineno-26-7" href="#__codelineno-26-7"></a><span class="nt">jobs</span><span class="p">:</span>
+<a id="__codelineno-26-8" name="__codelineno-26-8" href="#__codelineno-26-8"></a><span class="w">  </span><span class="nt">alert</span><span class="p">:</span>
+<a id="__codelineno-26-9" name="__codelineno-26-9" href="#__codelineno-26-9"></a><span class="w">    </span><span class="nt">runs-on</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ubuntu-latest</span>
+<a id="__codelineno-26-10" name="__codelineno-26-10" href="#__codelineno-26-10"></a><span class="w">    </span><span class="nt">steps</span><span class="p">:</span>
+<a id="__codelineno-26-11" name="__codelineno-26-11" href="#__codelineno-26-11"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">actions/checkout@v4</span>
+<a id="__codelineno-26-12" name="__codelineno-26-12" href="#__codelineno-26-12"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">actions/setup-python@v5</span>
+<a id="__codelineno-26-13" name="__codelineno-26-13" href="#__codelineno-26-13"></a><span class="w">        </span><span class="nt">with</span><span class="p">:</span>
+<a id="__codelineno-26-14" name="__codelineno-26-14" href="#__codelineno-26-14"></a><span class="w">          </span><span class="nt">python-version</span><span class="p">:</span><span class="w"> </span><span class="s">'3.12'</span>
+<a id="__codelineno-26-15" name="__codelineno-26-15" href="#__codelineno-26-15"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pip install -e .</span>
+<a id="__codelineno-26-16" name="__codelineno-26-16" href="#__codelineno-26-16"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">env</span><span class="p">:</span>
+<a id="__codelineno-26-17" name="__codelineno-26-17" href="#__codelineno-26-17"></a><span class="w">          </span><span class="nt">TELEGRAM_BOT_TOKEN</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${{ secrets.TELEGRAM_BOT_TOKEN }}</span>
+<a id="__codelineno-26-18" name="__codelineno-26-18" href="#__codelineno-26-18"></a><span class="w">          </span><span class="nt">TELEGRAM_CHAT_ID</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${{ secrets.TELEGRAM_CHAT_ID }}</span>
+<a id="__codelineno-26-19" name="__codelineno-26-19" href="#__codelineno-26-19"></a><span class="w">        </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">python advanced/telegram_alerts.py</span>
 </code></pre></div></p>
-<p>Положи в GitHub → Settings → Secrets → добавь токены → готово, бесплатно.</p>
+<p>Токены добавь в <strong>Settings → Secrets and variables → Actions</strong> — готово, бесплатно. В публичном репозитории GitHub выключает расписание после 60 дней без изменений; включить снова можно во вкладке <strong>Actions</strong>.</p>
 <hr />
 <h2 id="чек-лист-готовности-vps">Чек-лист готовности VPS</h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>☐ VPS создан и SSH работает
-<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>☐ Не-root пользователь создан
-<a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>☐ root SSH отключён
-<a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a>☐ Firewall (ufw / Windows Firewall) настроен
-<a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a>☐ Проект склонирован
-<a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a>☐ venv создан, зависимости установлены
-<a id="__codelineno-22-7" name="__codelineno-22-7" href="#__codelineno-22-7"></a>☐ .env файл с токенами на месте (не в Git!)
-<a id="__codelineno-22-8" name="__codelineno-22-8" href="#__codelineno-22-8"></a>☐ Systemd-сервис настроен и запущен
-<a id="__codelineno-22-9" name="__codelineno-22-9" href="#__codelineno-22-9"></a>☐ Логи проверены
-<a id="__codelineno-22-10" name="__codelineno-22-10" href="#__codelineno-22-10"></a>☐ UptimeRobot настроен
-<a id="__codelineno-22-11" name="__codelineno-22-11" href="#__codelineno-22-11"></a>☐ Бэкап настроен
-<a id="__codelineno-22-12" name="__codelineno-22-12" href="#__codelineno-22-12"></a>☐ unattended-upgrades включены
+<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>☐ VPS создан и SSH работает
+<a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a>☐ Не-root пользователь создан
+<a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a>☐ root SSH отключён
+<a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a>☐ Firewall (ufw / Windows Firewall) настроен
+<a id="__codelineno-27-5" name="__codelineno-27-5" href="#__codelineno-27-5"></a>☐ Проект склонирован
+<a id="__codelineno-27-6" name="__codelineno-27-6" href="#__codelineno-27-6"></a>☐ venv создан, зависимости установлены
+<a id="__codelineno-27-7" name="__codelineno-27-7" href="#__codelineno-27-7"></a>☐ .env файл с токенами на месте, права 600 (не в Git!)
+<a id="__codelineno-27-8" name="__codelineno-27-8" href="#__codelineno-27-8"></a>☐ Панель слушает 127.0.0.1, порт 8501 в файрволе закрыт
+<a id="__codelineno-27-9" name="__codelineno-27-9" href="#__codelineno-27-9"></a>☐ Systemd-сервис настроен и запущен
+<a id="__codelineno-27-10" name="__codelineno-27-10" href="#__codelineno-27-10"></a>☐ Логи проверены
+<a id="__codelineno-27-11" name="__codelineno-27-11" href="#__codelineno-27-11"></a>☐ UptimeRobot настроен
+<a id="__codelineno-27-12" name="__codelineno-27-12" href="#__codelineno-27-12"></a>☐ Бэкап настроен
+<a id="__codelineno-27-13" name="__codelineno-27-13" href="#__codelineno-27-13"></a>☐ unattended-upgrades включены
 </code></pre></div>
 <p><strong>Все ☑ → твой бот работает 24/7 без тебя.</strong></p>
 <hr />
@@ -5231,7 +5291,7 @@
     <span class="md-icon" title="Последнее обновление">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="20 мая 2026 г. 12:48:20 UTC">20 мая 2026 г.</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="1 января 2027 г. 11:56:15 UTC">1 января 2027 г.</span>
   </span>
 
     
@@ -5445,7 +5505,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      &copy; 2026 <a href="https://github.com/MukhammadAmir-Akbarov" target="_blank">Mukhammad Amir Akbarov</a> &middot;
+      &copy; 2026–2027 <a href="https://github.com/MukhammadAmir-Akbarov" target="_blank">Mukhammad Amir Akbarov</a> &middot;
 Код — <a href="https://github.com/MukhammadAmir-Akbarov/forex-toolkit/blob/main/LICENSE" target="_blank">MIT</a>,
 контент — <a href="https://github.com/MukhammadAmir-Akbarov/forex-toolkit/blob/main/LICENSE-CONTENT.md" target="_blank">CC BY 4.0</a> &middot;
 Образовательный материал, не финансовый совет

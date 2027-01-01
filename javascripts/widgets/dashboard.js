@@ -315,7 +315,7 @@
         week: ["Ketma-ket hafta", "7 kun uzluksiz o'qing"],
         month: ["Ketma-ket 30 kun", "30 kun uzluksiz o'qing — challengeni yakunlang"],
         cards: ["50 ta kartochka", "50 ta flesh-kartochkani yodlang"],
-        drill: ["Lot snayperi", "Pozitsiya hajmi trenajyorida 10 dan 9+ to'plang"],
+        drill: ["Lot snayperi", "Pozitsiya hajmi trenajyorida 10 tadan 9+ to'plang"],
         profile: ["Riskimni bilaman", "Tayyorlik testidan o'ting"],
         replay: ["Replayda 50 savdo", "Replay-trenajyorda 50 savdo o'ynang"],
         journal: ["Birinchi yozuv", "Veb-jurnalga savdo kiriting"],
@@ -607,7 +607,8 @@
     var year = today.getFullYear() - 1;
     var counted = 0;
     (rows || []).forEach(function (row) {
-      if (String(row && row.date ? row.date : "").slice(0, 4) === String(year)) counted++;
+      // Доход относится к году закрытия, как в yearSummary журнала.
+      if (String(row && (row.close_time || row.date) || "").slice(0, 4) === String(year)) counted++;
     });
     // Нет сделок за прошлый год — декларировать нечего, молчим.
     return { due: month <= 3 && counted > 0, year: year, trades: counted };

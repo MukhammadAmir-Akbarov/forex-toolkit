@@ -13,7 +13,6 @@
   function labelSearchDialog() {
     var search = document.querySelector(".md-search");
     if (!search) return;
-    if (search.getAttribute("aria-label")) return;
     var lang = (document.documentElement.lang || "ru").slice(0, 2).toLowerCase();
     search.setAttribute("aria-label", SEARCH_LABEL[lang] || SEARCH_LABEL.ru);
   }
@@ -24,12 +23,20 @@
     event.target.dispatchEvent(new Event("keyup", { bubbles: true }));
   });
 
-  // Material совместим с document$ (мгновенная навигация); поддержим и его.
-  if (typeof window.document$ !== "undefined" && window.document$.subscribe) {
-    window.document$.subscribe(labelSearchDialog);
-  } else if (document.readyState !== "loading") {
-    labelSearchDialog();
-  } else {
-    document.addEventListener("DOMContentLoaded", labelSearchDialog);
+  // До широкой таблицы не дойти с клавиатуры.
+  function focusWideTables() {
+    document.querySelectorAll(".md-typeset__scrollwrap").forEach(function (box) {
+      if (box.scrollWidth > box.clientWidth) box.tabIndex = 0;
+    });
   }
+
+  function run() {
+    labelSearchDialog();
+    focusWideTables();
+    // Со своим шрифтом таблица шире.
+    document.fonts.ready.then(focusWideTables);
+  }
+
+  // document$ создаёт сама тема; событие приходит и при мгновенных переходах.
+  window.document$.subscribe(run);
 })();

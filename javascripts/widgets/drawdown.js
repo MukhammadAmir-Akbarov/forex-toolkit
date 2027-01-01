@@ -70,24 +70,24 @@
       },
     },
     uz: {
-      fillAll: "0% dan 95% gacha tushishni kiriting",
+      fillAll: "0% dan 95% gacha cho'kishni kiriting",
       status: function (d) {
         if (d >= WARN_FROM)
-          return { t: "🔴 Chuqur chuqurlik — tiklanish tez bo'lmaydi", c: "calc-error" };
+          return { t: "🔴 Chuqur cho'kish — tiklanish tez bo'lmaydi", c: "calc-error" };
         if (d >= 10)
-          return { t: "🟠 Sezilarli tushish — kerakli foyda zarardan katta", c: "calc-warn" };
-        return { t: "🟢 Kichik tushish — tiklanish real", c: "calc-ok" };
+          return { t: "🟠 Sezilarli cho'kish — kerakli foyda zarardan katta", c: "calc-warn" };
+        return { t: "🟢 Kichik cho'kish — tiklanish real", c: "calc-ok" };
       },
       render: function (d) {
         return (
           '<table class="calc-table">' +
-          "<tr><td><strong>Joriy tushish</strong></td><td>-" + d.drawdown + "% depozit cho'qqisidan</td></tr>" +
+          "<tr><td><strong>Joriy cho'kish</strong></td><td>-" + d.drawdown + "% depozit cho'qqisidan</td></tr>" +
           "<tr><td><strong>Depozitdan qoldi</strong></td><td>" + d.left + "%</td></tr>" +
           "<tr><td><strong>Nolga qaytish uchun kerak foyda</strong></td><td><strong>+" + d.gain + "%</strong></td></tr>" +
-          "<tr><td><strong>Bu tushishning o'zidan katta</strong></td><td>" + d.ratio + " baravar</td></tr>" +
+          "<tr><td><strong>Bu cho'kishning o'zidan katta</strong></td><td>" + d.ratio + " baravar</td></tr>" +
           "</table>" +
           (d.warn
-            ? '<p><strong>⚠️ Chuqurlik qancha chuqur bo\'lsa, tiklanish shuncha erishib bo\'lmas bo\'ladi.</strong> −50% da +100% kerak — bu jasorat, reja emas. Zararni qoplashga shoshilmang: to\'xtang, riskni kamaytiring va risk-menejment qoidalariga qayting.</p>'
+            ? '<p><strong>⚠️ Cho\'kish qancha chuqur bo\'lsa, tiklanish shuncha qiyinlashadi.</strong> −50% da +100% kerak — bu jasorat, reja emas. Zararni qoplashga shoshilmang: to\'xtang, riskni kamaytiring va risk-menejment qoidalariga qayting.</p>'
             : "")
         );
       },

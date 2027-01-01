@@ -38,7 +38,7 @@
       ratio: function (times) {
         return "Капитал больше месячных расходов в " + times + " раз.";
       },
-      note: "Расчёт учитывает НДФЛ 12%: чтобы получить на руки, заработать надо больше. Подушку держат отдельно от торгового счёта — иначе убыточный месяц съедает сам капитал.",
+      note: "Расчёт учитывает НДФЛ 12%: чтобы получить на руки, заработать надо больше, а капитал копится медленнее. Подушку держат отдельно от торгового счёта — иначе убыточный месяц съедает сам капитал.",
       warn: "Это оценка порядка величины при заданной доходности, а не план. Стабильной доходности не бывает: убыточные месяцы есть у всех, и именно поэтому снимать всё до копейки нельзя.",
       errNeed: "Укажи месячные расходы больше нуля.",
       errReturn: "Месячная доходность — от 0.1% до 99%.",
@@ -65,7 +65,7 @@
       ratio: function (times) {
         return "The capital is " + times + " times your monthly costs.";
       },
-      note: "The figure includes 12% income tax: to take money home you must earn more. The buffer is held away from the trading account — otherwise a losing month eats the capital itself.",
+      note: "The figure includes 12% income tax: to take money home you must earn more, and the capital builds up more slowly. The buffer is held away from the trading account — otherwise a losing month eats the capital itself.",
       warn: "This is an order-of-magnitude estimate at the return you entered, not a plan. Returns are never steady: everyone has losing months, which is exactly why you cannot withdraw every last dollar.",
       errNeed: "Enter monthly costs above zero.",
       errReturn: "Monthly return must be between 0.1% and 99%.",
@@ -83,7 +83,7 @@
       buffer: "Zaxira, alohida saqlanadi",
       total: "Jami kerak",
       gross: "Soliqqacha ishlash kerak",
-      time: "Shu vvodnilar bilan jamg'arish",
+      time: "Shu shartlarda jamg'arish muddati",
       never: "bunday shartlarda maqsadga erishilmaydi",
       months: function (n) {
         var years = Math.floor(n / 12), rest = n % 12;
@@ -92,7 +92,7 @@
       ratio: function (times) {
         return "Kapital oylik xarajatdan " + times + " barobar katta.";
       },
-      note: "Hisobda JShDS 12% inobatga olingan: qo'lga olish uchun ko'proq ishlash kerak. Zaxira savdo hisobidan alohida saqlanadi — aks holda zararli oy kapitalning o'zini yeydi.",
+      note: "Hisobda JShDS 12% inobatga olingan: qo'lga olish uchun ko'proq ishlash kerak, kapital esa sekinroq yig'iladi. Zaxira savdo hisobidan alohida saqlanadi — aks holda zararli oy kapitalning o'zini yeydi.",
       warn: "Bu siz kiritgan daromad bo'yicha kattalik tartibi bahosi, reja emas. Barqaror daromad bo'lmaydi: zararli oylar hammada bor, shuning uchun hammasini oxirgi tiyinigacha yechib bo'lmaydi.",
       errNeed: "Oylik xarajatni noldan katta kiriting.",
       errReturn: "Oylik daromad 0.1% dan 99% gacha bo'lishi kerak.",
@@ -123,7 +123,8 @@
       required_capital: capital,
       buffer: buffer,
       total_needed: total,
-      months_to_reach: monthsToReach(total, start, monthlyAdd, monthlyReturn)
+      // Пока копишь, прибыль тоже облагается налогом: растёт только то, что после него.
+      months_to_reach: monthsToReach(total, start, monthlyAdd, monthlyReturn * (1 - TAX_RATE))
     };
   }
 

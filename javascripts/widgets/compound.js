@@ -76,7 +76,7 @@
         return "⚠️ " + roi + "/oy — juda optimistik. Eng yaxshi xedj-fondlar yiliga 20-30% = ~2%/oy qiladi. Va'dalarni tekshiring.";
       },
       negative: function (months, loss) {
-        return "📉 Salbiy daromadlilik — drawdown stsenariyi. " + months + " oydan so'ng boshlang'ichdan " + loss + " yo'qotasiz.";
+        return "📉 Salbiy daromadlilik — cho'kish (drawdown) ssenariysi. " + months + " oydan so'ng boshlang'ichdan " + loss + " yo'qotasiz.";
       },
       realistic: function (roi) {
         return "ℹ️ " + roi + "/oy — tajribalilar uchun ham kuchli natija. Ko'pchilik hisoblar zararda, 1–3% ham kam uchraydi.";

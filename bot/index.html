@@ -4182,47 +4182,53 @@
 </tbody>
 </table>
 <h2 id="запуск">Запуск</h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># Из корня проекта, после активации venv</span>
+<p>Проекта ещё нет на компьютере? <a href="../%D0%9A%D0%90%D0%9A-%D0%9F%D0%9E%D0%9B%D0%AC%D0%97%D0%9E%D0%92%D0%90%D0%A2%D0%AC%D0%A1%D0%AF/">Скачай его и поставь библиотеки</a> — раздел 5, делается один раз. На Windows вместо <code>.venv/bin/python</code> пиши <code>.venv\Scripts\python</code>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># Из папки проекта</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>.venv/bin/python<span class="w"> </span>bot/backtest.py
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="c1"># С сохранением списка сделок и графика</span>
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>.venv/bin/python<span class="w"> </span>bot/backtest.py<span class="w"> </span>--out<span class="w"> </span>my-curve.png<span class="w"> </span>--trades-csv<span class="w"> </span>my-trades.csv
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="c1"># На своих CSV-данных</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>.venv/bin/python<span class="w"> </span>bot/backtest.py<span class="w"> </span>--csv<span class="w"> </span>../data/eurusd_h1.csv
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="c1"># С другим R:R</span>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>.venv/bin/python<span class="w"> </span>bot/backtest.py<span class="w"> </span>--rr<span class="w"> </span><span class="m">3</span>.0
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="c1"># На реальной истории: сначала скачай свечи, потом запусти</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>.venv/bin/python<span class="w"> </span>advanced/data_downloader.py<span class="w"> </span>--symbol<span class="w"> </span>EURUSD<span class="w"> </span>--interval<span class="w"> </span>1h<span class="w"> </span>--years<span class="w"> </span><span class="m">2</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>.venv/bin/python<span class="w"> </span>bot/backtest.py<span class="w"> </span>--csv<span class="w"> </span>data/EURUSD_1h.csv
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="c1"># С учётом спреда 2 пипса</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>.venv/bin/python<span class="w"> </span>bot/backtest.py<span class="w"> </span>--spread-pips<span class="w"> </span><span class="m">2</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="c1"># С другим R:R</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>.venv/bin/python<span class="w"> </span>bot/backtest.py<span class="w"> </span>--rr<span class="w"> </span><span class="m">3</span>.0
 </code></pre></div>
 <h2 id="что-значит-вывод">Что значит вывод</h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Всего сделок:         9
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>Прибыльных:           5
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>Убыточных:            4
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>Win rate:             55.6%
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>Средний win:          +2.00R
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Всего сделок:         21
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>Прибыльных:           12
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>Убыточных:            9
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>Win rate:             57.1%
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>Средний win:          +1.96R
 <a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>Средний loss:         −1.00R
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>Profit Factor:        2.50
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>Expectancy:           +0.67R / сделку
-<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>Итого:                +6.00R
-<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>Макс. просадка:       1.00R
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>Profit Factor:        2.61
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>Expectancy:           +0.69R / сделку
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>Итого:                +14.52R
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>Макс. просадка:       2.00R
 </code></pre></div>
+<p>⚠️ Цифры красивые, потому что свечи здесь <strong>придуманные</strong>, а <abbr title="Разница между ценой покупки (Ask) и продажи (Bid) — скрытая комиссия.">спред</abbr> не вычтен. На настоящей истории эта же стратегия почти не зарабатывает — смотри <a href="../docs/real-analysis/">реальный анализ</a>.</p>
 <ul>
 <li><strong>R</strong> — единица риска (1R = твой стоп). +2R значит «взял в 2 раза больше, чем рискнул».</li>
-<li><strong>Win rate 55.6%</strong> — доля прибыльных сделок.</li>
-<li><strong>Profit Factor 2.50</strong> — на каждый $1 убытка приходится $2.50 прибыли. Хорошо.</li>
-<li><strong>Expectancy +0.67R</strong> — ожидаемый результат <strong>одной</strong> сделки. На 100 сделках = +67R прибыли.</li>
-<li><strong>Max drawdown 1.00R</strong> — максимальная <abbr title="Снижение баланса счёта от достигнутого максимума.">просадка</abbr> от пика.</li>
+<li><strong>Win rate 57.1%</strong> — доля прибыльных сделок.</li>
+<li><strong>Profit Factor 2.61</strong> — на каждый $1 убытка приходится $2.61 прибыли. Хорошо.</li>
+<li><strong>Expectancy +0.69R</strong> — средний результат <strong>одной</strong> сделки в этом прогоне.</li>
+<li><strong>Max drawdown 2.00R</strong> — максимальная <abbr title="Снижение баланса счёта от достигнутого максимума.">просадка</abbr> от пика.</li>
 </ul>
 <h2 id="equity-curve">Equity curve</h2>
-<p>После запуска рядом со скриптом появляется файл <code>bot/equity-curve.png</code> с
-кумулятивным результатом. Картинки здесь нет намеренно: она считается по твоим
+<p>После запуска в папке проекта появляется файл <code>equity-curve.png</code> с
+кумулятивным результатом (другое место задаёт <code>--out</code>). Картинки здесь нет намеренно: она считается по твоим
 данным и в репозиторий не коммитится, поэтому смотри свою, а не чужую.</p>
 <p>Хорошая equity curve <strong>идёт слева вниз направо вверх с управляемыми просадками</strong>. Резкие падения, нулевая или отрицательная динамика — сигнал, что стратегия не работает.</p>
 <h2 id="что-не-делает-этот-бот-намеренно">Что НЕ делает этот бот (намеренно)</h2>
 <ul>
 <li>❌ Не подключается к MetaTrader / cTrader / API брокера</li>
 <li>❌ Не открывает реальные <abbr title="Приказ брокеру открыть или закрыть позицию.">ордера</abbr></li>
-<li>❌ Не учитывает <abbr title="Разница между ценой покупки (Ask) и продажи (Bid) — скрытая комиссия.">спред</abbr>, комиссию, проскальзывание, свопы (для упрощения)</li>
+<li>❌ Не учитывает комиссию, проскальзывание и свопы (для упрощения). Спред вычитает, только если указать <code>--spread-pips</code></li>
 <li>❌ Не использует multi-timeframe анализ (упрощённо использует EMA200 на текущем TF)</li>
 <li>❌ Не имеет новостного фильтра</li>
 </ul>
@@ -4232,10 +4238,11 @@
 <li><strong>Не подгоняй параметры</strong>. Если ты крутишь <abbr title="Осциллятор 0–100: показывает перекупленность и перепроданность.">RSI</abbr> пороги, пока не получишь идеальный график — это <strong>overfitting</strong>, в реальности не сработает.</li>
 <li><strong>In-sample / out-of-sample</strong>: настраивай на одной половине данных, проверяй на второй.</li>
 <li><strong>Walk-forward</strong>: тестируй на последовательных окнах истории, не на одном.</li>
-<li><strong>Учти <abbr title="Разница между ценой покупки (Ask) и продажи (Bid) — скрытая комиссия.">спред</abbr></strong>: вычти 1–2 <abbr title="Минимальное изменение цены (4-й знак; для JPY-пар — 2-й).">пипса</abbr> от прибыли каждой сделки.</li>
+<li><strong>Учти <abbr title="Разница между ценой покупки (Ask) и продажи (Bid) — скрытая комиссия.">спред</abbr></strong>: запускай с <code>--spread-pips 2</code> — бэктестер вычтет его из каждой сделки.</li>
 <li><strong>Реальный win rate на демо обычно на 5–10% хуже</strong> бэктеста из-за психологии и исполнения.</li>
 </ol>
 <h2 id="формат-csv-для-своих-данных">Формат CSV для своих данных</h2>
+<p>Положи файл в папку <code>data/</code> и передай путь в <code>--csv</code>, например <code>--csv data/my-data.csv</code>.</p>
 <p>Скачать исторические данные можно бесплатно с:</p>
 <ul>
 <li><a href="https://www.dukascopy.com/swiss/english/marketwatch/historical/">Dukascopy Historical Data</a></li>
@@ -4283,7 +4290,7 @@
     <span class="md-icon" title="Последнее обновление">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="9 августа 2026 г. 12:26:14 UTC">9 августа 2026 г.</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="1 января 2027 г. 11:56:15 UTC">1 января 2027 г.</span>
   </span>
 
     
@@ -4497,7 +4504,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      &copy; 2026 <a href="https://github.com/MukhammadAmir-Akbarov" target="_blank">Mukhammad Amir Akbarov</a> &middot;
+      &copy; 2026–2027 <a href="https://github.com/MukhammadAmir-Akbarov" target="_blank">Mukhammad Amir Akbarov</a> &middot;
 Код — <a href="https://github.com/MukhammadAmir-Akbarov/forex-toolkit/blob/main/LICENSE" target="_blank">MIT</a>,
 контент — <a href="https://github.com/MukhammadAmir-Akbarov/forex-toolkit/blob/main/LICENSE-CONTENT.md" target="_blank">CC BY 4.0</a> &middot;
 Образовательный материал, не финансовый совет

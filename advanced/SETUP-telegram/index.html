@@ -3471,10 +3471,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#шаг-3-установка-переменных-окружения" class="md-nav__link">
+  <a href="#шаг-3-токены-в-файле-env" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Шаг 3: Установка переменных окружения
+        Шаг 3: Токены в файле .env
       
     </span>
   </a>
@@ -4272,10 +4272,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#шаг-3-установка-переменных-окружения" class="md-nav__link">
+  <a href="#шаг-3-токены-в-файле-env" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Шаг 3: Установка переменных окружения
+        Шаг 3: Токены в файле .env
       
     </span>
   </a>
@@ -4535,7 +4535,7 @@
 <li>Открой Telegram, найди контакт <strong>@BotFather</strong></li>
 <li>Напиши <code>/newbot</code></li>
 <li>BotFather попросит <strong>имя бота</strong> — например: «Forex Signals My Bot»</li>
-<li>Затем попросит <strong>username</strong> — должен заканчиваться на <code>bot</code>, например: <code>forex_signals_amir_bot</code></li>
+<li>Затем попросит <strong>username</strong> — должен заканчиваться на <code>bot</code>, например: <code>my_forex_signals_bot</code></li>
 <li>Получишь сообщение с <strong>токеном</strong>:
    <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>123456789:ABCdefGHIjklMNOpqrSTUvwxYZ
 </code></pre></div>
@@ -4549,7 +4549,7 @@
 <li>Напиши ему <code>/start</code></li>
 <li>Получишь сообщение с твоим <strong>ID</strong>, например:
    <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>👤 Id: 123456789
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>First name: Amir
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>First name: Ali
 </code></pre></div></li>
 </ol>
 <p>Это твой <code>TELEGRAM_CHAT_ID</code>.</p>
@@ -4557,114 +4557,101 @@
 <ol>
 <li>Напиши <strong>что-нибудь</strong> созданному боту в Telegram (любое сообщение, например «привет»)</li>
 <li>Открой в браузере:
-   <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>https://api.telegram.org/bot&lt;TWOI_TOKEN&gt;/getUpdates
+   <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>https://api.telegram.org/bot&lt;TOKEN&gt;/getUpdates
 </code></pre></div>
-   (вместо <code>&lt;TWOI_TOKEN&gt;</code> подставь токен из шага 1)</li>
+   (вместо <code>&lt;TOKEN&gt;</code> подставь токен из шага 1)</li>
 <li>В JSON-ответе найди <code>"chat":{"id":123456789,...}</code> — это твой chat_id</li>
 </ol>
-<h2 id="шаг-3-установка-переменных-окружения">Шаг 3: Установка переменных окружения</h2>
-<p>Открой терминал в проекте:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nb">cd</span><span class="w"> </span>/Users/mukhammadamir/Sites/WORK/trading
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="c1"># Замени на свои значения</span>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="nb">export</span><span class="w"> </span><span class="nv">TELEGRAM_BOT_TOKEN</span><span class="o">=</span><span class="s2">"123456789:ABCdef..."</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="nb">export</span><span class="w"> </span><span class="nv">TELEGRAM_CHAT_ID</span><span class="o">=</span><span class="s2">"123456789"</span>
+<h2 id="шаг-3-токены-в-файле-env">Шаг 3: Токены в файле <code>.env</code></h2>
+<p>Проекта ещё нет на компьютере? <a href="../../%D0%9A%D0%90%D0%9A-%D0%9F%D0%9E%D0%9B%D0%AC%D0%97%D0%9E%D0%92%D0%90%D0%A2%D0%AC%D0%A1%D0%AF/">Скачай его и поставь библиотеки</a> — раздел 5, делается один раз.</p>
+<p>Открой терминал и создай в папке проекта файл, который может прочитать только его владелец:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nb">cd</span><span class="w"> </span>~/forex-toolkit
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>touch<span class="w"> </span>.env<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>chmod<span class="w"> </span><span class="m">600</span><span class="w"> </span>.env
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>nano<span class="w"> </span>.env
 </code></pre></div>
-<p>Чтобы переменные сохранились между сессиями — добавь в <code>~/.zshrc</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nb">echo</span><span class="w"> </span><span class="s1">'export TELEGRAM_BOT_TOKEN="123456789:ABCdef..."'</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>~/.zshrc
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="nb">echo</span><span class="w"> </span><span class="s1">'export TELEGRAM_CHAT_ID="123456789"'</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>~/.zshrc
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="nb">source</span><span class="w"> </span>~/.zshrc
+<p>Впиши в него свои значения:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="na">TELEGRAM_BOT_TOKEN</span><span class="o">=</span><span class="s">123456789:ABCdef...</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="na">TELEGRAM_CHAT_ID</span><span class="o">=</span><span class="s">123456789</span>
+</code></pre></div>
+<p>Загрузи их в терминал (в каждом новом окне — заново):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nb">set</span><span class="w"> </span>-a<span class="p">;</span><span class="w"> </span>.<span class="w"> </span>./.env<span class="p">;</span><span class="w"> </span><span class="nb">set</span><span class="w"> </span>+a
+</code></pre></div>
+<p><strong>Windows (PowerShell):</strong> вместо файла задай переменные прямо в окне, а в командах ниже пиши <code>.venv\Scripts\python</code> вместо <code>.venv/bin/python</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nv">$env:TELEGRAM_BOT_TOKEN</span> <span class="p">=</span> <span class="s2">"123456789:ABCdef..."</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="nv">$env:TELEGRAM_CHAT_ID</span> <span class="p">=</span> <span class="s2">"123456789"</span>
 </code></pre></div>
 <h2 id="шаг-4-тестовый-запуск">Шаг 4: Тестовый запуск</h2>
 <p>Сначала — <strong>dry-run</strong> (без отправки в Telegram):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>.venv/bin/python<span class="w"> </span>advanced/telegram_alerts.py<span class="w"> </span>--symbol<span class="w"> </span>EURUSD<span class="w"> </span>--dry-run
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>.venv/bin/python<span class="w"> </span>advanced/telegram_alerts.py<span class="w"> </span>--symbol<span class="w"> </span>EURUSD<span class="w"> </span>--dry-run
 </code></pre></div>
 <p>Увидишь в терминале, какие сигналы <strong>были бы</strong> отправлены.</p>
 <p>Если выглядит ок — запуск с отправкой:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>.venv/bin/python<span class="w"> </span>advanced/telegram_alerts.py<span class="w"> </span>--symbol<span class="w"> </span>EURUSD
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>.venv/bin/python<span class="w"> </span>advanced/telegram_alerts.py<span class="w"> </span>--symbol<span class="w"> </span>EURUSD
 </code></pre></div>
 <p>Открой Telegram → должен прийти сигнал (если он есть в последних часах).</p>
 <h2 id="шаг-5-автоматический-запуск-каждый-час">Шаг 5: Автоматический запуск каждый час</h2>
 <h3 id="вариант-а-cron-macos--linux">Вариант А: cron (macOS / Linux)</h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>crontab<span class="w"> </span>-e
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>crontab<span class="w"> </span>-e
 </code></pre></div>
 <p>Добавь строку:
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>0 * * * * cd /Users/mukhammadamir/Sites/WORK/trading &amp;&amp; /Users/mukhammadamir/Sites/WORK/trading/.venv/bin/python advanced/telegram_alerts.py &gt;&gt; /tmp/telegram_alerts.log 2&gt;&amp;1
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>5 * * * * cd ~/forex-toolkit &amp;&amp; set -a &amp;&amp; . ./.env &amp;&amp; .venv/bin/python advanced/telegram_alerts.py &gt;&gt; /tmp/telegram_alerts.log 2&gt;&amp;1
 </code></pre></div></p>
-<p>Эта строка запускает скрипт <strong>в начале каждого часа</strong>. Логи сохраняются в <code>/tmp/telegram_alerts.log</code>.</p>
-<p>⚠️ В cron нет переменных окружения! Добавь их в команду:
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>0 * * * * cd /Users/mukhammadamir/Sites/WORK/trading &amp;&amp; TELEGRAM_BOT_TOKEN="123..." TELEGRAM_CHAT_ID="123..." /Users/mukhammadamir/Sites/WORK/trading/.venv/bin/python advanced/telegram_alerts.py &gt;&gt; /tmp/telegram_alerts.log 2&gt;&amp;1
-</code></pre></div></p>
-<p>Или используй файл <code>.env</code> (см. ниже).</p>
+<p>Эта строка запускает скрипт <strong>каждый час в 5 минут</strong> — часовая свеча к этому времени уже закрыта. Логи сохраняются в <code>/tmp/telegram_alerts.log</code>.</p>
+<p>В cron нет твоих переменных, поэтому строка сама читает файл <code>.env</code> из шага 3.</p>
 <h3 id="вариант-б-launchd-macos-более-правильный-способ">Вариант Б: launchd (macOS, более правильный способ)</h3>
-<p>Создай файл <code>~/Library/LaunchAgents/com.amir.forex-alerts.plist</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="cp">&lt;?xml version="1.0" encoding="UTF-8"?&gt;</span>
-<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="cp">&lt;!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"</span>
-<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="cp">"http://www.apple.com/DTDs/PropertyList-1.0.dtd"&gt;</span>
-<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="nt">&lt;plist</span><span class="w"> </span><span class="na">version=</span><span class="s">"1.0"</span><span class="nt">&gt;</span>
-<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="nt">&lt;dict&gt;</span>
-<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="w">  </span><span class="nt">&lt;key&gt;</span>Label<span class="nt">&lt;/key&gt;</span>
-<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="w">  </span><span class="nt">&lt;string&gt;</span>com.amir.forex-alerts<span class="nt">&lt;/string&gt;</span>
-<a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span class="w">  </span><span class="nt">&lt;key&gt;</span>ProgramArguments<span class="nt">&lt;/key&gt;</span>
-<a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a><span class="w">  </span><span class="nt">&lt;array&gt;</span>
-<a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a><span class="w">    </span><span class="nt">&lt;string&gt;</span>/Users/mukhammadamir/Sites/WORK/trading/.venv/bin/python<span class="nt">&lt;/string&gt;</span>
-<a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a><span class="w">    </span><span class="nt">&lt;string&gt;</span>/Users/mukhammadamir/Sites/WORK/trading/advanced/telegram_alerts.py<span class="nt">&lt;/string&gt;</span>
-<a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a><span class="w">  </span><span class="nt">&lt;/array&gt;</span>
-<a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a><span class="w">  </span><span class="nt">&lt;key&gt;</span>EnvironmentVariables<span class="nt">&lt;/key&gt;</span>
-<a id="__codelineno-11-14" name="__codelineno-11-14" href="#__codelineno-11-14"></a><span class="w">  </span><span class="nt">&lt;dict&gt;</span>
-<a id="__codelineno-11-15" name="__codelineno-11-15" href="#__codelineno-11-15"></a><span class="w">    </span><span class="nt">&lt;key&gt;</span>TELEGRAM_BOT_TOKEN<span class="nt">&lt;/key&gt;</span>
-<a id="__codelineno-11-16" name="__codelineno-11-16" href="#__codelineno-11-16"></a><span class="w">    </span><span class="nt">&lt;string&gt;</span>123456789:ABCdef...<span class="nt">&lt;/string&gt;</span>
-<a id="__codelineno-11-17" name="__codelineno-11-17" href="#__codelineno-11-17"></a><span class="w">    </span><span class="nt">&lt;key&gt;</span>TELEGRAM_CHAT_ID<span class="nt">&lt;/key&gt;</span>
-<a id="__codelineno-11-18" name="__codelineno-11-18" href="#__codelineno-11-18"></a><span class="w">    </span><span class="nt">&lt;string&gt;</span>123456789<span class="nt">&lt;/string&gt;</span>
-<a id="__codelineno-11-19" name="__codelineno-11-19" href="#__codelineno-11-19"></a><span class="w">  </span><span class="nt">&lt;/dict&gt;</span>
-<a id="__codelineno-11-20" name="__codelineno-11-20" href="#__codelineno-11-20"></a><span class="w">  </span><span class="nt">&lt;key&gt;</span>StartCalendarInterval<span class="nt">&lt;/key&gt;</span>
-<a id="__codelineno-11-21" name="__codelineno-11-21" href="#__codelineno-11-21"></a><span class="w">  </span><span class="nt">&lt;dict&gt;</span>
-<a id="__codelineno-11-22" name="__codelineno-11-22" href="#__codelineno-11-22"></a><span class="w">    </span><span class="nt">&lt;key&gt;</span>Minute<span class="nt">&lt;/key&gt;</span>
-<a id="__codelineno-11-23" name="__codelineno-11-23" href="#__codelineno-11-23"></a><span class="w">    </span><span class="nt">&lt;integer&gt;</span>5<span class="nt">&lt;/integer&gt;</span>
-<a id="__codelineno-11-24" name="__codelineno-11-24" href="#__codelineno-11-24"></a><span class="w">  </span><span class="nt">&lt;/dict&gt;</span>
-<a id="__codelineno-11-25" name="__codelineno-11-25" href="#__codelineno-11-25"></a><span class="w">  </span><span class="nt">&lt;key&gt;</span>StandardOutPath<span class="nt">&lt;/key&gt;</span>
-<a id="__codelineno-11-26" name="__codelineno-11-26" href="#__codelineno-11-26"></a><span class="w">  </span><span class="nt">&lt;string&gt;</span>/tmp/telegram_alerts.log<span class="nt">&lt;/string&gt;</span>
-<a id="__codelineno-11-27" name="__codelineno-11-27" href="#__codelineno-11-27"></a><span class="w">  </span><span class="nt">&lt;key&gt;</span>StandardErrorPath<span class="nt">&lt;/key&gt;</span>
-<a id="__codelineno-11-28" name="__codelineno-11-28" href="#__codelineno-11-28"></a><span class="w">  </span><span class="nt">&lt;string&gt;</span>/tmp/telegram_alerts.error.log<span class="nt">&lt;/string&gt;</span>
-<a id="__codelineno-11-29" name="__codelineno-11-29" href="#__codelineno-11-29"></a><span class="nt">&lt;/dict&gt;</span>
-<a id="__codelineno-11-30" name="__codelineno-11-30" href="#__codelineno-11-30"></a><span class="nt">&lt;/plist&gt;</span>
+<p>Создай файл <code>~/Library/LaunchAgents/local.forex-alerts.plist</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="cp">&lt;?xml version="1.0" encoding="UTF-8"?&gt;</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="cp">&lt;!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="cp">"http://www.apple.com/DTDs/PropertyList-1.0.dtd"&gt;</span>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="nt">&lt;plist</span><span class="w"> </span><span class="na">version=</span><span class="s">"1.0"</span><span class="nt">&gt;</span>
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="nt">&lt;dict&gt;</span>
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="w">  </span><span class="nt">&lt;key&gt;</span>Label<span class="nt">&lt;/key&gt;</span>
+<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="w">  </span><span class="nt">&lt;string&gt;</span>local.forex-alerts<span class="nt">&lt;/string&gt;</span>
+<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a><span class="w">  </span><span class="nt">&lt;key&gt;</span>ProgramArguments<span class="nt">&lt;/key&gt;</span>
+<a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a><span class="w">  </span><span class="nt">&lt;array&gt;</span>
+<a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a><span class="w">    </span><span class="nt">&lt;string&gt;</span>/bin/sh<span class="nt">&lt;/string&gt;</span>
+<a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a><span class="w">    </span><span class="nt">&lt;string&gt;</span>-c<span class="nt">&lt;/string&gt;</span>
+<a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a><span class="w">    </span><span class="nt">&lt;string&gt;</span>cd<span class="w"> </span>~/forex-toolkit;<span class="w"> </span>set<span class="w"> </span>-a;<span class="w"> </span>.<span class="w"> </span>./.env;<span class="w"> </span>exec<span class="w"> </span>.venv/bin/python<span class="w"> </span>advanced/telegram_alerts.py<span class="nt">&lt;/string&gt;</span>
+<a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a><span class="w">  </span><span class="nt">&lt;/array&gt;</span>
+<a id="__codelineno-12-14" name="__codelineno-12-14" href="#__codelineno-12-14"></a><span class="w">  </span><span class="nt">&lt;key&gt;</span>StartCalendarInterval<span class="nt">&lt;/key&gt;</span>
+<a id="__codelineno-12-15" name="__codelineno-12-15" href="#__codelineno-12-15"></a><span class="w">  </span><span class="nt">&lt;dict&gt;</span>
+<a id="__codelineno-12-16" name="__codelineno-12-16" href="#__codelineno-12-16"></a><span class="w">    </span><span class="nt">&lt;key&gt;</span>Minute<span class="nt">&lt;/key&gt;</span>
+<a id="__codelineno-12-17" name="__codelineno-12-17" href="#__codelineno-12-17"></a><span class="w">    </span><span class="nt">&lt;integer&gt;</span>5<span class="nt">&lt;/integer&gt;</span>
+<a id="__codelineno-12-18" name="__codelineno-12-18" href="#__codelineno-12-18"></a><span class="w">  </span><span class="nt">&lt;/dict&gt;</span>
+<a id="__codelineno-12-19" name="__codelineno-12-19" href="#__codelineno-12-19"></a><span class="w">  </span><span class="nt">&lt;key&gt;</span>StandardOutPath<span class="nt">&lt;/key&gt;</span>
+<a id="__codelineno-12-20" name="__codelineno-12-20" href="#__codelineno-12-20"></a><span class="w">  </span><span class="nt">&lt;string&gt;</span>/tmp/telegram_alerts.log<span class="nt">&lt;/string&gt;</span>
+<a id="__codelineno-12-21" name="__codelineno-12-21" href="#__codelineno-12-21"></a><span class="w">  </span><span class="nt">&lt;key&gt;</span>StandardErrorPath<span class="nt">&lt;/key&gt;</span>
+<a id="__codelineno-12-22" name="__codelineno-12-22" href="#__codelineno-12-22"></a><span class="w">  </span><span class="nt">&lt;string&gt;</span>/tmp/telegram_alerts.error.log<span class="nt">&lt;/string&gt;</span>
+<a id="__codelineno-12-23" name="__codelineno-12-23" href="#__codelineno-12-23"></a><span class="nt">&lt;/dict&gt;</span>
+<a id="__codelineno-12-24" name="__codelineno-12-24" href="#__codelineno-12-24"></a><span class="nt">&lt;/plist&gt;</span>
 </code></pre></div>
 <p>Запусти:
-<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>launchctl<span class="w"> </span>load<span class="w"> </span>~/Library/LaunchAgents/com.amir.forex-alerts.plist
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>launchctl<span class="w"> </span>load<span class="w"> </span>~/Library/LaunchAgents/local.forex-alerts.plist
 </code></pre></div></p>
 <p>Будет запускаться каждый час в 5 минут.</p>
 <p>Остановить:
-<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>launchctl<span class="w"> </span>unload<span class="w"> </span>~/Library/LaunchAgents/com.amir.forex-alerts.plist
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>launchctl<span class="w"> </span>unload<span class="w"> </span>~/Library/LaunchAgents/local.forex-alerts.plist
 </code></pre></div></p>
 <h3 id="вариант-в-облачный-сервер-для-постоянной-работы">Вариант В: облачный сервер (для постоянной работы)</h3>
-<p>Можно развернуть на:</p>
+<p>Компьютер при этом держать включённым не нужно. На Windows это и есть самый простой путь.</p>
 <ul>
-<li><strong>Heroku</strong> (бесплатный план — 550 часов/месяц)</li>
-<li><strong>PythonAnywhere</strong> (бесплатно, простая настройка cron)</li>
-<li><strong>Render</strong> (бесплатный план)</li>
-<li><strong>Контейнер на VPS</strong> (если есть)</li>
+<li><strong>GitHub Actions</strong> — бесплатно, сервер не нужен</li>
+<li><strong>VPS</strong> (свой сервер) — от $4–6 в месяц</li>
 </ul>
-<p>Не буду углубляться — сначала разберись с локальным запуском.</p>
+<p>Оба способа по шагам — в <a href="../SETUP-vps-deployment/">гайде по серверу</a>. Но сначала разберись с локальным запуском.</p>
 <h2 id="шаг-6-хранение-токена-безопасно">Шаг 6: Хранение токена безопасно</h2>
 <p><strong>⚠️ Никогда не пушь токен в Git!</strong></p>
-<p>Создай файл <code>.env</code> в корне:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="nv">TELEGRAM_BOT_TOKEN</span><span class="o">=</span><span class="m">123456789</span>:ABCdef...
-<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="nv">TELEGRAM_CHAT_ID</span><span class="o">=</span><span class="m">123456789</span>
-</code></pre></div>
-<p><code>.env</code> уже в <code>.gitignore</code>.</p>
-<p>Загружай через <a href="https://pypi.org/project/python-dotenv/">python-dotenv</a>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>.venv/bin/pip<span class="w"> </span>install<span class="w"> </span>python-dotenv
-</code></pre></div>
-<p>В начале <code>telegram_alerts.py</code> (можно добавить):
-<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">dotenv</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_dotenv</span>
-<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="n">load_dotenv</span><span class="p">()</span>
-</code></pre></div></p>
+<ul>
+<li>Токен лежит только в файле <code>.env</code> с правами <code>600</code>. Файл уже в <code>.gitignore</code>.</li>
+<li>Не вписывай токен в код, в строку cron и в <code>~/.zshrc</code>: такие файлы часто копируют и показывают другим.</li>
+<li>Токен увидел кто-то чужой? Напиши @BotFather команду <code>/revoke</code> — старый токен перестанет работать, и ты получишь новый.</li>
+</ul>
 <h2 id="шаг-7-расширение-функциональности">Шаг 7: Расширение функциональности</h2>
 <p>Можно расширить бота:</p>
 <h3 id="несколько-пар">Несколько пар</h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="k">for</span><span class="w"> </span>pair<span class="w"> </span><span class="k">in</span><span class="w"> </span>EURUSD<span class="w"> </span>GBPUSD<span class="w"> </span>USDJPY<span class="p">;</span><span class="w"> </span><span class="k">do</span>
-<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">  </span>.venv/bin/python<span class="w"> </span>advanced/telegram_alerts.py<span class="w"> </span>--symbol<span class="w"> </span><span class="nv">$pair</span>
-<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="k">done</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="k">for</span><span class="w"> </span>pair<span class="w"> </span><span class="k">in</span><span class="w"> </span>EURUSD<span class="w"> </span>GBPUSD<span class="w"> </span>USDJPY<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">  </span>.venv/bin/python<span class="w"> </span>advanced/telegram_alerts.py<span class="w"> </span>--symbol<span class="w"> </span><span class="nv">$pair</span>
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="k">done</span>
 </code></pre></div>
 <h3 id="команды-бота-двусторонняя-связь">Команды бота (двусторонняя связь)</h3>
 <p>Сделать так, чтобы ты мог писать боту:</p>
@@ -4674,13 +4661,13 @@
 <li><code>/disable EURUSD</code> → выключить пару</li>
 </ul>
 <p>Это требует библиотеки <code>python-telegram-bot</code>:
-<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>.venv/bin/pip<span class="w"> </span>install<span class="w"> </span>python-telegram-bot
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>.venv/bin/pip<span class="w"> </span>install<span class="w"> </span>python-telegram-bot
 </code></pre></div></p>
 <h3 id="группа-сигналов-с-друзьями">Группа сигналов с друзьями</h3>
 <ol>
 <li>Создай группу в Telegram</li>
 <li>Добавь твоего бота в группу</li>
-<li>Сделай бота <strong>админом</strong> (через @BotFather)</li>
+<li>Сделай бота <strong>админом</strong> в настройках группы (раздел «Администраторы»)</li>
 <li>Получи group chat_id (тоже через <code>/getUpdates</code>, в JSON будет отрицательный ID)</li>
 <li>Используй этот ID как <code>TELEGRAM_CHAT_ID</code></li>
 </ol>
@@ -4698,12 +4685,12 @@
 <h2 id="troubleshooting">Troubleshooting</h2>
 <h3 id="бот-не-отвечает-на-start">Бот не отвечает на /start</h3>
 <ul>
-<li>Возможно, неправильный токен</li>
-<li>Проверь, что бот не заблокирован</li>
+<li>Это нормально: скрипт только отправляет сообщения и на команды не отвечает</li>
 </ul>
 <h3 id="сообщения-не-приходят">Сообщения не приходят</h3>
 <ul>
-<li>Проверь chat_id — должен быть <strong>твой</strong> ID, не username</li>
+<li>Напиши боту <code>/start</code>: пока ты не начал диалог, бот не может тебе писать</li>
+<li>Проверь токен и chat_id — должен быть <strong>твой</strong> ID, не username</li>
 <li>Запусти с <code>--dry-run</code> — увидишь, генерируются ли сигналы вообще</li>
 </ul>
 <h3 id="yfinance-падает">yfinance падает</h3>
@@ -4743,7 +4730,7 @@
     <span class="md-icon" title="Последнее обновление">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="29 мая 2026 г. 17:42:26 UTC">29 мая 2026 г.</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="1 января 2027 г. 11:56:15 UTC">1 января 2027 г.</span>
   </span>
 
     
@@ -4957,7 +4944,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      &copy; 2026 <a href="https://github.com/MukhammadAmir-Akbarov" target="_blank">Mukhammad Amir Akbarov</a> &middot;
+      &copy; 2026–2027 <a href="https://github.com/MukhammadAmir-Akbarov" target="_blank">Mukhammad Amir Akbarov</a> &middot;
 Код — <a href="https://github.com/MukhammadAmir-Akbarov/forex-toolkit/blob/main/LICENSE" target="_blank">MIT</a>,
 контент — <a href="https://github.com/MukhammadAmir-Akbarov/forex-toolkit/blob/main/LICENSE-CONTENT.md" target="_blank">CC BY 4.0</a> &middot;
 Образовательный материал, не финансовый совет

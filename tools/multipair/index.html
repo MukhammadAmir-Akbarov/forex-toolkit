@@ -4076,7 +4076,7 @@
 
 <hr />
 <h2 id="что-получилось">Что получилось</h2>
-<p>Восемь пар, часовые свечи, два года, от 103 до 211 сделок на паре.
+<p>Восемь пар, часовые свечи, два года, от 102 до 208 сделок на паре.
 Опорная пара — EUR/USD, она выделена жирным.</p>
 <table>
 <thead>
@@ -4089,58 +4089,59 @@
 <tbody>
 <tr>
 <td>USDCAD</td>
-<td><strong>+33.2R</strong></td>
-<td>+33.2R</td>
+<td><strong>+35.2R</strong></td>
+<td>+35.2R</td>
 </tr>
 <tr>
 <td><strong>EURUSD</strong></td>
-<td>+25.4R</td>
-<td>+25.4R</td>
+<td>+22.4R</td>
+<td>+22.4R</td>
 </tr>
 <tr>
 <td>GBPJPY</td>
-<td>+19.2R</td>
-<td>+41.4R</td>
+<td>+20.2R</td>
+<td>+43.4R</td>
 </tr>
 <tr>
 <td>NZDUSD</td>
-<td>+17.4R</td>
-<td>+37.0R</td>
-</tr>
-<tr>
-<td>AUDUSD</td>
-<td>+1.6R</td>
-<td>+13.0R</td>
+<td>+16.4R</td>
+<td>+34.0R</td>
 </tr>
 <tr>
 <td>USDJPY</td>
-<td>+0.1R</td>
-<td>+16.0R</td>
+<td>+1.1R</td>
+<td>+16.3R</td>
+</tr>
+<tr>
+<td>AUDUSD</td>
+<td>+0.6R</td>
+<td>+12.8R</td>
 </tr>
 <tr>
 <td>GBPUSD</td>
-<td>−1.5R</td>
-<td>+19.2R</td>
+<td>−4.5R</td>
+<td>+17.6R</td>
 </tr>
 <tr>
 <td>EURJPY</td>
-<td><strong>−32.4R</strong></td>
-<td>−0.4R</td>
+<td><strong>−34.4R</strong></td>
+<td>−1.4R</td>
 </tr>
 </tbody>
 </table>
 <h2 id="вывод-оказался-тоньше-чем-ожидалось">Вывод оказался тоньше, чем ожидалось</h2>
 <p>Признаюсь честно: я ждал разгрома. Его не случилось — <strong>в плюсе остались
-6 пар из 8</strong>. Но на USD/JPY этот плюс — +0.1R за два года, то есть ноль, а
-<abbr title="Разница между ценой покупки (Ask) и продажи (Bid) — скрытая комиссия.">спред</abbr> в расчёт не входит. Заметную прибыль дали только четыре пары.</p>
+6 пар из 8</strong>. Но на USD/JPY и AUD/USD этот плюс —
++1.1R и +0.6R за два года, то есть почти ноль, а <abbr title="Разница между ценой покупки (Ask) и продажи (Bid) — скрытая комиссия.">спред</abbr> в расчёт не входит.
+Заметную прибыль дали только четыре пары.</p>
 <p>Но смотреть надо не на знак, а на четыре другие вещи.</p>
-<p><strong>Разброс — 65.6R.</strong> От −32.4R на EUR/JPY до +33.2R на USD/CAD. Если бы вы
+<p><strong>Разброс — 69.6R.</strong> От −34.4R на EUR/JPY до +35.2R на USD/CAD. Если бы вы
 выбрали «не ту» пару, вы бы потеряли, работая по тем же самым правилам.</p>
 <p><strong>Опорная пара не выиграла.</strong> EUR/USD, под которую всё и подбиралось, заняла
 лишь второе место. То есть параметры не «заточены под EUR/USD» — они просто
 одни из многих.</p>
 <p><strong>Подгонка обещает намного больше, чем даёт перенос.</strong> Сумма по всем парам:
-перенос — <strong>+63.1R</strong>, подгонка под каждую пару — <strong>+184.8R</strong>. Разница в 2.9
+перенос — <strong>+57.1R</strong>, подгонка под каждую пару — <strong>+180.3R</strong>. Разница в 3.2
 раза и есть та самая красивая цифра, которую показывают в рекламе. Только она
 получена подбором задним числом — ровно то, что разбирается на
 <a href="../overfitting/">странице про переобучение</a>.</p>
@@ -4153,7 +4154,7 @@
 <p>Вывод был бы ложным. Размер пункта у иеновых пар — 0.01, а не 0.0001, и я его
 не передавал. Фильтр «цена в пределах N пунктов от <abbr title="Экспоненциальная скользящая средняя — свежие свечи весят больше.">EMA</abbr>» считался в стократно
 завышенных единицах и почти никогда не срабатывал. После правки на GBP/JPY
-сделок стало 103, а итог — <strong>+19.2R</strong>.</p>
+сделок стало 102, а итог — <strong>+20.2R</strong>.</p>
 <p>Мораль не только техническая. Прежде чем объяснять слабый результат свойствами
 рынка, стоит проверить, не в измерении ли дело. Тест <code>test_jpy_pairs_were_measured_with_their_own_pip</code>
 теперь падает, если размер пункта снова станет общим.</p>
@@ -4197,7 +4198,7 @@
     <span class="md-icon" title="Последнее обновление">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="23 декабря 2026 г. 11:32:43 UTC">23 декабря 2026 г.</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="1 января 2027 г. 11:56:15 UTC">1 января 2027 г.</span>
   </span>
 
     
@@ -4411,7 +4412,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      &copy; 2026 <a href="https://github.com/MukhammadAmir-Akbarov" target="_blank">Mukhammad Amir Akbarov</a> &middot;
+      &copy; 2026–2027 <a href="https://github.com/MukhammadAmir-Akbarov" target="_blank">Mukhammad Amir Akbarov</a> &middot;
 Код — <a href="https://github.com/MukhammadAmir-Akbarov/forex-toolkit/blob/main/LICENSE" target="_blank">MIT</a>,
 контент — <a href="https://github.com/MukhammadAmir-Akbarov/forex-toolkit/blob/main/LICENSE-CONTENT.md" target="_blank">CC BY 4.0</a> &middot;
 Образовательный материал, не финансовый совет
@@ -4496,7 +4497,7 @@
       
     
   
-  <script src="../../javascripts/widgets/multipair.js?v=20270101120528"></script>
+  <script src="../../javascripts/widgets/multipair.js?v=20270101123942"></script>
   
 
   </body>

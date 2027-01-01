@@ -757,10 +757,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-что-вообще-лежит-в-этой-папке" class="md-nav__link">
+  <a href="#1-что-вообще-есть-в-проекте" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Что вообще лежит в этой папке?
+        1. Что вообще есть в проекте?
       
     </span>
   </a>
@@ -913,10 +913,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#шаг-2-перейди-в-папку-проекта" class="md-nav__link">
+  <a href="#шаг-2-скачай-проект-и-установи-библиотеки-один-раз" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Шаг 2: Перейди в папку проекта
+        Шаг 2: Скачай проект и установи библиотеки (один раз)
       
     </span>
   </a>
@@ -1046,10 +1046,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#скрипт-не-запускается--command-not-found" class="md-nav__link">
+  <a href="#скрипт-не-запускается--command-not-found-или-no-such-file" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Скрипт не запускается — «command not found»
+        Скрипт не запускается — «command not found» или «No such file»
       
     </span>
   </a>
@@ -4283,10 +4283,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-что-вообще-лежит-в-этой-папке" class="md-nav__link">
+  <a href="#1-что-вообще-есть-в-проекте" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Что вообще лежит в этой папке?
+        1. Что вообще есть в проекте?
       
     </span>
   </a>
@@ -4439,10 +4439,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#шаг-2-перейди-в-папку-проекта" class="md-nav__link">
+  <a href="#шаг-2-скачай-проект-и-установи-библиотеки-один-раз" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Шаг 2: Перейди в папку проекта
+        Шаг 2: Скачай проект и установи библиотеки (один раз)
       
     </span>
   </a>
@@ -4572,10 +4572,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#скрипт-не-запускается--command-not-found" class="md-nav__link">
+  <a href="#скрипт-не-запускается--command-not-found-или-no-such-file" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Скрипт не запускается — «command not found»
+        Скрипт не запускается — «command not found» или «No such file»
       
     </span>
   </a>
@@ -4656,7 +4656,7 @@
 <p>Прочитай этот файл <strong>первым</strong>. Здесь объясняется простым языком, что у тебя есть, зачем оно нужно, и в каком порядке всё использовать.</p>
 </blockquote>
 <hr />
-<h2 id="1-что-вообще-лежит-в-этой-папке">1. Что вообще лежит в этой папке?</h2>
+<h2 id="1-что-вообще-есть-в-проекте">1. Что вообще есть в проекте?</h2>
 <p>У тебя есть <strong>3 типа материалов</strong>:</p>
 <table>
 <thead>
@@ -4670,12 +4670,12 @@
 <tr>
 <td>📚 <strong>Книги</strong> (учебные тексты)</td>
 <td>Объясняют теорию forex</td>
-<td><code>*.md</code> файлы в корне и в <code>docs/</code></td>
+<td><code>_mkdocs/</code> — это и есть страницы сайта</td>
 </tr>
 <tr>
 <td>📝 <strong>Шаблоны</strong></td>
 <td>Готовые формы для ведения журнала</td>
-<td><code>journal/</code></td>
+<td><code>journal/</code> и <code>_mkdocs/journal/</code></td>
 </tr>
 <tr>
 <td>🛠️ <strong>Программы</strong> (Python)</td>
@@ -4687,31 +4687,34 @@
 <p>Можно использовать <strong>только тексты</strong> (без Python вообще) — этого хватит, чтобы научиться торговать. Python — это бонус для тех, кто хочет автоматизировать расчёты и понимать рынок глубже.</p>
 <hr />
 <h2 id="2-карта-проекта-одним-взглядом">2. Карта проекта одним взглядом</h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>trading/
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>forex-toolkit/
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>│
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>├── 📖 КАК-ПОЛЬЗОВАТЬСЯ.md         ← ты сейчас здесь
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>├── 📖 README.md                    ← краткая карта проекта
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>├── 📖 forex-guide.md               ← ⭐ ГЛАВНЫЙ УЧЕБНИК (читать первым)
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>│
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>├── 📚 docs/                        ← углублённые материалы
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>│   ├── technical-analysis.md       ← как читать графики
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>│   ├── strategy-details.md         ← конкретная торговая стратегия
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>│   └── images/                     ← картинки для учебников
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>│
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>├── 📝 journal/                     ← журнал сделок
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>│   ├── README.md                   ← инструкция к журналу
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>│   ├── trading-journal-template.md ← шаблон для Notion/Obsidian
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>│   └── trading-journal-template.csv← шаблон для Google Sheets
-<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>│
-<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>├── 🛠️ tools/                       ← калькулятор
-<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>│   ├── position_calculator.py      ← считает размер позиции
-<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>│   └── chart_generator.py          ← создаёт графики для учебников
-<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>│
-<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>├── 🛠️ bot/                         ← бэктестер стратегии
-<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>│   ├── strategy.py                 ← правила стратегии в коде
-<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>│   └── backtest.py                 ← запускает стратегию на истории
-<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>│
-<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>└── .venv/                          ← Python с библиотеками (не трогать)
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>├── 📖 README.md                    ← краткая карта проекта
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>│
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>├── 📚 _mkdocs/                     ← все тексты сайта
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>│   ├── КАК-ПОЛЬЗОВАТЬСЯ.md         ← ты сейчас здесь
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>│   ├── forex-guide.md              ← ⭐ ГЛАВНЫЙ УЧЕБНИК (читать первым)
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>│   ├── docs/
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>│   │   ├── technical-analysis.md   ← как читать графики
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>│   │   ├── strategy-details.md     ← конкретная торговая стратегия
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>│   │   └── images/                 ← картинки для учебников
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>│   └── journal/
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>│       ├── README.md               ← инструкция к журналу
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>│       └── trading-journal-template.md ← шаблон для Notion/Obsidian
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>│
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>├── 📝 journal/                     ← таблица для сделок
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>│   └── trading-journal-template.csv← шаблон для Google Sheets
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>│
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>├── 🛠️ tools/                       ← калькулятор
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>│   ├── position_calculator.py      ← считает размер позиции
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>│   └── chart_generator.py          ← создаёт графики для учебников
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>│
+<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>├── 🛠️ bot/                         ← бэктестер стратегии
+<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>│   ├── strategy.py                 ← правила стратегии в коде
+<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>│   └── backtest.py                 ← запускает стратегию на истории
+<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>│
+<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>├── data/                           ← скачанные котировки (появятся, когда скачаешь)
+<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>└── .venv/                          ← Python с библиотеками (появится после установки, не трогать)
 </code></pre></div>
 <hr />
 <h2 id="3-дорога-новичка--что-делать-в-каком-порядке">3. Дорога новичка — что делать в каком порядке</h2>
@@ -4758,7 +4761,7 @@
 <li>Сгенерирует 2000 синтетических свечей</li>
 <li>Применит стратегию из <code>strategy-details.md</code> автоматически</li>
 <li>Покажет статистику: win rate, profit factor, итоговый результат</li>
-<li>Нарисует <strong>equity curve</strong> (график твоего баланса по сделкам) в <code>bot/equity-curve.png</code></li>
+<li>Нарисует <strong>equity curve</strong> (график твоего баланса по сделкам) в файле <code>equity-curve.png</code> в папке проекта</li>
 </ol>
 <p>Это даст тебе представление, <strong>как стратегия себя ведёт на длинной дистанции</strong>, без необходимости вручную проверять 100 сделок.</p>
 <hr />
@@ -4766,7 +4769,7 @@
 <p>Markdown — это формат текста с разметкой. Открыть можно <strong>по-разному</strong>:</p>
 <h3 id="вариант-1-vscode-рекомендую">Вариант 1: VSCode (рекомендую)</h3>
 <ol>
-<li>Открой папку <code>trading/</code> в VSCode (File → Open Folder)</li>
+<li>Открой папку <code>forex-toolkit/</code> в VSCode (File → Open Folder)</li>
 <li>Кликни на любой <code>.md</code> файл слева</li>
 <li><strong>Ctrl+Shift+V</strong> (или <strong>Cmd+Shift+V</strong> на Mac) — откроет красивый preview</li>
 </ol>
@@ -4790,114 +4793,130 @@
 <h3 id="шаг-1-открой-терминал">Шаг 1: Открой терминал</h3>
 <ul>
 <li><strong>macOS:</strong> Cmd+Space → «Terminal» → Enter</li>
-<li><strong>Windows:</strong> Win+R → «cmd» → Enter</li>
+<li><strong>Windows:</strong> Win+R → «powershell» → Enter</li>
 <li><strong>VSCode:</strong> Terminal → New Terminal</li>
 </ul>
-<h3 id="шаг-2-перейди-в-папку-проекта">Шаг 2: Перейди в папку проекта</h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nb">cd</span><span class="w"> </span>/Users/mukhammadamir/Sites/WORK/trading
+<h3 id="шаг-2-скачай-проект-и-установи-библиотеки-один-раз">Шаг 2: Скачай проект и установи библиотеки (один раз)</h3>
+<p>Нужны <a href="https://www.python.org/downloads/">Python</a> 3.10 или новее и <a href="https://git-scm.com/downloads">Git</a>.</p>
+<p><strong>macOS / Linux:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nb">cd</span><span class="w"> </span>~
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/MukhammadAmir-Akbarov/forex-toolkit.git
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="nb">cd</span><span class="w"> </span>forex-toolkit
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>.venv/bin/pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.
+</code></pre></div>
+<p><strong>Windows (PowerShell):</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nb">cd </span><span class="p">~</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">git</span> <span class="n">clone</span> <span class="n">https</span><span class="p">://</span><span class="n">github</span><span class="p">.</span><span class="n">com</span><span class="p">/</span><span class="n">MukhammadAmir-Akbarov</span><span class="p">/</span><span class="n">forex-toolkit</span><span class="p">.</span><span class="n">git</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="nb">cd </span><span class="n">forex-toolkit</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="n">py</span> <span class="n">-m</span> <span class="n">venv</span> <span class="p">.</span><span class="n">venv</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="p">.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">pip</span> <span class="n">install</span> <span class="n">-e</span> <span class="p">.</span>
+</code></pre></div>
+<p>Нет Git? Открой <a href="https://github.com/MukhammadAmir-Akbarov/forex-toolkit">страницу проекта</a>, нажми <strong>Code → Download ZIP</strong>, распакуй архив, переименуй папку в <code>forex-toolkit</code> и перенеси её в домашнюю. Дальше перейди в неё и выполни те же две последние команды.</p>
+<p>В следующий раз достаточно перейти в папку проекта:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nb">cd</span><span class="w"> </span>~/forex-toolkit
 </code></pre></div>
 <h3 id="шаг-3-запускай-команды">Шаг 3: Запускай команды</h3>
 <p>Любой Python-скрипт запускается так:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>.venv/bin/python<span class="w"> </span>&lt;путь-к-скрипту&gt;
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>.venv/bin/python<span class="w"> </span>&lt;путь-к-скрипту&gt;
 </code></pre></div>
+<p>На Windows вместо <code>.venv/bin/python</code> пиши <code>.venv\Scripts\python</code> — так во всех командах на сайте.</p>
 <p><strong>Примеры:</strong></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># Калькулятор позиции (задаст вопросы)</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>.venv/bin/python<span class="w"> </span>tools/position_calculator.py
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="c1"># Калькулятор однострочно (без вопросов)</span>
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>.venv/bin/python<span class="w"> </span>tools/position_calculator.py<span class="w"> </span>--balance<span class="w"> </span><span class="m">1000</span><span class="w"> </span>--risk<span class="w"> </span><span class="m">0</span>.5<span class="w"> </span>--stop<span class="w"> </span><span class="m">25</span><span class="w"> </span>--pair<span class="w"> </span>EURUSD
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>
-<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="c1"># Бэктест стратегии</span>
-<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>.venv/bin/python<span class="w"> </span>bot/backtest.py
-<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>
-<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="c1"># Перегенерация всех графиков для учебников (обычно не нужно)</span>
-<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>.venv/bin/python<span class="w"> </span>tools/chart_generator.py
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1"># Калькулятор позиции (задаст вопросы)</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>.venv/bin/python<span class="w"> </span>tools/position_calculator.py
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="c1"># Калькулятор однострочно (без вопросов)</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>.venv/bin/python<span class="w"> </span>tools/position_calculator.py<span class="w"> </span>--balance<span class="w"> </span><span class="m">1000</span><span class="w"> </span>--risk<span class="w"> </span><span class="m">0</span>.5<span class="w"> </span>--stop<span class="w"> </span><span class="m">25</span><span class="w"> </span>--pair<span class="w"> </span>EURUSD
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="c1"># Бэктест стратегии</span>
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>.venv/bin/python<span class="w"> </span>bot/backtest.py
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>
+<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="c1"># Перегенерация всех графиков для учебников (обычно не нужно)</span>
+<a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a>.venv/bin/python<span class="w"> </span>tools/chart_generator.py
 </code></pre></div>
 <h3 id="что-такое-venv">Что такое <code>.venv/</code>?</h3>
-<p>Это <strong>виртуальное окружение Python</strong> — изолированная коробочка, в которой установлены библиотеки <code>matplotlib</code>, <code>numpy</code>, <code>pandas</code>. Я её создал заранее, чтобы тебе не пришлось ничего устанавливать.</p>
-<p><strong>Не удаляй <code>.venv/</code></strong>, иначе скрипты перестанут работать. Если случайно удалил — пересоздай:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>.venv/bin/pip<span class="w"> </span>install<span class="w"> </span>matplotlib<span class="w"> </span>numpy<span class="w"> </span>pandas
-</code></pre></div>
+<p>Это <strong>виртуальное окружение Python</strong> — изолированная коробочка, в которой установлены библиотеки <code>matplotlib</code>, <code>numpy</code>, <code>pandas</code> и другие. Ты создал её на шаге 2, и остальным программам на компьютере она не мешает.</p>
+<p><strong>Не удаляй <code>.venv/</code></strong>, иначе скрипты перестанут работать. Если случайно удалил — повтори две последние команды шага 2.</p>
 <hr />
 <h2 id="6-что-показывает-каждый-скрипт--на-примерах">6. Что показывает каждый скрипт — на примерах</h2>
 <h3 id="toolsposition_calculatorpy--калькулятор-позиции">tools/position_calculator.py — калькулятор позиции</h3>
 <p><strong>Зачем:</strong> считает, сколько <abbr title="Единица объёма сделки. 1 стандартный лот = 100 000 единиц базовой валюты.">лотов</abbr> ставить в сделке, чтобы не потерять больше X% депозита.</p>
 <p><strong>Пример запуска:</strong></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>.venv/bin/python<span class="w"> </span>tools/position_calculator.py<span class="w"> </span>--balance<span class="w"> </span><span class="m">1000</span><span class="w"> </span>--risk<span class="w"> </span><span class="m">0</span>.5<span class="w"> </span>--stop<span class="w"> </span><span class="m">25</span><span class="w"> </span>--pair<span class="w"> </span>EURUSD
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>.venv/bin/python<span class="w"> </span>tools/position_calculator.py<span class="w"> </span>--balance<span class="w"> </span><span class="m">1000</span><span class="w"> </span>--risk<span class="w"> </span><span class="m">0</span>.5<span class="w"> </span>--stop<span class="w"> </span><span class="m">25</span><span class="w"> </span>--pair<span class="w"> </span>EURUSD
 </code></pre></div>
 <p><strong>Что увидишь:</strong></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>╭─────────────────────────────────────────╮
-<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>│  КАЛЬКУЛЯТОР РАЗМЕРА ПОЗИЦИИ            │
-<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>╰─────────────────────────────────────────╯
-<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>
-<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>Входные данные:
-<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>  Депозит:           $1,000.00
-<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>  Риск:              0.50% = $5.00
-<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>  Стоп-лосс:         25 пипсов
-<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>  Пара:              EURUSD
-<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>  Стоимость пипса:   $10.00 за 1 лот
-<a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a>
-<a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a>Расчёт:
-<a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a>  Размер (точный):   0.0200 лота
-<a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a>  Размер (округл.):  0.02 лота
-<a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a>  Реальный риск:     $5.00 (0.50%)
-<a id="__codelineno-8-16" name="__codelineno-8-16" href="#__codelineno-8-16"></a>
-<a id="__codelineno-8-17" name="__codelineno-8-17" href="#__codelineno-8-17"></a>→ Выстави в терминале: 0.02 лота
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>╭─────────────────────────────────────────╮
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>│  КАЛЬКУЛЯТОР РАЗМЕРА ПОЗИЦИИ            │
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>╰─────────────────────────────────────────╯
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>Входные данные:
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>  Депозит:           $1,000.00
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>  Риск:              0.50% = $5.00
+<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>  Стоп-лосс:         25 пипсов
+<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>  Пара:              EURUSD
+<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>  Стоимость пипса:   $10.00 за 1 лот
+<a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a>
+<a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a>Расчёт:
+<a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a>  Размер (точный):   0.0200 лота
+<a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a>  Размер (округл.):  0.02 лота
+<a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a>  Реальный риск:     $5.00 (0.50%)
+<a id="__codelineno-9-16" name="__codelineno-9-16" href="#__codelineno-9-16"></a>
+<a id="__codelineno-9-17" name="__codelineno-9-17" href="#__codelineno-9-17"></a>→ Выстави в терминале: 0.02 лота
 </code></pre></div>
 <p><strong>Как читать:</strong> «Выстави в терминале: 0.02 <abbr title="Единица объёма сделки. 1 стандартный лот = 100 000 единиц базовой валюты.">лота</abbr>» — это число, которое ты вводишь в MetaTrader при открытии сделки.</p>
 <hr />
 <h3 id="botbacktestpy--бэктестер-стратегии">bot/backtest.py — бэктестер стратегии</h3>
 <p><strong>Зачем:</strong> прогоняет стратегию на исторических данных и говорит, <strong>была бы она прибыльной</strong>.</p>
 <p><strong>Пример запуска:</strong></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>.venv/bin/python<span class="w"> </span>bot/backtest.py
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>.venv/bin/python<span class="w"> </span>bot/backtest.py
 </code></pre></div>
 <p><strong>Что увидишь:</strong></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>Генерирую 2000 синтетических H1-свечей…
-<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>Период: 2026-01-01 → 2026-03-25 (2000 свечей)
-<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>Сканирую сигналы…
-<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>  Найдено сигналов: 11
-<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>Прогоняю сделки…
-<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>  Реальных входов (без перекрытий): 9
-<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>
-<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>╭──────────────────────────────────────────────────╮
-<a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>│  РЕЗУЛЬТАТЫ БЭКТЕСТА                            │
-<a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a>╰──────────────────────────────────────────────────╯
-<a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a>
-<a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a>  Всего сделок:         9
-<a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a>  Прибыльных (win):     5
-<a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a>  Убыточных (loss):     4
-<a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a>  Win rate:             55.6%
-<a id="__codelineno-10-16" name="__codelineno-10-16" href="#__codelineno-10-16"></a>  Profit Factor:        2.50
-<a id="__codelineno-10-17" name="__codelineno-10-17" href="#__codelineno-10-17"></a>  Expectancy:           +0.67R / сделку
-<a id="__codelineno-10-18" name="__codelineno-10-18" href="#__codelineno-10-18"></a>  Итого:                +6.00R
-<a id="__codelineno-10-19" name="__codelineno-10-19" href="#__codelineno-10-19"></a>
-<a id="__codelineno-10-20" name="__codelineno-10-20" href="#__codelineno-10-20"></a>  ✅ Profit Factor ≥ 1.5 — статистика подходящая.
-<a id="__codelineno-10-21" name="__codelineno-10-21" href="#__codelineno-10-21"></a>
-<a id="__codelineno-10-22" name="__codelineno-10-22" href="#__codelineno-10-22"></a>  График сохранён: bot/equity-curve.png
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>Генерирую 2000 синтетических H1-свечей…
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>Период: 2026-01-01 → 2026-03-25 (2000 свечей)
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>Сканирую сигналы…
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>  Найдено сигналов: 26
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>Прогоняю сделки…
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>  Реальных входов (без перекрытий): 21
+<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>
+<a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a>╭──────────────────────────────────────────────────╮
+<a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a>│  РЕЗУЛЬТАТЫ БЭКТЕСТА                            │
+<a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a>╰──────────────────────────────────────────────────╯
+<a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a>
+<a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a>  Всего сделок:         21
+<a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a>  Прибыльных:           12
+<a id="__codelineno-11-14" name="__codelineno-11-14" href="#__codelineno-11-14"></a>  Убыточных:            9
+<a id="__codelineno-11-15" name="__codelineno-11-15" href="#__codelineno-11-15"></a>  Win rate:             57.1%
+<a id="__codelineno-11-16" name="__codelineno-11-16" href="#__codelineno-11-16"></a>  Profit Factor:        2.61
+<a id="__codelineno-11-17" name="__codelineno-11-17" href="#__codelineno-11-17"></a>  Expectancy:           +0.69R / сделку
+<a id="__codelineno-11-18" name="__codelineno-11-18" href="#__codelineno-11-18"></a>  Итого:                +14.52R
+<a id="__codelineno-11-19" name="__codelineno-11-19" href="#__codelineno-11-19"></a>
+<a id="__codelineno-11-20" name="__codelineno-11-20" href="#__codelineno-11-20"></a>  ✅ Profit Factor ≥ 1.5 — статистика подходящая.
+<a id="__codelineno-11-21" name="__codelineno-11-21" href="#__codelineno-11-21"></a>
+<a id="__codelineno-11-22" name="__codelineno-11-22" href="#__codelineno-11-22"></a>  График сохранён: equity-curve.png
 </code></pre></div>
 <p><strong>Как читать:</strong></p>
 <ul>
-<li><strong>Win rate 55.6%</strong> — больше половины сделок были прибыльными.</li>
-<li><strong>Profit Factor 2.50</strong> — на каждый $1 убытка пришлось $2.50 прибыли. Хорошо (норма ≥ 1.5).</li>
-<li><strong>Expectancy +0.67R</strong> — <em>в среднем</em> одна сделка приносит 0.67 от того, чем ты рисковал. На 100 сделках = +67R.</li>
-<li><strong>Итого +6.00R</strong> — суммарный результат: +6 раз величина одного риска.</li>
+<li><strong>Win rate 57.1%</strong> — больше половины сделок были прибыльными.</li>
+<li><strong>Profit Factor 2.61</strong> — на каждый $1 убытка пришлось $2.61 прибыли. Хорошо (норма ≥ 1.5).</li>
+<li><strong>Expectancy +0.69R</strong> — <em>в среднем</em> одна сделка принесла 0.69 от того, чем ты рисковал.</li>
+<li><strong>Итого +14.52R</strong> — суммарный результат: 14.5 величины одного риска.</li>
 </ul>
+<p>⚠️ Цифры красивые, потому что свечи здесь <strong>придуманные</strong>, а <abbr title="Разница между ценой покупки (Ask) и продажи (Bid) — скрытая комиссия.">спред</abbr> не вычтен. На настоящей истории эта же стратегия почти не зарабатывает — смотри <a href="../docs/real-analysis/">реальный анализ</a>.</p>
 <p>Что такое <strong>R</strong>? Это <strong>единица твоего риска</strong>. Если ты рискнул $5 — это «1R». Прибыль в $10 = «+2R». Удобно мерить результаты независимо от того, какого размера твой депозит.</p>
-<p><strong>Картинка</strong> <code>bot/equity-curve.png</code> показывает, как рос/падал твой условный баланс от сделки к сделке.</p>
+<p><strong>Картинка</strong> <code>equity-curve.png</code> показывает, как рос/падал твой условный баланс от сделки к сделке.</p>
 <hr />
 <h3 id="botstrategypy--код-стратегии-читать-не-обязательно">bot/strategy.py — код стратегии (читать не обязательно)</h3>
 <p>Это <strong>«мозг» бэктестера</strong>: тут запрограммированы правила стратегии — EMA50, <abbr title="Осциллятор 0–100: показывает перекупленность и перепроданность.">RSI</abbr>, свечные паттерны, условия входа.</p>
 <p>Тебе <strong>не нужно его трогать</strong>. Открой если интересно: увидишь, как теория превращается в код.</p>
 <hr />
 <h3 id="toolschart_generatorpy--генератор-учебных-картинок">tools/chart_generator.py — генератор учебных картинок</h3>
-<p><strong>Уже запускался один раз.</strong> Сгенерировал 12 PNG-файлов в <code>docs/images/</code>, которые отображаются в учебниках.</p>
+<p><strong>Уже запускался один раз.</strong> Сгенерировал PNG-файлы в <code>_mkdocs/docs/images/</code>, которые отображаются в учебниках.</p>
 <p>Запускать заново нужно только если хочешь изменить стиль графиков.</p>
 <hr />
 <h2 id="7-что-делать-в-первый-день--конкретный-план">7. Что делать в первый день — конкретный план</h2>
 <p>Если ты прямо сейчас сел за компьютер:</p>
 <ol>
-<li><strong>0:00</strong> — открыл VSCode, открыл папку <code>trading/</code></li>
+<li><strong>0:00</strong> — открыл VSCode, открыл папку <code>forex-toolkit/</code></li>
 <li><strong>0:05</strong> — открыл <a href="../forex-guide/">forex-guide.md</a>, включил preview (Cmd+Shift+V)</li>
 <li><strong>0:10</strong> — начал читать. <strong>Прочитай разделы 1–7</strong> (это самое важное: что такое forex, термины, риск-менеджмент). На это ~1.5 часа.</li>
 <li><strong>1:30</strong> — сделай <strong>перерыв 30 мин</strong>. Не пытайся прочитать всё за раз.</li>
@@ -4905,7 +4924,7 @@
 <li><strong>3:00</strong> — открой <a href="../docs/technical-analysis/">docs/technical-analysis.md</a>. Не нужно понимать всё с первого раза — <strong>изучай картинки</strong>, читай подписи.</li>
 <li><strong>4:00</strong> — посмотри <a href="../docs/strategy-details/">docs/strategy-details.md</a>, пока без углубления.</li>
 <li><strong>4:30</strong> — запусти калькулятор позиции один раз — просто чтобы понять, как он работает:
-   <div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>.venv/bin/python<span class="w"> </span>tools/position_calculator.py
+   <div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>.venv/bin/python<span class="w"> </span>tools/position_calculator.py
 </code></pre></div></li>
 <li><strong>5:00</strong> — закрой компьютер. <strong>Завтра</strong> перечитай главный гайд, потом начинай выбирать брокера.</li>
 </ol>
@@ -4921,25 +4940,25 @@
 </ul>
 <hr />
 <h2 id="9-если-что-то-не-работает">9. Если что-то не работает</h2>
-<h3 id="скрипт-не-запускается--command-not-found">Скрипт не запускается — «command not found»</h3>
-<p>Проверь, что ты находишься в папке <code>trading/</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="nb">pwd</span>
-<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="c1"># должно показать: /Users/mukhammadamir/Sites/WORK/trading</span>
+<h3 id="скрипт-не-запускается--command-not-found-или-no-such-file">Скрипт не запускается — «command not found» или «No such file»</h3>
+<p>Проверь, что ты находишься в папке <code>forex-toolkit/</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="nb">pwd</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="c1"># путь должен кончаться на: forex-toolkit</span>
 </code></pre></div>
-<p>Если нет — <code>cd /Users/mukhammadamir/Sites/WORK/trading</code>.</p>
+<p>Если нет — <code>cd ~/forex-toolkit</code>. Если да — значит, ещё не сделан шаг 2 из раздела 5.</p>
 <h3 id="скрипт-пишет-no-module-named-matplotlib">Скрипт пишет «No module named 'matplotlib'»</h3>
 <p>Запускай через <code>.venv/bin/python</code>, а не просто <code>python</code> или <code>python3</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="c1"># ❌ Так не работает:</span>
-<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>python<span class="w"> </span>tools/position_calculator.py
-<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>
-<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="c1"># ✅ Так работает:</span>
-<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>.venv/bin/python<span class="w"> </span>tools/position_calculator.py
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="c1"># ❌ Так не работает:</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>python<span class="w"> </span>tools/position_calculator.py
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="c1"># ✅ Так работает:</span>
+<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>.venv/bin/python<span class="w"> </span>tools/position_calculator.py
 </code></pre></div>
 <h3 id="картинки-в-markdown-не-отображаются">Картинки в Markdown не отображаются</h3>
 <p>Открывай Markdown через <strong>VSCode preview</strong> (Cmd+Shift+V) или загрузи папку на GitHub.</p>
 <h3 id="скрипт-position_calculatorpy-пишет-нет-такой-пары">Скрипт <code>position_calculator.py</code> пишет «нет такой пары»</h3>
 <p>Поддерживаются мажоры. Список:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>.venv/bin/python<span class="w"> </span>tools/position_calculator.py<span class="w"> </span>--list-pairs
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>.venv/bin/python<span class="w"> </span>tools/position_calculator.py<span class="w"> </span>--list-pairs
 </code></pre></div>
 <hr />
 <h2 id="10-итог">10. Итог</h2>
@@ -4977,7 +4996,7 @@
     <span class="md-icon" title="Последнее обновление">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="24 декабря 2026 г. 05:00:30 UTC">24 декабря 2026 г.</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="1 января 2027 г. 11:56:15 UTC">1 января 2027 г.</span>
   </span>
 
     
@@ -5191,7 +5210,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      &copy; 2026 <a href="https://github.com/MukhammadAmir-Akbarov" target="_blank">Mukhammad Amir Akbarov</a> &middot;
+      &copy; 2026–2027 <a href="https://github.com/MukhammadAmir-Akbarov" target="_blank">Mukhammad Amir Akbarov</a> &middot;
 Код — <a href="https://github.com/MukhammadAmir-Akbarov/forex-toolkit/blob/main/LICENSE" target="_blank">MIT</a>,
 контент — <a href="https://github.com/MukhammadAmir-Akbarov/forex-toolkit/blob/main/LICENSE-CONTENT.md" target="_blank">CC BY 4.0</a> &middot;
 Образовательный материал, не финансовый совет

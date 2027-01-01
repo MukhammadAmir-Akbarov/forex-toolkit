@@ -4459,30 +4459,32 @@ function ftkSetDone(id, val) {
 }
 
 /* ── STREAK ─────────────────────────────────────────────────── */
-function ftkGetStreak() {
-  return parseInt(ftkGet('progress-streak') || '0', 10);
+// Местная дата YYYY-MM-DD: по UTC новый день в Ташкенте начинался бы только в 5 утра.
+function ftkLocalDay(shift) {
+  var d = new Date();
+  d.setDate(d.getDate() + shift);
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' +
+    String(d.getDate()).padStart(2, '0');
 }
 function ftkGetLastDay() {
   return ftkGet('progress-lastday') || '';
 }
+// Прерванная серия — это ноль, а не последнее число.
+function ftkGetStreak() {
+  var last = ftkGetLastDay();
+  if (last !== ftkLocalDay(0) && last !== ftkLocalDay(-1)) return 0;
+  return parseInt(ftkGet('progress-streak') || '0', 10);
+}
 
 function ftkMarkDay() {
-  var today = new Date().toISOString().slice(0, 10); // YYYY-MM-DD
-  var last  = ftkGetLastDay();
-  var streak = ftkGetStreak();
+  var today = ftkLocalDay(0);
 
-  if (last === today) {
+  if (ftkGetLastDay() === today) {
     ftkShowToast('Сегодня уже отмечено. Возвращайся завтра!');
     return;
   }
 
-  var yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
-  if (last === yesterday) {
-    streak = streak + 1;
-  } else {
-    streak = 1; // streak broken or first time
-  }
-
+  var streak = ftkGetStreak() + 1;
   ftkSet('progress-streak', String(streak));
   ftkSet('progress-lastday', today);
   ftkRender();
@@ -4514,23 +4516,18 @@ function ftkRender() {
   document.getElementById('ftk-bar-pct-txt').textContent = done + ' / ' + FTK_TOTAL;
 
   // Streak
-  var streak = ftkGetStreak();
-  var last   = ftkGetLastDay();
-  document.getElementById('ftk-streak').textContent = streak;
+  var last = ftkGetLastDay();
+  document.getElementById('ftk-streak').textContent = ftkGetStreak();
 
-  var today = new Date().toISOString().slice(0, 10);
   var streakMsg;
-  if (last === today) {
+  if (last === ftkLocalDay(0)) {
     streakMsg = 'Сегодня уже отмечено. Отличная работа!';
-  } else if (streak === 0) {
+  } else if (!last) {
     streakMsg = 'Нажми «Отметить день», чтобы начать стрик.';
+  } else if (last === ftkLocalDay(-1)) {
+    streakMsg = 'Не забудь отметить сегодня, иначе стрик сгорит!';
   } else {
-    var yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
-    if (last === yesterday) {
-      streakMsg = 'Не забудь отметить сегодня, иначе стрик сгорит!';
-    } else {
-      streakMsg = 'Стрик прервался. Начни заново — нажми «Отметить день».';
-    }
+    streakMsg = 'Стрик прервался. Начни заново — нажми «Отметить день».';
   }
   document.getElementById('ftk-streak-msg').textContent = streakMsg;
 
@@ -4701,7 +4698,7 @@ document.addEventListener('DOMContentLoaded', ftkRender);
     <span class="md-icon" title="Последнее обновление">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="1 января 2027 г. 10:21:18 UTC">1 января 2027 г.</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="1 января 2027 г. 11:56:15 UTC">1 января 2027 г.</span>
   </span>
 
     
@@ -4915,7 +4912,7 @@ document.addEventListener('DOMContentLoaded', ftkRender);
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      &copy; 2026 <a href="https://github.com/MukhammadAmir-Akbarov" target="_blank">Mukhammad Amir Akbarov</a> &middot;
+      &copy; 2026–2027 <a href="https://github.com/MukhammadAmir-Akbarov" target="_blank">Mukhammad Amir Akbarov</a> &middot;
 Код — <a href="https://github.com/MukhammadAmir-Akbarov/forex-toolkit/blob/main/LICENSE" target="_blank">MIT</a>,
 контент — <a href="https://github.com/MukhammadAmir-Akbarov/forex-toolkit/blob/main/LICENSE-CONTENT.md" target="_blank">CC BY 4.0</a> &middot;
 Образовательный материал, не финансовый совет

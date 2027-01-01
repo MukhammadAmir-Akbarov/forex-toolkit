@@ -17,8 +17,7 @@
     ru: {
       loading: "Загрузка эпизодов...",
       loadError: "Не удалось загрузить эпизоды. Обновите страницу.",
-      episode: "Эпизод",
-      of: "из",
+      episode: function (n, total) { return "Эпизод " + n + " из " + total; },
       pair: "Пара",
       timeframe: "Таймфрейм",
       direction: "1. Выбери направление",
@@ -75,8 +74,7 @@
     en: {
       loading: "Loading episodes...",
       loadError: "Could not load episodes. Refresh the page.",
-      episode: "Episode",
-      of: "of",
+      episode: function (n, total) { return "Episode " + n + " of " + total; },
       pair: "Pair",
       timeframe: "Timeframe",
       direction: "1. Choose direction",
@@ -133,8 +131,7 @@
     uz: {
       loading: "Epizodlar yuklanmoqda...",
       loadError: "Epizodlarni yuklab bo'lmadi. Sahifani yangilang.",
-      episode: "Epizod",
-      of: "dan",
+      episode: function (n, total) { return total + " epizoddan " + n + "-epizod"; },
       pair: "Juftlik",
       timeframe: "Taymfreym",
       direction: "1. Yo'nalishni tanlang",
@@ -159,7 +156,7 @@
       next: "Keyingi epizod",
       finish: "Statistika",
       wins: "G'alaba",
-      losses: "Zarar",
+      losses: "Mag'lubiyat",
       skips: "O'tkazildi",
       trades: "Savdo",
       winrate: "WinRate",
@@ -536,7 +533,7 @@
     var result = document.getElementById("rp-result");
     result.style.display = "none";
     document.getElementById("rp-meta").textContent =
-      T.episode + " " + (idx + 1) + " " + T.of + " " + order.length +
+      T.episode(idx + 1, order.length) +
       " | " + ep.pair + " " + ep.tf +
       " | " + T.atr + ": " + ep.atr + " " + T.pips;
     document.getElementById("rp-hint").textContent = T.chooseDirection;
@@ -1003,14 +1000,13 @@
       minPips = Math.min(minPips, candle[2]);
       maxPips = Math.max(maxPips, candle[1]);
     });
-    if (!showFuture && levels.entry !== null) {
-      ["entry", "sl", "tp"].forEach(function (name) {
-        if (levels[name] === null) return;
-        var value = (levels[name] - ep.base) / ep.pip;
-        minPips = Math.min(minPips, value);
-        maxPips = Math.max(maxPips, value);
-      });
-    }
+    // Уровни держим в кадре и при проигрывании: далёкий стоп или цель уходили за край.
+    ["entry", "sl", "tp"].forEach(function (name) {
+      if (levels[name] === null) return;
+      var value = (levels[name] - ep.base) / ep.pip;
+      minPips = Math.min(minPips, value);
+      maxPips = Math.max(maxPips, value);
+    });
     var range = maxPips - minPips || 10;
     minPips -= range * 0.12;
     maxPips += range * 0.12;
