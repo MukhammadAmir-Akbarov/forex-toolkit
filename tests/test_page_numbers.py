@@ -16,6 +16,7 @@ from collections import Counter
 from pathlib import Path
 from types import SimpleNamespace
 
+import handbook_chapters
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -296,9 +297,10 @@ def test_every_token_has_a_value() -> None:
 
 
 def test_the_printed_guide_has_no_tokens() -> None:
-    """PDF и DOCX собираются из этих файлов мимо хука."""
-    for path in DOCS.glob("forex-guide*.md"):
-        assert not _tokens(path), path.name
+    """PDF и DOCX собираются из этих глав мимо хука."""
+    for lang in ("ru", *handbook_chapters.LOCALES):
+        for _, path in handbook_chapters.chapters(lang):
+            assert not _tokens(path), path.name
 
 
 def _render(markdown: str) -> str:
