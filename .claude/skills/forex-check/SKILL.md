@@ -13,7 +13,7 @@ description: Pre-commit health check for the forex-toolkit repo — runs the tes
    ```bash
    .venv/bin/pytest -q
    ```
-   Все 74+ должны проходить.
+   Проходить должны все.
 
 2. **Линт + формат** (если `ruff` установлен; иначе отметь «пропущено»)
    ```bash
@@ -26,15 +26,17 @@ description: Pre-commit health check for the forex-toolkit repo — runs the tes
    .venv/bin/mypy forex_toolkit
    ```
 
-4. **Документация собирается** (без `--strict` — в репо есть унаследованные
-   битые якоря; падать на них не нужно)
+4. **Документация собирается строго** (как в CI: битая ссылка или якорь — ошибка)
    ```bash
-   .venv/bin/mkdocs build 2>&1 | tail -5
+   .venv/bin/mkdocs build --strict 2>&1 | tail -5
+   .venv/bin/python tools/check_links.py
    ```
 
-5. **Нет дублей доков** (корень не должен дублировать `_mkdocs/`)
+5. **Документация не разошлась**: дубли в корне, устаревшие переводы, старые факты
    ```bash
    .venv/bin/python tools/check_docs_sync.py
+   .venv/bin/python tools/check_translation_drift.py --fail-on-drift
+   .venv/bin/python tools/check_freshness.py --fail
    ```
 
 6. **Wheel-CLI не сломан** (быстрая проверка импорта точек входа)

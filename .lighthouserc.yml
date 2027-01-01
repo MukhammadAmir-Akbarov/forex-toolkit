@@ -18,8 +18,7 @@ ci:
       - http://localhost/uz/tools/margin-calculator/
     numberOfRuns: 1
     settings:
-      # Мобильный профиль — соответствует целевой аудитории (UZ на телефоне).
-      preset: desktop  # desktop быстрее в CI; mobile проверяем через throttling
+      # Без preset Lighthouse меряет телефон на медленном 4G — так и читают в UZ.
       throttlingMethod: simulate
       # Тихий headless Chromium.
       chromeFlags: "--no-sandbox --headless"

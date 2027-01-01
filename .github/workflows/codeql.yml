@@ -39,7 +39,7 @@ jobs:
       - name: Initialize CodeQL
         uses: github/codeql-action/init@v4
         with:
-          language: ${{ matrix.language }}
+          languages: ${{ matrix.language }}
           # security-and-quality шумит на учебных скриптах в tools/;
           # нам нужны именно уязвимости.
           queries: security-extended

@@ -92,6 +92,33 @@ plugins:
           name: 🇬🇧 English
           build: true
           site_name: "Forex Trading Toolkit (English)"
+          # Подписи переключателя темы: порядок тот же, что в theme.palette ниже.
+          theme:
+            palette:
+              - toggle:
+                  name: Switch to light theme
+              - toggle:
+                  name: Switch to dark theme
+          extra:
+            analytics:
+              feedback:
+                title: Was this page helpful?
+                ratings:
+                  - icon: material/emoticon-happy-outline
+                    name: This page helped
+                    data: 1
+                    note: Thanks for the feedback!
+                  - icon: material/emoticon-sad-outline
+                    name: This page could be better
+                    data: 0
+                    note: |
+                      Thanks! Help us improve —
+                      <a href="https://github.com/MukhammadAmir-Akbarov/forex-toolkit/discussions" target="_blank">tell us in Discussions</a>.
+          copyright: |
+            &copy; 2026–2027 <a href="https://github.com/MukhammadAmir-Akbarov" target="_blank">Mukhammad Amir Akbarov</a> &middot;
+            Code — <a href="https://github.com/MukhammadAmir-Akbarov/forex-toolkit/blob/main/LICENSE" target="_blank">MIT</a>,
+            content — <a href="https://github.com/MukhammadAmir-Akbarov/forex-toolkit/blob/main/LICENSE-CONTENT.md" target="_blank">CC BY 4.0</a> &middot;
+            Educational material, not financial advice
           # Перевод заголовков меню (ключ = русский заголовок из nav ниже).
           nav_translations:
             "Начало": "Start"
@@ -189,11 +216,6 @@ plugins:
             "Order Flow / Volume Profile": "Order Flow / Volume Profile"
             "Crypto trading": "Crypto trading"
             "Stocks basics": "Stocks basics"
-            "Брокеры для УЗ": "Brokers for Uzbekistan"
-            "Вывод денег": "Withdrawing money"
-            "🧾 Калькулятор налога": "🧾 Tax calculator"
-            "🚨 Защита от скама": "🚨 Scam protection"
-            "Сообщества": "Communities"
             "🎮 Тренажёр Replay": "🎮 Replay Trainer"
             "🕯️ Тренажёр паттернов": "🕯️ Pattern trainer"
             "📰 Симулятор новостей": "📰 News simulator"
@@ -201,10 +223,42 @@ plugins:
             "🌍 Перенос на другие пары": "🌍 Carrying over to other pairs"
             "🏁 Какая стратегия лучше": "🏁 Which strategy is better"
             "🎚️ Ведение открытой позиции": "🎚️ Managing an open trade"
+            "📊 Волатильность и корреляции": "📊 Volatility and correlations"
+            "📅 Неделя на рынке": "📅 The week on the market"
+            "🗓️ Сезонность пар": "🗓️ Pair seasonality"
+            "🧱 Тренажёр DOM/ленты": "🧱 Order book and tape trainer"
+            "⏱️ Дрель сайзинга": "⏱️ Sizing drill"
         - locale: uz
           name: 🇺🇿 O'zbek
           build: true
           site_name: "Forex Trading Toolkit (O'zbek)"
+          # Подписи переключателя темы: порядок тот же, что в theme.palette ниже.
+          theme:
+            palette:
+              - toggle:
+                  name: Yorug' mavzuga o'tish
+              - toggle:
+                  name: Qorong'i mavzuga o'tish
+          extra:
+            analytics:
+              feedback:
+                title: Sahifa foydali bo'ldimi?
+                ratings:
+                  - icon: material/emoticon-happy-outline
+                    name: Bu sahifa yordam berdi
+                    data: 1
+                    note: Fikringiz uchun rahmat!
+                  - icon: material/emoticon-sad-outline
+                    name: Bu sahifani yaxshilash mumkin
+                    data: 0
+                    note: |
+                      Rahmat! Yaxshilashga yordam bering —
+                      <a href="https://github.com/MukhammadAmir-Akbarov/forex-toolkit/discussions" target="_blank">Discussions bo'limida yozing</a>.
+          copyright: |
+            &copy; 2026–2027 <a href="https://github.com/MukhammadAmir-Akbarov" target="_blank">Mukhammad Amir Akbarov</a> &middot;
+            Kod — <a href="https://github.com/MukhammadAmir-Akbarov/forex-toolkit/blob/main/LICENSE" target="_blank">MIT</a>,
+            kontent — <a href="https://github.com/MukhammadAmir-Akbarov/forex-toolkit/blob/main/LICENSE-CONTENT.md" target="_blank">CC BY 4.0</a> &middot;
+            Ta'lim materiali, moliyaviy maslahat emas
           # Menyu sarlavhalari tarjimasi (kalit = pastdagi nav'dagi ruscha sarlavha).
           nav_translations:
             "Начало": "Boshlash"
@@ -230,7 +284,7 @@ plugins:
             "📈 Реальный анализ EUR/USD": "📈 Real tahlil EUR/USD"
             "❓ Forex nima? (с чего начать)": "❓ Forex nima? (shu yerdan boshlang)"
             "Брокеры для УЗ": "O'zbekiston uchun brokerlar"
-            "Вывод денег": "Pul yechish"
+            "Вывод денег": "Pul yechib olish"
             "🧾 Калькулятор налога": "🧾 Soliq kalkulyatori"
             "🚨 Защита от скама": "🚨 Firibgarlikdan himoya"
             "⚖️ Закон и форекс": "⚖️ Qonun va foreks"
@@ -289,7 +343,7 @@ plugins:
             "🎴 Тренажёр карточек": "🎴 Kartochka mashqi"
             "🎯 Квиз — готов к реалу?": "🎯 Kviz — real hisobga tayyormisan?"
             "🎲 Риск разорения": "🎲 Vayron bo'lish xavfi"
-            "🩹 Восстановление просадки": "🩹 Tushishdan tiklanish"
+            "🩹 Восстановление просадки": "🩹 Cho'kishdan tiklanish"
             "🚦 Готов ли я к реалу?": "🚦 Realga tayyormanmi?"
             "💼 Жить с трейдинга": "💼 Treyding bilan yashash"
             "🎓 Итоговый экзамен": "🎓 Yakuniy imtihon"
@@ -302,11 +356,6 @@ plugins:
             "Order Flow / Volume Profile": "Order Flow / Volume Profile"
             "Crypto trading": "Kripto savdosi"
             "Stocks basics": "Aksiyalar asoslari"
-            "Брокеры для УЗ": "O'zbekiston uchun brokerlar"
-            "Вывод денег": "Pul yechib olish"
-            "🧾 Калькулятор налога": "🧾 Soliq kalkulyatori"
-            "🚨 Защита от скама": "🚨 Firibgarlikdan himoya"
-            "Сообщества": "Hamjamiyatlar"
             "🎮 Тренажёр Replay": "🎮 Replay Mashqi"
             "🕯️ Тренажёр паттернов": "🕯️ Figuralar trenajyori"
             "📰 Симулятор новостей": "📰 Yangiliklar simulyatori"
@@ -314,6 +363,11 @@ plugins:
             "🌍 Перенос на другие пары": "🌍 Boshqa juftliklarga ko'chirish"
             "🏁 Какая стратегия лучше": "🏁 Qaysi strategiya yaxshiroq"
             "🎚️ Ведение открытой позиции": "🎚️ Ochiq savdoni boshqarish"
+            "📊 Волатильность и корреляции": "📊 Volatillik va korrelyatsiyalar"
+            "📅 Неделя на рынке": "📅 Bozorda bir hafta"
+            "🗓️ Сезонность пар": "🗓️ Juftliklar mavsumiyligi"
+            "🧱 Тренажёр DOM/ленты": "🧱 Stakan va lenta trenajyori"
+            "⏱️ Дрель сайзинга": "⏱️ Lot hisoblash mashqi"
   # Дата последнего обновления страницы (из git-истории).
   # ВАЖНО: должен идти ПОСЛЕ i18n (i18n добавляет переменную locale).
   - git-revision-date-localized:
@@ -553,7 +607,7 @@ extra:
             <a href="https://github.com/MukhammadAmir-Akbarov/forex-toolkit/discussions" target="_blank">опиши в Discussions</a>.
 
 copyright: |
-  &copy; 2026 <a href="https://github.com/MukhammadAmir-Akbarov" target="_blank">Mukhammad Amir Akbarov</a> &middot;
+  &copy; 2026–2027 <a href="https://github.com/MukhammadAmir-Akbarov" target="_blank">Mukhammad Amir Akbarov</a> &middot;
   Код — <a href="https://github.com/MukhammadAmir-Akbarov/forex-toolkit/blob/main/LICENSE" target="_blank">MIT</a>,
   контент — <a href="https://github.com/MukhammadAmir-Akbarov/forex-toolkit/blob/main/LICENSE-CONTENT.md" target="_blank">CC BY 4.0</a> &middot;
   Образовательный материал, не финансовый совет
