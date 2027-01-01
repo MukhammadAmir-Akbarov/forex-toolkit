@@ -101,3 +101,18 @@ def test_card_rejected_by_telegram_is_an_error(monkeypatch):
     monkeypatch.setattr(requests, "post", lambda *_, **__: answer)
     with pytest.raises(RuntimeError, match="403"):
         daily_card.send_message("привет", "t", "@kanal")
+
+
+def test_schedule_survives_github_delays() -> None:
+    """Опоздание до 9 часов не должно уносить карточку на вторую половину дня."""
+    root = Path(__file__).resolve().parent.parent
+    workflow = (root / ".github" / "workflows" / "daily-card.yml").read_text(
+        encoding="utf-8"
+    )
+    minute, hours = re.search(r'cron: "(\d+) ([\d,]+) \* \* \*"', workflow).groups()
+    for delay in range(10):
+        local = sorted((int(hour) + delay + 5) % 24 for hour in hours.split(","))
+        first = next(hour for hour in local if hour >= 8)
+        assert first <= 10, (
+            f"при опоздании {delay} ч карточка придёт в {first}:{minute}"
+        )
