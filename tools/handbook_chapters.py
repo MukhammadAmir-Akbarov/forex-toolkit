@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Состав глав печатного учебника на трёх языках.
 
-Вынесено из ``build_pdf.py`` отдельным модулем сознательно: сборка PDF требует
-reportlab (extra ``docs``), а состав глав нужно проверять в обычном прогоне
-тестов, где стоит только ``dev``. Импорт этого модуля ничего тяжёлого не тянет.
+Отдельный модуль сознательно: сборщикам (``build_pdf.py``, ``build_docx.py``)
+нужен extra ``docs``, а состав глав проверяется в обычном прогоне тестов, где
+стоит только ``dev``. Импорт этого модуля ничего тяжёлого не тянет.
 
 Правило: **порядок и состав задаёт только RU-список**, EN и UZ получаются из
 него подстановкой суффикса локали. Раньше три списка писались руками и
@@ -13,6 +13,8 @@ reportlab (extra ``docs``), а состав глав нужно проверят
 
 from __future__ import annotations
 
+import argparse
+from collections.abc import Callable
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -90,3 +92,66 @@ def chapters(lang: str) -> list[tuple[str, Path]]:
         (titles.get(ru_title, ru_title), translated_path(ru_path, lang))
         for ru_title, ru_path in CHAPTERS_RU
     ]
+
+
+# Обложка: одинаковая в PDF и DOCX.
+COVERS: dict[str, dict[str, str]] = {
+    "ru": {
+        "title": "Forex Trading Handbook",
+        "subtitle": "Полный учебный гайд для новичка",
+        "tagline": (
+            "Теория · Технический анализ · Стратегии\n"
+            "Психология · Шаблоны · Инструменты"
+        ),
+        "warning_label": "⚠️ ВНИМАНИЕ:",
+        "warning": (
+            "Этот документ — образовательный материал, а НЕ финансовый совет. "
+            "Forex — высокорисковая деятельность. По данным ESMA, 74-89% розничных "
+            "трейдеров теряют деньги. Никогда не торгуй на деньги, которые не "
+            "готов потерять. Минимум 3 месяца демо-счёта."
+        ),
+    },
+    "en": {
+        "title": "Forex Trading Handbook",
+        "subtitle": "A complete learning guide for beginners",
+        "tagline": (
+            "Theory · Technical analysis · Strategies\nPsychology · Templates · Tools"
+        ),
+        "warning_label": "⚠️ WARNING:",
+        "warning": (
+            "This document is educational material, NOT financial advice. "
+            "Forex is a high-risk activity. According to ESMA data, 74-89% of "
+            "retail traders lose money. Never trade with money you cannot afford "
+            "to lose. Minimum 3 months on a demo account before going live."
+        ),
+    },
+    "uz": {
+        "title": "Forex Treyding Qo'llanmasi",
+        "subtitle": "Yangi boshlovchilar uchun to'liq o'quv qo'llanma",
+        "tagline": (
+            "Nazariya · Texnik tahlil · Strategiyalar\n"
+            "Psixologiya · Shablonlar · Asboblar"
+        ),
+        "warning_label": "⚠️ DIQQAT:",
+        "warning": (
+            "Bu hujjat — o'quv materiali, moliyaviy maslahat EMAS. "
+            "Forex — yuqori xavfli faoliyat. ESMA ma'lumotlariga ko'ra, chakana "
+            "treyderlarning 74-89% pul yo'qotadi. Hech qachon yo'qotishga tayyor "
+            "bo'lmagan pulga savdo qilmang. Real hisobdan oldin kamida 3 oy demo."
+        ),
+    },
+}
+
+
+def main(build: Callable[[str, Path], Path], description: str) -> int:
+    """Общая командная строка сборщиков: ``--lang`` и ``--out-dir``."""
+    parser = argparse.ArgumentParser(description=description)
+    parser.add_argument(
+        "--lang", choices=[*COVERS, "all"], default="ru", help="all — все три языка"
+    )
+    parser.add_argument("--out-dir", type=Path, default=ROOT, help="куда положить файл")
+    args = parser.parse_args()
+    for lang in COVERS if args.lang == "all" else [args.lang]:
+        path = build(lang, args.out_dir)
+        print(f"✓ {path} ({path.stat().st_size // 1024} KB)")
+    return 0

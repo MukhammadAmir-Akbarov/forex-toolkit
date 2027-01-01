@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
-Сборка всех .md в один PDF-учебник через reportlab.
+Сборка глав из _mkdocs/ в один PDF-учебник через reportlab.
 
-Запуск:
-  .venv/bin/python tools/build_pdf.py
+Запуск (нужны зависимости .[dev,docs]):
+  .venv/bin/python tools/build_pdf.py --lang ru|en|uz|all [--out-dir ПАПКА]
 
-Создаёт: forex-handbook.pdf — компактный учебник для печати.
+Создаёт: forex-handbook.pdf, forex-handbook-en.pdf, forex-handbook-uz.pdf.
 """
 
 from __future__ import annotations
@@ -13,6 +13,7 @@ from __future__ import annotations
 import re
 import sys
 from pathlib import Path
+from xml.sax.saxutils import escape
 
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_CENTER, TA_JUSTIFY
@@ -28,19 +29,27 @@ from reportlab.platypus import (
     Paragraph,
     SimpleDocTemplate,
     Spacer,
+    Table,
+    XPreformatted,
 )
 
 try:
     import handbook_chapters
+    import handbook_markdown
 except ModuleNotFoundError:  # запуск не из каталога tools/
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import handbook_chapters
+    import handbook_markdown
 
+from handbook_markdown import Block, Run
 
-ROOT = Path(__file__).resolve().parent.parent
-SRC = ROOT / "_mkdocs"  # единственный источник правды для контента доков
-IMG_DIR = SRC / "docs" / "images"
-OUT = ROOT / "forex-handbook.pdf"
+FILES = {
+    "ru": "forex-handbook.pdf",
+    "en": "forex-handbook-en.pdf",
+    "uz": "forex-handbook-uz.pdf",
+}
+# Ширина текста: A4 минус поля по 2 см и внутренние отступы рамки reportlab.
+TEXT_WIDTH = A4[0] - 4 * cm - 12
 
 # Имена зарегистрированных шрифтов с кириллицей
 FONT_REGULAR = "DejaVu"
@@ -91,54 +100,21 @@ def register_cyrillic_fonts() -> None:
     )
 
 
-# Состав глав живёт в отдельном модуле без зависимости от reportlab, чтобы его
-# можно было проверять тестами в обычном прогоне (см. handbook_chapters.py).
-# Отсутствующие файлы build() пропускает автоматически (path.exists()).
-CHAPTERS_RU = handbook_chapters.chapters("ru")
-CHAPTERS_EN = handbook_chapters.chapters("en")
-CHAPTERS_UZ = handbook_chapters.chapters("uz")
-
-LANG_CONFIGS = {
-    "ru": {
-        "chapters": CHAPTERS_RU,
-        "out": ROOT / "forex-handbook.pdf",
-        "title": "Forex Trading Handbook",
-        "subtitle": "Полный учебный гайд для новичка",
-        "warning": (
-            "Этот документ — образовательный материал, а НЕ финансовый совет. "
-            "Forex — высокорисковая деятельность. По данным ESMA, 74-89% розничных "
-            "трейдеров теряют деньги. Никогда не торгуй на деньги, которые не "
-            "готов потерять. Минимум 3 месяца демо-счёта."
-        ),
-    },
-    "en": {
-        "chapters": CHAPTERS_EN,
-        "out": ROOT / "forex-handbook-en.pdf",
-        "title": "Forex Trading Handbook",
-        "subtitle": "A complete learning guide for beginners",
-        "warning": (
-            "This document is educational material, NOT financial advice. "
-            "Forex is a high-risk activity. According to ESMA data, 74-89% of "
-            "retail traders lose money. Never trade with money you cannot afford "
-            "to lose. Minimum 3 months on a demo account before going live."
-        ),
-    },
-    "uz": {
-        "chapters": CHAPTERS_UZ,
-        "out": ROOT / "forex-handbook-uz.pdf",
-        "title": "Forex Treyding Qo'llanmasi",
-        "subtitle": "Yangi boshlovchilar uchun to'liq o'quv qo'llanma",
-        "warning": (
-            "Bu hujjat — o'quv materiali, moliyaviy maslahat EMAS. "
-            "Forex — yuqori xavfli faoliyat. ESMA ma'lumotlariga ko'ra, chakana "
-            "treyderlarning 74-89% pul yo'qotadi. Hech qachon yo'qotishga tayyor "
-            "bo'lmagan pulga savdo qilmang. Real hisobdan oldin kamida 3 oy demo."
-        ),
-    },
+# Цветных эмодзи в DejaVu нет. Знаки со смыслом меняем на похожие из шрифта,
+# остальные (украшения) убираем — иначе на их месте чёрные квадраты.
+SYMBOLS = {
+    "✅": ("✔", "#15803d"),
+    "❌": ("✘", "#dc2626"),
+    "⛔": ("✘", "#dc2626"),
+    "🚫": ("✘", "#dc2626"),
+    "🚩": ("⚑", "#dc2626"),
+    "⭐": ("★", "#d97706"),
+    "🔴": ("●", "#dc2626"),
+    "🟠": ("●", "#ea580c"),
+    "🟡": ("●", "#eab308"),
+    "🟢": ("●", "#16a34a"),
+    "🔵": ("●", "#2563eb"),
 }
-
-# Backwards-compatible alias for old code paths
-CHAPTERS = CHAPTERS_RU
 
 
 # ---------- Стили ----------
@@ -170,6 +146,7 @@ def make_styles():
             parent=base["Heading1"],
             fontName=f"{FONT_REGULAR}-Bold",
             fontSize=22,
+            leading=27,
             textColor=colors.HexColor("#1e40af"),
             spaceBefore=20,
             spaceAfter=12,
@@ -180,6 +157,7 @@ def make_styles():
             parent=base["Heading2"],
             fontName=f"{FONT_REGULAR}-Bold",
             fontSize=16,
+            leading=20,
             textColor=colors.HexColor("#1f2937"),
             spaceBefore=16,
             spaceAfter=8,
@@ -190,10 +168,30 @@ def make_styles():
             parent=base["Heading3"],
             fontName=f"{FONT_REGULAR}-Bold",
             fontSize=13,
+            leading=16,
             textColor=colors.HexColor("#374151"),
             spaceBefore=10,
             spaceAfter=6,
             keepWithNext=True,
+        ),
+        "h4": ParagraphStyle(
+            "h4",
+            parent=base["Heading4"],
+            fontName=f"{FONT_REGULAR}-Bold",
+            fontSize=11,
+            leading=14,
+            textColor=colors.HexColor("#374151"),
+            spaceBefore=8,
+            spaceAfter=4,
+            keepWithNext=True,
+        ),
+        "tagline": ParagraphStyle(
+            "tagline",
+            parent=base["Normal"],
+            fontName=FONT_REGULAR,
+            fontSize=10,
+            leading=14,
+            alignment=TA_CENTER,
         ),
         "body": ParagraphStyle(
             "body",
@@ -210,9 +208,38 @@ def make_styles():
             fontName=FONT_REGULAR,
             fontSize=10,
             leading=14,
-            leftIndent=15,
+            leftIndent=20,
             bulletIndent=5,
+            bulletFontName=FONT_REGULAR,
             spaceAfter=3,
+        ),
+        "cell": ParagraphStyle(
+            "cell",
+            parent=base["BodyText"],
+            fontName=FONT_REGULAR,
+            fontSize=8.5,
+            leading=11,
+            spaceBefore=0,
+            spaceAfter=0,
+        ),
+        "head": ParagraphStyle(
+            "head",
+            parent=base["BodyText"],
+            fontName=f"{FONT_REGULAR}-Bold",
+            fontSize=8.5,
+            leading=11,
+            spaceBefore=0,
+            spaceAfter=0,
+            textColor=colors.white,
+        ),
+        "caption": ParagraphStyle(
+            "caption",
+            parent=base["BodyText"],
+            fontName=f"{FONT_REGULAR}-Italic",
+            fontSize=8.5,
+            textColor=colors.HexColor("#6b7280"),
+            alignment=TA_CENTER,
+            spaceAfter=10,
         ),
         "code": ParagraphStyle(
             "code",
@@ -226,7 +253,8 @@ def make_styles():
             borderColor=colors.HexColor("#d1d5db"),
             borderWidth=1,
             borderPadding=6,
-            spaceAfter=10,
+            spaceBefore=10,  # рамка рисуется снаружи абзаца: место под неё
+            spaceAfter=14,
         ),
         "warning": ParagraphStyle(
             "warning",
@@ -238,7 +266,8 @@ def make_styles():
             borderColor=colors.HexColor("#dc2626"),
             borderWidth=1,
             borderPadding=8,
-            spaceAfter=10,
+            spaceBefore=12,
+            spaceAfter=16,
             leftIndent=5,
             rightIndent=5,
         ),
@@ -246,215 +275,149 @@ def make_styles():
     return styles
 
 
-def parse_markdown(text: str, styles: dict) -> list:
-    """Примитивный markdown → reportlab flowables."""
-    flowables = []
-    lines = text.split("\n")
-    i = 0
-    in_code = False
-    code_buffer = []
+def markup(runs: list[Run], font: str = FONT_REGULAR) -> str:
+    """Куски текста → разметка reportlab (``<b>``, ``<font>``), без эмодзи."""
+    out = []
+    for run in runs:
+        name = FONT_MONO if run.code else font
+        text = _printable(run.text, name).replace("\n", "<br/>")
+        if run.code:
+            text = f'<font name="{FONT_MONO}">{text}</font>'
+        for on, tag in ((run.bold, "b"), (run.italic, "i"), (run.strike, "strike")):
+            if on:
+                text = f"<{tag}>{text}</{tag}>"
+        out.append(text)
+    return "".join(out).strip()
 
-    while i < len(lines):
-        line = lines[i]
 
-        # Code block
-        if line.strip().startswith("```"):
-            if in_code:
-                if code_buffer:
-                    code_text = "<br/>".join(
-                        ln.replace("&", "&amp;")
-                        .replace("<", "&lt;")
-                        .replace(">", "&gt;")
-                        for ln in code_buffer
-                    )
-                    flowables.append(Paragraph(code_text, styles["code"]))
-                code_buffer = []
-                in_code = False
-            else:
-                in_code = True
-            i += 1
-            continue
+def _printable(text: str, font: str) -> str:
+    """Экранирует текст и заменяет знаки, которых нет в шрифте."""
+    glyphs = pdfmetrics.getFont(font).face.charToGlyph
+    # В моноширинном блоке эмодзи занимает две клетки: держим рамки ровными.
+    wide = font == FONT_MONO
 
-        if in_code:
-            code_buffer.append(line)
-            i += 1
-            continue
+    def swap(match: re.Match[str]) -> str:
+        char, space = match.groups()
+        if char in SYMBOLS:
+            glyph, color = SYMBOLS[char]
+            return f'<font color="{color}">{glyph}</font>{" " * wide}{space}'
+        if ord(char) in glyphs:
+            return escape(char) + space
+        return "  " + space if wide else ""
 
-        stripped = line.strip()
+    return re.sub("([^\n\ufe0f])\ufe0f?( ?)", swap, text)
 
-        # Headings
-        if stripped.startswith("# "):
-            flowables.append(Spacer(1, 12))
-            flowables.append(Paragraph(escape_html(stripped[2:]), styles["h1"]))
-        elif stripped.startswith("## "):
-            flowables.append(Paragraph(escape_html(stripped[3:]), styles["h2"]))
-        elif stripped.startswith("### "):
-            flowables.append(Paragraph(escape_html(stripped[4:]), styles["h3"]))
 
-        # Blockquote (предупреждения)
-        elif stripped.startswith("> "):
-            text = escape_html(stripped[2:])
-            text = parse_inline(text)
-            flowables.append(Paragraph(text, styles["warning"]))
+def table(block: Block, styles: dict) -> Table:
+    """Таблица с переносом в ячейках; заголовок повторяется на каждой странице."""
+    font, size = styles["head"].fontName, styles["head"].fontSize
+    widths = handbook_markdown.column_widths(
+        block.rows,
+        TEXT_WIDTH,
+        lambda text: pdfmetrics.stringWidth(text, font, size) + 12,
+    )
+    cells = [
+        [Paragraph(markup(cell), styles["cell" if n else "head"]) for cell in row]
+        for n, row in enumerate(block.rows)
+    ]
+    return Table(
+        cells,
+        colWidths=widths,
+        repeatRows=1,
+        hAlign="LEFT",
+        spaceBefore=6,
+        spaceAfter=12,
+        style=[
+            ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#1e40af")),
+            (
+                "ROWBACKGROUNDS",
+                (0, 1),
+                (-1, -1),
+                [colors.white, colors.HexColor("#f3f4f6")],
+            ),
+            ("GRID", (0, 0), (-1, -1), 0.5, colors.HexColor("#d1d5db")),
+            ("VALIGN", (0, 0), (-1, -1), "TOP"),
+            ("LEFTPADDING", (0, 0), (-1, -1), 5),
+            ("RIGHTPADDING", (0, 0), (-1, -1), 5),
+        ],
+    )
 
-        # Bullets
-        elif stripped.startswith(("- ", "* ", "+ ")):
-            text = parse_inline(escape_html(stripped[2:]))
-            flowables.append(Paragraph(f"• {text}", styles["bullet"]))
 
-        # Numbered list
-        elif re.match(r"^\d+\.\s", stripped):
-            text = parse_inline(escape_html(re.sub(r"^\d+\.\s", "", stripped)))
-            flowables.append(Paragraph(f"• {text}", styles["bullet"]))
+def code(block: Block, styles: dict) -> XPreformatted:
+    """Код и рамки из символов: строки не переносятся, длинные — мельче."""
+    text = block.runs[0].text
+    longest = max(map(len, text.split("\n")))
+    size = min(8, (TEXT_WIDTH - 20) / (0.603 * longest))  # 0.602 — клетка DejaVu Mono
+    style = ParagraphStyle(
+        "code-fit", parent=styles["code"], fontSize=size, leading=size * 1.25
+    )
+    return XPreformatted(_printable(text, FONT_MONO), style)
 
-        # Horizontal rule
-        elif stripped == "---":
-            flowables.append(Spacer(1, 6))
 
-        # Empty line
-        elif not stripped:
-            flowables.append(Spacer(1, 4))
-
-        # Image (markdown)
-        elif stripped.startswith("!["):
-            m = re.match(r"!\[([^\]]*)\]\(([^)]+)\)", stripped)
-            if m:
-                img_path = m.group(2)
-                # Резолвим относительный путь
-                if img_path.startswith("images/"):
-                    full = IMG_DIR / Path(img_path).name
-                elif img_path.startswith("../"):
-                    full = ROOT / Path(img_path).name
-                else:
-                    full = ROOT / img_path
-                if full.exists():
-                    try:
-                        img = Image(
-                            str(full),
-                            width=15 * cm,
-                            height=10 * cm,
-                            kind="proportional",
-                        )
-                        flowables.append(img)
-                        flowables.append(Spacer(1, 4))
-                    except Exception:
-                        pass
-
-        # Regular paragraph
+def flowables(blocks: list[Block], styles: dict) -> list:
+    """Блоки главы → элементы reportlab."""
+    out: list = []
+    for block in blocks:
+        text = markup(block.runs)
+        if block.kind == "heading":
+            out.append(Paragraph(text, styles[f"h{min(block.level, 4)}"]))
+        elif block.kind == "table":
+            out.append(table(block, styles))
+        elif block.kind == "code":
+            out.append(code(block, styles))
+        elif block.kind == "note":
+            out.append(Paragraph(text, styles["warning"]))
+        elif block.kind == "image":
+            out.append(
+                Image(block.path, width=15 * cm, height=10 * cm, kind="proportional")
+            )
+            out.append(Paragraph(text, styles["caption"]))
+        elif block.level:  # пункт списка или его продолжение
+            indent = 15 * (block.level - 1)
+            style = ParagraphStyle(
+                "item",
+                parent=styles["bullet"],
+                leftIndent=20 + indent,
+                bulletIndent=5 + indent,
+            )
+            out.append(Paragraph(text, style, bulletText=block.marker or None))
         else:
-            text = parse_inline(escape_html(stripped))
-            flowables.append(Paragraph(text, styles["body"]))
-
-        i += 1
-
-    return flowables
+            out.append(Paragraph(text, styles["body"]))
+    return out
 
 
-def escape_html(text: str) -> str:
-    return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
-
-
-def parse_inline(text: str) -> str:
-    """Простая обработка inline markdown."""
-    # Bold
-    text = re.sub(r"\*\*([^*]+)\*\*", r"<b>\1</b>", text)
-    # Italic
-    text = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"<i>\1</i>", text)
-    # Inline code (DejaVuMono поддерживает кириллицу, Courier — нет)
-    text = re.sub(r"`([^`]+)`", rf"<font name='{FONT_MONO}'>\1</font>", text)
-    # Strip markdown links — оставляем только текст
-    text = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text)
-    return text
-
-
-def build(lang: str = "ru") -> int:
-    if lang not in LANG_CONFIGS:
-        print(
-            f"Unknown lang: {lang!r}. Use one of: {list(LANG_CONFIGS)}", file=sys.stderr
-        )
-        return 2
-
-    cfg = LANG_CONFIGS[lang]
-    out_path = cfg["out"]
-    print(f"Building {lang.upper()} PDF → {out_path.name}")
+def build(lang: str, out_dir: Path) -> Path:
     register_cyrillic_fonts()
+    cover = handbook_chapters.COVERS[lang]
+    styles = make_styles()
+    warning = [Run(cover["warning_label"], bold=True), Run(f"\n\n{cover['warning']}")]
+    story = [
+        Spacer(1, 3 * cm),
+        Paragraph("FOREX", styles["title"]),
+        Paragraph(markup([Run(cover["subtitle"])]), styles["subtitle"]),
+        Spacer(1, 2 * cm),
+        Paragraph(markup([Run(cover["tagline"])]), styles["tagline"]),
+        Spacer(1, 4 * cm),
+        Paragraph(markup(warning), styles["warning"]),
+    ]
+    for _, path in handbook_chapters.chapters(lang):
+        story.append(PageBreak())
+        story += flowables(handbook_markdown.blocks(path), styles)
 
-    doc = SimpleDocTemplate(
-        str(out_path),
+    out = out_dir / FILES[lang]
+    SimpleDocTemplate(
+        str(out),
         pagesize=A4,
         leftMargin=2 * cm,
         rightMargin=2 * cm,
         topMargin=2 * cm,
         bottomMargin=2 * cm,
-        title=cfg["title"],
+        title=cover["title"],
         author="forex-trading project",
-    )
-
-    styles = make_styles()
-    story = []
-
-    # Title page
-    story.append(Spacer(1, 3 * cm))
-    story.append(Paragraph("📈 FOREX", styles["title"]))
-    story.append(Paragraph(cfg["subtitle"], styles["subtitle"]))
-    story.append(Spacer(1, 2 * cm))
-    if lang == "ru":
-        tagline = "Теория · Технический анализ · Стратегии<br/>Психология · Шаблоны · Инструменты"
-        warning_label = "⚠️ ВНИМАНИЕ:"
-    elif lang == "uz":
-        tagline = "Nazariya · Texnik tahlil · Strategiyalar<br/>Psixologiya · Shablonlar · Asboblar"
-        warning_label = "⚠️ DIQQAT:"
-    else:
-        tagline = "Theory · Technical analysis · Strategies<br/>Psychology · Templates · Tools"
-        warning_label = "⚠️ WARNING:"
-    story.append(Paragraph(tagline, styles["body"]))
-    story.append(Spacer(1, 4 * cm))
-    story.append(
-        Paragraph(
-            f"<b>{warning_label}</b><br/><br/>{cfg['warning']}",
-            styles["warning"],
-        )
-    )
-    story.append(PageBreak())
-
-    # Chapters
-    for title, path in cfg["chapters"]:
-        if not path.exists():
-            print(f"  ⚠️  skip (not found): {path}")
-            continue
-        print(f"  ✓ {title} ← {path.name}")
-        text = path.read_text(encoding="utf-8")
-        flowables = parse_markdown(text, styles)
-        story.extend(flowables)
-        story.append(PageBreak())
-
-    print("\nGenerating PDF...")
-    doc.build(story)
-    size_kb = out_path.stat().st_size // 1024
-    print(f"\n✓ Done: {out_path}")
-    print(f"  Size: {size_kb} KB")
-    return 0
-
-
-def main() -> int:
-    import argparse
-
-    parser = argparse.ArgumentParser(description="Build the Forex handbook PDF")
-    parser.add_argument(
-        "--lang",
-        choices=["ru", "en", "uz", "all"],
-        default="ru",
-        help="Language to build (default: ru). 'all' builds ru/en/uz.",
-    )
-    args = parser.parse_args()
-
-    if args.lang == "all":
-        rc = 0
-        for lang in ("ru", "en", "uz"):
-            rc |= build(lang)
-        return rc
-    return build(args.lang)
+        lang=lang,
+    ).build(story)
+    return out
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(handbook_chapters.main(build, "Сборка PDF-учебника"))
