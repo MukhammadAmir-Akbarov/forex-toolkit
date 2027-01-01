@@ -208,6 +208,8 @@ html { scroll-behavior: smooth; }
   text-underline-offset: 0.18em;
   transition: color 160ms ease, text-decoration-color 160ms ease;
 }
+/* Ссылка внутри текста отличалась только оттенком: при слабом зрении её не видно. */
+.md-typeset :is(p, li, td) > a:not([class]) { text-decoration-line: underline; }
 .md-typeset a:hover {
   color: var(--fx-accent);
   text-decoration-color: var(--fx-accent);
@@ -226,6 +228,17 @@ html { scroll-behavior: smooth; }
   background: color-mix(in srgb, var(--fx-accent) 26%, transparent);
   border-radius: 4px;
   padding: 0.05em 0.25em;
+}
+.md-search-result mark { color: inherit; }
+/* На телефоне поиск раскрывается на весь экран (position: fixed внутри шапки).
+   Размытие делает шапку точкой отсчёта для fixed, и окно результатов сжималось
+   до её высоты — пустой экран. Полоса разделов закрывала верх списка. */
+@media screen and (max-width: 59.9375em) {
+  [data-md-toggle="search"]:checked ~ .md-header {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  [data-md-toggle="search"]:checked ~ .md-header .md-tabs { display: none; }
 }
 
 /* --------------------------------------------------------------------------
@@ -1259,7 +1272,7 @@ label[for="__drawer"].fx-menu-hint::after {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--fx-accent);
-  opacity: 0.8;
+  opacity: 1; /* тема приглушает до 0.7, и контраста не хватает */
   margin-bottom: 0.1rem;
 }
 
@@ -1289,7 +1302,7 @@ label[for="__drawer"].fx-menu-hint::after {
 /* Copyright */
 .md-copyright {
   font-size: 0.72rem;
-  color: var(--md-default-fg-color--light);
+  color: var(--md-footer-fg-color--light); /* подвал тёмный в обеих темах */
   flex: 1;
   min-width: 0;
 }
@@ -1493,6 +1506,13 @@ label[for="__drawer"].fx-menu-hint::after {
   background: rgba(239, 68, 68, 0.09);
   color: #ef4444;
 }
+
+/* Светлая тема: яркие цвета заголовков на светлом фоне не читаются (контраст
+   1.9 при норме 4.5). Значки остаются яркими, темнеет только текст. */
+[data-md-color-scheme="default"] .md-typeset :is(.admonition, details).warning > :is(.admonition-title, summary) { color: #92400e; }
+[data-md-color-scheme="default"] .md-typeset :is(.admonition, details).note > :is(.admonition-title, summary) { color: #1d4ed8; }
+[data-md-color-scheme="default"] .md-typeset :is(.admonition, details):is(.tip, .hint, .success) > :is(.admonition-title, summary) { color: #166534; }
+[data-md-color-scheme="default"] .md-typeset :is(.admonition, details):is(.danger, .error) > :is(.admonition-title, summary) { color: #b91c1c; }
 
 /* Question — фиолетовый */
 .md-typeset .admonition.question,
@@ -2654,7 +2674,11 @@ label[for="__drawer"].fx-menu-hint::after {
   #comments,
   .md-dialog,
   .fx-progress,
-  .md-typeset .fx-reading-meta,
+  .fx-readtime,
+  .fx-reading-progress,
+  .fx-script-toggle,
+  .fx-update-banner,
+  #ftk-remind-banner,
   .md-content__button,
   .md-top {
     display: none !important;

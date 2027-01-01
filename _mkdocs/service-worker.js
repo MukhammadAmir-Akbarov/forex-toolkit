@@ -1,4 +1,4 @@
-const CACHE = "fx-toolkit-v5";
+const CACHE = "fx-toolkit-v6";
 const CORE = [
   "./",
   "./en/",
@@ -34,6 +34,7 @@ const CORE = [
   "./javascripts/widgets/trade-desk.js",
   "./javascripts/widgets/strategy-lab.js",
   "./javascripts/widgets/monte-carlo.js",
+  "./javascripts/widgets/risk-of-ruin.js",
   "./javascripts/widgets/journal.js",
   "./javascripts/widgets/replay.js",
   "./javascripts/widgets/_share-card.js",
@@ -57,6 +58,13 @@ self.addEventListener("activate", function (event) {
   self.clients.claim();
 });
 
+// Нажатие на напоминание (javascripts/reminders.js) открывает карточки.
+self.addEventListener("notificationclick", function (event) {
+  event.notification.close();
+  var data = event.notification.data;
+  if (data && data.url) event.waitUntil(self.clients.openWindow(data.url));
+});
+
 function offlinePage(url) {
   var scope = new URL(self.registration.scope).pathname;
   var relative = url.pathname.slice(scope.length);
@@ -71,8 +79,11 @@ self.addEventListener("fetch", function (event) {
   if (url.origin !== self.location.origin) return;
   if (event.request.mode === "navigate") {
     event.respondWith(fetch(event.request).then(function (response) {
-      var copy = response.clone();
-      caches.open(CACHE).then(function (cache) { cache.put(event.request, copy); });
+      // Страницу ошибки не запоминаем: без сети она заменила бы рабочую копию.
+      if (response.ok) {
+        var copy = response.clone();
+        caches.open(CACHE).then(function (cache) { cache.put(event.request, copy); });
+      }
       return response;
     }).catch(function () {
       return caches.match(event.request).then(function (cached) {
@@ -83,7 +94,10 @@ self.addEventListener("fetch", function (event) {
   }
   event.respondWith(caches.match(event.request).then(function (cached) {
     var update = fetch(event.request).then(function (response) {
-      if (response.ok) caches.open(CACHE).then(function (cache) { cache.put(event.request, response.clone()); });
+      if (response.ok) {
+        var copy = response.clone();
+        caches.open(CACHE).then(function (cache) { cache.put(event.request, copy); });
+      }
       return response;
     }).catch(function () {
       // Скрипты виджетов просят с ?v=<время сборки>, а в CORE они лежат без метки.

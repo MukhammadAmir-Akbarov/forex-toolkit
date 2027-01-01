@@ -105,7 +105,11 @@ def test_result_counts_all_five_revealed_ticks(site_url, pw_page):
     page.clock.run_for(WATCH * TICK_MS + TICK_MS)
     # Иначе часы идут и сами: на загруженной машине тики уходят между командами.
     page.clock.pause_at(page.evaluate("Date.now() / 1000") + 60)
+    shown = page.locator(".dom-book").inner_text()
     page.click("#dom-up")
+    assert page.locator(".dom-book").inner_text() == shown, (
+        "после прогноза стакан подменили: цену двигает не тот, по которому решали"
+    )
     # Порог «вверх» в stepTick лежит между 0.38 и 0.62, поэтому 0 — всегда
     # рост, 0.99 — всегда падение, каким бы ни был дисбаланс стакана.
     page.evaluate("() => { Math.random = () => 0; }")

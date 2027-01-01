@@ -56,7 +56,7 @@
     uz: {
       loading: "Volatillik va korrelyatsiyalar hisoblanmoqda…",
       loadError: "Ma'lumotni yuklab bo'lmadi. Sahifani yangilang.",
-      volTitle: "Soatlar bo'yicha volatillik (shamning o'rtacha xodi, pips)",
+      volTitle: "Soatlar bo'yicha volatillik (shamning o'rtacha harakati, pips)",
       corrTitle: "Juftliklar korrelyatsiyasi (soatlik daromadlar, −1…+1)",
       hoursUtc: "Soatlar — UTC. Toshkent = UTC+5: ustun raqamiga 5 soat qo'shing.",
       calm: "tinch",

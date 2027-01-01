@@ -75,20 +75,36 @@ def test_months_agree(pw_page, site_url):
 
 
 def test_month_picker_switches_the_period(pw_page, site_url):
+    """В марте нарушения плана стоят денег, в апреле нарушений нет."""
+    rows = ["id,date,pair,direction,risk_usd,result_usd,outcome,followed_rules"]
+    for month, bad in (("03", 4), ("04", 0)):
+        for day in range(1, 11):
+            broken = day <= bad
+            result = "-30,loss,no" if broken else "10,win,yes"
+            rows.append(
+                f"{month}{day:02d},2026-{month}-{day:02d},EURUSD,long,10,{result}"
+            )
     page = pw_page
     page.goto(f"{site_url}/journal/web-journal/")
-    page.click("#journal-demo")
+    page.set_input_files(
+        "#journal-file",
+        {
+            "name": "two-months.csv",
+            "mimeType": "text/csv",
+            "buffer": "\n".join(rows).encode(),
+        },
+    )
+    page.click('[data-quality="valid"]')
     page.wait_for_selector("#journal-habits-month")
 
-    options = page.locator("#journal-habits-month option")
-    assert options.count() >= 1
-    first = page.text_content("#journal-habits")
+    options = page.locator("#journal-habits-month option").all_text_contents()
+    assert options == ["2026-04", "2026-03"], "сверху — последний месяц"
+    habits = page.locator("#journal-habits .journal-habits__list li")
+    assert habits.count() == 0
 
-    if options.count() > 1:
-        page.select_option(
-            "#journal-habits-month", options.nth(1).get_attribute("value")
-        )
-        assert page.text_content("#journal-habits") != first
+    page.select_option("#journal-habits-month", "2026-03")
+    assert page.input_value("#journal-habits-month") == "2026-03"
+    assert habits.count() > 0, "месяц сменился, а разбор остался прежним"
 
 
 @pytest.mark.parametrize("prefix", ["", "en/", "uz/"])

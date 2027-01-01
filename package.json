@@ -7,6 +7,7 @@
     "lint": "eslint _mkdocs/javascripts"
   },
   "devDependencies": {
+    "axe-core": "^4.14.1",
     "eslint": "^9.18.0"
   }
 }

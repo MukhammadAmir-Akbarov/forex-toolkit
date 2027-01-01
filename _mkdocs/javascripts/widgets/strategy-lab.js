@@ -58,7 +58,7 @@
       required: "Nom, kirish shartlari va bekor qilish shartini kiriting.", saved: "Versiya saqlandi",
       full: "Saqlanmadi: brauzerda joy tugadi. «Kabinet»da zaxira nusxani yuklab oling va eski ma'lumotlarni o'chiring.",
       duplicate: "Xuddi shu versiya mavjud.", active: "faol", archived: "arxiv",
-      progress: "Jarayon", expectancy: "Expectancy", discipline: "Intizom", drawdown: "Pasayish", result: "Natija"
+      progress: "Jarayon", expectancy: "Expectancy", discipline: "Intizom", drawdown: "Cho'kish", result: "Natija"
     }
   });
 

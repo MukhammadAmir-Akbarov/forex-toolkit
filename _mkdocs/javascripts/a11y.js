@@ -1,10 +1,5 @@
-/* ==========================================================================
-   a11y.js — мелкие правки доступности поверх темы Material.
-
-   1. Поиск Material — это role="dialog" без доступного имени (axe-правило
-      aria-dialog-name, Lighthouse a11y падает). Material имени не задаёт —
-      добавляем aria-label по локали страницы.
-   ========================================================================== */
+/* Мелкие правки доступности поверх темы Material: чего в ней не хватает, то и
+   дописано ниже, причина — рядом с каждой правкой. */
 (function () {
   "use strict";
 
@@ -14,20 +9,33 @@
     uz: "Saytdan qidirish",
   };
 
+  // role="dialog" без имени: axe-правило aria-dialog-name.
   function labelSearchDialog() {
     var search = document.querySelector(".md-search");
     if (!search) return;
-    if (search.getAttribute("aria-label")) return;
     var lang = (document.documentElement.lang || "ru").slice(0, 2).toLowerCase();
     search.setAttribute("aria-label", SEARCH_LABEL[lang] || SEARCH_LABEL.ru);
   }
 
-  // Material совместим с document$ (мгновенная навигация); поддержим и его.
-  if (typeof window.document$ !== "undefined" && window.document$.subscribe) {
-    window.document$.subscribe(labelSearchDialog);
-  } else if (document.readyState !== "loading") {
-    labelSearchDialog();
-  } else {
-    document.addEventListener("DOMContentLoaded", labelSearchDialog);
+  // Тема ждёт keyup: вставленное и надиктованное слово не искалось.
+  document.addEventListener("input", function (event) {
+    if (!event.target.matches || !event.target.matches(".md-search__input")) return;
+    event.target.dispatchEvent(new Event("keyup", { bubbles: true }));
+  });
+
+  // До широкой таблицы не дойти с клавиатуры.
+  function focusWideTables() {
+    document.querySelectorAll(".md-typeset__scrollwrap").forEach(function (box) {
+      if (box.scrollWidth > box.clientWidth) box.tabIndex = 0;
+    });
   }
+
+  function run() {
+    labelSearchDialog();
+    // Обёртку вокруг таблиц тема ставит сама, уже после нас.
+    setTimeout(focusWideTables, 300);
+  }
+
+  // document$ создаёт сама тема; событие приходит и при мгновенных переходах.
+  window.document$.subscribe(run);
 })();

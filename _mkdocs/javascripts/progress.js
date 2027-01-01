@@ -46,7 +46,7 @@
     uz: {
       mark: "O'qildi deb belgilash",
       done: "O'qildi",
-      count: function (n, m) { return m + " dan " + n + " tasi o'qildi"; }
+      count: function (n, m) { return m + " tadan " + n + " tasi o'qildi"; }
     }
   };
 

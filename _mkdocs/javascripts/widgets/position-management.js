@@ -12,7 +12,8 @@
  *
  * Расчёт — зеркало forex_toolkit/position_management.py, включая
  * консервативные правила: внутри свечи первым проверяется стоп, срабатывания
- * считаются после него, R измеряется от первоначального риска.
+ * считаются после него, гэп за стоп исполняется по открытию, R измеряется от
+ * первоначального риска.
  */
 (function () {
   var root = document.getElementById("position-management");
@@ -136,6 +137,14 @@
     return direction === "long" ? (price - entry) / risk : (entry - price) / risk;
   }
 
+  // После гэпа стоп исполняется по открытию свечи. Прошлая свеча закрылась уже
+  // за стопом — это не гэп: стоп передвинули внутри неё, цена прошла уровень.
+  function stopFill(stop, candle, previous, direction) {
+    var worse = direction === "long" ? Math.min : Math.max;
+    if (worse(Number(previous.close), stop) !== stop) return stop;
+    return worse(stop, Number(candle.open));
+  }
+
   function simulate(candles, options) {
     var entryIndex = options.entryIndex;
     var entry = options.entry, stop0 = options.stop, take = options.take;
@@ -165,7 +174,7 @@
 
       var hitStop = direction === "long" ? adverse <= stop : adverse >= stop;
       if (hitStop) {
-        booked += remaining * rOf(stop, entry, risk, direction);
+        booked += remaining * rOf(stopFill(stop, candle, candles[i - 1], direction), entry, risk, direction);
         remaining = 0;
         reason = stopReason(partialTaken, movedToBreakeven, trailed);
         break;

@@ -7,6 +7,8 @@
  * зависит от текущего дисбаланса. Значит, дисбаланс несёт СЛАБЫЙ, но реальный
  * сигнал — как на живом рынке: угадывается не направление, а вероятность.
  * Счёт за 10 раундов честно показывает: 5/10 — это монетка, а не навык.
+ * 7/10 — тоже ещё не навык: монетка даёт 7 и больше в каждой шестой серии.
+ * Меньше 5% случайных серий остаётся только с 9/10 или с 20/30 за три серии.
  *
  * Раунд: 25 тиков наблюдения (400 мс) → пауза → прогноз на 5 тиков →
  * разбор. Всё синтетическое, реальные котировки не нужны.
@@ -33,9 +35,10 @@
       score: function (hits, done) { return "Счёт: " + hits + " из " + done; },
       bid: "Bid", ask: "Ask", size: "Объём", price: "Цена", tape: "Лента",
       imbalance: function (v) { return "Дисбаланс бидов: " + v + "%"; },
-      verdictGreat: "7+ из 10 — ты читаешь дисбаланс лучше монетки. На живом рынке сигнал слабее: спред и шум съедают почти всё.",
+      verdictGreat: "9+ из 10 — монетка даёт столько примерно в одной серии из ста. Похоже, ты читаешь дисбаланс. На живом рынке сигнал слабее: спред и шум съедают почти всё.",
+      verdictGood: "7–8 из 10 — хороший счёт, но ещё не доказательство: монетка даёт 7 и больше в каждой шестой серии. Сыграй три серии подряд: 20+ из 30 случайно выходит реже одного раза из двадцати.",
       verdictOk: "5–6 из 10 — на уровне монетки. Это и есть главный урок: стакан даёт вероятность, а не ответ.",
-      verdictBad: "4 и меньше — ты либо инвертируешь сигнал, либо угадываешь. Погоняй ещё, глядя на дисбаланс, а не на последний принт.",
+      verdictBad: "4 и меньше — монетка даёт столько больше чем в каждой третьей серии, это ещё не ошибка чтения. Погоняй ещё, глядя на дисбаланс, а не на последний принт.",
       best: function (v) { return "🏆 Лучшая серия: " + v + " из 10"; },
       again: "↻ Новая серия",
       big: "КРУПНЫЙ",
@@ -55,31 +58,33 @@
       score: function (hits, done) { return "Score: " + hits + " of " + done; },
       bid: "Bid", ask: "Ask", size: "Size", price: "Price", tape: "Tape",
       imbalance: function (v) { return "Bid imbalance: " + v + "%"; },
-      verdictGreat: "7+ out of 10 — you read imbalance better than a coin. On a live market the signal is weaker: spread and noise eat almost everything.",
+      verdictGreat: "9+ out of 10 — a coin gets this in about one series in a hundred. You seem to be reading the imbalance. On a live market the signal is weaker: spread and noise eat almost everything.",
+      verdictGood: "7–8 out of 10 — a good score, but not proof yet: a coin gets 7 or more in every sixth series. Play three series in a row: 20+ out of 30 happens by chance less than once in twenty.",
       verdictOk: "5–6 out of 10 — coin-flip level. That's the main lesson: the book gives a probability, not an answer.",
-      verdictBad: "4 or less — you're either inverting the signal or guessing. Run more rounds, watching the imbalance, not the last print.",
+      verdictBad: "4 or less — a coin gets this in more than every third series, so it does not prove you misread the book. Run more rounds, watching the imbalance, not the last print.",
       best: function (v) { return "🏆 Best series: " + v + " of 10"; },
       again: "↻ New series",
       big: "LARGE",
     },
     uz: {
-      intro: "Stakan va lentani kuzat. 25 tikdan keyin lenta to'xtaydi — keyingi 5 tik qayerga borishini top.",
+      intro: "Stakan va lentani kuzating. 25 tikdan keyin lenta to'xtaydi — keyingi 5 tik qayerga borishini toping.",
       start: "▶ Raundni boshlash",
       up: "⬆ Yuqori",
       down: "⬇ Past",
       decide: "Lenta to'xtadi. Keyingi 5 tik qayerga boradi?",
-      watching: function (n, total) { return total + " tikdan " + n + "-tik — disbalans va printlarni kuzat."; },
+      watching: function (n, total) { return total + " tikdan " + n + "-tik — disbalans va savdolarni kuzating."; },
       revealing: "5 tik ochilmoqda…",
       hit: "✅ To'g'ri",
       miss: "❌ Xato",
-      flat: "➖ Narx joyida qoldi — ochko hech kimga yo'q",
+      flat: "➖ Narx joyida qoldi — ball hech kimga berilmaydi",
       round: function (n, total) { return total + " raunddan " + n + "-raund"; },
       score: function (hits, done) { return done + " tadan " + hits + " ball"; },
       bid: "Bid", ask: "Ask", size: "Hajm", price: "Narx", tape: "Lenta",
       imbalance: function (v) { return "Bid disbalansi: " + v + "%"; },
-      verdictGreat: "10 tadan 7+ — disbalansni tangadan yaxshi o'qiysan. Jonli bozorda signal zaifroq: spred va shovqin deyarli hammasini yeydi.",
+      verdictGreat: "10 tadan 9+ — tanga bunday natijani taxminan yuz seriyadan bittasida beradi. Disbalansni o'qiyotganga o'xshaysiz. Jonli bozorda signal zaifroq: spred va shovqin deyarli hammasini yeydi.",
+      verdictGood: "10 tadan 7–8 — yaxshi natija, lekin hali isbot emas: tanga har oltinchi seriyada 7 va undan ko'p beradi. Ketma-ket uch seriya o'ynang: 30 tadan 20+ tasodifan yigirma martadan bir martadan ham kam chiqadi.",
       verdictOk: "10 tadan 5–6 — tanga darajasi. Asosiy saboq shundaki, stakan javob emas, ehtimol beradi.",
-      verdictBad: "4 va kam — signalni teskari o'qiyapsan yoki taxmin qilyapsan. Oxirgi printga emas, disbalansga qarab yana mashq qil.",
+      verdictBad: "4 va undan kam — tanga buni har uchinchi seriyadan ham ko'proq beradi, demak, bu hali xato o'qish degani emas. Oxirgi savdoga emas, disbalansga qarab yana mashq qiling.",
       best: function (v) { return "🏆 Eng yaxshi seriya: 10 tadan " + v; },
       again: "↻ Yangi seriya",
       big: "YIRIK",
@@ -133,7 +138,7 @@
   function rnd(min, max) { return min + Math.random() * (max - min); }
 
   function newRound(round, hits) {
-    return {
+    state = {
       drift: Math.random() < 0.5 ? -1 : 1,
       mid: 100,
       imbalance: 0.5, // доля бида в суммарном объёме
@@ -145,9 +150,10 @@
       prediction: null,
       result: null,
     };
+    state.book = nextBook();
   }
 
-  function bookSizes() {
+  function nextBook() {
     // Дисбаланс тянется к скрытому нажиму — сигнал слабый, но настоящий.
     var target = 0.5 + 0.3 * state.drift;
     state.imbalance = Math.min(0.9, Math.max(0.1,
@@ -163,7 +169,8 @@
   }
 
   function stepTick() {
-    var book = bookSizes();
+    // Цену двигает тот стакан, что сейчас на экране: следующий человек увидит
+    // уже после тика. Иначе прогноз строился бы по стакану, который ни на что не влияет.
     // Направление тика зависит от дисбаланса: 0.35 + 0.3·I ∈ [0.38, 0.62].
     var up = Math.random() < 0.35 + 0.3 * state.imbalance;
     state.mid += up ? 1 : -1;
@@ -172,7 +179,8 @@
     state.tape.unshift({ up: up, size: size, price: state.mid });
     if (state.tape.length > 14) state.tape.pop();
     state.tick++;
-    render(book);
+    state.book = nextBook();
+    render();
   }
 
   function stopTimer() {
@@ -184,21 +192,14 @@
 
   function startRound(round, hits) {
     stopTimer();
-    state = newRound(round, hits);
+    newRound(round, hits);
+    render();
     timer = setInterval(function () {
-      if (state.phase === "watch") {
-        stepTick();
-        if (state.tick >= WATCH_TICKS) {
-          state.phase = "decide";
-          stopTimer();
-          render(bookSizes.current || null);
-        }
-      } else if (state.phase === "reveal") {
-        stepTick();
-        if (state.tick >= WATCH_TICKS + REVEAL_TICKS) {
-          stopTimer();
-          finishRound();
-        }
+      stepTick();
+      if (state.tick >= WATCH_TICKS) {
+        state.phase = "decide";
+        stopTimer();
+        render();
       }
     }, TICK_MS);
   }
@@ -218,13 +219,20 @@
         try { localStorage.setItem(STORE_KEY, String(best)); } catch (e) {}
       }
     }
-    render(null);
+    render();
   }
 
   function esc(s) { return F.escape(s); }
 
-  function render(book) {
-    if (!book) book = bookSizes();
+  // Чем длиннее серия удач, тем реже её повторяет монетка; проверка —
+  // tests/test_widget_logic.py.
+  function verdictFor(hits) {
+    return hits >= 9 ? T.verdictGreat : hits >= 7 ? T.verdictGood : hits >= 5 ? T.verdictOk : T.verdictBad;
+  }
+  window.__fxDomVerdict = verdictFor;
+
+  function render() {
+    var book = state.book;
     var asks = book.asks.slice().reverse();
     var maxSize = Math.max.apply(null, book.bids.concat(book.asks));
 
@@ -261,8 +269,7 @@
 
     var verdict = "";
     if (state.phase === "done" && state.round >= ROUNDS) {
-      var text = state.hits >= 7 ? T.verdictGreat : state.hits >= 5 ? T.verdictOk : T.verdictBad;
-      verdict = '<div class="dom-verdict">' + esc(text) + "</div>";
+      verdict = '<div class="dom-verdict">' + esc(verdictFor(state.hits)) + "</div>";
     }
 
     root.innerHTML =
@@ -302,7 +309,7 @@
     if (state.phase !== "decide") return;
     state.prediction = direction;
     state.phase = "reveal";
-    render(null);
+    render();
     timer = setInterval(function () {
       stepTick();
       if (state.tick >= WATCH_TICKS + REVEAL_TICKS) {

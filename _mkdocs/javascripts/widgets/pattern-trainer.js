@@ -123,8 +123,8 @@
         hammer: "Bolg'a",
         shooting_star: "Uchayotgan yulduz",
         doji: "Doji",
-        bullish_engulfing: "Buqa yutishi",
-        bearish_engulfing: "Ayiq yutishi"
+        bullish_engulfing: "Buqali qamrab olish",
+        bearish_engulfing: "Ayiqli qamrab olish"
       },
       dojiNote: function (share) {
         return "Standart qoida bo'yicha doji — arxivdagi barcha shamlarning " + share + " qismi. U yo'nalishni va'da qilmaydi, shuning uchun unda tekshiradigan narsa yo'q.";

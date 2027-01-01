@@ -70,7 +70,7 @@
       fill: "Depozit, risk, stop, pip qiymati va kursni to'ldiring: hammasi noldan katta bo'lsin. Ro'yxatda yo'q juftlik uchun pip qiymatini broker spetsifikatsiyasidan oling.",
       tooSmall: function (deposit) { return "⚠️ Riskingiz uchun 0.01 lotdan kam kerak, bu esa broker minimumi. " + deposit + " Bunday lotli reja saqlanmaydi: savdoni o'tkazib yuboring yoki stopi yaqinroq kirishni toping."; },
       full: "Saqlanmadi: brauzerda joy tugadi yoki xotira taqiqlangan. Bu rejani CSV qilib yuklab olish mumkin. Gap joyda bo'lsa, «Kabinet»da zaxira nusxani yuklab oling va eski ma'lumotlarni o'chiring.",
-      saved: "Reja «Plan» holatida saqlandi. Uni endi jurnalda ochish mumkin.",
+      saved: "«Reja» holatida saqlandi. Uni endi jurnalda ochish mumkin.",
       checklist: ["Setap savdo rejasiga mos", "Stop kirishdan oldin belgilangan", "Kirish yaqinida muhim yangilik yo'q", "Stopni ko'chirmasdan to'liq zararni qabul qilaman"],
       budgetTitle: "Avtomatik risk byudjeti", budgetSettings: "Limit sozlamalari",
       maxOpen: "Maks. bir vaqtdagi risk, %", dailyLimit: "Kunlik limit, R",
@@ -486,7 +486,8 @@
   function download() {
     if (!current) return;
     var headers = ["id", "date", "pair", "direction", "lot_size", "risk_usd", "outcome", "followed_rules", "setup", "notes"];
-    var row = [current.id, current.date, current.pair, current.direction, current.lot_size, current.risk_usd, "open", "yes", current.setup, current.planned_reason];
+    // Соблюдены ли правила, известно только после сделки: «yes» в плане завышал дисциплину.
+    var row = [current.id, current.date, current.pair, current.direction, current.lot_size, current.risk_usd, "open", "", current.setup, current.planned_reason];
     var blob = new Blob([headers.join(",") + "\n" + row.map(csvCell).join(",") + "\n"], { type: "text/csv;charset=utf-8" });
     var url = URL.createObjectURL(blob);
     var a = document.createElement("a");

@@ -58,18 +58,23 @@ def test_every_volatility_cell_is_colored(pw_page, site_url, prefix):
 
 
 def test_missing_correlation_is_a_dash_not_a_zero(pw_page, site_url):
-    """null в данных обязан стать прочерком: 0.00 читался бы как факт."""
-    page = pw_page
-    _open(page, site_url, "")
-    document = _document()
+    """null в данных обязан стать прочерком: 0.00 читался бы как факт.
 
-    has_null = any(
-        value is None for row in document["correlations"]["values"] for value in row
+    В настоящих данных пропусков нет, поэтому один подставляем сами.
+    """
+    page = pw_page
+    document = _document()
+    values = document["correlations"]["values"]
+    values[0][1] = values[1][0] = None
+    page.route(
+        "**/data/market-analytics.json",
+        lambda route: route.fulfill(
+            content_type="application/json", body=json.dumps(document)
+        ),
     )
-    dashes = page.locator(".ma-corr .ma-none").count()
-    assert (dashes > 0) == has_null, (
-        "в данных null есть/нет, а прочерки в таблице не совпадают с ними"
-    )
+    _open(page, site_url, "")
+
+    assert page.locator(".ma-corr .ma-none").all_text_contents() == ["—", "—"]
 
 
 def test_diagonal_is_marked(pw_page, site_url):
