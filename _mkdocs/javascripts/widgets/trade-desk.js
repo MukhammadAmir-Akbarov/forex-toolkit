@@ -19,6 +19,7 @@
       riskAmount: "Риск", lot: "Размер позиции", all: "Отметь все пункты перед сохранением.",
       fill: "Заполни депозит, риск, стоп, цену пипса и курс: все числа больше нуля. Цену пипса для незнакомой пары возьми в спецификации брокера.",
       tooSmall: function (deposit) { return "⚠️ Для твоего риска нужно меньше 0.01 лота, а это минимум брокера. " + deposit + " План с таким лотом не сохраняется: пропусти сделку или найди вход с более близким стопом."; },
+      full: "Не сохранено: в браузере закончилось место или хранилище запрещено. Этот план можно скачать в CSV. Если дело в месте, скачай резервную копию в «Кабинете» и удали старые данные.",
       saved: "План сохранён со статусом «План». Теперь его можно открыть в журнале.",
       checklist: ["Сетап соответствует торговому плану", "Стоп определён до входа", "Нет важной новости рядом со входом", "Принимаю полный убыток без переноса стопа"],
       budgetTitle: "Автоматический риск-бюджет", budgetSettings: "Настройки лимитов",
@@ -43,6 +44,7 @@
       riskAmount: "Risk", lot: "Position size", all: "Check every item before saving.",
       fill: "Fill in balance, risk, stop, pip value and rate: every number must be above zero. For an unlisted pair take the pip value from your broker's specification.",
       tooSmall: function (deposit) { return "⚠️ Your risk needs less than 0.01 lot, which is the broker minimum. " + deposit + " A plan with that lot is not saved: skip the trade or find an entry with a closer stop."; },
+      full: "Not saved: the browser is out of space or storage is blocked. You can download this plan as CSV. If it is the space, download a backup in the Dashboard and delete old data.",
       saved: "Saved with Plan status. You can now open it in the journal.",
       checklist: ["Setup matches the trading plan", "Stop is defined before entry", "No major news near the entry", "I accept the full loss without moving the stop"],
       budgetTitle: "Automatic risk budget", budgetSettings: "Limit settings",
@@ -67,6 +69,7 @@
       riskAmount: "Risk", lot: "Pozitsiya hajmi", all: "Saqlashdan oldin barcha bandlarni belgilang.",
       fill: "Depozit, risk, stop, pip qiymati va kursni to'ldiring: hammasi noldan katta bo'lsin. Ro'yxatda yo'q juftlik uchun pip qiymatini broker spetsifikatsiyasidan oling.",
       tooSmall: function (deposit) { return "⚠️ Riskingiz uchun 0.01 lotdan kam kerak, bu esa broker minimumi. " + deposit + " Bunday lotli reja saqlanmaydi: savdoni o'tkazib yuboring yoki stopi yaqinroq kirishni toping."; },
+      full: "Saqlanmadi: brauzerda joy tugadi yoki xotira taqiqlangan. Bu rejani CSV qilib yuklab olish mumkin. Gap joyda bo'lsa, «Kabinet»da zaxira nusxani yuklab oling va eski ma'lumotlarni o'chiring.",
       saved: "Reja «Plan» holatida saqlandi. Uni endi jurnalda ochish mumkin.",
       checklist: ["Setap savdo rejasiga mos", "Stop kirishdan oldin belgilangan", "Kirish yaqinida muhim yangilik yo'q", "Stopni ko'chirmasdan to'liq zararni qabul qilaman"],
       budgetTitle: "Avtomatik risk byudjeti", budgetSettings: "Limit sozlamalari",
@@ -459,7 +462,14 @@
     });
     var drafts = readArray(STORAGE_KEY).filter(function (item) { return item.id !== current.id; });
     drafts.unshift(current);
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(drafts.slice(0, 100))); } catch (error) {}
+    // Список не обрезаем: из него считаются статистика журнала и годовой итог для налога.
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(drafts));
+    } catch (error) {
+      document.getElementById("td-status").textContent = T.full;
+      document.getElementById("td-download").disabled = false;
+      return;
+    }
     saveSettings();
     markFirst15();
     document.getElementById("td-status").textContent = T.saved;

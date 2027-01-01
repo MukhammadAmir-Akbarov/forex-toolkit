@@ -94,3 +94,23 @@ def test_widget_renders_in_english_and_uzbek(site_url, pw_page):
     page.click("#dom-first")
     page.clock.run_for(WATCH * TICK_MS + TICK_MS)
     assert "to'xtadi" in page.locator("#dom-status").inner_text()
+
+
+def test_result_counts_all_five_revealed_ticks(site_url, pw_page):
+    """⬆⬆⬆⬇⬇ — цена выше прогнозной. Без первого тика вышло бы «на месте»."""
+    page = pw_page
+    _open(page, site_url)
+
+    page.click("#dom-first")
+    page.clock.run_for(WATCH * TICK_MS + TICK_MS)
+    # Иначе часы идут и сами: на загруженной машине тики уходят между командами.
+    page.clock.pause_at(page.evaluate("Date.now() / 1000") + 60)
+    page.click("#dom-up")
+    # Порог «вверх» в stepTick лежит между 0.38 и 0.62, поэтому 0 — всегда
+    # рост, 0.99 — всегда падение, каким бы ни был дисбаланс стакана.
+    page.evaluate("() => { Math.random = () => 0; }")
+    page.clock.run_for(3 * TICK_MS)
+    page.evaluate("() => { Math.random = () => 0.99; }")
+    page.clock.run_for(2 * TICK_MS)
+
+    assert "✅" in page.locator("#dom-status").inner_text()

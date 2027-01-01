@@ -64,11 +64,13 @@
     var el = document.getElementById("fx-session-ticker");
     if (!el) return;
 
+    // Часы местные: Лондон, Нью-Йорк и Сидней переводят стрелки, и часы в UTC
+    // летом врали бы на час.
     var SESSIONS = [
-      { key: "sydney",  open: 22, close: 7  },
-      { key: "tokyo",   open: 0,  close: 9  },
-      { key: "london",  open: 8,  close: 17 },
-      { key: "newyork", open: 13, close: 22 },
+      { key: "sydney",  zone: "Australia/Sydney", open: 8, close: 17 },
+      { key: "tokyo",   zone: "Asia/Tokyo",       open: 9, close: 18 },
+      { key: "london",  zone: "Europe/London",    open: 8, close: 17 },
+      { key: "newyork", zone: "America/New_York", open: 8, close: 17 },
     ];
     var L = {
       ru: { sydney: "Сидней", tokyo: "Токио", london: "Лондон", newyork: "Нью-Йорк",
@@ -81,22 +83,31 @@
     var lang = (document.documentElement.lang || "ru").split("-")[0];
     var t = L[lang] || L.ru;
 
-    function isOpen(open, close, h) {
-      return open < close ? h >= open && h < close : h >= open || h < close;
+    function local(zone, now) {
+      var parts = {};
+      new Intl.DateTimeFormat("en-GB", {
+        timeZone: zone, weekday: "short", hour: "2-digit", hourCycle: "h23"
+      }).formatToParts(now).forEach(function (part) { parts[part.type] = part.value; });
+      return { day: parts.weekday, hour: Number(parts.hour) };
     }
 
     function update() {
       var now = new Date();
-      var h = now.getUTCHours() + now.getUTCMinutes() / 60;
-      var day = now.getUTCDay();
-      var weekend = day === 6 || (day === 0 && h < 22) || (day === 5 && h >= 22);
+      // Неделя форекса — с 17:00 воскресенья до 17:00 пятницы по Нью-Йорку.
+      var ny = local("America/New_York", now);
+      var weekend = ny.day === "Sat" || (ny.day === "Sun" && ny.hour < 17) ||
+        (ny.day === "Fri" && ny.hour >= 17);
 
       if (weekend) {
         el.innerHTML =
           '<span class="fx-tick__dot fx-tick__dot--off"></span>' + t.weekend;
         return;
       }
-      var open = SESSIONS.filter(function (s) { return isOpen(s.open, s.close, h); });
+      var open = SESSIONS.filter(function (s) {
+        var there = local(s.zone, now);
+        return there.day !== "Sat" && there.day !== "Sun" &&
+          there.hour >= s.open && there.hour < s.close;
+      });
       if (!open.length) {
         el.innerHTML =
           '<span class="fx-tick__dot fx-tick__dot--off"></span>' + t.pause;
@@ -141,29 +152,7 @@
     header.appendChild(a);
   }
 
-  /* ── 5. Клавиатурные сокращения ───────────────────────────────────── */
-  function initKeyboardShortcuts() {
-    document.addEventListener("keydown", function (e) {
-      if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA" ||
-          e.target.isContentEditable) return;
-      if (e.metaKey || e.ctrlKey || e.altKey) return;
-
-      if (e.key === "/") {
-        var inp = document.querySelector(".md-search__input");
-        if (inp) { e.preventDefault(); inp.focus(); }
-      }
-      if (e.key === "ArrowLeft") {
-        var prev = document.querySelector("a.md-footer__link--prev");
-        if (prev) { e.preventDefault(); window.location.href = prev.href; }
-      }
-      if (e.key === "ArrowRight") {
-        var next = document.querySelector("a.md-footer__link--next");
-        if (next) { e.preventDefault(); window.location.href = next.href; }
-      }
-    });
-  }
-
-  /* ── 6. Live EUR/USD курс (open.er-api.com, CORS-свободный) ──────── */
+  /* ── 5. Live EUR/USD курс (open.er-api.com, CORS-свободный) ──────── */
   function initLiveRate() {
     var ticker = document.getElementById("fx-session-ticker");
     if (!ticker) return;
@@ -200,7 +189,6 @@
     initScrollReveal();
     initTicker();
     initNavCta();
-    initKeyboardShortcuts();
     initLiveRate();
   });
 })();

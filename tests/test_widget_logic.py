@@ -566,3 +566,34 @@ def test_position_management_verdict_matches_python() -> None:
     assert got_verdict["hurt"] == expected.hurt
     assert got_verdict["same"] == expected.same
     assert round(got_verdict["difference"], 6) == round(expected.difference, 6)
+
+
+# ─────────────────────────── Кабинет: сколько учебника прочитано ───────────
+
+CHAPTERS = ["docs/pips/", "practice/news/", "uz/law-faq/"]
+
+
+@pytest.mark.parametrize("home", ["/", "/en/", "/uz/", "/repo/", "/repo/uz-cyrl/"])
+def test_dashboard_counts_chapters_not_language_copies(home: str) -> None:
+    """Глава, прочитанная на двух языках, — одна; 100 % достижимы без главной."""
+    site = "/repo/" if home.startswith("/repo/") else "/"
+    menu = [home, *(home + chapter for chapter in CHAPTERS)]
+
+    done = [
+        site + "docs/pips/",
+        site + "en/docs/pips/",
+        site + "uz/law-faq/",  # раздел uz/ русской версии, а не узбекский язык
+        site + "uz/uz/law-faq/",
+        site + "old/removed-page/",
+        None,
+    ]
+    assert call("dashboard", "__fxChapterProgress", done, menu, home) == {
+        "read": 2,
+        "total": 3,
+    }
+
+    done.append(site + "uz-cyrl/practice/news/")
+    assert call("dashboard", "__fxChapterProgress", done, menu, home) == {
+        "read": 3,
+        "total": 3,
+    }

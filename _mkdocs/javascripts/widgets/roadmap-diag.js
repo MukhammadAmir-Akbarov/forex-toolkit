@@ -134,7 +134,7 @@
   function load() {
     try {
       var saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
-      if (saved && saved.v === 1 && saved.passed) return saved;
+      if (saved && saved.v === 1 && Array.isArray(saved.passed)) return saved;
     } catch (error) {}
     return null;
   }

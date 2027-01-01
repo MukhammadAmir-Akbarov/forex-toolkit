@@ -56,7 +56,7 @@
 | Kun vaqti | |
 | Savdo sessiyasi | London / NY / Osiyo |
 | Hafta kuni | |
-| Yaqin 2 soatda yangiliklar | bor / yo'q |
+| Kirishdan 30 daqiqa oldin/keyin qizil yangilik | bor / yo'q |
 | Spred normal | ha / yo'q |
 
 ### ✅ Tekshiruv ro'yxati bajarildi
@@ -64,9 +64,9 @@
 - [ ] H1: setupda signal bor
 - [ ] Indikatorlar tasdiqlaydi
 - [ ] Stop texnik asoslangan
-- [ ] R:R ≥ 1:2
+- [ ] R:R ≥ 1:1.5 (maqsad 1:2)
 - [ ] Pozitsiya hajmi qoidalarga muvofiq
-- [ ] Qizil yangiliklar yo'q
+- [ ] Kirishdan 30 daqiqa oldin va keyin qizil yangiliklar yo'q
 - [ ] Tiltda emas
 
 **BARCHA belgilar?** Ha / Yo'q → agar yo'q bo'lsa, **nima uchun baribir ochdingiz?**

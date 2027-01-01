@@ -18,7 +18,7 @@
 - **H1 structure:** higher highs, higher lows ✓
 - **Signal:** 14:00 candle — bullish engulfing right on EMA50 ✓
 - **RSI(14):** 52 (neutral, not at extremes) ✓
-- **News:** no high-impact releases in the next 2 hours ✓
+- **News:** no high-impact releases within 30 minutes before or after entry ✓
 - **Checklist:** all 5 ☑
 
 ### Trade parameters

@@ -31,6 +31,7 @@
       n: "сделок",
       wr: "Win Rate",
       tableEmpty: "Нет сделок для показа.",
+      full: "Не сохранено: в браузере закончилось место. Скачай резервную копию в «Кабинете» и удали старые данные.",
       saved: "Журнал сохранён на этом устройстве.",
       restored: "Восстановлен последний журнал",
       cleared: "Сохранённый журнал удалён.",
@@ -138,6 +139,7 @@
       n: "trades",
       wr: "Win Rate",
       tableEmpty: "No trades to display.",
+      full: "Not saved: the browser is out of space. Download a backup in the Dashboard and delete old data.",
       saved: "Journal saved on this device.",
       restored: "Restored the latest journal",
       cleared: "Saved journal removed.",
@@ -245,6 +247,7 @@
       n: "savdo",
       wr: "Win Rate",
       tableEmpty: "Ko'rsatish uchun savdo yo'q.",
+      full: "Saqlanmadi: brauzerda joy tugadi. «Kabinet»da zaxira nusxani yuklab oling va eski ma'lumotlarni o'chiring.",
       saved: "Jurnal shu qurilmada saqlandi.",
       restored: "Oxirgi jurnal tiklandi",
       cleared: "Saqlangan jurnal o'chirildi.",
@@ -874,7 +877,16 @@
   }
 
   function writePlans(plans) {
-    try { localStorage.setItem(PLANS_KEY, JSON.stringify(plans.slice(0, 100))); } catch (e) {}
+    try {
+      localStorage.setItem(PLANS_KEY, JSON.stringify(plans));
+      error.style.display = "none";
+      return true;
+    } catch (e) {
+      error.textContent = T.full;
+      error.style.display = "block";
+      error.scrollIntoView({ block: "center" }); // форма ниже, на телефоне ошибку не видно
+      return false;
+    }
   }
 
   function planRows(plans) {
@@ -953,7 +965,9 @@
       plansPanel.innerHTML = '<h3>' + T.plansTitle + '</h3><p class="journal-plans-empty">' + T.plansEmpty + '</p>';
       return plans;
     }
-    plansPanel.innerHTML = '<h3>' + T.plansTitle + '</h3><div class="journal-plan-list">' + plans.slice(0, 30).map(function (plan) {
+    plansPanel.innerHTML = '<h3>' + T.plansTitle + '</h3><div class="journal-plan-list">' + plans.filter(function (plan, index) {
+      return index < 30 || plan.status !== "closed";
+    }).map(function (plan) {
       var action = "";
       if (plan.status === "plan") {
         action = '<button class="journal-button" type="button" data-action="open" data-id="' + escapeHtml(plan.id) + '">' + T.openTrade + '</button>';
@@ -1478,8 +1492,8 @@
     if (months.indexOf(selectedMonth) < 0) selectedMonth = months[0];
 
     var options = months.map(function (month) {
-      return '<option value="' + month + '"' +
-        (month === selectedMonth ? " selected" : "") + ">" + month + "</option>";
+      return '<option value="' + escapeHtml(month) + '"' +
+        (month === selectedMonth ? " selected" : "") + ">" + escapeHtml(month) + "</option>";
     }).join("");
 
     var inMonth = state.rows.filter(function (row) { return monthOf(row.date) === selectedMonth; });
@@ -1561,7 +1575,8 @@
     var best = years.filter(function (year) { return year.net > 0; })[0];
     if (!best) return "";
     return "<p>" + escapeHtml(T.withdrawHint) +
-      ' <a class="journal-tax-link" href="../../uz/withdrawal-guide/?amount=' +
+      // После «#», а не «?»: параметры адреса видит счётчик посещений, а это прибыль читателя.
+      ' <a class="journal-tax-link" href="../../uz/withdrawal-guide/#amount=' +
       Math.round(best.net) + '">' + escapeHtml(T.withdrawLink(best.year)) + "</a></p>";
   }
 
@@ -1593,7 +1608,9 @@
         rows: acceptedRows
       }));
       status.textContent = T.saved;
-    } catch (e) {}
+    } catch (e) {
+      status.textContent = T.full;
+    }
   }
 
   function activateRows(rows, text, name, persist, kind) {
@@ -1721,8 +1738,7 @@
       return updater(Object.assign({}, plan));
     });
     if (changed) {
-      writePlans(plans);
-      refreshFromPlans();
+      if (writePlans(plans)) refreshFromPlans();
     }
   }
 

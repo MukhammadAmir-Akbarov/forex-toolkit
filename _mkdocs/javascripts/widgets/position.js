@@ -28,7 +28,7 @@
         return "⛔ Риск " + p + " депозита — это очень много. По статистике, такие риски приводят к обнулению счёта в течение месяца.";
       },
       riskMed: function (p) {
-        return "⚠️ Риск " + p + " депозита — выше рекомендованного для новичка (≤ 2%). Подумай о меньшем риске или большем стопе.";
+        return "⚠️ Риск " + p + " депозита — выше рекомендованного для новичка (≤ 1%). Подумай о меньшем риске.";
       },
       minLot: function (actual, planned) {
         return "⚠️ Для твоего риска нужно меньше 0.01 лота, а это минимум брокера. С 0.01 лота ты рискуешь " + actual + " вместо " + planned + ". Лучше пропустить сделку или найти вход с более близким стопом.";
@@ -50,7 +50,7 @@
         return "⛔ Risk of " + p + " is very high. Statistically this leads to account blowups within a month.";
       },
       riskMed: function (p) {
-        return "⚠️ Risk of " + p + " is above the beginner-recommended ≤ 2%. Consider smaller risk or wider stop.";
+        return "⚠️ Risk of " + p + " is above the beginner-recommended ≤ 1%. Consider a smaller risk.";
       },
       minLot: function (actual, planned) {
         return "⚠️ Your risk needs less than 0.01 lot, which is the broker minimum. With 0.01 lot you risk " + actual + " instead of " + planned + ". Better skip the trade or find an entry with a closer stop.";
@@ -72,7 +72,7 @@
         return "⛔ " + p + " xavf — juda yuqori. Statistikaga ko'ra, bunday xavflar bir oy ichida hisobni nolga keltiradi.";
       },
       riskMed: function (p) {
-        return "⚠️ " + p + " xavf yangi boshlovchi uchun tavsiya etilgan ≤ 2% dan yuqori. Kichikroq xavf yoki kengroq stop haqida o'ylab ko'ring.";
+        return "⚠️ " + p + " xavf yangi boshlovchi uchun tavsiya etilgan ≤ 1% dan yuqori. Kichikroq xavf haqida o'ylab ko'ring.";
       },
       minLot: function (actual, planned) {
         return "⚠️ Sizning xavfingiz uchun 0.01 lotdan kam kerak, bu esa broker minimumi. 0.01 lot bilan " + planned + " o'rniga " + actual + " xavf ostida bo'ladi. Savdoni o'tkazib yuboring yoki stop yaqinroq bo'lgan kirishni toping.";
@@ -208,7 +208,7 @@
     if (r.actualRiskPct > 5) {
       cls = "danger";
       warnings.innerHTML += '<div class="pc-warn pc-danger">' + T.riskHigh(fmtPct(r.actualRiskPct)) + "</div>";
-    } else if (r.actualRiskPct > 2) {
+    } else if (r.actualRiskPct > 1 + 1e-9) {
       cls = "warn";
       warnings.innerHTML += '<div class="pc-warn">' + T.riskMed(fmtPct(r.actualRiskPct)) + "</div>";
     }

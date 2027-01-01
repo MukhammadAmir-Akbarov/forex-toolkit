@@ -109,7 +109,7 @@
   }
 
   function field(label, id, value, extra) {
-    return '<label><span>' + label + '</span><input id="' + id + '" type="number" value="' + value + '" ' + (extra || "") + '></label>';
+    return '<label><span>' + label + '</span><input id="' + id + '" type="number" value="' + F.escape(value) + '" ' + (extra || "") + '></label>';
   }
 
   function rng(seed) {

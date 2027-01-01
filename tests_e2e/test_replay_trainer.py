@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -110,3 +111,47 @@ def test_replay_keyboard_table_and_personal_queue(site_url, pw_page):
     )
     assert task["progress"] == 10
     assert task["completedAt"]
+
+
+@pytest.mark.parametrize("decision", ["rp-skip", "rp-start"])
+def test_episode_is_counted_once(site_url, pw_page, decision):
+    """Пропустил — сделку уже не открыть; запустил — не пропустить и не повторить."""
+    page = pw_page
+    page.goto(f"{site_url}/tools/replay-trainer/")
+    page.wait_for_selector("#rp-pair")
+    page.click("#rp-buy")
+    canvas = page.locator("#replay-canvas")
+    box = canvas.bounding_box()
+    assert box is not None
+    x = box["width"] * 0.55
+    for level in (0.50, 0.72, 0.25):
+        canvas.click(position={"x": x, "y": box["height"] * level})
+    assert page.locator("#rp-start").is_enabled()
+
+    page.click(f"#{decision}")
+    # Все оставшиеся пути к второму решению: кнопки, клик по графику, клавиши.
+    page.evaluate("() => document.getElementById('rp-start').click()")
+    page.evaluate("() => document.getElementById('rp-skip').click()")
+    canvas.click(position={"x": x, "y": box["height"] * 0.25})
+    page.evaluate("() => document.getElementById('rp-start').click()")
+    canvas.press("Enter")
+    canvas.press("Space")
+    page.wait_for_selector("#rp-result", state="visible")
+    page.wait_for_timeout(3_000)  # лишняя доигровка идёт по 80 мс на свечу
+
+    counts = re.findall(r"\d+", page.locator("#rp-progress").inner_text())
+    assert sum(map(int, counts)) == 1, counts
+
+
+def test_replay_restarts_after_finished_session(site_url, pw_page):
+    """Последний эпизод закрыт — новая сессия обязана открыть первый заново."""
+    page = pw_page
+    page.goto(f"{site_url}/tools/replay-trainer/")
+    page.wait_for_selector("#rp-skip")
+    while page.locator("#rp-skip").count():
+        page.click("#rp-skip")
+        page.click("#rp-next")
+
+    page.click("#rp-restart")
+    assert page.locator("#rp-meta").inner_text()
+    assert page.locator("#rp-buy").is_enabled()

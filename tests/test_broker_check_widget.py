@@ -8,9 +8,12 @@
 from __future__ import annotations
 
 import re
+import shutil
 from pathlib import Path
 
-from broker_check import KNOWN_BROKERS, REGULATORS
+import pytest
+from broker_check import KNOWN_BROKERS, REGULATORS, check_known, looks_like_known
+from tests.test_widget_logic import call
 
 WIDGET = (
     Path(__file__).resolve().parent.parent
@@ -53,3 +56,36 @@ def test_licence_numbers_are_carried_over() -> None:
     assert numbers, "в CLI не нашлось номеров лицензий — тест потерял смысл"
     for number in numbers:
         assert number in source, f"номер лицензии {number} потерян в виджете"
+
+
+@pytest.mark.parametrize(
+    ("name", "exact", "like"),
+    [
+        ("Exness", "exness", None),
+        (" ICMarkets ", "ic markets", None),
+        ("Exness-Invest Pro", None, "exness"),
+        ("FX Pro Capital", None, "fxpro"),
+        ("e", None, None),
+        ("Unknown Broker", None, None),
+    ],
+)
+@pytest.mark.skipif(shutil.which("node") is None, reason="нет node")
+def test_licences_are_shown_only_for_the_exact_name(name, exact, like) -> None:
+    """«Exness-Invest Pro» и даже буква «e» получали номера лицензий Exness."""
+    assert call("broker-check", "__fxBrokerMatch", name) == {
+        "exact": exact,
+        "like": like,
+    }
+    assert list(check_known(name) or {}) == ([exact] if exact else [])
+    assert looks_like_known(name) == like
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="нет node")
+def test_one_decisive_flag_is_enough() -> None:
+    """Гарантия прибыли, доплата за вывод, чужие руки на счёте решают сами."""
+    levels = [call("broker-check", "__fxBrokerLevel", [i]) for i in range(7)]
+    assert levels == ["many", "some", "some", "many", "some", "many", "some"]
+    assert call("broker-check", "__fxBrokerLevel", []) == "none"
+    source = widget_source()
+    for block in re.findall(r"\n      flags: \[\n(.*?)\n      \]", source, re.DOTALL):
+        assert len(block.splitlines()) == len(levels)

@@ -23,7 +23,7 @@
     { id: "FCA", flag: "🇬🇧", search: "https://register.fca.org.uk/s/search?q={name}&type=Companies" },
     { id: "CySEC", flag: "🇨🇾", search: "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/?searchTerm={name}" },
     { id: "ASIC", flag: "🇦🇺", search: "https://connectonline.asic.gov.au/RegistrySearch/faces/landing/SearchRegisters.jspx?searchText={name}" },
-    { id: "NFA", flag: "🇺🇸", search: "https://www.nfa.futures.org/BasicNet/basic-profile.aspx?nfaid={name}" },
+    { id: "NFA", flag: "🇺🇸", search: "https://www.nfa.futures.org/BasicNet/" },
     { id: "FINMA", flag: "🇨🇭", search: "https://www.finma.ch/en/finma-public/authorised-institutions-individuals-and-products/" }
   ];
 
@@ -46,6 +46,8 @@
       knownNote: "Это исторические ориентиры, а не текущий статус. Лицензию могли отозвать — проверь по ссылкам выше.",
       unknownTitle: "Брокера нет в справочнике",
       unknownNote: "Это ничего не говорит о его честности — справочник маленький. Проверь по реестрам сами.",
+      likeTitle: function (name) { return "Похоже на «" + name + "», но название не совпадает"; },
+      likeNote: "Мошенники копируют имена известных брокеров. Сверь в реестре точное название, номер лицензии и адрес сайта.",
       flagsTitle: "Красные флаги — отметь всё, что узнаёшь",
       flags: [
         "Обещают гарантированную прибыль или «доход без риска»",
@@ -84,6 +86,8 @@
       knownNote: "These are historical reference points, not current status. A licence can be withdrawn — check the links above.",
       unknownTitle: "Not in the reference list",
       unknownNote: "That says nothing about honesty — the list is small. Check the registries yourself.",
+      likeTitle: function (name) { return "Looks like “" + name + "”, but the name does not match"; },
+      likeNote: "Scammers copy the names of well-known brokers. Compare the exact name, licence number and website address in the registry.",
       flagsTitle: "Red flags — tick everything you recognise",
       flags: [
         "They promise guaranteed profit or income without risk",
@@ -122,6 +126,8 @@
       knownNote: "Bu tarixiy ma'lumot, hozirgi holat emas. Litsenziya bekor qilingan bo'lishi mumkin — yuqoridagi havolalar orqali tekshiring.",
       unknownTitle: "Ma'lumotnomada yo'q",
       unknownNote: "Bu uning halolligi haqida hech nima demaydi — ro'yxat kichik. Reyestrlardan o'zingiz tekshiring.",
+      likeTitle: function (name) { return "«" + name + "» nomiga o'xshaydi, lekin aynan o'zi emas"; },
+      likeNote: "Firibgarlar taniqli brokerlar nomidan nusxa oladi. Reyestrdan aniq nomni, litsenziya raqamini va sayt manzilini solishtiring.",
       flagsTitle: "Qizil bayroqlar — tanish bo'lganini belgilang",
       flags: [
         "Kafolatlangan foyda yoki \"risksiz daromad\" va'da qilishadi",
@@ -160,13 +166,27 @@
     '<div class="fx-tool-actions"><button type="button" id="bc-check">' + F.escape(T.check) + '</button></div>' +
     '<div id="bc-result" role="status" aria-live="polite" hidden></div></div>';
 
-  function knownFor(name) {
-    var key = name.toLowerCase().trim();
-    var hit = Object.keys(KNOWN).filter(function (candidate) {
-      return candidate.indexOf(key) >= 0 || key.indexOf(candidate) >= 0;
-    })[0];
-    return hit ? { name: hit, entries: KNOWN[hit] } : null;
+  // Лицензии показываем только при полном совпадении имени. «Exness-Invest Pro»
+  // содержит «exness», но это другая контора — про неё предупреждаем.
+  function match(name) {
+    var squeeze = function (text) { return text.toLowerCase().replace(/[\s._-]+/g, ""); };
+    var key = squeeze(name);
+    var names = Object.keys(KNOWN);
+    var exact = names.filter(function (item) { return squeeze(item) === key; })[0];
+    var like = names.filter(function (item) { return key.indexOf(squeeze(item)) >= 0; })[0];
+    return { exact: exact || null, like: exact ? null : like || null };
   }
+
+  // Веса те же, что в «Проверь наставника»: 3 решает в одиночку. Порядок — как в T.flags.
+  var WEIGHTS = [3, 1, 2, 3, 1, 3, 2];
+
+  function level(indexes) {
+    var score = indexes.reduce(function (sum, index) { return sum + WEIGHTS[index]; }, 0);
+    return score >= 3 ? "many" : score > 0 ? "some" : "none";
+  }
+
+  window.__fxBrokerMatch = match;
+  window.__fxBrokerLevel = level;
 
   function render() {
     var name = document.getElementById("bc-name").value.trim();
@@ -184,11 +204,13 @@
         '" target="_blank" rel="noopener noreferrer">' + F.escape(regulator.id) + '</a></li>';
     }).join("");
 
-    var known = knownFor(name);
-    var knownBlock = known
-      ? '<h4>' + F.escape(T.knownTitle) + '</h4><ul>' + known.entries.map(function (entry) {
+    var known = match(name);
+    var knownBlock = known.exact
+      ? '<h4>' + F.escape(T.knownTitle) + '</h4><ul class="fx-no-translit">' + KNOWN[known.exact].map(function (entry) {
         return "<li>" + F.escape(entry) + "</li>";
       }).join("") + '</ul><p>' + F.escape(T.knownNote) + '</p>'
+      : known.like
+      ? '<h4>⚠️ ' + F.escape(T.likeTitle("{name}")).replace("{name}", '<span class="fx-no-translit">' + F.escape(known.like) + "</span>") + '</h4><p>' + F.escape(T.likeNote) + '</p>'
       : '<h4>' + F.escape(T.unknownTitle) + '</h4><p>' + F.escape(T.unknownNote) + '</p>';
 
     var flags = T.flags.map(function (flag, index) {
@@ -248,10 +270,12 @@
   }
 
   function verdict() {
-    var checked = document.querySelectorAll(".bc-flag:checked").length;
+    var checked = [].map.call(document.querySelectorAll(".bc-flag:checked"), function (input) {
+      return Number(input.value);
+    });
     var box = document.getElementById("bc-result");
-    var text = checked === 0 ? T.verdictNone : checked <= 2 ? T.verdictSome : T.verdictMany;
-    box.className = "broker-check__result" + (checked ? " is-warning" : "");
+    var text = { none: T.verdictNone, some: T.verdictSome, many: T.verdictMany }[level(checked)];
+    box.className = "broker-check__result" + (checked.length ? " is-warning" : "");
     document.getElementById("bc-verdict").innerHTML = "<strong>" + F.escape(text) + "</strong>";
   }
 

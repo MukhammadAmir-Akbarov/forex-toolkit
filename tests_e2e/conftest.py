@@ -98,7 +98,17 @@ def pw_page(_browser):
 
     context.route("**/*", keep_tests_local)
     page = context.new_page()
+    # Сломанный скрипт оставлял страницу без виджета, а тест рядом проходил.
+    crashes: list[str] = []
+
+    def remember(error) -> None:
+        # Внешние адреса режет сам тест — тема жалуется на mermaid с unpkg.
+        if "Invalid script: https://" not in str(error):
+            crashes.append(f"{page.url}: {error}")
+
+    page.on("pageerror", remember)
     try:
         yield page
     finally:
         context.close()
+    assert not crashes, f"ошибки JavaScript на странице: {crashes}"

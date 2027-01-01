@@ -152,7 +152,7 @@ Total trades: 18
  - 1 time: opened a trade without structure confirmation (second Friday trade)
 
 📝 Next week I plan to:
- - Not enter on Monday before 13:00 UTC
+ - Not enter on Monday before London opens (08:00 UTC = 13:00 Tashkent, one hour earlier in summer)
  - After 2 stops in a row — pause for at least 4 hours
  - Lot size no more than 3x base (5x was on the edge)
 ```

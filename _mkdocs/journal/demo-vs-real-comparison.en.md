@@ -116,7 +116,7 @@ Before your first live account, verify:
 - [ ] Profit Factor ≥ 1.5 on demo
 - [ ] Fewer than 5% of trades with rule violations
 - [ ] Journal kept for **every trade** on demo
-- [ ] Starting deposit — **$100–$300** (no more)
+- [ ] Starting deposit — **$100–$300** on a cent account (no more)
 - [ ] You are **ready to lose this amount entirely**
 - [ ] Your livelihood does not depend on this money
 
