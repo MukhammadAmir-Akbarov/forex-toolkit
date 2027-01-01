@@ -227,6 +227,16 @@ html { scroll-behavior: smooth; }
   border-radius: 4px;
   padding: 0.05em 0.25em;
 }
+/* На телефоне поиск раскрывается на весь экран (position: fixed внутри шапки).
+   Размытие делает шапку точкой отсчёта для fixed, и окно результатов сжималось
+   до её высоты — пустой экран. Полоса разделов закрывала верх списка. */
+@media screen and (max-width: 59.9375em) {
+  [data-md-toggle="search"]:checked ~ .md-header {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  [data-md-toggle="search"]:checked ~ .md-header .md-tabs { display: none; }
+}
 
 /* --------------------------------------------------------------------------
    3. Шапка и вкладки — эффект «стекла» (blur)

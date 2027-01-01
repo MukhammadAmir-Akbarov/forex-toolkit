@@ -163,3 +163,37 @@ def test_glossary_tooltip_stays_on_screen(pw_page, site_url, path):
         }"""
     )
     assert tip == {"display": "block", "position": "fixed", "traps": []}, tip
+
+
+@pytest.mark.parametrize("scheme", ["slate", "default"])
+def test_search_results_are_visible_on_a_phone(pw_page, site_url, scheme):
+    """Размытие шапки сжимало окно поиска до её высоты: список был, экран пуст."""
+    page = pw_page
+    page.set_viewport_size(PHONE)
+    page.goto(f"{site_url}/")
+    page.evaluate("s => document.body.setAttribute('data-md-color-scheme', s)", scheme)
+    page.click("label.md-header__button[for='__search']")
+    page.fill(".md-search__input", "стоп")
+    page.wait_for_selector(".md-search-result__item")
+    covered = page.evaluate(
+        "[150, 400, 700].filter(y => "
+        "!document.elementFromPoint(200, y).closest('.md-search'))"
+    )
+    assert not covered, f"результаты поиска закрыты на высоте {covered}"
+
+
+def test_search_answers_a_pasted_word(pw_page, site_url):
+    """Вставка и голосовой ввод не нажимают клавиш, а тема ждёт keyup."""
+    page = pw_page
+    page.set_viewport_size(PHONE)
+    page.goto(f"{site_url}/")
+    page.click("label.md-header__button[for='__search']")
+    page.fill(".md-search__input", "стоп")
+    page.wait_for_selector(".md-search-result__item")
+    # Поиск уже готов: второе слово приходит только через событие input.
+    before = page.text_content(".md-search-result__list")
+    page.fill(".md-search__input", "маржа")
+    page.wait_for_function(
+        "t => document.querySelector('.md-search-result__list').textContent !== t",
+        arg=before,
+    )
