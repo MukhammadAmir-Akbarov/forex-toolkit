@@ -1869,6 +1869,12 @@ label[for="__drawer"].fx-menu-hint::after {
 .md-typeset code { word-break: break-word; }
 .md-typeset pre code { word-break: normal; }
 
+/* Код в найденном переносится: прокрутить его вбок с клавиатуры внутри ссылки нельзя. */
+.md-search-result__article pre > code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 /* ── G. Admonition — компактнее на телефоне ───────────────────────── */
 @media (max-width: 480px) {
   .md-typeset .admonition,
