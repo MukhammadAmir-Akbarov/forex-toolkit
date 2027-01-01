@@ -8,6 +8,7 @@
 from __future__ import annotations
 
 import os
+from datetime import datetime, timezone
 from pathlib import Path
 
 import pytest
@@ -72,6 +73,10 @@ def test_open_screen_is_usable_on_a_phone(pw_page, site_url, name, theme):
     page = pw_page
     page.set_viewport_size(PHONE)
     page.emulate_media(color_scheme=theme, reduced_motion="reduce")
+    if path == "/":
+        # Бейдж сессий на главной меняется по часам. Берём самый пёстрый случай:
+        # среда, Лондон и Нью-Йорк открыты вместе.
+        page.clock.install(time=datetime(2027, 1, 6, 14, tzinfo=timezone.utc))
     page.goto(f"{site_url}{path}")
     scheme = {"light": "default", "dark": "slate"}[theme]
     page.evaluate("s => document.body.setAttribute('data-md-color-scheme', s)", scheme)
