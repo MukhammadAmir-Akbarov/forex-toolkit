@@ -4054,14 +4054,18 @@ moves — and avoid sitting in a "dead" market.</p>
 <thead>
 <tr>
 <th>Session</th>
-<th>Hours (UTC)</th>
-<th>Tashkent (UTC+5)</th>
+<th>Winter, UTC</th>
+<th>Winter, Tashkent</th>
+<th>Summer, UTC</th>
+<th>Summer, Tashkent</th>
 <th>Character</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>🇦🇺 Sydney</td>
+<td>21:00–06:00</td>
+<td>02:00–11:00</td>
 <td>22:00–07:00</td>
 <td>03:00–12:00</td>
 <td>Quiet, opens the week</td>
@@ -4070,27 +4074,36 @@ moves — and avoid sitting in a "dead" market.</p>
 <td>🇯🇵 Tokyo (Asia)</td>
 <td>00:00–09:00</td>
 <td>05:00–14:00</td>
+<td>00:00–09:00</td>
+<td>05:00–14:00</td>
 <td>JPY, AUD; moderate</td>
 </tr>
 <tr>
 <td>🇬🇧 London (Europe)</td>
 <td>08:00–17:00</td>
 <td>13:00–22:00</td>
+<td>07:00–16:00</td>
+<td>12:00–21:00</td>
 <td>Highest volume, tight spreads</td>
 </tr>
 <tr>
 <td>🇺🇸 New York (US)</td>
 <td>13:00–22:00</td>
 <td>18:00–03:00</td>
+<td>12:00–21:00</td>
+<td>17:00–02:00</td>
 <td>High <abbr title="The size of price swings over a period.">volatility</abbr>, US news</td>
 </tr>
 </tbody>
 </table>
 <div class="admonition warning">
 <p class="admonition-title">Daylight Saving Time (DST)</p>
-<p>London and New York <strong>shift by one hour</strong> when switching to summer/winter time
-(Uzbekistan does not observe DST). So the hours above are a guide ±1 hour. The widget
-below calculates based on real UTC and your local timezone automatically.</p>
+<p>Tashkent is UTC+5 all year round. London and New York change their clocks, so in summer
+both sessions start <strong>one hour earlier</strong> in Tashkent time. Tokyo does not change its clocks.
+In Sydney summer and winter are reversed, so it shifts the other way.</p>
+<p>The clocks do not change on the same day: New York switches on the second Sunday of March
+and the first Sunday of November, London on the last Sunday of March and October. Between
+those dates New York is on its summer schedule while London is on the winter one.</p>
 </div>
 <hr />
 <div class="calc-widget" id="ts-widget">
@@ -4122,9 +4135,11 @@ below calculates based on real UTC and your local timezone automatically.</p>
 <h2 id="overlaps--where-the-money-is">Overlaps — where the money is</h2>
 <p>The strongest moves happen when <strong>two sessions are open simultaneously</strong>:</p>
 <ul>
-<li><strong>London + New York</strong> (13:00–17:00 UTC / 18:00–22:00 Tashkent) — <strong>the main window</strong>.
+<li><strong>London + New York</strong> — <strong>the main window</strong>: 13:00–17:00 UTC = 18:00–22:00 Tashkent in winter,
+  12:00–16:00 UTC = 17:00–21:00 Tashkent in summer.
   Maximum volume, tightest spreads, best <abbr title="How easily an asset trades without moving the price much.">liquidity</abbr> for EUR/USD, GBP/USD.</li>
-<li><strong>Tokyo + London</strong> (08:00–09:00 UTC) — a short window that energises the European open.</li>
+<li><strong>Tokyo + London</strong> — a short window that energises the European open: 08:00–09:00 UTC =
+  13:00–14:00 Tashkent in winter, 07:00–09:00 UTC = 12:00–14:00 Tashkent in summer.</li>
 </ul>
 <p>If you have limited time, trade the <strong>London/New York overlap</strong>. The majority of daily
 <abbr title="The size of price swings over a period.">volatility</abbr> on major pairs falls within that window.</p>
@@ -4156,7 +4171,7 @@ below calculates based on real UTC and your local timezone automatically.</p>
 <li><strong>Asia is quiet for EUR/GBP majors.</strong> You can sit out the flat and avoid false breakouts.</li>
 <li><strong>Do not trade at Friday's close or Monday's open</strong> — spreads are wider, gaps occur.</li>
 <li><strong>US news releases during the New York session</strong> — check the
-   <a href="../../docs/technical-analysis/">calendar</a> and do not enter right before a release.</li>
+   <a href="../news-trading-protocol/#2-economic-calendar--how-to-read-it">calendar</a> and do not open trades within 30 minutes before or 30 minutes after a release.</li>
 <li><strong>Tight spreads = lower costs.</strong> London/New York is cheaper to enter than quiet
    Asia. Calculate the difference with the <a href="../../tools/cost-calculator/">cost calculator</a>.</li>
 </ol>
@@ -4174,7 +4189,7 @@ and the news background. Always look at the current market, not just the schedul
     "q": "Which session overlap is the main window by volume and volatility?",
     "options": [
       "Tokyo + Sydney",
-      "London + New York (13:00–17:00 UTC)",
+      "London + New York (winter 13:00–17:00 UTC, summer 12:00–16:00)",
       "Sydney + Tokyo",
       "New York + Sydney"
     ],
@@ -4190,7 +4205,7 @@ and the news background. Always look at the current market, not just the schedul
       "Public holidays"
     ],
     "answer": 2,
-    "explain": "Because of DST the sessions shift an hour relative to Tashkent; the page widget computes against real UTC automatically."
+    "explain": "Because of DST the sessions shift an hour relative to Tashkent: London opens at 13:00 in winter and at 12:00 in summer."
   },
   {
     "q": "What characterises the Asian session?",
@@ -4230,7 +4245,7 @@ and the news background. Always look at the current market, not just the schedul
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 10, 2026 13:38:51 UTC">November 10, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="January 1, 2027 10:21:18 UTC">January 1, 2027</span>
   </span>
 
     
@@ -4529,9 +4544,9 @@ and the news background. Always look at the current market, not just the schedul
       
     
   
-  <script src="../../../javascripts/widgets/sessions.js?v=20261228142949"></script>
+  <script src="../../../javascripts/widgets/sessions.js?v=20270101113351"></script>
   
-  <script src="../../../javascripts/widgets/chapter-quiz.js?v=20261228142949"></script>
+  <script src="../../../javascripts/widgets/chapter-quiz.js?v=20270101113351"></script>
   
 
   </body>

@@ -4944,10 +4944,12 @@
 <h2 id="1-strategy-idea">1. Strategy Idea</h2>
 <p><strong>Buy low, sell high</strong> — sounds obvious, but that is exactly the logic behind this strategy.</p>
 <p><strong>In a strong trend, price does not move in a straight line</strong>: it makes impulses and pullbacks. This strategy catches <strong>pullbacks in the direction of the trend</strong>, not the extreme highs and lows.</p>
-<p>The logic:
-- If the trend is bullish (price is above EMA200 on the higher timeframe) — <strong>we only buy</strong>.
-- We do not buy at peaks; we buy on <strong>pullbacks to dynamic support</strong> (EMA50).
-- We use a <abbr title="A price bar showing open, high, low and close (body + wicks).">candlestick</abbr> pattern as confirmation that the <abbr title="A temporary move against the primary trend.">pullback</abbr> is over.</p>
+<p>The logic:</p>
+<ul>
+<li>If the trend is bullish (price is above EMA200 on the higher timeframe) — <strong>we only buy</strong>.</li>
+<li>We do not buy at peaks; we buy on <strong>pullbacks to dynamic support</strong> (EMA50).</li>
+<li>We use a <abbr title="A price bar showing open, high, low and close (body + wicks).">candlestick</abbr> pattern as confirmation that the <abbr title="A temporary move against the primary trend.">pullback</abbr> is over.</li>
+</ul>
 <p>This is a <strong>trend-following strategy</strong>. It underperforms in ranging markets, but delivers good <abbr title="Risk/Reward ratio (1:2 = you aim for $2 of profit for every $1 risked).">R:R</abbr> in trending conditions.</p>
 <hr />
 <h2 id="2-what-is-a-complete-trading-system">2. What Is a Complete Trading System</h2>
@@ -4999,25 +5001,30 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">Name</span><span class="p">:</span><span class="w"> </span><span class="s">"EMA50</span><span class="nv"> </span><span class="s">Pullback</span><span class="nv"> </span><span class="s">by</span><span class="nv"> </span><span class="s">Trend"</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nt">Type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Trend-following</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nt">Markets</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EUR/USD, GBP/USD (majors only, low spread)</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="nt">Trading hours</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">London + US session (12:00–22:00 UTC+3)</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">              </span><span class="l l-Scalar l-Scalar-Plain">Avoid Asian session (low liquidity), Friday evening</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="nt">Timeframes</span><span class="p">:</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">Trend</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">H4</span>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">Entry</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">H1</span>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="nt">Indicators</span><span class="p">:</span>
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EMA(50) on H1 — dynamic support/resistance</span>
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EMA(200) on H4 — main directional filter</span>
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RSI(14) on H1 — overheating filter</span>
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>
-<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="nt">Risk Management</span><span class="p">:</span>
-<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">Risk per trade</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.5% of deposit (beginner) or 1% (experience ≥ 6 months)</span>
-<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Minimum R:R 1:2</span>
-<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Maximum 2 open trades at the same time</span>
-<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Maximum 3 losing trades in a day → stop trading for the day</span>
-<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Maximum 6% drawdown per week → pause until Monday</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="nt">Trading hours</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">London + US session</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">               </span><span class="l l-Scalar l-Scalar-Plain">winter 08:00–22:00 UTC = 13:00–03:00 Tashkent</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">               </span><span class="l l-Scalar l-Scalar-Plain">summer 07:00–21:00 UTC = 12:00–02:00 Tashkent</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">              </span><span class="l l-Scalar l-Scalar-Plain">Avoid Asian session (low liquidity), Friday evening</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="nt">Timeframes</span><span class="p">:</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">Trend</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">H4</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">Entry</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">H1</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="nt">Indicators</span><span class="p">:</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EMA(50) on H1 — dynamic support/resistance</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EMA(200) on H4 — main directional filter</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RSI(14) on H1 — overheating filter</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="nt">Risk Management</span><span class="p">:</span>
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">Risk per trade</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.5% of deposit (beginner) or 1% (experience ≥ 6 months)</span>
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Minimum R:R 1:1.5, target 1:2</span>
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Maximum 2 open trades at the same time</span>
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Maximum 3 losing trades in a day → stop trading for the day</span>
+<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Maximum 6% drawdown per week → pause until Monday</span>
 </code></pre></div>
+<blockquote>
+<p><strong>What the code checks.</strong> The backtester (<code>bot/strategy.py</code>) ignores the time of day, the day of the week and the news: it looks for a signal on every candle. The hours, Friday and the calendar are on you.</p>
+</blockquote>
 <hr />
 <h2 id="4-long-entry-conditions">4. Long Entry Conditions</h2>
 <p><strong>ALL conditions must be met. If even one is not — there is NO trade.</strong></p>
@@ -5033,11 +5040,13 @@
 <li>☐ The <abbr title="A temporary move against the primary trend.">pullback</abbr> occurred <strong>after a bullish impulse</strong>, not from sideways movement</li>
 </ul>
 <h3 id="step-3-candle-signal-on-h1">Step 3. Candle Signal on H1</h3>
-<p>Need <strong>at least one</strong> bullish pattern near EMA50:
-- ☐ Hammer (long lower shadow, small body at the top, any color)
-- ☐ Bullish engulfing (green candle covers the body of the red one)
-- ☐ Doji on EMA50 + next green candle
-- ☐ Bullish pin bar</p>
+<p>Need <strong>at least one</strong> bullish pattern near EMA50:</p>
+<ul>
+<li>☐ Hammer (long lower shadow, small body at the top, any color)</li>
+<li>☐ Bullish engulfing (green candle covers the body of the red one)</li>
+<li>☐ Doji on EMA50 + next green candle</li>
+<li>☐ Bullish pin bar</li>
+</ul>
 <h3 id="step-4-rsi-filter">Step 4. <abbr title="A 0–100 oscillator measuring overbought / oversold conditions.">RSI</abbr> Filter</h3>
 <ul>
 <li>☐ <abbr title="A 0–100 oscillator measuring overbought / oversold conditions.">RSI</abbr>(14) on H1 is in the <strong>40–65</strong> zone</li>
@@ -5046,8 +5055,8 @@
 </ul>
 <h3 id="step-5-news-filter">Step 5. News Filter</h3>
 <ul>
-<li>☐ No red news on EUR or USD in the <strong>next 2 hours</strong></li>
-<li>☐ It is not Friday after 18:00 UTC+3</li>
+<li>☐ <strong>No red news</strong> on EUR or USD within 30 minutes before or after entry</li>
+<li>☐ It is not Friday after 18:00 Tashkent time (13:00 UTC)</li>
 </ul>
 <h3 id="if-all-5-steps-are---open-the-long">If ALL 5 steps are ☑ — open the long.</h3>
 <hr />
@@ -5075,16 +5084,20 @@
 </ul>
 <h3 id="step-5-news-filter_1">Step 5. News Filter</h3>
 <ul>
-<li>☐ No red news in the next 2 hours</li>
+<li>☐ No red news within 30 minutes before or after entry</li>
 </ul>
 <hr />
 <h2 id="6-exiting-a-trade">6. Exiting a Trade</h2>
 <h3 id="stop-loss">Stop Loss</h3>
-<p><strong>For long:</strong>
-- Behind the last swing low (the most recent local bottom before the signal) <strong>minus 5 pips</strong>
-- The distance from entry to stop = <code>Stop Distance</code> (in pips)</p>
-<p><strong>For short:</strong>
-- Behind the last swing high plus 5 pips</p>
+<p><strong>For long:</strong></p>
+<ul>
+<li>Behind the last swing low (the most recent local bottom before the signal) <strong>minus 5 pips</strong></li>
+<li>The distance from entry to stop = <code>Stop Distance</code> (in pips)</li>
+</ul>
+<p><strong>For short:</strong></p>
+<ul>
+<li>Behind the last swing high plus 5 pips</li>
+</ul>
 <blockquote>
 <p><strong>⚠️ The stop is NOT placed "at 20 pips because it felt right."</strong> The stop is a <strong>technical level</strong>; its breach means your trend hypothesis was wrong.</p>
 </blockquote>
@@ -5093,17 +5106,21 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>TP = entry + 2 × Stop Distance  (for long)
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>TP = entry − 2 × Stop Distance  (for short)
 </code></pre></div></p>
-<p><strong>Option B: To the nearest significant resistance level (H4)</strong>
-- Use this when there is an obvious obstacle ahead
-- Verify that <abbr title="Risk/Reward ratio (1:2 = you aim for $2 of profit for every $1 risked).">R:R</abbr> is at least 1:1.5</p>
-<p><strong>Option C: Trailing stop</strong>
-- Once price moves 1R in profit — move stop to breakeven (entry price)
-- Once price moves 2R — move stop below/above the last swing low/high</p>
+<p><strong>Option B: To the nearest significant resistance level (H4)</strong></p>
+<ul>
+<li>Use this when there is an obvious obstacle ahead</li>
+<li>Verify that <abbr title="Risk/Reward ratio (1:2 = you aim for $2 of profit for every $1 risked).">R:R</abbr> is at least 1:1.5</li>
+</ul>
+<p><strong>Option C: Trailing stop</strong></p>
+<ul>
+<li>Once price moves 1R in profit — move stop to breakeven (entry price)</li>
+<li>Once price moves 2R — move stop below/above the last swing low/high</li>
+</ul>
 <p><strong>Recommendation:</strong> for your first 50 trades use <strong>Option A only</strong>. This gives clean data for statistics.</p>
 <h3 id="time-in-trade">Time in Trade</h3>
 <ul>
 <li>If the trade has not moved in either direction for <strong>6 hours</strong> → close manually. The impulse has exhausted itself.</li>
-<li>Do not leave positions over the weekend (close by Friday 22:00 UTC+3) — Monday gap can hit your stop.</li>
+<li>Do not leave positions over the weekend (close on Friday by 22:00 Tashkent time = 17:00 UTC) — Monday gap can hit your stop.</li>
 </ul>
 <hr />
 <h2 id="7-position-management">7. Position Management</h2>
@@ -5111,11 +5128,13 @@
 <p>Formula:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Position size (lots) = (Deposit × Risk%) / (Stop Distance × Pip value per 1 lot)
 </code></pre></div>
-<p><strong>Example:</strong>
-- Deposit: $1,000
-- Risk: 0.5% = $5
-- Stop Distance: 25 pips
-- Pip value for 1 lot EUR/USD: $10</p>
+<p><strong>Example:</strong></p>
+<ul>
+<li>Deposit: $1,000</li>
+<li>Risk: 0.5% = $5</li>
+<li>Stop Distance: 25 pips</li>
+<li>Pip value for 1 lot EUR/USD: $10</li>
+</ul>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Size = $5 / (25 × $10) = $5 / $250 = 0.02 lots
 </code></pre></div>
 <p>Open <strong>0.02 lots</strong> (mini × 0.02 = micro 0.02).</p>
@@ -5236,10 +5255,12 @@
 </table>
 <p>If <strong>Profit Factor &lt; 1.2 or Expectancy &lt; 0</strong> — the strategy does not work in its current form; refine it.</p>
 <h3 id="forward-test-on-demo">Forward Test on Demo</h3>
-<p>After a solid <abbr title="Testing a strategy on historical data.">backtest</abbr>:
-- At least <strong>30 trades on demo</strong> in real time
-- If results match the <abbr title="Testing a strategy on historical data.">backtest</abbr> → move to live trading
-- If results are worse → investigate: you may be breaking your own rules in practice</p>
+<p>After a solid <abbr title="Testing a strategy on historical data.">backtest</abbr>:</p>
+<ul>
+<li>At least <strong>30 trades on demo</strong> in real time</li>
+<li>If results match the <abbr title="Testing a strategy on historical data.">backtest</abbr> → move to live trading</li>
+<li>If results are worse → investigate: you may be breaking your own rules in practice</li>
+</ul>
 <hr />
 <h2 id="10-when-the-strategy-does-not-work">10. When the Strategy Does NOT Work</h2>
 <p><strong>No strategy works all the time.</strong> Any trend-following strategy performs poorly in:</p>
@@ -5256,19 +5277,21 @@
 <li>Stops knocked out by spikes</li>
 <li>Spreads widen 3–5×</li>
 </ul>
-<p><strong>Solution:</strong> do not open trades 2 hours before or after red news events. Close open positions before NFP if you have already taken profit.</p>
+<p><strong>Solution:</strong> do not open new trades within 30 minutes before or 30 minutes after red news events. Close or reduce an already open position before NFP, and do not move its stop further away.</p>
 <h3 id="low-liquidity">Low Liquidity</h3>
 <ul>
-<li>Asian session (22:00–08:00 UTC+3) on EUR/USD</li>
+<li>Asian session before London opens (winter 00:00–08:00 UTC = 05:00–13:00 Tashkent, summer 00:00–07:00 UTC = 05:00–12:00 Tashkent) on EUR/USD</li>
 <li>Friday evening</li>
 <li>Holidays (Christmas, New Year, Thanksgiving)</li>
 </ul>
 <p><strong>Solution:</strong> trade only during the London–US window.</p>
 <h3 id="market-regime-change">Market Regime Change</h3>
-<p>Sometimes the market shifts "character" — for example, a trend gives way to a choppy range. If over the last 20 trades the Profit Factor has dropped below 1.0:
-- Put the strategy on pause
-- Re-run the <abbr title="Testing a strategy on historical data.">backtest</abbr> on fresh data
-- Parameter adjustments may be needed</p>
+<p>Sometimes the market shifts "character" — for example, a trend gives way to a choppy range. If over the last 20 trades the Profit Factor has dropped below 1.0:</p>
+<ul>
+<li>Put the strategy on pause</li>
+<li>Re-run the <abbr title="Testing a strategy on historical data.">backtest</abbr> on fresh data</li>
+<li>Parameter adjustments may be needed</li>
+</ul>
 <hr />
 <h2 id="11-improving-the-strategy-through-a-journal">11. Improving the Strategy Through a Journal</h2>
 <p><strong>A trade journal (see <code>journal/</code>) is the most powerful growth tool you have.</strong></p>
@@ -5366,7 +5389,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 23, 2026 10:59:17 UTC">December 23, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="January 1, 2027 10:21:18 UTC">January 1, 2027</span>
   </span>
 
     
@@ -5665,7 +5688,7 @@
       
     
   
-  <script src="../../../javascripts/widgets/chapter-quiz.js?v=20261228142948"></script>
+  <script src="../../../javascripts/widgets/chapter-quiz.js?v=20270101113351"></script>
   
 
   </body>

@@ -4519,8 +4519,9 @@ WHAT to trade, HOW to trade, and WHEN not to trade at all.</p>
 <div class="admonition danger">
 <p class="admonition-title">Risk warning</p>
 <p>News trading involves <strong>extreme <abbr title="The size of price swings over a period.">volatility</abbr></strong>, spread widening, slippage, and gaps.
-Beginners are advised <strong>NOT to trade</strong> within 30 minutes before/after major releases
-until accumulating 3+ months of demo account experience.</p>
+<strong>Do not open a new trade within 30 minutes before and 30 minutes after</strong> a major release
+(NFP, rate decision, CPI). Close or reduce an already open one in advance, and do not move
+its stop further away. Until you have 3+ months of demo experience, do not trade news at all.</p>
 </div>
 <hr />
 <h2 id="table-of-contents">Table of Contents</h2>
@@ -4552,10 +4553,12 @@ until accumulating 3+ months of demo account experience.</p>
 <p>If you had a Sell-stop at 1.08100 — it executes at 1.07920 (18 <abbr title="The standard unit of price change (usually the 4th decimal; 2nd for JPY).">pip</abbr> slippage).</p>
 <hr />
 <h2 id="2-economic-calendar--how-to-read-it">2. Economic Calendar — How to Read It</h2>
-<p>Main sources (free, with history and forecasts):
-- <strong>Forex Factory</strong> (forexfactory.com) — industry standard
-- <strong>Investing.com</strong> — with country filters
-- <strong>Dailyfx.com</strong> — with analysis</p>
+<p>Main sources (free, with history and forecasts):</p>
+<ul>
+<li><strong>Forex Factory</strong> (forexfactory.com) — industry standard</li>
+<li><strong>Investing.com</strong> — with country filters</li>
+<li><strong>Dailyfx.com</strong> — with analysis</li>
+</ul>
 <h3 id="forex-factory-color-meanings">Forex Factory color meanings:</h3>
 <table>
 <thead>
@@ -4589,10 +4592,12 @@ until accumulating 3+ months of demo account experience.</p>
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>Forecast:  180K  ← analyst consensus
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>Actual:    220K  ← real value (appears at release time)
 </code></pre></div>
-<p><strong>Market reaction logic:</strong>
-- Actual &gt;&gt; Forecast → <strong>positive surprise</strong> → country's currency strengthens
-- Actual &lt;&lt; Forecast → <strong>negative surprise</strong> → country's currency weakens
-- Actual ≈ Forecast → weak reaction or "sell the news"</p>
+<p><strong>Market reaction logic:</strong></p>
+<ul>
+<li>Actual &gt;&gt; Forecast → <strong>positive surprise</strong> → country's currency strengthens</li>
+<li>Actual &lt;&lt; Forecast → <strong>negative surprise</strong> → country's currency weakens</li>
+<li>Actual ≈ Forecast → weak reaction or "sell the news"</li>
+</ul>
 <div class="admonition warning">
 <p class="admonition-title">'Buy the rumor, sell the news'</p>
 <p>The market has often <strong>already priced in</strong> expected data. If NFP comes in exactly at
@@ -4669,8 +4674,8 @@ forecast — there may be no reaction, or it may reverse (profit-taking).</p>
 <hr />
 <h2 id="4-safe-news-trading-strategies">4. Safe News Trading Strategies</h2>
 <h3 id="strategy-a-wait-for-the-dust-to-settle-recommended-for-beginners">Strategy A: "Wait for the dust to settle" (recommended for beginners)</h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>1. News released at 13:30 UTC
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>2. Wait 5–15 minutes (spread normalizes, noise settles)
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>1. News released (for example at 13:30 UTC = 18:30 Tashkent)
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>2. Wait 30 minutes (spread normalizes, noise settles)
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>3. Look at the DIRECTION of the impulse
 <a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>4. Enter in the direction of the impulse on a pullback (Limit order)
 <a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>5. SL — behind the opposite extreme of the first 5 minutes
@@ -4686,13 +4691,15 @@ forecast — there may be no reaction, or it may reverse (profit-taking).</p>
 <p class="admonition-title">Straddle risk</p>
 <p>If both orders trigger (first one direction, then reversal) — loss × 2.
 <strong>Always set <abbr title="Stop Loss — an order that auto-closes a trade at a preset loss level.">SL</abbr></strong> for each order. Don't use on pairs with wide spreads.</p>
+<p>This setup breaks the "30 minutes before and 30 minutes after" rule: the trade opens at the
+very moment of the news. It is not for beginners — it is here to understand, not to copy.</p>
 </div>
 <h3 id="strategy-c-positional-trading-on-the-central-bank-cycle-advanced">Strategy C: Positional trading on the central bank cycle (advanced)</h3>
 <p>If the Fed has been raising rates for several months → upward USD trend is sustained.
 No need to trade every meeting — just trade <strong>in the direction of the rate trend</strong>.</p>
 <hr />
 <h2 id="5-nfp-non-farm-payrolls-tactics">5. NFP (Non-Farm Payrolls) Tactics</h2>
-<p>NFP is the most important monthly US report. Released <strong>first Friday of each month at 13:30 UTC</strong>.</p>
+<p>NFP is the most important monthly US report. Released on the <strong>first Friday of each month</strong>: 13:30 UTC = 18:30 Tashkent in winter, 12:30 UTC = 17:30 Tashkent in summer.</p>
 <h3 id="eurusd-behavior-around-nfp">EUR/USD behavior around NFP:</h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>30 min before: sideways, low volume, spread starts widening
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>At release: 50–200 pip move in 1–3 seconds
@@ -4700,14 +4707,16 @@ No need to trade every meeting — just trade <strong>in the direction of the ra
 <a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>15–30 min after: real direction of the day forms
 </code></pre></div>
 <h3 id="nfp-protocol">NFP Protocol:</h3>
+<p>The times below are for winter. In summer everything is one hour earlier.</p>
+<p>NFP comes out on a Friday, and by the checklist a beginner opens no trades on Friday after 18:00 Tashkent time. So a beginner only watches here. Step 5 is for those who have more than 3 months on demo and have written this exception into their trading plan in advance.</p>
 <ol>
-<li><strong>13:00 UTC</strong> — check open positions. If any — close or set tight <abbr title="Stop Loss — an order that auto-closes a trade at a preset loss level.">SL</abbr>.</li>
-<li><strong>13:25 UTC</strong> — don't open new positions. Spread already widening.</li>
-<li><strong>13:30 UTC</strong> — DO NOTHING. Watch the data.</li>
-<li><strong>13:32–13:35 UTC</strong> — wait for the "first shakeout" (false move in opposite direction).</li>
-<li><strong>13:35–13:45 UTC</strong> — enter in the direction of the <strong>second</strong> move with Limit order on <abbr title="A temporary move against the primary trend.">pullback</abbr>.</li>
+<li><strong>Before 13:00 UTC (18:00 Tashkent)</strong> — check open positions. If any — close or reduce them. Do not move the stop further away.</li>
+<li><strong>13:00–13:30 UTC (18:00–18:30 Tashkent)</strong> — don't open new positions. Spread already widening.</li>
+<li><strong>13:30 UTC (18:30 Tashkent)</strong> — DO NOTHING. Watch the data.</li>
+<li><strong>13:30–14:00 UTC (18:30–19:00 Tashkent)</strong> — wait: the "first shakeout" (false move in opposite direction) passes and the second move begins.</li>
+<li><strong>After 14:00 UTC (19:00 Tashkent)</strong> — enter in the direction of the <strong>second</strong> move with Limit order on <abbr title="A temporary move against the primary trend.">pullback</abbr>.</li>
 <li><strong><abbr title="Stop Loss — an order that auto-closes a trade at a preset loss level.">SL</abbr></strong> — below/above the low/high of the first 10 minutes post-release.</li>
-<li><strong><abbr title="Take Profit — an order that auto-closes a trade at a target profit.">TP</abbr></strong> — 1.5–2× the <abbr title="Stop Loss — an order that auto-closes a trade at a preset loss level.">SL</abbr> (min <abbr title="Risk/Reward — ratio of risk to potential profit (1:2 = $2 aimed per $1 risked).">RR</abbr> 1:1.5).</li>
+<li><strong><abbr title="Take Profit — an order that auto-closes a trade at a target profit.">TP</abbr></strong> — 1.5–2× the <abbr title="Stop Loss — an order that auto-closes a trade at a preset loss level.">SL</abbr> (min <abbr title="Risk/Reward — ratio of risk to potential profit (1:2 = $2 aimed per $1 risked).">RR</abbr> 1:1.5, target 1:2).</li>
 </ol>
 <div class="admonition success">
 <p class="admonition-title">Successful NFP example</p>
@@ -4721,7 +4730,8 @@ No need to trade every meeting — just trade <strong>in the direction of the ra
 </div>
 <hr />
 <h2 id="6-fomc-fed-meeting-tactics">6. FOMC (Fed Meeting) Tactics</h2>
-<p>FOMC — <strong>8 times per year</strong>, usually Wednesday. Decision at 18:00 UTC, press conference at 18:30 UTC.</p>
+<p>FOMC — <strong>8 times per year</strong>, usually Wednesday. The decision comes at 19:00 UTC = 00:00 Tashkent (already Thursday) in winter
+and at 18:00 UTC = 23:00 Tashkent in summer. The press conference starts 30 minutes after the decision.</p>
 <h3 id="three-reaction-scenarios">Three reaction scenarios:</h3>
 <table>
 <thead>
@@ -4750,13 +4760,13 @@ No need to trade every meeting — just trade <strong>in the direction of the ra
 </tbody>
 </table>
 <h3 id="press-conference-nuance">Press conference nuance:</h3>
-<p>First reaction (18:00 UTC) — to the <strong>rate decision itself</strong>.
-Second reaction (18:30 UTC+) — to <strong>the Chair's words</strong> (Powell).</p>
-<p>Sometimes they go in <strong>opposite directions</strong>: rate held (neutral), but Powell said "ready to cut"
+<p>First reaction (immediate) — to the <strong>rate decision itself</strong>.
+Second reaction (30 minutes later and beyond) — to <strong>the Fed Chair's words</strong>.</p>
+<p>Sometimes they go in <strong>opposite directions</strong>: rate held (neutral), but the Chair said "ready to cut"
 → USD falls.</p>
 <div class="admonition tip">
 <p class="admonition-title">How to trade FOMC</p>
-<p>No need to trade at 18:00. Best time — <strong>20–30 minutes after the press conference</strong>,
+<p>No need to trade at the moment of the decision. Best time — <strong>30 minutes after the press conference or later</strong>,
 when the market has processed the information. Spread normalized, direction visible.</p>
 </div>
 <hr />
@@ -4769,7 +4779,7 @@ when the market has processed the information. Spread normalized, direction visi
 </code></pre></div>
 <h3 id="sl-rules-for-news"><abbr title="Stop Loss — an order that auto-closes a trade at a preset loss level.">SL</abbr> rules for news:</h3>
 <ol>
-<li><strong>Increase <abbr title="Stop Loss — an order that auto-closes a trade at a preset loss level.">SL</abbr></strong> before news by at least 1.5× normal</li>
+<li><strong>Do not move the stop of an open trade further away</strong> before news — close or reduce the position. If you enter after the release, set the <abbr title="Stop Loss — an order that auto-closes a trade at a preset loss level.">SL</abbr> 1.5× wider than normal from the start and cut the lot so the risk in money does not grow</li>
 <li><strong>Never place <abbr title="Stop Loss — an order that auto-closes a trade at a preset loss level.">SL</abbr> exactly on a level</strong> — always behind it (+3–5 <abbr title="The standard unit of price change (usually the 4th decimal; 2nd for JPY).">pip</abbr> buffer)</li>
 <li><strong>OCO (One Cancels Other)</strong> — if placing both sides, both need <abbr title="Stop Loss — an order that auto-closes a trade at a preset loss level.">SL</abbr></li>
 <li><strong>Don't expect "good" fills</strong> — with wide spread, accept reality</li>
@@ -4778,9 +4788,9 @@ when the market has processed the information. Spread normalized, direction visi
 <h2 id="8-pre-entry-checklist">8. Pre-Entry Checklist</h2>
 <ul>
 <li>[ ] Have I checked the economic calendar for the next 4 hours?</li>
-<li>[ ] Have I closed open positions or moved stops further away?</li>
+<li>[ ] Have I closed or reduced open positions? (I do not move the stop further away)</li>
 <li>[ ] Do I know the forecast and what "good" and "bad" numbers look like?</li>
-<li>[ ] Am I waiting 5–15 minutes after the release before entering?</li>
+<li>[ ] Am I waiting 30 minutes after the release before entering?</li>
 <li>[ ] Does my <abbr title="Stop Loss — an order that auto-closes a trade at a preset loss level.">SL</abbr> account for wider spread (+30–50% of normal)?</li>
 <li>[ ] Is position size reduced (max 0.5% of account per trade)?</li>
 <li>[ ] Do I have a plan "B" if price goes the other way?</li>
@@ -4828,7 +4838,7 @@ central bank decision of 2015: <a href="../../tools/news-simulator/">news simula
       "Trade the maximum lot — the move is guaranteed",
       "SELL only on NFP",
       "Enter the very second of the release while price is fast",
-      "Don't trade ±30 minutes around it until you have 3+ months of demo experience"
+      "Don't open trades within 30 minutes before and 30 minutes after the release"
     ],
     "answer": 3,
     "explain": "News means extreme volatility, gaps and slippage. First comes demo and observation, not battle."
@@ -4861,7 +4871,7 @@ central bank decision of 2015: <a href="../../tools/news-simulator/">news simula
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 23, 2026 10:34:21 UTC">December 23, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="January 1, 2027 10:21:18 UTC">January 1, 2027</span>
   </span>
 
     
@@ -5160,7 +5170,7 @@ central bank decision of 2015: <a href="../../tools/news-simulator/">news simula
       
     
   
-  <script src="../../../javascripts/widgets/chapter-quiz.js?v=20261228142949"></script>
+  <script src="../../../javascripts/widgets/chapter-quiz.js?v=20270101113351"></script>
   
 
   </body>

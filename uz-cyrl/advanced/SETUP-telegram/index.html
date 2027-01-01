@@ -4510,10 +4510,12 @@
 
 <h1 id="telegram-bot-sozlash-boyicha-qollanma--signallarni-telegramda-oling">Телеграм Бот созлаш бўйича қўлланма — сигналларни Телеграмда олинг</h1>
 <h2 id="bu-nima-beradi">Бу нима беради</h2>
-<p>Ҳар соатда (ёки жадвал бўйича) скрипт:
-1. EUR/USD шамларини юклаб олади (йфинансе)
-2. Бизнинг стратегиямизни қўллайди
-3. Янги сигнал бўлса — Телеграмда хабар юборади</p>
+<p>Ҳар соатда (ёки жадвал бўйича) скрипт:</p>
+<ol>
+<li>EUR/USD шамларини юклаб олади (йфинансе)</li>
+<li>Бизнинг стратегиямизни қўллайди</li>
+<li>Янги сигнал бўлса — Телеграмда хабар юборади</li>
+</ol>
 <p>Хабар намунаси:
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>🚨 Forex Signal
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
@@ -4636,11 +4638,13 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>launchctl<span class="w"> </span>unload<span class="w"> </span>~/Library/LaunchAgents/com.amir.forex-alerts.plist
 </code></pre></div></p>
 <h3 id="v-variant-bulutli-server-doimiy-ishlash-uchun">В-вариант: булутли сервер (доимий ишлаш учун)</h3>
-<p>Қуйидагиларда жойлаштириш мумкин:
-- <strong>Ҳероку</strong> (бепул тариф — 550 соат/ой)
-- <strong>ПйтҳонАнйвҳере</strong> (бепул, оддий срон созлаш)
-- <strong>Рендер</strong> (бепул тариф)
-- <strong>VPS-даги контейнер</strong> (агар мавжуд бўлса)</p>
+<p>Қуйидагиларда жойлаштириш мумкин:</p>
+<ul>
+<li><strong>Ҳероку</strong> (бепул тариф — 550 соат/ой)</li>
+<li><strong>ПйтҳонАнйвҳере</strong> (бепул, оддий срон созлаш)</li>
+<li><strong>Рендер</strong> (бепул тариф)</li>
+<li><strong>VPS-даги контейнер</strong> (агар мавжуд бўлса)</li>
+</ul>
 <p>Ҳозирча маҳаллий ишга туширишни ўзлаштириб олинг — чуқурроқ кирмаймиз.</p>
 <h2 id="6-qadam-tokenni-xavfsiz-saqlash">6-қадам: Токенни хавфсиз сақлаш</h2>
 <p><strong>⚠️ Токенни ҳеч қачон Гитъга пушманг!</strong></p>
@@ -4664,10 +4668,12 @@
 <a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="k">done</span>
 </code></pre></div>
 <h3 id="bot-buyruqlari-ikki-tomonlama-aloqa">Бот буйруқлари (икки томонлама алоқа)</h3>
-<p>Ботга ёзиш имконияти:
-- <code>/status</code> → жорий очиқ сигнал
-- <code>/stats</code> → сўнгги сигналлар статистикаси
-- <code>/disable EURUSD</code> → жуфтни ўчириш</p>
+<p>Ботга ёзиш имконияти:</p>
+<ul>
+<li><code>/status</code> → жорий очиқ сигнал</li>
+<li><code>/stats</code> → сўнгги сигналлар статистикаси</li>
+<li><code>/disable EURUSD</code> → жуфтни ўчириш</li>
+</ul>
 <p>Бу <code>python-telegram-bot</code> кутубхонасини талаб қилади:
 <div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>.venv/bin/pip<span class="w"> </span>install<span class="w"> </span>python-telegram-bot
 </code></pre></div></p>
@@ -4681,12 +4687,14 @@
 </ol>
 <h2 id="8-qadam-signallar-bilan-nima-qilish-kerak">8-қадам: Сигналлар билан нима қилиш керак</h2>
 <p>Бот сигнал юборди — бу савдо қилиш <strong>буйруғи эмас</strong>. Бу <strong>билдиришнома</strong> — скриптимиз сетап топганини англатади.</p>
-<p>Савдони очишдан олдин:
-1. ✅ MT5 ни очинг → сетап ҳақиқатан борлигини текширинг (бот хато қилиши мумкин)
-2. ✅ <a href="../../extras/checklist-printable/">Чоп этиладиган чек-лист</a> бўйича ўтинг
-3. ✅ <a href="https://github.com/MukhammadAmir-Akbarov/forex-toolkit/blob/main/tools/position_calculator.py">поситион_салсулатор.пй</a> ни ишга туширинг
-4. ✅ Очишдан ОЛДИН режалаштирилган параметрларни журналга ёзинг
-5. ✅ <abbr title="Stop Loss — belgilangan zararda savdoni avtomatik yopadigan order.">SL</abbr> ва <abbr title="Take Profit — belgilangan daromadda savdoni avtomatik yopadigan order.">TP</abbr> билан савдони очинг</p>
+<p>Савдони очишдан олдин:</p>
+<ol>
+<li>✅ MT5 ни очинг → сетап ҳақиқатан борлигини текширинг (бот хато қилиши мумкин)</li>
+<li>✅ <a href="../../extras/checklist-printable/">Чоп этиладиган чек-лист</a> бўйича ўтинг</li>
+<li>✅ <a href="https://github.com/MukhammadAmir-Akbarov/forex-toolkit/blob/main/tools/position_calculator.py">поситион_салсулатор.пй</a> ни ишга туширинг</li>
+<li>✅ Очишдан ОЛДИН режалаштирилган параметрларни журналга ёзинг</li>
+<li>✅ <abbr title="Stop Loss — belgilangan zararda savdoni avtomatik yopadigan order.">SL</abbr> ва <abbr title="Take Profit — belgilangan daromadda savdoni avtomatik yopadigan order.">TP</abbr> билан савдони очинг</li>
+</ol>
 <p><strong>Ҳеч қачон сигналдан дарҳол текширувсиз савдо очинг.</strong></p>
 <h2 id="muammolarni-bartaraf-etish">Муаммоларни бартараф этиш</h2>
 <h3 id="bot-start-ga-javob-bermayapti">Бот /старт га жавоб бермаяпти</h3>

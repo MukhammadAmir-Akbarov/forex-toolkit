@@ -4154,10 +4154,12 @@
 <h1 id="bot--signal-detector-and-backtester">Bot — Signal Detector and Backtester</h1>
 <blockquote>
 <p><strong>⚠️ IMPORTANT: this is NOT a live trading bot.</strong></p>
-<p>This code does not connect to a broker and does not open real orders. It is a <strong>learning tool</strong> for:
-- Understanding how a strategy is expressed in code
-- Running a strategy on historical data (<abbr title="Testing a strategy on historical data.">backtest</abbr>)
-- Computing statistics: win rate, profit factor, expectancy, <abbr title="The decline in account balance from its peak.">drawdown</abbr></p>
+<p>This code does not connect to a broker and does not open real orders. It is a <strong>learning tool</strong> for:</p>
+<ul>
+<li>Understanding how a strategy is expressed in code</li>
+<li>Running a strategy on historical data (<abbr title="Testing a strategy on historical data.">backtest</abbr>)</li>
+<li>Computing statistics: win rate, profit factor, expectancy, <abbr title="The decline in account balance from its peak.">drawdown</abbr></li>
+</ul>
 <p>Before connecting anything to a real account you need at minimum: one year of demo experience, an understanding of your broker's API, error handling, bug protection, risk limiters, and tests.</p>
 </blockquote>
 <h2 id="whats-inside">What's Inside</h2>
@@ -4235,10 +4237,12 @@ not at someone else's.</p>
 <li><strong>Real win rate on demo is typically 5–10% lower</strong> than the <abbr title="Testing a strategy on historical data.">backtest</abbr> due to psychology and execution.</li>
 </ol>
 <h2 id="csv-format-for-your-own-data">CSV Format for Your Own Data</h2>
-<p>Historical data can be downloaded for free from:
-- <a href="https://www.dukascopy.com/swiss/english/marketwatch/historical/">Dukascopy Historical Data</a>
-- In the MT5 terminal: F2 → export to CSV
-- TradingView: right panel → Export Data (requires a Pro subscription)</p>
+<p>Historical data can be downloaded for free from:</p>
+<ul>
+<li><a href="https://www.dukascopy.com/swiss/english/marketwatch/historical/">Dukascopy Historical Data</a></li>
+<li>In the MT5 terminal: F2 → export to CSV</li>
+<li>TradingView: right panel → Export Data (requires a Pro subscription)</li>
+</ul>
 <p>Expected columns:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>datetime,open,high,low,close
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>2026-01-01 00:00:00,1.08500,1.08620,1.08480,1.08590

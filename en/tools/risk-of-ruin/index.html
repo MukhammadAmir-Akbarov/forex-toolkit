@@ -4518,15 +4518,26 @@
       var riskPct = (risk * 100).toFixed(1);
       var verdictClass, verdictTitle, verdictBody;
 
-      if (probLoss >= 50) {
+      /* Матожидание в R: меньше нуля — стратегия теряет деньги при любом риске */
+      var ev = wr * rr - (1 - wr);
+
+      if (Math.abs(ev) < 0.005) {
         verdictClass = 'bad';
-        verdictTitle = 'DANGER: this strategy loses more than it earns';
+        verdictTitle = 'Break-even strategy: there is no edge';
+        verdictBody  = 'Expected value is about 0R per trade, and that is before spread and commission. With them the average result is a loss. You need a different Win Rate or RR, proven on your own statistics.';
+      } else if (ev < 0) {
+        verdictClass = 'bad';
+        verdictTitle = 'This strategy loses money: on average every trade costs you';
+        verdictBody  = 'Expected value is ' + ev.toFixed(2) + 'R per trade. The longer you trade, the bigger the loss, and a smaller risk only stretches it out. You need a different Win Rate or RR, proven on your own statistics.';
+      } else if (probLoss >= 50) {
+        verdictClass = 'bad';
+        verdictTitle = 'DANGER: more than half of the scenarios end in a loss';
         verdictBody  = 'With a risk of ' + riskPct + '% per trade and your parameters, '
           + f1(probLoss) + '% of all traders finish in the red over ' + nT + ' trades. '
           + 'This is not bad luck — it is mathematics. '
           + (probHalf > 10 ? 'Probability of losing half your account: ' + f1(probHalf) + '%. ' : '')
           + 'Fix the problem before trading real money: '
-          + 'increase RR, raise Win Rate, or reduce risk per trade.';
+          + 'reduce risk per trade or test the strategy on more trades.';
       } else if (probLoss >= 30) {
         verdictClass = 'warn';
         verdictTitle = 'WARNING: one in three scenarios ends in a loss';
@@ -4680,7 +4691,7 @@ Cut the risk to 1% and a <abbr title="The decline in account balance from its pe
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 23, 2026 10:34:21 UTC">December 23, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="January 1, 2027 10:21:18 UTC">January 1, 2027</span>
   </span>
 
     

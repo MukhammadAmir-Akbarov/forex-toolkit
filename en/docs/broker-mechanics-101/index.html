@@ -4556,11 +4556,13 @@ about specific brokers.</p>
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>A) Hedges with a liquidity provider (honest MM)
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>B) Doesn't hedge, "hoping" you lose (conflict of interest)
 </code></pre></div>
-<p><strong>Signs of an MM broker:</strong>
-- Fixed spread (2–3 pips on EUR/USD even at night)
-- Requotes in fast markets
-- Minimum deposit $10–50
-- "Instant Execution"</p>
+<p><strong>Signs of an MM broker:</strong></p>
+<ul>
+<li>Fixed spread (2–3 pips on EUR/USD even at night)</li>
+<li>Requotes in fast markets</li>
+<li>Minimum deposit $10–50</li>
+<li>"Instant Execution"</li>
+</ul>
 <h3 id="ecn-electronic-communication-network"><abbr title="An account routing orders straight to market: raw spread plus commission.">ECN</abbr> (Electronic Communication Network)</h3>
 <p>Your order <strong>actually goes to market</strong> — into a <abbr title="How easily an asset trades without moving the price much.">liquidity</abbr> pool from banks, other brokers,
 institutional players.</p>
@@ -4569,11 +4571,13 @@ institutional players.</p>
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>ECN: finds a seller (another trader, bank, LP)
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>Execution: at best available price
 </code></pre></div>
-<p><strong>Signs of an <abbr title="An account routing orders straight to market: raw spread plus commission.">ECN</abbr> broker:</strong>
-- Floating spread (from 0.0 <abbr title="The standard unit of price change (usually the 4th decimal; 2nd for JPY).">pip</abbr> + $3–5 commission per lot)
-- No requotes (always Market Execution)
-- Minimum deposit $200–1000
-- Transparent pricing</p>
+<p><strong>Signs of an <abbr title="An account routing orders straight to market: raw spread plus commission.">ECN</abbr> broker:</strong></p>
+<ul>
+<li>Floating spread (from 0.0 <abbr title="The standard unit of price change (usually the 4th decimal; 2nd for JPY).">pip</abbr> + $3–5 commission per lot)</li>
+<li>No requotes (always Market Execution)</li>
+<li>Minimum deposit $200–1000</li>
+<li>Transparent pricing</li>
+</ul>
 <h3 id="stp-straight-through-processing">STP (Straight Through Processing)</h3>
 <p>Hybrid: orders pass automatically to <abbr title="How easily an asset trades without moving the price much.">liquidity</abbr> provider, but broker may add
 <strong>markup to spread</strong> instead of commission.</p>
@@ -4669,7 +4673,7 @@ requotes — the order always executes, but at market price.</p>
 </thead>
 <tbody>
 <tr>
-<td>London+NY overlap (15:00–17:00 UTC)</td>
+<td>London+NY overlap (winter 13:00–17:00 UTC = 18:00–22:00 Tashkent, one hour earlier in summer)</td>
 <td>0.1–0.5 <abbr title="The standard unit of price change (usually the 4th decimal; 2nd for JPY).">pip</abbr></td>
 </tr>
 <tr>
@@ -4685,7 +4689,7 @@ requotes — the order always executes, but at market price.</p>
 <td>2–5 <abbr title="The standard unit of price change (usually the 4th decimal; 2nd for JPY).">pip</abbr></td>
 </tr>
 <tr>
-<td>Week opening (Sunday 22:00 UTC)</td>
+<td>Week opening (Sunday 22:00 UTC = Monday 03:00 Tashkent, one hour earlier in summer)</td>
 <td>5–15 <abbr title="The standard unit of price change (usually the 4th decimal; 2nd for JPY).">pip</abbr></td>
 </tr>
 </tbody>
@@ -4699,7 +4703,8 @@ requotes — the order always executes, but at market price.</p>
 <p>This is the <strong>breakeven cost on every trade</strong> — price must move at least the spread to return to zero.</p>
 <hr />
 <h2 id="5-swap--the-cost-of-holding-a-position-overnight">5. Swap — The Cost of Holding a Position Overnight</h2>
-<p><strong>Swap (Rollover)</strong> — payment or credit for <strong>holding a position past midnight (22:00 UTC)</strong>.</p>
+<p><strong>Swap (Rollover)</strong> — payment or credit for <strong>holding a position past server midnight</strong>.
+That is 17:00 New York: 22:00 UTC = 03:00 Tashkent in winter, 21:00 UTC = 02:00 Tashkent in summer.</p>
 <p>Logic: you hold one currency and "borrowed" another. The difference in interest rates is the swap.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>Long EUR/USD (holding EUR, borrowed USD):
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>EUR rate = 4.0%, USD rate = 5.5%
@@ -4711,7 +4716,7 @@ requotes — the order always executes, but at market price.</p>
 <a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>Swap = positive (you receive)
 </code></pre></div>
 <h3 id="triple-swap-on-wednesday">Triple swap on Wednesday</h3>
-<p>Forex settles on T+2 (two business days). A position held through Wednesday 22:00 carries
+<p>Forex settles on T+2 (two business days). A position held through Wednesday 22:00 UTC (21:00 in summer) carries
 three days of swap (Wed + Sat + Sun). Important for scalpers.</p>
 <div class="admonition warning">
 <p class="admonition-title">Swap on exotic pairs</p>
@@ -4903,7 +4908,7 @@ VISA/Mastercard UZS deposits and Telegram support are listed there.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 10, 2026 05:06:01 UTC">November 10, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="January 1, 2027 10:21:18 UTC">January 1, 2027</span>
   </span>
 
     
@@ -5202,7 +5207,7 @@ VISA/Mastercard UZS deposits and Telegram support are listed there.</p>
       
     
   
-  <script src="../../../javascripts/widgets/chapter-quiz.js?v=20261228142948"></script>
+  <script src="../../../javascripts/widgets/chapter-quiz.js?v=20270101113351"></script>
   
 
   </body>

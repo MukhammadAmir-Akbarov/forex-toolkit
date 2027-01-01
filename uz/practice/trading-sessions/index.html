@@ -4054,14 +4054,18 @@ tanlay olasiz — va «o'lik» bozorda bekorga o'tirmasiz.</p>
 <thead>
 <tr>
 <th>Sessiya</th>
-<th>Soatlar (UTC)</th>
-<th>Toshkent (UTC+5)</th>
+<th>Qish, UTC</th>
+<th>Qish, Toshkent</th>
+<th>Yoz, UTC</th>
+<th>Yoz, Toshkent</th>
 <th>Xarakter</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>🇦🇺 Sidney</td>
+<td>21:00–06:00</td>
+<td>02:00–11:00</td>
 <td>22:00–07:00</td>
 <td>03:00–12:00</td>
 <td>Tinch, haftani ochadi</td>
@@ -4070,28 +4074,36 @@ tanlay olasiz — va «o'lik» bozorda bekorga o'tirmasiz.</p>
 <td>🇯🇵 Tokio (Osiyo)</td>
 <td>00:00–09:00</td>
 <td>05:00–14:00</td>
+<td>00:00–09:00</td>
+<td>05:00–14:00</td>
 <td>JPY, AUD; o'rtacha</td>
 </tr>
 <tr>
 <td>🇬🇧 London (Evropa)</td>
 <td>08:00–17:00</td>
 <td>13:00–22:00</td>
+<td>07:00–16:00</td>
+<td>12:00–21:00</td>
 <td>Eng yuqori hajm, tor spredlar</td>
 </tr>
 <tr>
 <td>🇺🇸 Nyu-York (AQSh)</td>
 <td>13:00–22:00</td>
 <td>18:00–03:00</td>
+<td>12:00–21:00</td>
+<td>17:00–02:00</td>
 <td>Yuqori o'zgaruvchanlik, AQSh yangiliklari</td>
 </tr>
 </tbody>
 </table>
 <div class="admonition warning">
 <p class="admonition-title">Yozgi vaqt (DST)</p>
-<p>London va Nyu-York yozgi/qishgi vaqtga o'tishda <strong>bir soatga siljiydi</strong>
-(O'zbekistonda bunday o'tish yo'q). Shuning uchun yuqoridagi soatlar ±1 soat taxminiy
-ko'rsatkich. Quyidagi vidjet haqiqiy UTC va sizning vaqt mintaqangizga qarab
-avtomatik hisoblab beradi.</p>
+<p>Toshkent — yil bo'yi UTC+5. London va Nyu-York soatlarini o'zgartiradi, shuning uchun
+yozda ikkala sessiya ham Toshkent vaqti bilan <strong>bir soat oldin</strong> boshlanadi. Tokio
+soatini o'zgartirmaydi. Sidneyda yoz va qish teskari, shuning uchun u boshqa tomonga siljiydi.</p>
+<p>Soatlar turli kunlarda o'zgartiriladi: Nyu-York — martning ikkinchi yakshanbasi va noyabrning
+birinchi yakshanbasida, London — mart va oktabrning oxirgi yakshanbasida. Shu sanalar
+orasida Nyu-York yozgi jadvalda, London esa qishkisida ishlaydi.</p>
 </div>
 <hr />
 <div class="calc-widget" id="ts-widget">
@@ -4123,9 +4135,11 @@ avtomatik hisoblab beradi.</p>
 <h2 id="kesishishlar--pul-shu-yerda">Kesishishlar — pul shu yerda</h2>
 <p>Eng kuchli harakatlar <strong>ikki sessiya bir vaqtda ochiq</strong> bo'lganda yuz beradi:</p>
 <ul>
-<li><strong>London + Nyu-York</strong> (13:00–17:00 UTC / 18:00–22:00 Toshkent) — <strong>asosiy deraza</strong>.
+<li><strong>London + Nyu-York</strong> — <strong>asosiy oyna</strong>: qishda 13:00–17:00 UTC = Toshkentda 18:00–22:00,
+  yozda 12:00–16:00 UTC = Toshkentda 17:00–21:00.
   Maksimal hajm, eng tor spredlar, EUR/USD, GBP/USD bo'yicha eng yaxshi <abbr title="Aktivni narxni sezilarli o'zgartirmay sotib olish yoki sotish osonligi.">likvidlik</abbr>.</li>
-<li><strong>Tokio + London</strong> (08:00–09:00 UTC) — qisqa deraza, Evropa ochilishini jonlantiradi.</li>
+<li><strong>Tokio + London</strong> — qisqa oyna, Evropa ochilishini jonlantiradi: qishda 08:00–09:00 UTC =
+  Toshkentda 13:00–14:00, yozda 07:00–09:00 UTC = Toshkentda 12:00–14:00.</li>
 </ul>
 <p>Vaqtingiz cheklangan bo'lsa — <strong>London/Nyu-York kesishishida</strong> savdo qiling. Major
 juftliklar bo'yicha kunlik o'zgaruvchanlikning asosiy qismi aynan shu vaqtga to'g'ri keladi.</p>
@@ -4154,12 +4168,12 @@ juftliklar bo'yicha kunlik o'zgaruvchanlikning asosiy qismi aynan shu vaqtga to'
 </table>
 <h2 id="amaliy-xulosalar">Amaliy xulosalar</h2>
 <ol>
-<li><strong>Osiyo sessiyasi EUR/GBP major juftliklari uchun tinch.</strong> Flätni va soxta yorilishlarni
+<li><strong>Osiyo sessiyasi EUR/GBP major juftliklari uchun tinch.</strong> Flatni va soxta yorilishlarni
    o'tkazib yuborishingiz mumkin.</li>
-<li><strong>Juma yopilishida va Dushanba ochilishida savdo qilmang</strong> — spredlar kengroq, gaplar
+<li><strong>Juma yopilishida va Dushanba ochilishida savdo qilmang</strong> — spredlar kengroq, geplar
    bo'ladi.</li>
-<li><strong>AQSh yangiliklari Nyu-York sessiyasida chiqadi</strong> — <a href="../../docs/technical-analysis/">kalendarni</a>
-   tekshiring va relizdan oldin pozitsiyaga kirmang.</li>
+<li><strong>AQSh yangiliklari Nyu-York sessiyasida chiqadi</strong> — <a href="../news-trading-protocol/#2-iqtisodiy-kalendar--oqish-usuli">kalendarni</a>
+   tekshiring va relizdan 30 daqiqa oldin va 30 daqiqa keyin savdo ochmang.</li>
 <li><strong>Tor spred = kam xarajat.</strong> London/Nyu-York ga kirish tinch Osiyo sessiyasiga qaraganda
    arzonroq. Farqni <a href="../../tools/cost-calculator/">xarajat kalkulyatorida</a> hisoblang.</li>
 </ol>
@@ -4177,12 +4191,12 @@ foniga bog'liq. Har doim joriy bozorga qarang, faqat jadvalga emas.</p>
     "q": "Qaysi sessiya kesishmasi hajm va volatillik bo'yicha asosiy oyna?",
     "options": [
       "Tokio + Sidney",
-      "London + Nyu-York (13:00–17:00 UTC)",
+      "London + Nyu-York (qishda 13:00–17:00 UTC, yozda 12:00–16:00)",
       "Sidney + Tokio",
       "Nyu-York + Sidney"
     ],
     "answer": 1,
-    "explain": "London/Nyu-York kesishmasi — maksimal hajm, tor spredlar va EUR/USD, GBP/USD bo'yicha eng yaxshi likvidnost."
+    "explain": "London/Nyu-York kesishmasi — maksimal hajm, tor spredlar va EUR/USD, GBP/USD bo'yicha eng yaxshi likvidlik."
   },
   {
     "q": "Nega London va Nyu-York soatlari ±1 soatga «suzadi»?",
@@ -4193,7 +4207,7 @@ foniga bog'liq. Har doim joriy bozorga qarang, faqat jadvalga emas.</p>
       "Bayram kunlari"
     ],
     "answer": 2,
-    "explain": "DST tufayli sessiyalar Toshkentga nisbatan bir soatga siljiydi; sahifadagi vidjet real UTC bo'yicha avtomatik hisoblaydi."
+    "explain": "DST tufayli sessiyalar Toshkentga nisbatan bir soatga siljiydi: London qishda 13:00 da, yozda 12:00 da ochiladi."
   },
   {
     "q": "Osiyo sessiyasi uchun nima xos?",
@@ -4232,7 +4246,7 @@ foniga bog'liq. Har doim joriy bozorga qarang, faqat jadvalga emas.</p>
     <span class="md-icon" title="Oxirgi yangilanish">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="10-noyabr, 2026 13:38:51 UTC">10-noyabr, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="1-yanvar, 2027 10:21:18 UTC">1-yanvar, 2027</span>
   </span>
 
     
@@ -4531,9 +4545,9 @@ foniga bog'liq. Har doim joriy bozorga qarang, faqat jadvalga emas.</p>
       
     
   
-  <script src="../../../javascripts/widgets/sessions.js?v=20261228142954"></script>
+  <script src="../../../javascripts/widgets/sessions.js?v=20270101113354"></script>
   
-  <script src="../../../javascripts/widgets/chapter-quiz.js?v=20261228142954"></script>
+  <script src="../../../javascripts/widgets/chapter-quiz.js?v=20270101113354"></script>
   
 
   </body>

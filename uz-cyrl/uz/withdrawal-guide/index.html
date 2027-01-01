@@ -4645,7 +4645,10 @@
 <strong>Телеграм ичидаги ҳамён</strong>, шунингдек <strong>Астериум</strong> биржаси ва лицензияланган
 крипто-дўконлар. <strong>УзНЕХ (Кобеа) 2026-йил 25-майда лицензиядан маҳрум бўлди</strong> —
 реестр ўзгариб туради, долзарб рўйхатни <a href="https://napp.uz">напп.уз</a> сайтидан текширинг.
-НАПП тушунтиришларига кўра, лицензияланган провайдерлар орқали олинган даромад солиқдан озод.</p>
+Криптоактивлар билан операциялардан 2029-йил 1-январгача солиқ олинмайди
+(<a href="https://lex.uz/docs/3806053">ПҚ-3832, 2-банд</a>, 2027-йил январда текширилди).
+<strong>Бу форех фойдасини солиқдан озод қилмайди</strong>: уни криптода эмас, брокерда топгансиз.
+USDT орқали ечиш буни ўзгартирмайди — фойдани декларация қилиш керак.</p>
 <p>Крипто билан шуғулланишни хоҳламасангиз — қуйидаги банк каналларидан фойдаланинг
 (SWIFT / Виса-Мастерсард / Висе): улар қонуний ва ҳисобот бериш учун қулайроқ.</p>
 <p>Манбалар: <a href="https://www.spot.uz/ru/2025/05/28/blocked-p2p/">спот.уз</a>,
@@ -4849,7 +4852,7 @@
   document.addEventListener('DOMContentLoaded', function() {
     // Журнал знает прибыль за год и присылает её сюда: показанная там сумма
     // не равна тому, что придёт на карту, а раньше это была только сноска.
-    var fromJournal = new URLSearchParams(window.location.search).get('amount');
+    var fromJournal = new URLSearchParams(window.location.hash.slice(1)).get('amount');
     var asNumber = parseFloat(fromJournal);
     if (isFinite(asNumber) && asNumber > 0) {
       document.getElementById('wd-amount').value = Math.min(asNumber, 100000).toFixed(0);
@@ -4864,7 +4867,7 @@
 
 <hr />
 <h2 id="asosiy-qoida">Асосий қоида</h2>
-<p><strong>Ҳеч қачон ҳаммасини бир ўтказмада ечиб олманг.</strong> 2-3 қисмга бўлинг, аввал кичик миқдорда синаб кўринг.</p>
+<p><strong>Битта суммада ечинг ва ҳужжатларни тайёр сақланг.</strong> Ечишни қисмларга бўлманг: майда ўтказмалар серияси назоратни айланиб ўтишга уринишга ўхшайди. Брокер умуман тўлашини олдиндан текширинг — ҳисобни тўлдиргандан сўнг дарҳол $20-30 лик битта синов ечиш билан.</p>
 <hr />
 <h2 id="yechib-olish-usullari--umumiy-korinish">Ечиб олиш усуллари — умумий кўриниш</h2>
 <table>
@@ -4964,21 +4967,23 @@ USDT ни сўмга фақат лицензияланган майдончад�
 <li>✅ Бу қонуний канал; ❌ Бинансеъдаги «P2P» бўлими Ўз учун ёпиқ ва ноқонуний</li>
 </ul>
 <h3 id="usdt--som-yolining-narxi">USDT → сўм йўлининг нархи</h3>
-<p>$1 000 ечиб олиш мисоли:
-- Брокер → USDT: −$3 комиссия
-- TRC-20 тармоғи: −$1
-- Лицензияланган биржа спреди ~2%: −$20
-- <strong>Жами «ейилади»: ~$24 (2.4%)</strong></p>
+<p>$1 000 ечиб олиш мисоли:</p>
+<ul>
+<li>Брокер → USDT: −$3 комиссия</li>
+<li>TRC-20 тармоғи: −$1</li>
+<li>Лицензияланган биржа спреди ~2%: −$20</li>
+<li><strong>Жами «ейилади»: ~$24 (2.4%)</strong></li>
+</ul>
 <h3 id="afzalliklari">Афзалликлари</h3>
 <ul>
 <li>Тез</li>
-<li>Лицензияланган провайдер орқали олинган даромад НАПП тушунтиришларига кўра солиқдан озод</li>
 <li>Паст комиссиялар</li>
 </ul>
 <h3 id="kamchiliklari">Камчиликлари</h3>
 <ul>
 <li>Биржада верификация талаб этилади (паспорт + селфие)</li>
 <li>Фақат лицензияланган провайдерлар орқали мумкин — оддий P2P-сотувчилардан фойдаланиб бўлмайди</li>
+<li>Форех фойдаси солиғи йўқолмайди: имтиёз фақат криптоактивлар билан операцияларга тегишли</li>
 </ul>
 <hr />
 <h2 id="2-usul-swift-ozbekiston-bankiga">2-усул: SWIFT Ўзбекистон банкига</h2>
@@ -5066,11 +5071,16 @@ USDT ни сўмга фақат лицензияланган майдончад�
 <hr />
 <h2 id="soliqlar--qisqacha">Солиқлар — қисқача</h2>
 <p>Ҳисоблаш учун <a href="https://github.com/MukhammadAmir-Akbarov/forex-toolkit/blob/main/uz/tax-calculator.py">тах-салсулатор.пй</a> га қаранг.</p>
-<p>Асосий:
-- <strong>Йиллик соф даромад</strong> (фойда − зарар) декларация қилинади
-- Жисмоний шахслардан даромад солиғи 12% (2026 ҳолатида)
-- Декларация кейинги йилнинг 1 апрелгача топширилади
-- Ҳар бир битимдан эмас, балки <strong>йил якунида</strong> тўланади</p>
+<p>Асосий:</p>
+<ul>
+<li><strong>Йиллик соф даромад</strong> (фойда − зарар) декларация қилинади</li>
+<li>Жисмоний шахслардан даромад солиғи 12% (2026 ҳолатида)</li>
+<li>Декларация кейинги йилнинг 1 апрелгача топширилади, солиқ 1 июнгача тўланади</li>
+<li>Солиқ ҳар бир битимдан эмас, балки <strong>йил бўйича жами фойдадан</strong> тўланади</li>
+<li>Ечиш усули ҳеч нарсани ўзгартирмайди: карта, SWIFT ёки USDT — форех фойдаси бир хил декларация қилинади</li>
+<li><a href="https://lex.uz/docs/3806053">ПҚ-3832</a> имтиёзи фақат криптоактивларнинг ўзи билан операциялар учун. USDT да ечилган форех фойдаси ҳақида алоҳида тушунтириш топмадик: шубҳа бўлса, солиқ идорасидан сўранг — <a href="tel:1198">1198</a></li>
+</ul>
+<p>Манба: <a href="https://lex.uz/docs/4674902">Солиқ кодекси</a>, 381, 393, 397, 398-моддалар (2027-йил январда текширилди).</p>
 <hr />
 <h2 id="buxgalter-jalb-qilish-kerak-bolganda">Бухгалтер жалб қилиш керак бўлганда</h2>
 <ul>
@@ -5099,7 +5109,7 @@ USDT ни сўмга фақат лицензияланган майдончад�
 </tr>
 <tr>
 <td>Солиқ контакт-маркази</td>
-<td>1198</td>
+<td><a href="tel:1198">1198</a></td>
 </tr>
 </tbody>
 </table>
@@ -5131,15 +5141,15 @@ USDT ни сўмга фақат лицензияланган майдончад�
     "explain": "Bank kanallari (SWIFT, kartalar, Wise) qonuniy va hisobot bo'yicha osonroq — kripto bilan ishlamaydiganlarga gid aynan ularni tavsiya qiladi."
   },
   {
-    "q": "Litsenziyali kripto-provayderlar orqali yechilgan daromad solig'i qanday?",
+    "q": "Forexda foyda qildingiz va uni litsenziyali provayder orqali USDT da yechdingiz. Soliq-chi?",
     "options": [
-      "Har doim 12% JShDS",
-      "NAPP tushuntirishlariga ko'ra bunday daromad soliqdan ozod",
-      "50% soliq",
-      "Hech qanday shartda soliq yo'q"
+      "Soliq yo'q: kripto soliqdan ozod",
+      "Forex foydasi deklaratsiya qilinadi: 12% JShDS",
+      "Faqat bank so'rasa to'lanadi",
+      "50% soliq"
     ],
     "answer": 1,
-    "explain": "NAPP tushuntirishlariga ko'ra litsenziyali provayderlar orqali daromad soliqdan ozod; reestr o'zgaradi — napp.uzni tekshiring."
+    "explain": "Imtiyoz kriptoaktivlar bilan operatsiyalarga tegishli, foyda esa brokerda olingan. Yechish usuli uni deklaratsiya qilish majburiyatini o'zgartirmaydi."
   }
 ]
 </script>
@@ -5168,7 +5178,7 @@ USDT ни сўмга фақат лицензияланган майдончад�
     <span class="md-icon" title="Oxirgi yangilanish">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="23-dekabr, 2026 10:34:20 UTC">23-декабр, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="1-yanvar, 2027 10:21:18 UTC">1-январ, 2027</span>
   </span>
 
     
@@ -5467,7 +5477,7 @@ USDT ни сўмга фақат лицензияланган майдончад�
       
     
   
-  <script src="../../../javascripts/widgets/chapter-quiz.js?v=20261228142954"></script>
+  <script src="../../../javascripts/widgets/chapter-quiz.js?v=20270101113354"></script>
   
 
   </body>

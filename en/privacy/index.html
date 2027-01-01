@@ -813,10 +813,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#anonymous-analytics" class="md-nav__link">
+  <a href="#visit-statistics" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Anonymous analytics
+        Visit statistics
       
     </span>
   </a>
@@ -824,10 +824,43 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#external-services" class="md-nav__link">
+  <a href="#requests-to-other-sites" class="md-nav__link">
     <span class="md-ellipsis">
       
-        External services
+        Requests to other sites
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#offline-use-and-reminders" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Offline use and reminders
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-is-stored-in-the-browser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is stored in the browser
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-to-download-a-copy-and-delete-the-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How to download a copy and delete the data
       
     </span>
   </a>
@@ -3956,10 +3989,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#anonymous-analytics" class="md-nav__link">
+  <a href="#visit-statistics" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Anonymous analytics
+        Visit statistics
       
     </span>
   </a>
@@ -3967,10 +4000,43 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#external-services" class="md-nav__link">
+  <a href="#requests-to-other-sites" class="md-nav__link">
     <span class="md-ellipsis">
       
-        External services
+        Requests to other sites
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#offline-use-and-reminders" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Offline use and reminders
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-is-stored-in-the-browser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is stored in the browser
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-to-download-a-copy-and-delete-the-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How to download a copy and delete the data
       
     </span>
   </a>
@@ -3998,19 +4064,188 @@
 
 
 <h1 id="privacy">Privacy</h1>
-<p>The site works without an account. Learning progress, answers, journal data and
-trade drafts stay in your browser's local storage.</p>
-<h2 id="anonymous-analytics">Anonymous analytics</h2>
-<p>GoatCounter receives page views and only the names of completed actions:
-calculation, Replay, journal import, exam, dashboard recommendation and helpfulness
-feedback. Amounts, currency pairs, calculator inputs and journal contents are not sent.</p>
-<p>The counter does not use advertising cookies. Browser settings or a content blocker
-can disable it completely; every site feature continues to work without analytics.</p>
-<h2 id="external-services">External services</h2>
-<p>Some pages link to external sources. Manually entered exchange rates are not sent
-anywhere. If giscus comments are enabled, GitHub's policy applies; comments currently
-require a separate owner action.</p>
-<p>You can remove local data through the browser's site settings.</p>
+<p>The site works without an account. Progress, answers, journal and trade drafts stay
+in your browser's storage. But the site itself contacts several outside services.
+Here is the full list: who, when and what is sent.</p>
+<h2 id="visit-statistics">Visit statistics</h2>
+<p>Visits are counted by GoatCounter. The script loads from <code>gc.zgo.at</code>, and the counts
+go to <code>forex-toolkit.goatcounter.com</code>. Each count carries:</p>
+<ul>
+<li>the page address and title, or an action name from the table below;</li>
+<li>the address of the page you came from;</li>
+<li>the address parameters: everything after the <code>?</code> sign;</li>
+<li>the screen width and a flag saying whether a robot opened the page.</li>
+</ul>
+<p>Like any website, GoatCounter also sees your IP address and browser. According to
+<a href="https://www.goatcounter.com/help/privacy">its own description</a>, it does not store the
+IP address: the statistics keep the country, language, browser and system. The counter
+sets no cookies.</p>
+<p>Besides page views, the site counts finished actions:</p>
+<table>
+<thead>
+<tr>
+<th>Section</th>
+<th>Which actions</th>
+<th>Names in the counter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Calculators</td>
+<td>calculated, checked aggregate risk, ran Monte Carlo</td>
+<td><code>calculator_completed</code>, <code>risk_exposure_completed</code>, <code>monte_carlo_completed</code></td>
+</tr>
+<tr>
+<td>Trade preparation</td>
+<td>saved or opened a plan, saw a risk-limit warning, saved a strategy, checked a broker</td>
+<td><code>trade_plan_saved</code>, <code>trade_plan_opened</code>, <code>risk_limit_warning_shown</code>, <code>strategy_version_saved</code>, <code>broker_check_completed</code></td>
+</tr>
+<tr>
+<td>Journal</td>
+<td>opened the sample, loaded trades, reviewed a trade, opened Monte Carlo, looked at the week, downloaded a report, opened the tax calculation</td>
+<td><code>journal_demo_opened</code>, <code>journal_import_completed</code>, <code>journal_quality_imported</code>, <code>trade_review_completed</code>, <code>journal_monte_carlo_opened</code>, <code>weekly_review_viewed</code>, <code>weekly_report_exported</code>, <code>journal_tax_summary_opened</code></td>
+</tr>
+<tr>
+<td>Learning</td>
+<td>finished “First 15 minutes”, Replay, the exam, a training task, the readiness test, a chapter quiz, the roadmap check, the news simulator; answered in the pattern or position trainer</td>
+<td><code>first15_completed</code>, <code>replay_completed</code>, <code>exam_completed</code>, <code>training_task_completed</code>, <code>risk_profile_completed</code>, <code>chapter_quiz_passed</code>, <code>roadmap_diag_done</code>, <code>news_sim_completed</code>, <code>pattern_trainer_answered</code>, <code>position_management_answered</code></td>
+</tr>
+<tr>
+<td>Market data</td>
+<td>opened the pair analytics; revealed the answer about strategies, pairs or overfitting</td>
+<td><code>market_analytics_viewed</code>, <code>strategy_ranking_revealed</code>, <code>multipair_answered</code>, <code>overfitting_revealed</code></td>
+</tr>
+<tr>
+<td>Dashboard</td>
+<td>followed a suggestion, downloaded or restored a backup, asked the browser to keep the data</td>
+<td><code>dashboard_next_opened</code>, <code>backup_exported</code>, <code>backup_restored</code>, <code>storage_persistence_requested</code></td>
+</tr>
+<tr>
+<td>Page rating</td>
+<td>pressed “yes” or “no”</td>
+<td><code>feedback_yes</code>, <code>feedback_no</code></td>
+</tr>
+</tbody>
+</table>
+<p>Only the name of the action is sent. It contains no amounts, trades, currency pairs,
+test answers or exam result.</p>
+<p><strong>How to turn the counter off.</strong> Add <code>#toggle-goatcounter</code> to the end of any page
+address and reload the page once. A message with the word DISABLED appears: this browser
+is no longer counted. An ad blocker usually works too. Everything else on the site
+keeps working.</p>
+<h2 id="requests-to-other-sites">Requests to other sites</h2>
+<table>
+<thead>
+<tr>
+<th>Site</th>
+<th>When</th>
+<th>What is sent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mukhammadamir-akbarov.github.io</code></td>
+<td>always: the site itself lives here (GitHub Pages)</td>
+<td>the page address</td>
+</tr>
+<tr>
+<td><code>fonts.googleapis.com</code>, <code>fonts.gstatic.com</code></td>
+<td>on every page</td>
+<td>a request for Google fonts</td>
+</tr>
+<tr>
+<td><code>api.github.com</code></td>
+<td>on every page, once per tab</td>
+<td>a request for the project's star count</td>
+</tr>
+<tr>
+<td><code>open.er-api.com</code></td>
+<td>on the home page: when it opens and every 5 minutes</td>
+<td>a request for the euro rate, the same for everyone</td>
+</tr>
+<tr>
+<td><code>api.frankfurter.app</code></td>
+<td>in the <abbr title="The standard unit of price change (usually the 4th decimal; 2nd for JPY).">pip</abbr> and position calculators, if the live rate box is ticked</td>
+<td>the two currencies of the chosen pair</td>
+</tr>
+<tr>
+<td><code>unpkg.com</code></td>
+<td>on pages with diagrams, such as the roadmap</td>
+<td>a request for the program that draws the diagram</td>
+</tr>
+<tr>
+<td><code>giscus.app</code></td>
+<td>when you scroll down to the comments at the bottom of a page</td>
+<td>the page address</td>
+</tr>
+</tbody>
+</table>
+<p>Each of these sites sees your IP address and browser. Your deposit, lot, risk and any
+rate you typed in yourself are not sent anywhere.</p>
+<p>In the <a href="../tools/pip-calculator/"><abbr title="The standard unit of price change (usually the 4th decimal; 2nd for JPY).">pip</abbr> calculator</a> the live rate box is ticked from the
+start; in the <a href="../tools/position-calculator/">position calculator</a> you tick it yourself.
+Without the tick, the rate comes from a table on the page itself.</p>
+<p><strong>Comments are on.</strong> giscus displays them, and they are stored in GitHub Discussions. To
+write one, you sign in with GitHub. Everyone can see the comment under your account name,
+and GitHub's policy applies to it.</p>
+<p><strong>Links and “Share”.</strong> Broker, regulator and source sites open only when you click a
+link. You send the result picture yourself, to wherever you choose.</p>
+<h2 id="offline-use-and-reminders">Offline use and reminders</h2>
+<p>On your first visit the site saves the main pages and calculators in the browser, and
+after that every page you open. This is how it works <a href="../offline/">offline</a>. These copies
+stay on your device.</p>
+<p>Flashcard reminders are off until you turn them on at the
+<a href="../tools/flashcards/">flashcards</a> page. They have no server: the browser checks the date
+itself when you open the site.</p>
+<h2 id="what-is-stored-in-the-browser">What is stored in the browser</h2>
+<p>Anyone who uses your browser can see these records.</p>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Keys</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Learning</strong>: pages read, study days, quizzes, the exam, the roadmap diagnostic, “My progress”, trainer records</td>
+<td><code>fx-progress-v1</code>, <code>fx-activity-v1</code>, <code>fx-quiz-v1</code>, <code>forex_quiz_best</code>, <code>forex_exam_…</code>, <code>forex_first15_v1</code>, <code>forex_onboarding_v1</code>, <code>forex_challenge_v1</code>, <code>forex_replay_stats</code>, <code>ftk_roadmap_diag_v1</code>, <code>ftk-progress-…</code>, <code>ftk_…_best</code></td>
+</tr>
+<tr>
+<td><strong>Flashcards and mistakes</strong>: what you have learned, the day streak, mistakes from tests, the training queue</td>
+<td><code>ftk-flash-…</code>, <code>forex_mistake_cards_v1</code>, <code>forex_training_queue_v1</code></td>
+</tr>
+<tr>
+<td><strong>Trades</strong>: the whole journal, its summary, risk history, plans, strategies</td>
+<td><code>forex_journal_…</code>, <code>forex_trade_drafts_v1</code>, <code>forex_strategy_playbooks_v1</code></td>
+</tr>
+<tr>
+<td><strong>Calculations and checks</strong>: calculator settings and the journal amounts used in them, the last risk of ruin, the readiness test result, the count of pre-trade checks</td>
+<td><code>forex_tool_settings_v1</code>, <code>ftk-mc-last</code>, <code>forex_risk_profile_v1</code>, <code>ftk-pretrade-…</code></td>
+</tr>
+<tr>
+<td><strong>Service data</strong>: the date of the last backup, Uzbek Cyrillic or Latin script</td>
+<td><code>forex_data_meta_v1</code>, <code>fx-uz-script</code></td>
+</tr>
+<tr>
+<td><strong>Small marks</strong>, not included in the backup: reminders, page ratings, the menu hint, the theme, the counter switch, the comments sign-in</td>
+<td><code>ftk-remind-…</code>, <code>fx-feedback:…</code>, <code>fx_menu_seen_v1</code>, <code>__palette</code>, <code>skipgc</code>, <code>giscus-session</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="how-to-download-a-copy-and-delete-the-data">How to download a copy and delete the data</h2>
+<ol>
+<li><strong>Download.</strong> In the <a href="../extras/dashboard/">dashboard</a>, press “Export JSON”. The file
+   includes everything in the table except the last row. It is not encrypted and holds
+   your whole journal, so do not publish it.</li>
+<li><strong>Restore.</strong> In the same place, press “Import JSON” and choose that file.</li>
+<li><strong>Delete the learning data.</strong> In the same place, press “Clear dashboard data”. This
+   erases exactly what goes into the backup. Only the file can bring it back.</li>
+<li><strong>Delete everything.</strong> In the browser settings, find site data and delete it for
+   <code>mukhammadamir-akbarov.github.io</code>. The small marks and the pages saved for offline use
+   disappear along with the records.</li>
+</ol>
+<p>Feedback and comments on GitHub are not deleted this way: remove them on GitHub itself.</p>
 <!-- EN tooltip dictionary. Injected by hooks/glossary_tooltips.py on English pages.
      Only unambiguous trading terms are used as keys — common English words
      (long, short, lot, spread, order, gap, trend…) are intentionally omitted so
@@ -4035,7 +4270,7 @@ require a separate owner action.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="August 5, 2026 17:16:15 UTC">August 5, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="January 1, 2027 10:21:18 UTC">January 1, 2027</span>
   </span>
 
     

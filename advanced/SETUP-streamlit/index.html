@@ -4453,11 +4453,13 @@
 
 <h1 id="streamlit-setup-guide--интерактивный-бэктест-в-браузере">Streamlit Setup Guide — интерактивный <abbr title="Проверка стратегии на исторических данных.">бэктест</abbr> в браузере</h1>
 <h2 id="что-это-даёт">Что это даёт</h2>
-<p>После запуска ты получишь <strong>веб-страницу со слайдерами</strong>, где можешь:
-- Выбрать стратегию из выпадающего списка
-- Двигать слайдер <abbr title="Соотношение риск/прибыль (1:2 — на $1 риска целишься в $2 прибыли).">R:R</abbr>, win rate, число свечей
-- Сразу видеть <strong>обновлённую</strong> equity curve, метрики, таблицу сделок
-- График цены с маркерами сигналов</p>
+<p>После запуска ты получишь <strong>веб-страницу со слайдерами</strong>, где можешь:</p>
+<ul>
+<li>Выбрать стратегию из выпадающего списка</li>
+<li>Двигать слайдер <abbr title="Соотношение риск/прибыль (1:2 — на $1 риска целишься в $2 прибыли).">R:R</abbr>, win rate, число свечей</li>
+<li>Сразу видеть <strong>обновлённую</strong> equity curve, метрики, таблицу сделок</li>
+<li>График цены с маркерами сигналов</li>
+</ul>
 <p>Это намного удобнее, чем перезапускать Python-скрипт с разными параметрами.</p>
 <h2 id="шаг-1-установка-streamlit">Шаг 1: Установка Streamlit</h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">cd</span><span class="w"> </span>/Users/mukhammadamir/Sites/WORK/trading
@@ -4467,13 +4469,15 @@
 <h2 id="шаг-2-запуск">Шаг 2: Запуск</h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>.venv/bin/streamlit<span class="w"> </span>run<span class="w"> </span>advanced/streamlit_app.py
 </code></pre></div>
-<p>Что произойдёт:
-1. В терминале появится сообщение:
+<p>Что произойдёт:</p>
+<ol>
+<li>В терминале появится сообщение:
    <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>You can now view your Streamlit app in your browser.
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>Local URL: http://localhost:8501
-</code></pre></div>
-2. <strong>Браузер сам откроется</strong> на http://localhost:8501
-3. Если не открылся — открой ссылку вручную</p>
+</code></pre></div></li>
+<li><strong>Браузер сам откроется</strong> на http://localhost:8501</li>
+<li>Если не открылся — открой ссылку вручную</li>
+</ol>
 <h2 id="шаг-3-использование">Шаг 3: Использование</h2>
 <h3 id="левая-панель-сайдбар--параметры">Левая панель (сайдбар) — параметры</h3>
 <ul>
@@ -4545,11 +4549,13 @@
 </code></pre></div></p>
 <p>IP узнать: <code>ifconfig | grep "inet 192"</code></p>
 <h2 id="развёртывание-в-облаке-для-продвинутых">Развёртывание в облаке (для продвинутых)</h2>
-<p>Streamlit Cloud (бесплатно) или Render / Railway:
-1. Загрузи проект на GitHub
-2. Зарегистрируйся на streamlit.io/cloud
-3. Подключи репозиторий → выбери <code>advanced/streamlit_app.py</code>
-4. Получишь публичный URL</p>
+<p>Streamlit Cloud (бесплатно) или Render / Railway:</p>
+<ol>
+<li>Загрузи проект на GitHub</li>
+<li>Зарегистрируйся на streamlit.io/cloud</li>
+<li>Подключи репозиторий → выбери <code>advanced/streamlit_app.py</code></li>
+<li>Получишь публичный URL</li>
+</ol>
 <p><strong>⚠️</strong> Не выкладывай журнал сделок с реальными данными в публичный репозиторий.</p>
 <h2 id="troubleshooting">Troubleshooting</h2>
 <h3 id="streamlit-command-not-found"><code>streamlit: command not found</code></h3>
@@ -4569,12 +4575,14 @@
 <li>Перезагрузи страницу (Cmd+R)</li>
 </ul>
 <h2 id="что-внутри-для-интересующихся">Что внутри (для интересующихся)</h2>
-<p>Файл <a href="https://github.com/MukhammadAmir-Akbarov/forex-toolkit/blob/main/advanced/streamlit_app.py">streamlit_app.py</a> — это веб-приложение в ~150 строк Python:
-- <code>st.sidebar</code> — левая панель
-- <code>st.slider</code>, <code>st.selectbox</code> — элементы управления
-- <code>st.cache_data</code> — кэширование, чтобы при каждом изменении не пересчитывать всё
-- <code>plotly.graph_objects</code> — интерактивные графики
-- Логика бэктеста та же, что в <code>bot/backtest.py</code></p>
+<p>Файл <a href="https://github.com/MukhammadAmir-Akbarov/forex-toolkit/blob/main/advanced/streamlit_app.py">streamlit_app.py</a> — это веб-приложение в ~150 строк Python:</p>
+<ul>
+<li><code>st.sidebar</code> — левая панель</li>
+<li><code>st.slider</code>, <code>st.selectbox</code> — элементы управления</li>
+<li><code>st.cache_data</code> — кэширование, чтобы при каждом изменении не пересчитывать всё</li>
+<li><code>plotly.graph_objects</code> — интерактивные графики</li>
+<li>Логика бэктеста та же, что в <code>bot/backtest.py</code></li>
+</ul>
 <p>Можешь редактировать файл и сразу видеть изменения (Streamlit перезагружает страницу автоматически).</p>
 <hr />
 <p><a href="../../forex-guide/">← К главному гайду</a></p>

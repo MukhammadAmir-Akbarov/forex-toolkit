@@ -381,7 +381,7 @@
  },
  {
   "term": "Pip",
-  "short": "narx o'zgarishining standart birligi. Odatda verguldan keyin 4-raqam."
+  "short": "narx o'zgarishining standart birligi. Odatda verguldan keyin 4-raqam (0.0001), iyena juftliklarida 2-raqam (0.01). Bu darslikda «punkt» ham aynan shu."
  },
  {
   "term": "Engulfing",
@@ -417,11 +417,15 @@
  },
  {
   "term": "Pipette",
-  "short": "pipning 1/10 qismi (verguldan keyin 5-raqam)."
+  "short": "pipning 1/10 qismi: verguldan keyin 5-raqam, iyena juftliklarida 3-raqam. MT5 da point so'zi aynan shuni bildiradi: 100 point = 10 pip."
  },
  {
   "term": "Point",
-  "short": "pipning 1/10 qismi (verguldan keyin 5-raqam)."
+  "short": "pipning 1/10 qismi: verguldan keyin 5-raqam, iyena juftliklarida 3-raqam. MT5 da point so'zi aynan shuni bildiradi: 100 point = 10 pip."
+ },
+ {
+  "term": "Punkt",
+  "short": "pip bilan bir xil: 0.0001, iyena juftliklarida 0.01. Ehtiyot bo'ling: MT5 dagi point — punkt emas, undan 10 barobar kichik pipetka."
  },
  {
   "term": "Reversal",
@@ -429,7 +433,7 @@
  },
  {
   "term": "Retest",
-  "short": "tasdiqlash uchun yarılgan darajaga narxning qaytishi."
+  "short": "tasdiqlash uchun yorilgan darajaga narxning qaytishi."
  },
  {
   "term": "Risk/Reward",

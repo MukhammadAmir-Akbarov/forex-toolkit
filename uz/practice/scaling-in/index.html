@@ -1379,10 +1379,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#4-qoida-2-3-ta-qoshimcha-kirishdan-kop-emas" class="md-nav__link">
+  <a href="#4-qoida-2-ta-qoshimcha-kirishdan-kop-emas" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4-qoida: 2-3 ta qo'shimcha kirishdan ko'p emas
+        4-qoida: 2 ta qo'shimcha kirishdan ko'p emas
       
     </span>
   </a>
@@ -4323,10 +4323,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#4-qoida-2-3-ta-qoshimcha-kirishdan-kop-emas" class="md-nav__link">
+  <a href="#4-qoida-2-ta-qoshimcha-kirishdan-kop-emas" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4-qoida: 2-3 ta qo'shimcha kirishdan ko'p emas
+        4-qoida: 2 ta qo'shimcha kirishdan ko'p emas
       
     </span>
   </a>
@@ -4586,58 +4586,65 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>BUY 0.01 @ 1.0850   ← ochildi, depozitning 1% xavfi
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>Narx YUQORIGA 1.0875 ga boradi (+25 pip foyda)
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>SL avval BU ga ko'chiriladi ("Seyf" ga qarang)
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>Endi xavf = 0
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>Endi asosiy pozitsiya xavfi ≈ 0 (gep va sirpanish qoladi)
 <a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>BUY 0.01 @ 1.0875   ← 1-qo'shimcha HH parbozida
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>Narx 1.0900 ga yetadi
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>Ikkalasining SL qo'shimcha kirish nuqtasidan yuqoriga siljitiladi
-<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>BUY 0.01 @ 1.0900   ← 2-qo'shimcha kirish
-<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>
-<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>Trend to'xtaganda — to'liq yopiladi.
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>Ikkalasining SL darhol 1.0865 ga: asosiy +15, qo'shimcha −10 → g'oya zararda emas
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>Narx 1.0900 ga yetadi
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>Ikkalasining SL qo'shimcha kirish nuqtasidan yuqoriga siljitiladi
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>BUY 0.005 @ 1.0900  ← 2-qo'shimcha kirish
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>Trend to'xtaganda — to'liq yopiladi.
 </code></pre></div>
 <hr />
 <h2 id="-qoshimcha-kirish-qoidalari">📐 Qo'shimcha kirish qoidalari</h2>
 <h3 id="1-qoida-avval-seyf-keyin-qoshimcha-kirish">1-qoida: Avval «Seyf», keyin qo'shimcha kirish</h3>
 <p><strong>Hali zarari bo'lgan pozitsiyaga qo'shimcha kirmang.</strong></p>
-<p>Avval:
-1. Asosiy pozitsiyaning <abbr title="Stop Loss — belgilangan zararda savdoni avtomatik yopadigan order.">SL</abbr> ni BU ga ko'chiring
-2. Harakat tasdiqlangach kuting (yangi HH / LL)
-3. Shundagina — qo'shimcha kirish</p>
+<p>Avval:</p>
+<ol>
+<li>Asosiy pozitsiyaning <abbr title="Stop Loss — belgilangan zararda savdoni avtomatik yopadigan order.">SL</abbr> ni BU ga ko'chiring</li>
+<li>Harakat tasdiqlangach kuting (yangi HH / LL)</li>
+<li>Shundagina — qo'shimcha kirish</li>
+</ol>
+<p><strong>Butun g'oya bo'yicha xavf — asosiy pozitsiya va barcha qo'shimchalar birga — depozitning 1% idan oshmasin.</strong> Asosiy pozitsiyaning BU da turishi qo'shimcha xavfini yo'q qilmaydi: uning o'z stopi va o'z ehtimoliy zarari bor.</p>
 <h3 id="2-qoida-qoshimcha-kirish-loti--birinchi-pozitsiya-loti-yoki-undan-kam">2-qoida: Qo'shimcha kirish loti = birinchi pozitsiya loti (yoki undan kam)</h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Asosiy: 0.01
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>1-qo'shimcha: 0.01 (yoki 0.005)
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>2-qo'shimcha: 0.005 (yanada kichikroq)
 </code></pre></div>
 <p><strong>Qo'shimcha kirishda lotni hech qachon oshirmang!</strong> «Ishonchim komil, 0.05 qo'yaman» = katta xato.</p>
+<p>Broker 0.005 <abbr title="Savdo hajmi birligi. 1 standart lot = 100 000 bazis valyuta birligi.">lot</abbr> bermasa (minimal <abbr title="Savdo hajmi birligi. 1 standart lot = 100 000 bazis valyuta birligi.">lot</abbr> odatda 0.01) — yuqoriga yaxlitlamang, ikkinchi qo'shimchani o'tkazib yuboring.</p>
 <h3 id="3-qoida-faqat-daraja-parbozida-qoshimcha-kirish">3-qoida: Faqat daraja parbozida qo'shimcha kirish</h3>
-<p>«His-tuyg'u bilan» emas, <strong>struktura bo'yicha</strong>:
-- BUY uchun: oldingi HH (Higher High) parbozi
-- SELL uchun: oldingi LL (Lower Low) parbozi</p>
-<h3 id="4-qoida-2-3-ta-qoshimcha-kirishdan-kop-emas">4-qoida: 2-3 ta qo'shimcha kirishdan ko'p emas</h3>
+<p>«His-tuyg'u bilan» emas, <strong>struktura bo'yicha</strong>:</p>
+<ul>
+<li>BUY uchun: oldingi HH (Higher High) parbozi</li>
+<li>SELL uchun: oldingi LL (Lower Low) parbozi</li>
+</ul>
+<h3 id="4-qoida-2-ta-qoshimcha-kirishdan-kop-emas">4-qoida: 2 ta qo'shimcha kirishdan ko'p emas</h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Asosiy pozitsiya → 1-qo'shimcha → 2-qo'shimcha → TO'XTASH
 </code></pre></div>
-<p>Agar bir to'lqinda 4-5 ta qo'shimcha kirish qilsangiz — bu <strong>kibr va ochko'zlik</strong>, strategiya emas.</p>
+<p>Agar bir to'lqinda 3 ta va undan ko'p qo'shimcha kirish qilsangiz — bu <strong>kibr va ochko'zlik</strong>, strategiya emas.</p>
 <h3 id="5-qoida-oxirgi-qoshimcha-kirishda-sl-oldingi-ostiga-tortiladi">5-qoida: Oxirgi qo'shimcha kirishda <abbr title="Stop Loss — belgilangan zararda savdoni avtomatik yopadigan order.">SL</abbr> oldingi ostiga tortiladi</h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>Asosiy @ 1.0850 → SL 1.0850 (BU)
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>1-qo'shimcha @ 1.0875 → ikkalasining SL 1.0865 (asosiyda 15 pip himoya)
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>2-qo'shimcha @ 1.0900 → barchasining SL 1.0885 (foyda himoyasi 25 pip)
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>1-qo'shimcha @ 1.0875 → ikkalasining SL 1.0865 (asosiy +15 pip, 1-qo'shimcha −10)
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>2-qo'shimcha @ 1.0900 → barchasining SL 1.0885 (asosiy +35, 1-qo'shimcha +10, 2-qo'shimcha −15)
 </code></pre></div>
 <hr />
 <h2 id="-qachon-qoshimcha-kirish-qachon-yoq">🎯 Qachon qo'shimcha kirish, qachon YO'Q</h2>
 <h3 id="-qoshimcha-kirishning-mantiqli-bolgan-holatlari">✅ Qo'shimcha kirishning MANTIQLI bo'lgan holatlari:</h3>
 <ul>
-<li>Kuchli <abbr title="Narxning barqaror yo'nalishi: yuqoriga, pastga yoki yon tomonga.">trend</abbr> kuni (masalan, FOMC dan keyin)</li>
+<li>Kuchli <abbr title="Narxning barqaror yo'nalishi: yuqoriga, pastga yoki yon tomonga.">trend</abbr> kuni (FOMC dan keyin — faqat bozor tinchlanib, spred odatdagi holatga qaytganda)</li>
 <li>Tasdiqlangan kalit daraja parbozi</li>
 <li>Swing da (H4+) konsolidatsiyadan keyin</li>
 <li>Asosiy pozitsiya allaqachon BU da</li>
-<li>Bozorda yuqori <abbr title="Narx tebranishlari amplitudasi; yuqori bo'lsa — keskinroq harakatlar.">volatillik</abbr> (oltin, EUR/USD yangilik vaqtida)</li>
 </ul>
 <h3 id="-qoshimcha-kirishning-mantiqsiz-bolgan-holatlari">❌ Qo'shimcha kirishning MANTIQSIZ bo'lgan holatlari:</h3>
 <ul>
 <li>Flatsda, yonbosh bozorda</li>
 <li>Juma kechqurunida (pozitsiya yaqinda yopiladi)</li>
 <li>Asosiy pozitsiya hali BU da bo'lmasa</li>
-<li>Qizil yangilikdan 1-2 soat oldin</li>
+<li>Qizil yangilikdan 30 daqiqa oldin va keyin</li>
+<li><strong>Yangilik vaqtida</strong> (oltin, EUR/USD): spred kengayadi, stop yomonroq narxda ishlashi mumkin — xavf rejadagidan katta chiqadi</li>
 <li>Eyforiyadasiz va «hamma narsani tushunaman» deb o'ylasangiz</li>
 </ul>
 <hr />
@@ -4652,16 +4659,19 @@
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>1-qo'shimcha (0.01) @ 1.0875 → +75 pip = $7.50
 <a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>2-qo'shimcha (0.005) @ 1.0900 → +50 pip = $2.50
 <a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>Jami: $20 xuddi shu xavfda (chunki asosiy BU da)
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>Jami: $20
 </code></pre></div>
-<p><strong>To'g'ri himoya bilan qo'shimcha kirish daromadni ikkilantiradi.</strong></p>
+<p>Bu misolda foyda ikki baravar ko'p — <strong>lekin faqat narx 100 pipning hammasini bosib o'tgani uchun.</strong> Agar 1-qo'shimchadan keyin narx burilib, 1.0865 dagi umumiy stopni ursa, $0.50 qoladi (asosiy +$1.50, qo'shimcha −$1.00), qo'shimchasiz esa $1.50 bo'lardi.</p>
 <h3 id="notogri-qoshimcha-kirish-ortalashtirish-bilan">Noto'g'ri qo'shimcha kirish (o'rtalashtirish) bilan:</h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>Asosiy 0.01 @ 1.0850 → -30 pip = -$3
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>"O'rtalashtiraman" 0.02 @ 1.0820 → -30 pip = -$6
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>"Yana o'rtalashtiraman" 0.04 @ 1.0790 → -30 pip = -$12
-<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>Narx yana -50 ga boradi → barchasi bo'yicha STOP = -$50+
-<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>
-<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>JAMI: bitta savdoda -$71, holbuki xavf $3 bo'lishi kerak edi.
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>Asosiy 0.01 @ 1.0850
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>"O'rtalashtiraman" 0.02 @ 1.0820 → zarar allaqachon $3
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>"Yana o'rtalashtiraman" 0.04 @ 1.0790 → zarar allaqachon $12
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>Narx yana -80 ga, 1.0710 gacha boradi → barchasi bo'yicha STOP:
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>  asosiy   -140 pip = -$14
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>  ikkinchi -110 pip = -$22
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>  uchinchi  -80 pip = -$32
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>JAMI: bitta savdoda -$68, holbuki xavf $3 bo'lishi kerak edi.
 </code></pre></div>
 <hr />
 <h2 id="-qoshimcha-kirishning-asosiy-xatolari">⚠️ Qo'shimcha kirishning asosiy xatolari</h2>
@@ -4672,10 +4682,12 @@
 <h3 id="-xedjlash-uchun-teskari-tomonga-qoshimcha-kirish">❌ «Xedjlash uchun» teskari tomonga qo'shimcha kirish</h3>
 <p>Bu boshda tartibsizlik yaratadi. Xedj istasangiz — pozitsiyani yoping va teskari tomonga yangi oching.</p>
 <h3 id="-tahlilsiz-uchinchi-tortinchi-marta-qoshimcha-kirish">❌ Tahlilsiz uchinchi-to'rtinchi marta qo'shimcha kirish</h3>
-<p>2 ta qo'shimcha kirishdan keyin <strong>albatta</strong> baholash kerak:
-- Depozit haddan ziyod yuklanganmi?
-- Harakatning cho'qqisida turibmizmi?
-- Texnik tahlil nima deydi?</p>
+<p>2 ta qo'shimcha kirishdan keyin <strong>albatta</strong> baholash kerak:</p>
+<ul>
+<li>Depozit haddan ziyod yuklanganmi?</li>
+<li>Harakatning cho'qqisida turibmizmi?</li>
+<li>Texnik tahlil nima deydi?</li>
+</ul>
 <hr />
 <h2 id="-qoshimcha-kirish-vs-pyramiding-vs-martingale">📊 Qo'shimcha kirish vs Pyramiding vs Martingale</h2>
 <table>
@@ -4690,12 +4702,12 @@
 <tr>
 <td><strong>Qo'shimcha kirish (to'g'ri)</strong></td>
 <td>Himoyalangan asos bilan foydaga qo'shish</td>
-<td>✅ Ha</td>
+<td>⚠️ Faqat butun g'oya bo'yicha xavf ≤ 1% bo'lsa</td>
 </tr>
 <tr>
 <td><strong>Pyramiding</strong></td>
 <td>Treyder adabiyotida qo'shimcha kirish bilan bir xil</td>
-<td>✅ Ha</td>
+<td>⚠️ Xuddi shu shart</td>
 </tr>
 <tr>
 <td><strong>Martingale</strong></td>
@@ -4723,9 +4735,9 @@
 <li>[ ] Qo'shimcha kirish loti ≤ asosiy <abbr title="Savdo hajmi birligi. 1 standart lot = 100 000 bazis valyuta birligi.">lot</abbr></li>
 <li>[ ] Bu daraja parbozida qo'shimcha kirish (HH / LL), «his bilan» emas</li>
 <li>[ ] Men 3+ qo'shimcha kirishda emasman (maksimum 2)</li>
-<li>[ ] Qizil yangilikkacha 1 soatdan ko'proq vaqt bor</li>
+<li>[ ] Qizil yangilikkacha 30 daqiqadan ko'p vaqt bor va oxirgisidan keyin 30 daqiqadan ko'p o'tgan</li>
 <li>[ ] Qo'shimcha kirishdan keyin darhol ikki pozitsiyaning ham <abbr title="Stop Loss — belgilangan zararda savdoni avtomatik yopadigan order.">SL</abbr> ni tortaman</li>
-<li>[ ] Umumiy xavf hali ham depozitning 2-3% chegarasida</li>
+<li>[ ] Butun g'oya bo'yicha xavf (asosiy + barcha qo'shimchalar) depozitning 1% idan oshmaydi</li>
 </ul>
 <hr />
 <h2 id="-amaliyotchi-iqtibosi">💬 Amaliyotchi iqtibosi</h2>
@@ -4806,7 +4818,7 @@
     <span class="md-icon" title="Oxirgi yangilanish">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="10-noyabr, 2026 13:38:51 UTC">10-noyabr, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="1-yanvar, 2027 10:21:18 UTC">1-yanvar, 2027</span>
   </span>
 
     
@@ -5105,7 +5117,7 @@
       
     
   
-  <script src="../../../javascripts/widgets/chapter-quiz.js?v=20261228142954"></script>
+  <script src="../../../javascripts/widgets/chapter-quiz.js?v=20270101113354"></script>
   
 
   </body>

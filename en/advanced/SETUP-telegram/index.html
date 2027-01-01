@@ -4509,10 +4509,12 @@
 
 <h1 id="telegram-bot-setup-guide--receive-signals-in-telegram">Telegram Bot Setup Guide — receive signals in Telegram</h1>
 <h2 id="what-this-gives-you">What this gives you</h2>
-<p>Every hour (or on a schedule) the script:
-1. Downloads EUR/USD candles (yfinance)
-2. Applies our strategy
-3. If there is a fresh signal — sends you a message in Telegram</p>
+<p>Every hour (or on a schedule) the script:</p>
+<ol>
+<li>Downloads EUR/USD candles (yfinance)</li>
+<li>Applies our strategy</li>
+<li>If there is a fresh signal — sends you a message in Telegram</li>
+</ol>
 <p>Example message:
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>🚨 Forex Signal
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
@@ -4635,11 +4637,13 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>launchctl<span class="w"> </span>unload<span class="w"> </span>~/Library/LaunchAgents/com.amir.forex-alerts.plist
 </code></pre></div></p>
 <h3 id="option-c-cloud-server-for-always-on-operation">Option C: cloud server (for always-on operation)</h3>
-<p>You can deploy on:
-- <strong>Heroku</strong> (free plan — 550 hours/month)
-- <strong>PythonAnywhere</strong> (free, simple cron setup)
-- <strong>Render</strong> (free plan)
-- <strong>Container on a VPS</strong> (if you have one)</p>
+<p>You can deploy on:</p>
+<ul>
+<li><strong>Heroku</strong> (free plan — 550 hours/month)</li>
+<li><strong>PythonAnywhere</strong> (free, simple cron setup)</li>
+<li><strong>Render</strong> (free plan)</li>
+<li><strong>Container on a VPS</strong> (if you have one)</li>
+</ul>
 <p>We won't go deeper here — get the local setup working first.</p>
 <h2 id="step-6-store-the-token-securely">Step 6: Store the token securely</h2>
 <p><strong>⚠️ Never push the token to Git!</strong></p>
@@ -4663,10 +4667,12 @@
 <a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="k">done</span>
 </code></pre></div>
 <h3 id="bot-commands-two-way-interaction">Bot commands (two-way interaction)</h3>
-<p>Allow yourself to message the bot:
-- <code>/status</code> → current open signal
-- <code>/stats</code> → statistics of recent signals
-- <code>/disable EURUSD</code> → disable a pair</p>
+<p>Allow yourself to message the bot:</p>
+<ul>
+<li><code>/status</code> → current open signal</li>
+<li><code>/stats</code> → statistics of recent signals</li>
+<li><code>/disable EURUSD</code> → disable a pair</li>
+</ul>
 <p>This requires the <code>python-telegram-bot</code> library:
 <div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>.venv/bin/pip<span class="w"> </span>install<span class="w"> </span>python-telegram-bot
 </code></pre></div></p>
@@ -4680,12 +4686,14 @@
 </ol>
 <h2 id="step-8-what-to-do-with-signals">Step 8: What to do with signals</h2>
 <p>The bot sends a signal — <strong>that is not a command</strong> to trade. It is a <strong>notification</strong> that our script found a setup.</p>
-<p>Before opening a trade:
-1. ✅ Open MT5 → verify that the setup is actually there (the bot can be wrong)
-2. ✅ Go through the <a href="../../extras/checklist-printable/">printable checklist</a>
-3. ✅ Run <a href="https://github.com/MukhammadAmir-Akbarov/forex-toolkit/blob/main/tools/position_calculator.py">position_calculator.py</a>
-4. ✅ Write the planned parameters in your journal BEFORE opening
-5. ✅ Open the trade with <abbr title="Stop Loss — an order that auto-closes a trade at a preset loss level.">SL</abbr> and <abbr title="Take Profit — an order that auto-closes a trade at a target profit.">TP</abbr></p>
+<p>Before opening a trade:</p>
+<ol>
+<li>✅ Open MT5 → verify that the setup is actually there (the bot can be wrong)</li>
+<li>✅ Go through the <a href="../../extras/checklist-printable/">printable checklist</a></li>
+<li>✅ Run <a href="https://github.com/MukhammadAmir-Akbarov/forex-toolkit/blob/main/tools/position_calculator.py">position_calculator.py</a></li>
+<li>✅ Write the planned parameters in your journal BEFORE opening</li>
+<li>✅ Open the trade with <abbr title="Stop Loss — an order that auto-closes a trade at a preset loss level.">SL</abbr> and <abbr title="Take Profit — an order that auto-closes a trade at a target profit.">TP</abbr></li>
+</ol>
 <p><strong>Never open a trade immediately on a signal without verification.</strong></p>
 <h2 id="troubleshooting">Troubleshooting</h2>
 <h3 id="bot-does-not-respond-to-start">Bot does not respond to /start</h3>

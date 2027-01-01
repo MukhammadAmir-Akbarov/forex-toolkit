@@ -4420,14 +4420,18 @@ at the time of execution.</p>
 to the broker. You send the order at 1.08463, you get filled at 1.08471.
 This is normal on an <abbr title="An account routing orders straight to market: raw spread plus commission.">ECN</abbr> broker. A market-maker broker may requote instead.</p>
 </div>
-<p><strong>When to use:</strong>
-- You need <strong>immediate</strong> entry with no waiting
-- Trading on lower timeframes where waiting is not an option
-- Small volume, sufficient <abbr title="How easily an asset trades without moving the price much.">liquidity</abbr> available</p>
-<p><strong>When NOT to use:</strong>
-- Within 30 minutes before/after major news (NFP, FOMC)
-- On exotic pairs with wide spreads
-- When price has already moved past your entry point</p>
+<p><strong>When to use:</strong></p>
+<ul>
+<li>You need <strong>immediate</strong> entry with no waiting</li>
+<li>Trading on lower timeframes where waiting is not an option</li>
+<li>Small volume, sufficient <abbr title="How easily an asset trades without moving the price much.">liquidity</abbr> available</li>
+</ul>
+<p><strong>When NOT to use:</strong></p>
+<ul>
+<li>Within 30 minutes before/after major news (NFP, FOMC)</li>
+<li>On exotic pairs with wide spreads</li>
+<li>When price has already moved past your entry point</li>
+</ul>
 <hr />
 <h2 id="2-limit-order">2. Limit Order</h2>
 <p><strong>Enter at no worse than the specified price</strong> — the order sits in the book waiting for the
@@ -4449,10 +4453,12 @@ That's normal — the market doesn't owe you a fill.
 Mistake: placing a limit too close to the current price — it may act like a pseudo-market
 order, filling on any tick.</p>
 </div>
-<p><strong>When to use:</strong>
-- Pullback entry to a level
-- Trading from support/resistance
-- You want a <strong>better price</strong> and are willing to wait</p>
+<p><strong>When to use:</strong></p>
+<ul>
+<li>Pullback entry to a level</li>
+<li>Trading from support/resistance</li>
+<li>You want a <strong>better price</strong> and are willing to wait</li>
+</ul>
 <hr />
 <h2 id="3-stop-order">3. Stop Order</h2>
 <p><strong>Enter/exit when price breaks through a level</strong> — triggered "with the market" when reached.</p>
@@ -4468,9 +4474,11 @@ order, filling on any tick.</p>
 <div class="admonition warning">
 <p class="admonition-title">Stop order on the spread</p>
 <p>A Sell Stop triggers on the <strong>Bid</strong>, and the Bid is below the Ask by the spread, so it reaches
-the level first. Example: level at 1.08300, spread 1.3 pips.
-- Bid = 1.08300 → order triggers
-- But Ask at that moment = 1.08313 — position already "underwater" by the spread + possible slippage</p>
+the level first. Example: level at 1.08300, spread 1.3 pips.</p>
+<ul>
+<li>Bid = 1.08300 → order triggers</li>
+<li>But Ask at that moment = 1.08313 — position already "underwater" by the spread + possible slippage</li>
+</ul>
 </div>
 <h3 id="stop-loss-and-take-profit">Stop-Loss and Take-Profit</h3>
 <p>These are <strong>protective orders</strong> on an open position:</p>
@@ -5035,7 +5043,7 @@ For real trading a connected broker account is required.</p>
       
     
   
-  <script src="../../../javascripts/widgets/chapter-quiz.js?v=20261228142948"></script>
+  <script src="../../../javascripts/widgets/chapter-quiz.js?v=20270101113351"></script>
   
 
   </body>

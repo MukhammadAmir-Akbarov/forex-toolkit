@@ -97,6 +97,7 @@
       export: "Экспорт JSON",
       import: "Импорт JSON",
       importReady: "Резервная копия восстановлена.",
+      importPartial: "Восстановлено не всё: в браузере закончилось место. Не удаляй файл копии, освободи место и повтори.",
       importBad: "Не удалось прочитать backup: файл повреждён или имеет неизвестную версию.",
       previewTitle: "Проверь перед восстановлением",
       previewVersion: "Версия backup",
@@ -223,6 +224,7 @@
       export: "Export JSON",
       import: "Import JSON",
       importReady: "Backup restored.",
+      importPartial: "Not everything was restored: the browser is out of space. Keep the backup file, free some space and try again.",
       importBad: "Could not read the backup: the file is damaged or uses an unknown version.",
       previewTitle: "Review before restoring",
       previewVersion: "Backup version",
@@ -349,6 +351,7 @@
       export: "JSON eksport",
       import: "JSON import",
       importReady: "Zaxira nusxasi tiklandi.",
+      importPartial: "Hammasi tiklanmadi: brauzerda joy tugadi. Nusxa faylini o'chirmang, joy bo'shating va qayta urinib ko'ring.",
       importBad: "Backup o'qilmadi: fayl buzilgan yoki versiyasi noma'lum.",
       previewTitle: "Tiklashdan oldin tekshiring",
       previewVersion: "Backup versiyasi",
@@ -428,11 +431,13 @@
     "forex_onboarding_v1",
     "forex_challenge_v1",
     "forex_mistake_cards_v1",
-    "ftk_news_best"
+    "ftk_news_best",
+    "ftk-pretrade-redattempts",
+    "ftk-pretrade-greenattempts"
   ];
-  // Динамические ключи: состояние каждой из 104 карточек (ftk-flash-<idx>).
-  // Захардкодить их все нельзя — колода растёт; собираем по префиксу.
-  var KEY_PREFIXES = ["ftk-flash-"];
+  // Динамические ключи: состояние каждой карточки (ftk-flash-<idx>) и отметки
+  // «Моего прогресса» (ftk-progress-<этап>). Списки растут — собираем по префиксу.
+  var KEY_PREFIXES = ["ftk-flash-", "ftk-progress-"];
   var JSON_KEYS = {
     "fx-progress-v1": "array",
     "fx-quiz-v1": "object",
@@ -484,16 +489,38 @@
     return sameSection ? "../" + path.replace(/^extras\//, "") : "../../" + path;
   }
 
-  function navTotal() {
-    var paths = {};
+  function navPaths() {
+    var paths = [];
     Array.prototype.slice.call(document.querySelectorAll(".md-nav--primary .md-nav__link[href]")).forEach(function (a) {
       try {
         var url = new URL(a.getAttribute("href"), location.href);
-        if (url.host === location.host) paths[url.pathname] = true;
+        if (url.host === location.host) paths.push(url.pathname);
       } catch (e) {}
     });
-    return Math.max(1, Object.keys(paths).length);
+    return paths;
   }
+
+  // Глава одна, а путей у неё четыре: /docs/x/, /en/…, /uz/…, /uz-cyrl/… — progress.js
+  // пишет тот, где нажали кнопку. Считаем главы из меню, а не записи. home —
+  // главная текущего языка: кнопки «пройдено» на ней нет, в «весь учебник» не входит.
+  function chapterProgress(done, menu, home) {
+    var site = home.replace(/\/(en|uz|uz-cyrl)\/$/, "/");
+    var chapters = {};
+    var read = {};
+    menu.forEach(function (path) {
+      if (path.indexOf(home) === 0 && path !== home) chapters[path.slice(home.length)] = true;
+    });
+    done.forEach(function (path) {
+      if (typeof path !== "string" || path.indexOf(site) !== 0) return;
+      var chapter = path.slice(site.length);
+      // Раздел uz/ есть в самом учебнике: /uz/law-faq/ — русская глава, не язык.
+      if (chapters[chapter] !== true) chapter = chapter.replace(/^(en|uz|uz-cyrl)\//, "");
+      if (chapters[chapter] === true) read[chapter] = true;
+    });
+    return { read: Object.keys(read).length, total: Object.keys(chapters).length };
+  }
+
+  window.__fxChapterProgress = chapterProgress;
 
   function pct(value, digits) {
     return (value || 0).toFixed(digits == null ? 0 : digits) + "%";
@@ -513,8 +540,8 @@
     var quizPassed = Object.keys(quizzes).filter(function (key) {
       return quizzes[key] && quizzes[key].passed;
     }).length;
-    var total = navTotal();
-    var progressPct = Math.min(100, done.length / total * 100);
+    var chapters = chapterProgress(done, navPaths(), location.pathname.replace(/extras\/dashboard\/.*$/, ""));
+    var progressPct = chapters.total ? chapters.read / chapters.total * 100 : 0;
     var examBest = readNumber("forex_exam_best");
     var examPassed = false;
     try { examPassed = localStorage.getItem("forex_exam_passed") === "1"; } catch (e) {}
@@ -534,7 +561,8 @@
     var level = T.beginner;
     if (readiness >= 35 && examPassed) level = T.demo;
     if (readiness >= 70 && examPassed && replay && replay.trades && journal && journal.trades) level = T.riskReady;
-    if (readiness >= 85 && discipline >= 95) level = T.liveCaution;
+    // Только поверх Risk Ready: 85 баллов набираются и без сданного экзамена.
+    if (level === T.riskReady && readiness >= 85 && discipline >= 95) level = T.liveCaution;
 
     var next = T.steps.good;
     // Тест готовности — первый шаг для новичка. У того, кто уже ведёт журнал,
@@ -556,7 +584,7 @@
     var activity = readJSON("fx-activity-v1", []);
     if (!Array.isArray(activity)) activity = [];
 
-    return { done: done, total: total, progressPct: progressPct, examBest: examBest, examPassed: examPassed, replay: replay, journal: journal, profile: profile, readiness: readiness, level: level, next: next, quizPassed: quizPassed, quizTotal: QUIZ_CHAPTERS, streak: streakFromDays(activity, new Date()), activeDays: activity.length, weekActive: weekActiveDays(activity, new Date()) };
+    return { read: chapters.read, total: chapters.total, progressPct: progressPct, examBest: examBest, examPassed: examPassed, replay: replay, journal: journal, profile: profile, readiness: readiness, level: level, next: next, quizPassed: quizPassed, quizTotal: QUIZ_CHAPTERS, streak: streakFromDays(activity, new Date()), activeDays: activity.length, weekActive: weekActiveDays(activity, new Date()) };
   }
 
   function card(title, value, meta, href, linkText, status) {
@@ -834,7 +862,7 @@
 
   function badgeStats(s) {
     return {
-      pages: s.done.length,
+      pages: s.read,
       progressPct: s.progressPct,
       quizPassed: s.quizPassed,
       quizTotal: s.quizTotal,
@@ -944,7 +972,7 @@
         s.profile ? T.profileBands[s.profile.band] || '' : T.profileMeta,
         page('tools/risk-profile/'), T.links.profile,
         s.profile && s.profile.percent >= 50 ? 'ok' : 'warn'),
-      card(T.progress, Math.round(s.progressPct) + '%', T.read + ': ' + s.done.length + ' / ' + s.total, page('extras/progress/'), T.links.progress, s.progressPct >= 20 ? 'ok' : 'warn'),
+      card(T.progress, Math.round(s.progressPct) + '%', T.read + ': ' + s.read + ' / ' + s.total, page('extras/progress/'), T.links.progress, s.progressPct >= 20 ? 'ok' : 'warn'),
       card(T.exam, s.examPassed ? T.passed : T.notPassed, T.best + ': ' + s.examBest + '%', page('tools/exam/'), T.links.exam, s.examPassed ? 'ok' : 'warn'),
       card(T.replay, s.replay && s.replay.trades ? s.replay.trades + ' ' + T.trades : T.noData, replayMeta, page('tools/replay-trainer/'), T.links.replay, s.replay && s.replay.trades ? 'ok' : 'warn'),
       card(T.journal, s.journal && s.journal.trades ? s.journal.trades + ' ' + T.trades : T.noData, journalMeta, page('journal/web-journal/'), T.links.journal, s.journal && s.journal.trades ? 'ok' : 'warn'),
@@ -1080,7 +1108,7 @@
     });
     // Динамические ключи карточек: обязаны быть валидным JSON-объектом.
     Object.keys(data).forEach(function (key) {
-      if (!isBackupKey(key) || KEYS.indexOf(key) !== -1 || data[key] == null) return;
+      if (key.indexOf("ftk-flash-") !== 0 || KEYS.indexOf(key) !== -1 || data[key] == null) return;
       var value = JSON.parse(String(data[key]));
       if (!value || typeof value !== "object") throw new Error("invalid " + key);
     });
@@ -1146,16 +1174,17 @@
   function restoreData() {
     if (!pendingRestore) return;
     var data = pendingRestore.data;
+    var failed = false;
     Object.keys(data).forEach(function (key) {
       if (!isBackupKey(key)) return;
       try {
         if (data[key] == null) localStorage.removeItem(key);
         else localStorage.setItem(key, String(data[key]));
-      } catch (e) {}
+      } catch (e) { failed = true; }
     });
     pendingRestore = null;
     render();
-    document.getElementById("sd-note").textContent = T.importReady;
+    document.getElementById("sd-note").textContent = failed ? T.importPartial : T.importReady;
     if (window.fxTrack) window.fxTrack("backup_restored", { once: false });
   }
 

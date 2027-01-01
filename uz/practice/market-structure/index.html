@@ -4551,7 +4551,7 @@
 <div class="admonition warning">
 <p class="admonition-title">Markaziy bank gaplashganda — bozor eshitadi</p>
 <p>Agar FRS kutilmagan stavka o'zgarishini e'lon qilsa — <strong>1 soniya ichida</strong> oltin narxi 300+ <abbr title="Narx o'zgarishining standart birligi (odatda 4-xona; JPY juftlarida 2-xona).">pip</abbr> sakrashi mumkin. <strong>Hech qanday stop-loss slippagesiz ishga tushishga ulgurmaydi.</strong></p>
-<p>Aynan shuning uchun FOMC/ECB majlislaridan <strong>30 daqiqa oldin va keyin</strong> pozitsiyalarni <strong>yoping</strong> yoki xedj qiling.</p>
+<p>Aynan shuning uchun FOMC/ECB majlislaridan <strong>30 daqiqa oldin va 30 daqiqa keyin yangi savdo ochmang</strong>, allaqachon ochiqlarini esa <strong>oldindan yoping</strong> yoki xedj qiling.</p>
 </div>
 <hr />
 <h2 id="2-interbank--asosiy-dvigatel">2️⃣ Interbank — asosiy «dvigatel»</h2>
@@ -4630,18 +4630,18 @@
 <hr />
 <h2 id="4-brokerlar--turli-ish-modellari">4️⃣ Brokerlar — turli ish modellari</h2>
 <h3 id="a-book-broker-ecn--stp">A-Book broker (<abbr title="Orderlarni to'g'ridan-to'g'ri bozorga chiqaradigan hisob: haqiqiy spread + komissiya.">ECN</abbr> / STP)</h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Sizning savdoyingiz → Broker → LP → Interbank
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Sizning savdongiz → Broker → LP → Interbank
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>                ↓
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>         Brokerning daromadi = SPRED + komissiya
 </code></pre></div>
 <ul>
-<li>Broker sizning savdoyingizni <strong>keyinga uzatadi</strong></li>
+<li>Broker sizning savdongizni <strong>keyinga uzatadi</strong></li>
 <li>Sizning yutqazishingizdan manfaatdor emas</li>
 <li>Shaffofroq, lekin <strong>qimmatroq</strong> (komissiyalar)</li>
 <li>Misollar: IC Markets, Pepperstone, ICM Capital</li>
 </ul>
 <h3 id="b-book-broker-market-maker">B-Book broker (Market Maker)</h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Sizning savdoyingiz → Broker uni ichida USHLAB QOLADI
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Sizning savdongiz → Broker uni ichida USHLAB QOLADI
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>              (LP ga uzatmaydi)
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>                ↓
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>         Siz yutqazsangiz — broker TOPADI
@@ -4654,9 +4654,11 @@
 <li>Ba'zi yirik brokerlarda keng tarqalgan</li>
 </ul>
 <h3 id="hybrid-kopchilik-zamonaviy-brokerlar">Hybrid (ko'pchilik zamonaviy brokerlar)</h3>
-<p>Ko'pchilik brokerlar <strong>gibrid modeldan</strong> foydalanadi:
-- <strong>Foydali mijozlar</strong> → A-Book (LP ga uzatiladi)
-- <strong>Zararli mijozlar</strong> → B-Book (ichida ushlab qolinadi)</p>
+<p>Ko'pchilik brokerlar <strong>gibrid modeldan</strong> foydalanadi:</p>
+<ul>
+<li><strong>Foydali mijozlar</strong> → A-Book (LP ga uzatiladi)</li>
+<li><strong>Zararli mijozlar</strong> → B-Book (ichida ushlab qolinadi)</li>
+</ul>
 <p>Bu <strong>qonuniy</strong>, lekin aynan shuning uchun siz <strong>pul ishlashni</strong> bilishingiz kerak — shunda siz avtomatik ravishda A-Book ga o'tkazilasiz.</p>
 <hr />
 <h2 id="5-kitlar-smart-money-qayerda-yashaydi">5️⃣ «Kitlar» (Smart Money) qayerda yashaydi</h2>
@@ -4714,10 +4716,12 @@
 
     style B fill:#3b82f6,color:#fff
     style F fill:#22c55e,color:#fff</code></pre>
-<p><strong>Bu quyidagilarni tushuntiradi:</strong>
-- Stopingiz ishga tushdi va 5 daqiqadan keyin narx qaytdi
-- Grafikda «fitillar» (wicks) ko'rinadi — bu <abbr title="Aktivni narxni sezilarli o'zgartirmay sotib olish yoki sotish osonligi.">likvidlik</abbr> yig'ish
-- Katta harakatlar ko'pincha «aniq sabab ko'rsatmay» boshlanadi</p>
+<p><strong>Bu quyidagilarni tushuntiradi:</strong></p>
+<ul>
+<li>Stopingiz ishga tushdi va 5 daqiqadan keyin narx qaytdi</li>
+<li>Grafikda «fitillar» (wicks) ko'rinadi — bu <abbr title="Aktivni narxni sezilarli o'zgartirmay sotib olish yoki sotish osonligi.">likvidlik</abbr> yig'ish</li>
+<li>Katta harakatlar ko'pincha «aniq sabab ko'rsatmay» boshlanadi</li>
+</ul>
 <hr />
 <h2 id="-bu-siz-uchun-nima-anglatadi">🎯 Bu siz uchun nima anglatadi</h2>
 <h3 id="1-stoplarni-kozga-koringan-darajalarga-qoymang">1. Stoplarni <strong>ko'zga ko'ringan darajalarga</strong> qo'ymang</h3>
@@ -4725,8 +4729,8 @@
 <p><strong>Yaxshisi:</strong> darajadan 5-10 <abbr title="Narx o'zgarishining standart birligi (odatda 4-xona; JPY juftlarida 2-xona).">pip</abbr> <strong>chuqurroqqa</strong> yoki <strong>tasdiqlangan yorilishdan</strong> keyin.</p>
 <h3 id="2-past-likvidlik-vaqtida-savdo-qilmang">2. <strong>Past <abbr title="Aktivni narxni sezilarli o'zgartirmay sotib olish yoki sotish osonligi.">likvidlik</abbr></strong> vaqtida savdo qilmang</h3>
 <ul>
-<li><strong>Yakshanba kechqurun UTC</strong> — bozor endi ochildi</li>
-<li><strong>23:00-02:00 UTC</strong> — NY va Tokyo sessiyalari o'rtasida</li>
+<li><strong>Yakshanba kechqurun UTC</strong> (Toshkentda dushanbaga o'tar kechasi) — bozor endi ochildi</li>
+<li><strong>22:00–00:00 UTC</strong> (Toshkentda 03:00–05:00; yozda 21:00 UTC = 02:00 dan) — NY va Tokyo sessiyalari o'rtasida</li>
 <li><strong>AQSh bayrami kunlari</strong> — spred kengaygan, harakatlar xaotik</li>
 </ul>
 <h3 id="3-b-book-brokerlar-bilan-ehtiyot-boling">3. <strong>B-Book brokerlar</strong> bilan ehtiyot bo'ling</h3>
@@ -4756,7 +4760,7 @@
     "q": "Narx sizga qanday zanjir orqali yetib keladi?",
     "options": [
       "Siz → broker → interbank",
-      "Markaziy banklar → interbank → likvidnost yetkazuvchilar → broker → siz",
+      "Markaziy banklar → interbank → likvidlik yetkazuvchilar → broker → siz",
       "Broker → markaziy bank → siz",
       "Siz → markaziy bankga to'g'ridan-to'g'ri"
     ],
@@ -4767,15 +4771,15 @@
     "q": "Nega FOMC/ECB yig'ilishlaridan 30 daqiqa oldin/keyin pozitsiyalarni yopgan ma'qul?",
     "options": [
       "Brokerlar serverlarni o'chiradi",
-      "Narx bir soniyada yuzlab pips sakrashi mumkin — stop slipaj bilan bajariladi",
+      "Narx bir soniyada yuzlab pips sakrashi mumkin — stop slippage bilan bajariladi",
       "Bu vaqtda savdo qonun bilan taqiqlangan",
       "Spredlar yo'qoladi"
     ],
     "answer": 1,
-    "explain": "MBning kutilmagan qarorida narx bir zumda sakraydi; stop-loss bajariladi, lekin yomonroq narxda — slipaj muqarrar."
+    "explain": "MBning kutilmagan qarorida narx bir zumda sakraydi; stop-loss bajariladi, lekin yomonroq narxda — slippage muqarrar."
   },
   {
-    "q": "Slipaj (proskalzivaniye) nima?",
+    "q": "Slippage (narx siljishi) nima?",
     "options": [
       "Orderning so'ralgandan yomonroq narxda bajarilishi",
       "Brokerning orderni bekor qilishi",
@@ -4783,7 +4787,7 @@
       "Pozitsiyaning ikki marta ochilishi"
     ],
     "answer": 0,
-    "explain": "Yangilik paytida likvidnost yo'qoladi va market-order kutilganidan 5–30 pips yomonroq narxda bajariladi."
+    "explain": "Yangilik paytida likvidlik yo'qoladi va market-order kutilganidan 5–30 pips yomonroq narxda bajariladi."
   }
 ]
 </script>
@@ -4819,7 +4823,7 @@
     <span class="md-icon" title="Oxirgi yangilanish">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="10-noyabr, 2026 13:38:51 UTC">10-noyabr, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="1-yanvar, 2027 10:21:18 UTC">1-yanvar, 2027</span>
   </span>
 
     
@@ -5118,7 +5122,7 @@
       
     
   
-  <script src="../../../javascripts/widgets/chapter-quiz.js?v=20261228142954"></script>
+  <script src="../../../javascripts/widgets/chapter-quiz.js?v=20270101113354"></script>
   
 
   </body>

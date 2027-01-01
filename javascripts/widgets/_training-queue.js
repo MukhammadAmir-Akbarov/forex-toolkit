@@ -6,7 +6,12 @@
   function read() {
     try {
       var value = JSON.parse(localStorage.getItem(KEY) || "[]");
-      return Array.isArray(value) ? value : [];
+      // Очередь приезжает и из чужой резервной копии, а числа идут прямо в разметку.
+      return (Array.isArray(value) ? value : []).map(function (task) {
+        return Object.assign({}, task, {
+          progress: Number(task.progress) || 0, target: Number(task.target) || 10
+        });
+      });
     } catch (error) {
       return [];
     }

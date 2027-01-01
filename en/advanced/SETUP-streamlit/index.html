@@ -4453,11 +4453,13 @@
 
 <h1 id="streamlit-setup-guide--interactive-backtest-in-the-browser">Streamlit Setup Guide — interactive <abbr title="Testing a strategy on historical data.">backtest</abbr> in the browser</h1>
 <h2 id="what-you-get">What you get</h2>
-<p>Once launched you will have a <strong>web page with sliders</strong> where you can:
-- Choose a strategy from a drop-down list
-- Move the <abbr title="Risk/Reward ratio (1:2 = you aim for $2 of profit for every $1 risked).">R:R</abbr>, win rate, and candle-count sliders
-- Instantly see the <strong>updated</strong> equity curve, metrics, and trade table
-- A price chart with signal markers</p>
+<p>Once launched you will have a <strong>web page with sliders</strong> where you can:</p>
+<ul>
+<li>Choose a strategy from a drop-down list</li>
+<li>Move the <abbr title="Risk/Reward ratio (1:2 = you aim for $2 of profit for every $1 risked).">R:R</abbr>, win rate, and candle-count sliders</li>
+<li>Instantly see the <strong>updated</strong> equity curve, metrics, and trade table</li>
+<li>A price chart with signal markers</li>
+</ul>
 <p>This is far more convenient than re-running a Python script with different parameters each time.</p>
 <h2 id="step-1-install-streamlit">Step 1: Install Streamlit</h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">cd</span><span class="w"> </span>/Users/mukhammadamir/Sites/WORK/trading
@@ -4467,13 +4469,15 @@
 <h2 id="step-2-launch">Step 2: Launch</h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>.venv/bin/streamlit<span class="w"> </span>run<span class="w"> </span>advanced/streamlit_app.py
 </code></pre></div>
-<p>What happens:
-1. The terminal will display:
+<p>What happens:</p>
+<ol>
+<li>The terminal will display:
    <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>You can now view your Streamlit app in your browser.
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>Local URL: http://localhost:8501
-</code></pre></div>
-2. <strong>The browser opens automatically</strong> at http://localhost:8501
-3. If it did not open — navigate to the URL manually</p>
+</code></pre></div></li>
+<li><strong>The browser opens automatically</strong> at http://localhost:8501</li>
+<li>If it did not open — navigate to the URL manually</li>
+</ol>
 <h2 id="step-3-using-the-app">Step 3: Using the app</h2>
 <h3 id="left-panel-sidebar--parameters">Left panel (sidebar) — parameters</h3>
 <ul>
@@ -4545,11 +4549,13 @@
 </code></pre></div></p>
 <p>To find your IP: <code>ifconfig | grep "inet 192"</code></p>
 <h2 id="cloud-deployment-advanced">Cloud deployment (advanced)</h2>
-<p>Streamlit Cloud (free) or Render / Railway:
-1. Upload the project to GitHub
-2. Sign up at streamlit.io/cloud
-3. Connect your repository → select <code>advanced/streamlit_app.py</code>
-4. You will receive a public URL</p>
+<p>Streamlit Cloud (free) or Render / Railway:</p>
+<ol>
+<li>Upload the project to GitHub</li>
+<li>Sign up at streamlit.io/cloud</li>
+<li>Connect your repository → select <code>advanced/streamlit_app.py</code></li>
+<li>You will receive a public URL</li>
+</ol>
 <p><strong>⚠️</strong> Do not publish a trade journal containing real trading data in a public repository.</p>
 <h2 id="troubleshooting">Troubleshooting</h2>
 <h3 id="streamlit-command-not-found"><code>streamlit: command not found</code></h3>
@@ -4569,12 +4575,14 @@
 <li>Reload the page (Cmd+R)</li>
 </ul>
 <h2 id="whats-inside-for-the-curious">What's inside (for the curious)</h2>
-<p>The file <a href="https://github.com/MukhammadAmir-Akbarov/forex-toolkit/blob/main/advanced/streamlit_app.py">streamlit_app.py</a> is a web app in ~150 lines of Python:
-- <code>st.sidebar</code> — left panel
-- <code>st.slider</code>, <code>st.selectbox</code> — controls
-- <code>st.cache_data</code> — caching so the whole <abbr title="Testing a strategy on historical data.">backtest</abbr> is not recalculated on every change
-- <code>plotly.graph_objects</code> — interactive charts
-- Backtest logic is the same as in <code>bot/backtest.py</code></p>
+<p>The file <a href="https://github.com/MukhammadAmir-Akbarov/forex-toolkit/blob/main/advanced/streamlit_app.py">streamlit_app.py</a> is a web app in ~150 lines of Python:</p>
+<ul>
+<li><code>st.sidebar</code> — left panel</li>
+<li><code>st.slider</code>, <code>st.selectbox</code> — controls</li>
+<li><code>st.cache_data</code> — caching so the whole <abbr title="Testing a strategy on historical data.">backtest</abbr> is not recalculated on every change</li>
+<li><code>plotly.graph_objects</code> — interactive charts</li>
+<li>Backtest logic is the same as in <code>bot/backtest.py</code></li>
+</ul>
 <p>You can edit the file and see changes immediately (Streamlit reloads the page automatically).</p>
 <hr />
 <p><a href="../../forex-guide/">← Back to the main guide</a></p>

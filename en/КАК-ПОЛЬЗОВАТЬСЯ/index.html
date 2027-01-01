@@ -4737,11 +4737,13 @@
 <p><strong>Step 7.</strong> Before <strong>every</strong> trade, run the position calculator:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>.venv/bin/python<span class="w"> </span>tools/position_calculator.py
 </code></pre></div>
-<p>It will ask:
-- Account balance (e.g., 1000)
-- Risk % (0.5)
-- Stop in pips (25)
-- Pair (EURUSD)</p>
+<p>It will ask:</p>
+<ul>
+<li>Account balance (e.g., 1000)</li>
+<li>Risk % (0.5)</li>
+<li>Stop in pips (25)</li>
+<li>Pair (EURUSD)</li>
+</ul>
 <p>And it will tell you <strong>how many lots</strong> to enter in the terminal. Without this, you'll be guessing by eye — the most common beginner mistake.</p>
 <p><strong>Step 8.</strong> After <strong>every</strong> trade, log it in your journal. At a minimum: date, pair, direction, entry, stop, take profit, result, followed the rules? (yes/no), takeaway.</p>
 <p><strong>Step 9.</strong> Once a week — weekly journal report (template is inside the journal file).</p>
@@ -4751,11 +4753,13 @@
 <p>This is <strong>optional</strong>, but very helpful for understanding. Run:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>.venv/bin/python<span class="w"> </span>bot/backtest.py
 </code></pre></div>
-<p>The program:
-1. Generates 2000 synthetic candles
-2. Applies the strategy from <code>strategy-details.md</code> automatically
-3. Shows statistics: win rate, profit factor, final result
-4. Draws an <strong>equity curve</strong> (a chart of your balance across trades) at <code>bot/equity-curve.png</code></p>
+<p>The program:</p>
+<ol>
+<li>Generates 2000 synthetic candles</li>
+<li>Applies the strategy from <code>strategy-details.md</code> automatically</li>
+<li>Shows statistics: win rate, profit factor, final result</li>
+<li>Draws an <strong>equity curve</strong> (a chart of your balance across trades) at <code>bot/equity-curve.png</code></li>
+</ol>
 <p>This gives you an idea of <strong>how the strategy behaves over the long run</strong>, without you needing to manually check 100 trades.</p>
 <hr />
 <h2 id="4-how-to-open-markdown-files-the-md-ones">4. How to open Markdown files (the <code>.md</code> ones)</h2>
@@ -4766,11 +4770,13 @@
 <li>Click on any <code>.md</code> file on the left</li>
 <li><strong>Ctrl+Shift+V</strong> (or <strong>Cmd+Shift+V</strong> on Mac) — this opens a nice preview</li>
 </ol>
-<p>In the preview, you'll see:
-- Colored headings
-- Clickable links
-- Pictures right in the text
-- Tables</p>
+<p>In the preview, you'll see:</p>
+<ul>
+<li>Colored headings</li>
+<li>Clickable links</li>
+<li>Pictures right in the text</li>
+<li>Tables</li>
+</ul>
 <h3 id="option-2-github--obsidian">Option 2: GitHub / Obsidian</h3>
 <p>If you push the folder to GitHub, all <code>.md</code> files render beautifully automatically.</p>
 <p>Obsidian / Notion are great apps for managing this kind of knowledge base.</p>

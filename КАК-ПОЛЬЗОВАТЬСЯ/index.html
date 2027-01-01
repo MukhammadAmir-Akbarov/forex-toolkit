@@ -4737,11 +4737,13 @@
 <p><strong>Шаг 7.</strong> Перед <strong>каждой</strong> сделкой запускай калькулятор позиции:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>.venv/bin/python<span class="w"> </span>tools/position_calculator.py
 </code></pre></div>
-<p>Он спросит:
-- Депозит (например, 1000)
-- Риск % (0.5)
-- Стоп в пипсах (25)
-- Пара (EURUSD)</p>
+<p>Он спросит:</p>
+<ul>
+<li>Депозит (например, 1000)</li>
+<li>Риск % (0.5)</li>
+<li>Стоп в пипсах (25)</li>
+<li>Пара (EURUSD)</li>
+</ul>
 <p>И скажет, <strong>сколько <abbr title="Единица объёма сделки. 1 стандартный лот = 100 000 единиц базовой валюты.">лотов</abbr></strong> ставить в терминале. Без этого ты будешь брать «на глаз» — самая частая ошибка новичков.</p>
 <p><strong>Шаг 8.</strong> После <strong>каждой</strong> сделки записывай её в журнал. Минимум: дата, пара, направление, вход, стоп, тейк, итог, следовал правилам? (да/нет), вывод.</p>
 <p><strong>Шаг 9.</strong> Раз в неделю — еженедельный отчёт по журналу (шаблон есть внутри файла журнала).</p>
@@ -4751,11 +4753,13 @@
 <p>Это <strong>необязательно</strong>, но очень полезно для понимания. Запусти:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>.venv/bin/python<span class="w"> </span>bot/backtest.py
 </code></pre></div>
-<p>Программа:
-1. Сгенерирует 2000 синтетических свечей
-2. Применит стратегию из <code>strategy-details.md</code> автоматически
-3. Покажет статистику: win rate, profit factor, итоговый результат
-4. Нарисует <strong>equity curve</strong> (график твоего баланса по сделкам) в <code>bot/equity-curve.png</code></p>
+<p>Программа:</p>
+<ol>
+<li>Сгенерирует 2000 синтетических свечей</li>
+<li>Применит стратегию из <code>strategy-details.md</code> автоматически</li>
+<li>Покажет статистику: win rate, profit factor, итоговый результат</li>
+<li>Нарисует <strong>equity curve</strong> (график твоего баланса по сделкам) в <code>bot/equity-curve.png</code></li>
+</ol>
 <p>Это даст тебе представление, <strong>как стратегия себя ведёт на длинной дистанции</strong>, без необходимости вручную проверять 100 сделок.</p>
 <hr />
 <h2 id="4-как-открыть-markdown-файлы-это-md">4. Как открыть Markdown-файлы (это <code>.md</code>)</h2>
@@ -4766,11 +4770,13 @@
 <li>Кликни на любой <code>.md</code> файл слева</li>
 <li><strong>Ctrl+Shift+V</strong> (или <strong>Cmd+Shift+V</strong> на Mac) — откроет красивый preview</li>
 </ol>
-<p>В preview ты увидишь:
-- Цветные заголовки
-- Кликабельные ссылки
-- Картинки прямо в тексте
-- Таблицы</p>
+<p>В preview ты увидишь:</p>
+<ul>
+<li>Цветные заголовки</li>
+<li>Кликабельные ссылки</li>
+<li>Картинки прямо в тексте</li>
+<li>Таблицы</li>
+</ul>
 <h3 id="вариант-2-github--obsidian">Вариант 2: GitHub / Obsidian</h3>
 <p>Если запушить папку на GitHub — все <code>.md</code> отрисуются красиво автоматически.</p>
 <p>Obsidian / Notion — отличные приложения для ведения такой базы знаний.</p>

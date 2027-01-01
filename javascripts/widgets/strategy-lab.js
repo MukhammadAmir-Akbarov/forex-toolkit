@@ -12,7 +12,7 @@
   }
 
   function write(items) {
-    try { localStorage.setItem(KEY, JSON.stringify(items.slice(0, 50))); } catch (error) {}
+    try { localStorage.setItem(KEY, JSON.stringify(items.slice(0, 50))); return true; } catch (error) { return false; }
   }
 
   function snapshot(item) {
@@ -36,6 +36,7 @@
       invalidation: "Когда вход отменяется", risk: "Макс. риск, %", target: "Цель, сделок",
       save: "Сохранить новую версию", load: "Взять за основу", empty: "Стратегий пока нет.",
       required: "Заполни название, условия входа и отмены.", saved: "Сохранена версия",
+      full: "Не сохранено: в браузере закончилось место. Скачай резервную копию в «Кабинете» и удали старые данные.",
       duplicate: "Такая версия уже существует.", active: "активная", archived: "архив",
       progress: "Прогресс", expectancy: "Expectancy", discipline: "Дисциплина", drawdown: "Просадка", result: "Результат"
     },
@@ -45,6 +46,7 @@
       invalidation: "Entry invalidation", risk: "Max risk, %", target: "Target trades",
       save: "Save new version", load: "Use as a base", empty: "No strategies yet.",
       required: "Enter a name, entry conditions and invalidation.", saved: "Saved version",
+      full: "Not saved: the browser is out of space. Download a backup in the Dashboard and delete old data.",
       duplicate: "This exact version already exists.", active: "active", archived: "archived",
       progress: "Progress", expectancy: "Expectancy", discipline: "Discipline", drawdown: "Drawdown", result: "Result"
     },
@@ -54,6 +56,7 @@
       invalidation: "Kirish qachon bekor qilinadi", risk: "Maks. risk, %", target: "Savdo maqsadi",
       save: "Yangi versiyani saqlash", load: "Asos sifatida olish", empty: "Strategiya hozircha yo'q.",
       required: "Nom, kirish shartlari va bekor qilish shartini kiriting.", saved: "Versiya saqlandi",
+      full: "Saqlanmadi: brauzerda joy tugadi. «Kabinet»da zaxira nusxani yuklab oling va eski ma'lumotlarni o'chiring.",
       duplicate: "Xuddi shu versiya mavjud.", active: "faol", archived: "arxiv",
       progress: "Jarayon", expectancy: "Expectancy", discipline: "Intizom", drawdown: "Pasayish", result: "Natija"
     }
@@ -105,13 +108,14 @@
     if (!items.length) { list.innerHTML = '<p>' + T.empty + '</p>'; return; }
     list.innerHTML = '<div class="strategy-lab__list">' + items.map(function (item) {
       var stats = tradeStats(item);
-      var full = stats.count >= item.targetTrades;
+      var target = Number(item.targetTrades) || 0;
+      var full = stats.count >= target;
       return '<article class="strategy-card ' + (item.active ? "is-active" : "") + '" data-id="' + escapeHtml(item.id) + '">' +
-        '<div class="strategy-card__head"><strong>' + escapeHtml(item.name) + ' v' + item.version + '</strong><span>' +
+        '<div class="strategy-card__head"><strong>' + escapeHtml(item.name) + ' v' + Number(item.version) + '</strong><span>' +
         (item.active ? T.active : T.archived) + '</span></div><p>' + escapeHtml(item.session + " · " + item.timeframe) +
         ' · ≤' + Number(item.maxRiskPct).toFixed(1) + '%</p><p>' + escapeHtml(item.entryRules) + '</p>' +
-        '<div class="strategy-card__progress"><span>' + T.progress + ': ' + stats.count + ' / ' + item.targetTrades + '</span>' +
-        '<progress max="' + item.targetTrades + '" value="' + Math.min(stats.count, item.targetTrades) + '"></progress></div>' +
+        '<div class="strategy-card__progress"><span>' + T.progress + ': ' + stats.count + ' / ' + target + '</span>' +
+        '<progress max="' + target + '" value="' + Math.min(stats.count, target) + '"></progress></div>' +
         (full ? '<div class="strategy-card__metrics"><span>' + T.expectancy + ': ' + stats.expectancy.toFixed(2) +
         'R</span><span>' + T.discipline + ': ' + stats.discipline.toFixed(1) + '%</span><span>' + T.drawdown + ': ' +
         stats.drawdown.toFixed(2) + 'R</span><span>' + T.result + ': ' + stats.totalR.toFixed(2) + 'R</span></div>' : '') +
@@ -136,7 +140,8 @@
     items.forEach(function (item) { if (item.baseId === baseId) item.active = false; });
     var item = Object.assign(candidate, { id: baseId + "-v" + version, baseId: baseId, version: version,
       active: true, createdAt: new Date().toISOString() });
-    items.unshift(item); write(items);
+    items.unshift(item);
+    if (!write(items)) { document.getElementById("sl-status").textContent = T.full; return; }
     document.getElementById("sl-status").textContent = T.saved + " " + version + ".";
     render(); window.dispatchEvent(new CustomEvent("fx:strategies-updated"));
     if (window.fxTrack) window.fxTrack("strategy_version_saved", { once: false });

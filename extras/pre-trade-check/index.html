@@ -4449,7 +4449,7 @@
 <div class="pretrade-widget">
 
 <div id="pt-item-0" class="pretrade-item" onclick="ptToggle(0)">
-  <input type="checkbox" id="pt-cb-0" onclick="event.stopPropagation(); ptToggle(0)">
+  <input type="checkbox" id="pt-cb-0" onclick="event.stopPropagation(); ptSync(0)">
   <div class="pretrade-item-text">
     <div class="pretrade-item-title">🛑 Стоп-лосс выставлен</div>
     <div class="pretrade-item-hint">Уровень SL определён до входа и выставлен в терминале — не «в голове»</div>
@@ -4457,7 +4457,7 @@
 </div>
 
 <div id="pt-item-1" class="pretrade-item" onclick="ptToggle(1)">
-  <input type="checkbox" id="pt-cb-1" onclick="event.stopPropagation(); ptToggle(1)">
+  <input type="checkbox" id="pt-cb-1" onclick="event.stopPropagation(); ptSync(1)">
   <div class="pretrade-item-text">
     <div class="pretrade-item-title">💰 Риск ≤ 1% от депозита</div>
     <div class="pretrade-item-hint">Размер лота рассчитан так, что потеря по этой сделке не превысит 1% счёта</div>
@@ -4465,7 +4465,7 @@
 </div>
 
 <div id="pt-item-2" class="pretrade-item" onclick="ptToggle(2)">
-  <input type="checkbox" id="pt-cb-2" onclick="event.stopPropagation(); ptToggle(2)">
+  <input type="checkbox" id="pt-cb-2" onclick="event.stopPropagation(); ptSync(2)">
   <div class="pretrade-item-text">
     <div class="pretrade-item-title">🧮 Размер позиции посчитан калькулятором</div>
     <div class="pretrade-item-hint">Лот взят из калькулятора — не «на глаз» и не «как обычно»</div>
@@ -4473,7 +4473,7 @@
 </div>
 
 <div id="pt-item-3" class="pretrade-item" onclick="ptToggle(3)">
-  <input type="checkbox" id="pt-cb-3" onclick="event.stopPropagation(); ptToggle(3)">
+  <input type="checkbox" id="pt-cb-3" onclick="event.stopPropagation(); ptSync(3)">
   <div class="pretrade-item-text">
     <div class="pretrade-item-title">😤 Это не отыгрыш (revenge trade)</div>
     <div class="pretrade-item-hint">Я не вхожу потому что только что получил стоп и хочу «вернуть деньги»</div>
@@ -4481,15 +4481,15 @@
 </div>
 
 <div id="pt-item-4" class="pretrade-item" onclick="ptToggle(4)">
-  <input type="checkbox" id="pt-cb-4" onclick="event.stopPropagation(); ptToggle(4)">
+  <input type="checkbox" id="pt-cb-4" onclick="event.stopPropagation(); ptSync(4)">
   <div class="pretrade-item-text">
     <div class="pretrade-item-title">📅 Проверен экономический календарь</div>
-    <div class="pretrade-item-hint">В ближайшие 30 минут нет важных новостей (NFP, решение по ставке, CPI и т.д.)</div>
+    <div class="pretrade-item-hint">В ближайшие 30 минут нет важных новостей, и после последней прошло 30 минут (NFP, решение по ставке, CPI и т.д.)</div>
   </div>
 </div>
 
 <div id="pt-item-5" class="pretrade-item" onclick="ptToggle(5)">
-  <input type="checkbox" id="pt-cb-5" onclick="event.stopPropagation(); ptToggle(5)">
+  <input type="checkbox" id="pt-cb-5" onclick="event.stopPropagation(); ptSync(5)">
   <div class="pretrade-item-text">
     <div class="pretrade-item-title">📋 Сетап соответствует торговому плану</div>
     <div class="pretrade-item-hint">Этот вход описан в моём трейдинг-плане. Я не торгую «новую идею» с ходу</div>
@@ -4497,15 +4497,15 @@
 </div>
 
 <div id="pt-item-6" class="pretrade-item" onclick="ptToggle(6)">
-  <input type="checkbox" id="pt-cb-6" onclick="event.stopPropagation(); ptToggle(6)">
+  <input type="checkbox" id="pt-cb-6" onclick="event.stopPropagation(); ptSync(6)">
   <div class="pretrade-item-text">
     <div class="pretrade-item-title">📐 RR ≥ 1.5 (потенциальная прибыль в 1.5× и более от риска)</div>
-    <div class="pretrade-item-hint">Расстояние до TP как минимум в 1.5 раза больше расстояния до SL</div>
+    <div class="pretrade-item-hint">Расстояние до TP как минимум в 1.5 раза больше расстояния до SL, цель — в 2 раза</div>
   </div>
 </div>
 
 <div id="pt-item-7" class="pretrade-item" onclick="ptToggle(7)">
-  <input type="checkbox" id="pt-cb-7" onclick="event.stopPropagation(); ptToggle(7)">
+  <input type="checkbox" id="pt-cb-7" onclick="event.stopPropagation(); ptSync(7)">
   <div class="pretrade-item-text">
     <div class="pretrade-item-title">🔢 Дневной лимит сделок не превышен</div>
     <div class="pretrade-item-hint">Сегодня я ещё не достиг своего максимума сделок за день (обычно 2–3 максимум)</div>
@@ -4550,20 +4550,26 @@
   var KEY_GREEN = 'ftk-pretrade-greenattempts';
 
   function getCount(key) {
-    return parseInt(localStorage.getItem(key) || '0', 10);
+    try { return parseInt(localStorage.getItem(key) || '0', 10) || 0; } catch (e) { return 0; }
   }
 
   function incCount(key) {
-    localStorage.setItem(key, getCount(key) + 1);
+    // Без try запрет хранилища оставлял человека без вердикта.
+    try { localStorage.setItem(key, getCount(key) + 1); } catch (e) {}
+  }
+
+  function ptSync(idx) {
+    var cb = document.getElementById('pt-cb-' + idx);
+    document.getElementById('pt-item-' + idx).classList.toggle('checked', cb.checked);
   }
 
   function ptToggle(idx) {
     var cb = document.getElementById('pt-cb-' + idx);
-    var item = document.getElementById('pt-item-' + idx);
     cb.checked = !cb.checked;
-    item.classList.toggle('checked', cb.checked);
+    ptSync(idx);
   }
 
+  window.ptSync = ptSync;
   window.ptToggle = ptToggle;
 
   window.ptCheck = function () {
@@ -4662,7 +4668,7 @@
 <h3 id="4-это-не-отыгрыш">4. Это не отыгрыш</h3>
 <p>Получил стоп — возникло желание «вернуть деньги прямо сейчас»? Это <strong>revenge trade</strong>. Такие сделки статистически убыточны: ты входишь на эмоциях, не на логике. <a href="../anti-tilt-protocol/">Anti-Tilt протокол</a> — твой инструмент.</p>
 <h3 id="5-экономический-календарь">5. Экономический календарь</h3>
-<p>NFP, решение ФРС, CPI — это «ядерные» новости. В момент выхода <abbr title="Разница между ценой покупки (Ask) и продажи (Bid) — скрытая комиссия.">спред</abbr> расширяется, стопы проскальзывают. Новичкам — <strong>не торговать за 15–30 минут до и после</strong> крупных новостей.</p>
+<p>NFP, решение ФРС, CPI — это «ядерные» новости. В момент выхода <abbr title="Разница между ценой покупки (Ask) и продажи (Bid) — скрытая комиссия.">спред</abbr> расширяется, стопы проскальзывают. Поэтому <strong>не открывай новую сделку за 30 минут до и 30 минут после</strong> крупных новостей.</p>
 <div class="admonition tip">
 <p class="admonition-title">Где смотреть</p>
 <p><a href="https://www.investing.com/economic-calendar/">Investing.com/economic-calendar</a> или <a href="https://www.forexfactory.com/calendar">ForexFactory.com</a> — бесплатно, фильтруй события «High Impact».</p>
@@ -4717,7 +4723,7 @@
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>☐  Риск ≤ 1% депозита
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>☐  Лот посчитан калькулятором
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>☐  Это НЕ отыгрыш
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>☐  Новости проверены (≥ 30 мин до события)
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>☐  Новости проверены (≥ 30 мин до и после события)
 <a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>☐  Сетап есть в торговом плане
 <a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>☐  RR ≥ 1.5
 <a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>☐  Дневной лимит сделок не превышен
@@ -4761,7 +4767,7 @@
     <span class="md-icon" title="Последнее обновление">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="29 мая 2026 г. 15:08:58 UTC">29 мая 2026 г.</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="1 января 2027 г. 10:21:18 UTC">1 января 2027 г.</span>
   </span>
 
     

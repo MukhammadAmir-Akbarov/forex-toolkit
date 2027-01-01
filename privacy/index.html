@@ -813,10 +813,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#анонимная-статистика" class="md-nav__link">
+  <a href="#статистика-посещений" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Анонимная статистика
+        Статистика посещений
       
     </span>
   </a>
@@ -824,10 +824,43 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#внешние-сервисы" class="md-nav__link">
+  <a href="#запросы-к-другим-сайтам" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Внешние сервисы
+        Запросы к другим сайтам
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#работа-без-интернета-и-напоминания" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Работа без интернета и напоминания
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#что-хранится-в-браузере" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что хранится в браузере
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#как-скачать-копию-и-удалить-данные" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Как скачать копию и удалить данные
       
     </span>
   </a>
@@ -3956,10 +3989,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#анонимная-статистика" class="md-nav__link">
+  <a href="#статистика-посещений" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Анонимная статистика
+        Статистика посещений
       
     </span>
   </a>
@@ -3967,10 +4000,43 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#внешние-сервисы" class="md-nav__link">
+  <a href="#запросы-к-другим-сайтам" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Внешние сервисы
+        Запросы к другим сайтам
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#работа-без-интернета-и-напоминания" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Работа без интернета и напоминания
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#что-хранится-в-браузере" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что хранится в браузере
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#как-скачать-копию-и-удалить-данные" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Как скачать копию и удалить данные
       
     </span>
   </a>
@@ -3998,20 +4064,188 @@
 
 
 <h1 id="приватность">Приватность</h1>
-<p>Сайт работает без регистрации. Учебный прогресс, ответы, журнал и торговые
-черновики хранятся только в локальном хранилище браузера.</p>
-<h2 id="анонимная-статистика">Анонимная статистика</h2>
-<p>GoatCounter получает просмотр страницы и только названия завершённых действий:
-расчёт, Replay, импорт журнала, экзамен, переход из кабинета и оценка полезности.
-Суммы, валютные пары, параметры расчёта и содержимое журнала не отправляются.</p>
-<p>Счётчик не использует рекламные cookie. Его можно полностью заблокировать
-настройками браузера или блокировщиком. Без аналитики все функции продолжают
-работать.</p>
-<h2 id="внешние-сервисы">Внешние сервисы</h2>
-<p>Некоторые страницы дают ссылки на внешние источники. Курс валют при ручном вводе
-никуда не передаётся. При включении комментариев giscus действует политика
-GitHub; сейчас комментарии требуют отдельного включения владельцем проекта.</p>
-<p>Очистить локальные данные можно через настройки сайта в браузере.</p>
+<p>Сайт работает без регистрации. Прогресс, ответы, журнал и черновики сделок лежат
+в памяти твоего браузера. Но сам сайт обращается к нескольким чужим сервисам.
+Здесь полный список: к кому, когда и что уходит.</p>
+<h2 id="статистика-посещений">Статистика посещений</h2>
+<p>Посещения считает GoatCounter. Скрипт грузится с <code>gc.zgo.at</code>, отметки уходят на
+<code>forex-toolkit.goatcounter.com</code>. С каждой отметкой уходят:</p>
+<ul>
+<li>адрес и заголовок страницы или название действия из таблицы ниже;</li>
+<li>адрес страницы, с которой ты пришёл;</li>
+<li>параметры адреса: всё, что стоит после знака <code>?</code>;</li>
+<li>ширина экрана и признак, что страницу открыл робот.</li>
+</ul>
+<p>GoatCounter, как любой сайт, видит ещё IP-адрес и браузер. По
+<a href="https://www.goatcounter.com/help/privacy">его описанию</a>, IP-адрес он не хранит:
+в статистике остаются страна, язык, браузер и система. Cookie счётчик не ставит.</p>
+<p>Кроме просмотров сайт отмечает законченные действия:</p>
+<table>
+<thead>
+<tr>
+<th>Раздел</th>
+<th>Какие действия</th>
+<th>Названия в счётчике</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Калькуляторы</td>
+<td>посчитал, проверил совокупный риск, запустил Monte Carlo</td>
+<td><code>calculator_completed</code>, <code>risk_exposure_completed</code>, <code>monte_carlo_completed</code></td>
+</tr>
+<tr>
+<td>Подготовка сделки</td>
+<td>сохранил или открыл план, увидел предупреждение о лимите риска, сохранил стратегию, проверил брокера</td>
+<td><code>trade_plan_saved</code>, <code>trade_plan_opened</code>, <code>risk_limit_warning_shown</code>, <code>strategy_version_saved</code>, <code>broker_check_completed</code></td>
+</tr>
+<tr>
+<td>Журнал</td>
+<td>открыл пример, загрузил сделки, разобрал сделку, открыл Monte Carlo, посмотрел неделю, скачал отчёт, открыл расчёт налога</td>
+<td><code>journal_demo_opened</code>, <code>journal_import_completed</code>, <code>journal_quality_imported</code>, <code>trade_review_completed</code>, <code>journal_monte_carlo_opened</code>, <code>weekly_review_viewed</code>, <code>weekly_report_exported</code>, <code>journal_tax_summary_opened</code></td>
+</tr>
+<tr>
+<td>Учёба</td>
+<td>прошёл «Первые 15 минут», Replay, экзамен, тренировку, тест готовности, квиз главы, диагностику дорожной карты, симулятор новостей, ответил в тренажёре паттернов или ведения позиции</td>
+<td><code>first15_completed</code>, <code>replay_completed</code>, <code>exam_completed</code>, <code>training_task_completed</code>, <code>risk_profile_completed</code>, <code>chapter_quiz_passed</code>, <code>roadmap_diag_done</code>, <code>news_sim_completed</code>, <code>pattern_trainer_answered</code>, <code>position_management_answered</code></td>
+</tr>
+<tr>
+<td>Данные рынка</td>
+<td>открыл витрину пар; узнал ответ о стратегиях, парах или подгонке</td>
+<td><code>market_analytics_viewed</code>, <code>strategy_ranking_revealed</code>, <code>multipair_answered</code>, <code>overfitting_revealed</code></td>
+</tr>
+<tr>
+<td>Кабинет</td>
+<td>перешёл по совету, скачал или вернул копию, попросил браузер беречь данные</td>
+<td><code>dashboard_next_opened</code>, <code>backup_exported</code>, <code>backup_restored</code>, <code>storage_persistence_requested</code></td>
+</tr>
+<tr>
+<td>Оценка страницы</td>
+<td>нажал «да» или «нет»</td>
+<td><code>feedback_yes</code>, <code>feedback_no</code></td>
+</tr>
+</tbody>
+</table>
+<p>О действии уходит только его название. Сумм, сделок, валютных пар, ответов в
+тестах и результата экзамена в нём нет.</p>
+<p><strong>Как отключить счётчик.</strong> Допиши в конец адреса любой страницы
+<code>#toggle-goatcounter</code> и обнови её один раз. Появится сообщение со словом DISABLED:
+этот браузер больше не считается. Обычно помогает и блокировщик рекламы. Всё
+остальное на сайте продолжит работать.</p>
+<h2 id="запросы-к-другим-сайтам">Запросы к другим сайтам</h2>
+<table>
+<thead>
+<tr>
+<th>Сайт</th>
+<th>Когда</th>
+<th>Что уходит</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mukhammadamir-akbarov.github.io</code></td>
+<td>всегда: здесь лежит сам сайт (GitHub Pages)</td>
+<td>адрес страницы</td>
+</tr>
+<tr>
+<td><code>fonts.googleapis.com</code>, <code>fonts.gstatic.com</code></td>
+<td>на каждой странице</td>
+<td>запрос шрифтов Google</td>
+</tr>
+<tr>
+<td><code>api.github.com</code></td>
+<td>на каждой странице, один раз за вкладку</td>
+<td>запрос числа звёзд проекта</td>
+</tr>
+<tr>
+<td><code>open.er-api.com</code></td>
+<td>на главной: при открытии и каждые 5 минут</td>
+<td>запрос курса евро, одинаковый для всех</td>
+</tr>
+<tr>
+<td><code>api.frankfurter.app</code></td>
+<td>в калькуляторах <abbr title="Минимальное изменение цены (4-й знак; для JPY-пар — 2-й).">пипса</abbr> и позиции, если стоит галочка актуального курса</td>
+<td>две валюты выбранной пары</td>
+</tr>
+<tr>
+<td><code>unpkg.com</code></td>
+<td>на страницах со схемами, например в дорожной карте</td>
+<td>запрос программы, которая рисует схему</td>
+</tr>
+<tr>
+<td><code>giscus.app</code></td>
+<td>когда ты долистал до комментариев внизу страницы</td>
+<td>адрес страницы</td>
+</tr>
+</tbody>
+</table>
+<p>Каждый из этих сайтов видит твой IP-адрес и браузер. Депозит, <abbr title="Единица объёма сделки. 1 стандартный лот = 100 000 единиц базовой валюты.">лот</abbr>, риск и курс,
+который ты вписал сам, никуда не уходят.</p>
+<p>В <a href="../tools/pip-calculator/">калькуляторе <abbr title="Минимальное изменение цены (4-й знак; для JPY-пар — 2-й).">пипса</abbr></a> галочка актуального курса стоит
+сразу, в <a href="../tools/position-calculator/">калькуляторе позиции</a> её ставишь ты. Без
+галочки курс берётся из таблицы на самой странице.</p>
+<p><strong>Комментарии включены.</strong> Их показывает giscus, а хранятся они в GitHub Discussions.
+Чтобы написать, нужно войти через GitHub. Комментарий виден всем под именем твоего
+аккаунта, и для него действует политика GitHub.</p>
+<p><strong>Ссылки и «Поделиться».</strong> Сайты брокеров, регуляторов и источников открываются,
+только когда ты нажал на ссылку. Картинку с результатом отправляешь ты сам и туда,
+куда выберешь.</p>
+<h2 id="работа-без-интернета-и-напоминания">Работа без интернета и напоминания</h2>
+<p>При первом визите сайт сохраняет в браузер основные страницы и калькуляторы, а
+потом каждую открытую страницу. Так он работает <a href="../offline/">без сети</a>. Эти копии
+остаются на твоём устройстве.</p>
+<p>Напоминания о карточках выключены, пока ты не включишь их на странице
+<a href="../tools/flashcards/">карточек</a>. Сервера у них нет: браузер сам сверяет дату, когда
+ты открываешь сайт.</p>
+<h2 id="что-хранится-в-браузере">Что хранится в браузере</h2>
+<p>Эти записи видит каждый, кто пользуется твоим браузером.</p>
+<table>
+<thead>
+<tr>
+<th>Что</th>
+<th>Ключи</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Учёба</strong>: прочитанные страницы, дни занятий, квизы, экзамен, диагностика дорожной карты, «Мой прогресс», рекорды тренажёров</td>
+<td><code>fx-progress-v1</code>, <code>fx-activity-v1</code>, <code>fx-quiz-v1</code>, <code>forex_quiz_best</code>, <code>forex_exam_…</code>, <code>forex_first15_v1</code>, <code>forex_onboarding_v1</code>, <code>forex_challenge_v1</code>, <code>forex_replay_stats</code>, <code>ftk_roadmap_diag_v1</code>, <code>ftk-progress-…</code>, <code>ftk_…_best</code></td>
+</tr>
+<tr>
+<td><strong>Карточки и ошибки</strong>: что выучил, серия дней, ошибки из тестов, очередь тренировок</td>
+<td><code>ftk-flash-…</code>, <code>forex_mistake_cards_v1</code>, <code>forex_training_queue_v1</code></td>
+</tr>
+<tr>
+<td><strong>Сделки</strong>: журнал целиком, сводка, история риска, планы, стратегии</td>
+<td><code>forex_journal_…</code>, <code>forex_trade_drafts_v1</code>, <code>forex_strategy_playbooks_v1</code></td>
+</tr>
+<tr>
+<td><strong>Расчёты и проверки</strong>: настройки калькуляторов и суммы из журнала для них, последний риск разорения, итог теста готовности, счётчик проверок перед сделкой</td>
+<td><code>forex_tool_settings_v1</code>, <code>ftk-mc-last</code>, <code>forex_risk_profile_v1</code>, <code>ftk-pretrade-…</code></td>
+</tr>
+<tr>
+<td><strong>Служебное</strong>: дата последней копии, узбекская кириллица или латиница</td>
+<td><code>forex_data_meta_v1</code>, <code>fx-uz-script</code></td>
+</tr>
+<tr>
+<td><strong>Мелкие отметки</strong>, в копию не входят: напоминания, оценки страниц, подсказка меню, тема, отключённый счётчик, вход в комментарии</td>
+<td><code>ftk-remind-…</code>, <code>fx-feedback:…</code>, <code>fx_menu_seen_v1</code>, <code>__palette</code>, <code>skipgc</code>, <code>giscus-session</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="как-скачать-копию-и-удалить-данные">Как скачать копию и удалить данные</h2>
+<ol>
+<li><strong>Скачать.</strong> В <a href="../extras/dashboard/">личном кабинете</a> нажми «Экспорт JSON». В файл
+   попадёт всё из таблицы, кроме последней строки. Файл не зашифрован, и в нём весь
+   твой журнал: не выкладывай его.</li>
+<li><strong>Вернуть.</strong> Там же нажми «Импорт JSON» и выбери этот файл.</li>
+<li><strong>Удалить учебные данные.</strong> Там же нажми «Очистить данные кабинета». Сотрётся то
+   же, что попадает в копию. Вернуть это можно только из файла.</li>
+<li><strong>Удалить всё.</strong> В настройках браузера найди данные сайтов и удали их для
+   <code>mukhammadamir-akbarov.github.io</code>. Вместе с записями исчезнут мелкие отметки и
+   страницы, сохранённые для работы без сети.</li>
+</ol>
+<p>Отзывы и комментарии на GitHub так не удаляются: их убирают в самом GitHub.</p>
 <!-- RU-словарь подсказок терминов. Подставляется хуком hooks/glossary_tooltips.py
      на русские страницы. Ключи должны совпадать с тем, как слово написано в тексте. -->
 
@@ -4034,7 +4268,7 @@ GitHub; сейчас комментарии требуют отдельного 
     <span class="md-icon" title="Последнее обновление">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="5 августа 2026 г. 17:16:15 UTC">5 августа 2026 г.</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="1 января 2027 г. 10:21:18 UTC">1 января 2027 г.</span>
   </span>
 
     

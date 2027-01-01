@@ -4644,7 +4644,10 @@ Binance — hamkor <strong>CoinPay</strong> (<a href="https://coinpay.uz">coinpa
 <strong>Telegram ichidagi hamyon</strong>, shuningdek <strong>Asterium</strong> birjasi va litsenziyalangan
 kripto-do'konlar. <strong>UzNEX (Kobea) 2026-yil 25-mayda litsenziyadan mahrum bo'ldi</strong> —
 reyestr o'zgarib turadi, dolzarb ro'yxatni <a href="https://napp.uz">napp.uz</a> saytidan tekshiring.
-NAPP tushuntirishlariga ko'ra, litsenziyalangan provayderlar orqali olingan daromad soliqdan ozod.</p>
+Kriptoaktivlar bilan operatsiyalardan 2029-yil 1-yanvargacha soliq olinmaydi
+(<a href="https://lex.uz/docs/3806053">PQ-3832, 2-band</a>, 2027-yil yanvarda tekshirildi).
+<strong>Bu forex foydasini soliqdan ozod qilmaydi</strong>: uni kriptoda emas, brokerda topgansiz.
+USDT orqali yechish buni o'zgartirmaydi — foydani deklaratsiya qilish kerak.</p>
 <p>Kripto bilan shug'ullanishni xohlamasangiz — quyidagi bank kanallaridan foydalaning
 (SWIFT / Visa-Mastercard / Wise): ular qonuniy va hisobot berish uchun qulayroq.</p>
 <p>Manbalar: <a href="https://www.spot.uz/ru/2025/05/28/blocked-p2p/">spot.uz</a>,
@@ -4848,7 +4851,7 @@ NAPP tushuntirishlariga ko'ra, litsenziyalangan provayderlar orqali olingan daro
   document.addEventListener('DOMContentLoaded', function() {
     // Журнал знает прибыль за год и присылает её сюда: показанная там сумма
     // не равна тому, что придёт на карту, а раньше это была только сноска.
-    var fromJournal = new URLSearchParams(window.location.search).get('amount');
+    var fromJournal = new URLSearchParams(window.location.hash.slice(1)).get('amount');
     var asNumber = parseFloat(fromJournal);
     if (isFinite(asNumber) && asNumber > 0) {
       document.getElementById('wd-amount').value = Math.min(asNumber, 100000).toFixed(0);
@@ -4863,7 +4866,7 @@ NAPP tushuntirishlariga ko'ra, litsenziyalangan provayderlar orqali olingan daro
 
 <hr />
 <h2 id="asosiy-qoida">Asosiy qoida</h2>
-<p><strong>Hech qachon hammasini bir o'tkazmada yechib olmang.</strong> 2-3 qismga bo'ling, avval kichik miqdorda sinab ko'ring.</p>
+<p><strong>Bitta summada yeching va hujjatlarni tayyor saqlang.</strong> Yechishni qismlarga bo'lmang: mayda o'tkazmalar seriyasi nazoratni aylanib o'tishga urinishga o'xshaydi. Broker umuman to'lashini oldindan tekshiring — hisobni to'ldirgandan so'ng darhol $20-30 lik bitta sinov yechish bilan.</p>
 <hr />
 <h2 id="yechib-olish-usullari--umumiy-korinish">Yechib olish usullari — umumiy ko'rinish</h2>
 <table>
@@ -4963,21 +4966,23 @@ Kripto kerak bo'lmasa — bank kanallari (2–3-usul) qonuniy va soliq hisobot u
 <li>✅ Bu qonuniy kanal; ❌ Binance'dagi «P2P» bo'limi O'z uchun yopiq va noqonuniy</li>
 </ul>
 <h3 id="usdt--som-yolining-narxi">USDT → so'm yo'lining narxi</h3>
-<p>$1 000 yechib olish misoli:
-- Broker → USDT: −$3 komissiya
-- TRC-20 tarmog'i: −$1
-- Litsenziyalangan birja spredi ~2%: −$20
-- <strong>Jami «yeyiladi»: ~$24 (2.4%)</strong></p>
+<p>$1 000 yechib olish misoli:</p>
+<ul>
+<li>Broker → USDT: −$3 komissiya</li>
+<li>TRC-20 tarmog'i: −$1</li>
+<li>Litsenziyalangan birja spredi ~2%: −$20</li>
+<li><strong>Jami «yeyiladi»: ~$24 (2.4%)</strong></li>
+</ul>
 <h3 id="afzalliklari">Afzalliklari</h3>
 <ul>
 <li>Tez</li>
-<li>Litsenziyalangan provayder orqali olingan daromad NAPP tushuntirishlariga ko'ra soliqdan ozod</li>
 <li>Past komissiyalar</li>
 </ul>
 <h3 id="kamchiliklari">Kamchiliklari</h3>
 <ul>
 <li>Birjada verifikatsiya talab etiladi (pasport + selfie)</li>
 <li>Faqat litsenziyalangan provayderlar orqali mumkin — oddiy P2P-sotuvchilardan foydalanib bo'lmaydi</li>
+<li>Forex foydasi solig'i yo'qolmaydi: imtiyoz faqat kriptoaktivlar bilan operatsiyalarga tegishli</li>
 </ul>
 <hr />
 <h2 id="2-usul-swift-ozbekiston-bankiga">2-usul: SWIFT O'zbekiston bankiga</h2>
@@ -5065,11 +5070,16 @@ Kripto kerak bo'lmasa — bank kanallari (2–3-usul) qonuniy va soliq hisobot u
 <hr />
 <h2 id="soliqlar--qisqacha">Soliqlar — qisqacha</h2>
 <p>Hisoblash uchun <a href="https://github.com/MukhammadAmir-Akbarov/forex-toolkit/blob/main/uz/tax-calculator.py">tax-calculator.py</a> ga qarang.</p>
-<p>Asosiy:
-- <strong>Yillik sof daromad</strong> (foyda − zarar) deklaratsiya qilinadi
-- Jismoniy shaxslardan daromad solig'i 12% (2026 holatida)
-- Deklaratsiya keyingi yilning 1 aprelgacha topshiriladi
-- Har bir bitimdan emas, balki <strong>yil yakunida</strong> to'lanadi</p>
+<p>Asosiy:</p>
+<ul>
+<li><strong>Yillik sof daromad</strong> (foyda − zarar) deklaratsiya qilinadi</li>
+<li>Jismoniy shaxslardan daromad solig'i 12% (2026 holatida)</li>
+<li>Deklaratsiya keyingi yilning 1 aprelgacha topshiriladi, soliq 1 iyungacha to'lanadi</li>
+<li>Soliq har bir bitimdan emas, balki <strong>yil bo'yicha jami foydadan</strong> to'lanadi</li>
+<li>Yechish usuli hech narsani o'zgartirmaydi: karta, SWIFT yoki USDT — forex foydasi bir xil deklaratsiya qilinadi</li>
+<li><a href="https://lex.uz/docs/3806053">PQ-3832</a> imtiyozi faqat kriptoaktivlarning o'zi bilan operatsiyalar uchun. USDT da yechilgan forex foydasi haqida alohida tushuntirish topmadik: shubha bo'lsa, soliq idorasidan so'rang — <a href="tel:1198">1198</a></li>
+</ul>
+<p>Manba: <a href="https://lex.uz/docs/4674902">Soliq kodeksi</a>, 381, 393, 397, 398-moddalar (2027-yil yanvarda tekshirildi).</p>
 <hr />
 <h2 id="buxgalter-jalb-qilish-kerak-bolganda">Buxgalter jalb qilish kerak bo'lganda</h2>
 <ul>
@@ -5098,7 +5108,7 @@ Kripto kerak bo'lmasa — bank kanallari (2–3-usul) qonuniy va soliq hisobot u
 </tr>
 <tr>
 <td>Soliq kontakt-markazi</td>
-<td>1198</td>
+<td><a href="tel:1198">1198</a></td>
 </tr>
 </tbody>
 </table>
@@ -5130,15 +5140,15 @@ Kripto kerak bo'lmasa — bank kanallari (2–3-usul) qonuniy va soliq hisobot u
     "explain": "Bank kanallari (SWIFT, kartalar, Wise) qonuniy va hisobot bo'yicha osonroq — kripto bilan ishlamaydiganlarga gid aynan ularni tavsiya qiladi."
   },
   {
-    "q": "Litsenziyali kripto-provayderlar orqali yechilgan daromad solig'i qanday?",
+    "q": "Forexda foyda qildingiz va uni litsenziyali provayder orqali USDT da yechdingiz. Soliq-chi?",
     "options": [
-      "Har doim 12% JShDS",
-      "NAPP tushuntirishlariga ko'ra bunday daromad soliqdan ozod",
-      "50% soliq",
-      "Hech qanday shartda soliq yo'q"
+      "Soliq yo'q: kripto soliqdan ozod",
+      "Forex foydasi deklaratsiya qilinadi: 12% JShDS",
+      "Faqat bank so'rasa to'lanadi",
+      "50% soliq"
     ],
     "answer": 1,
-    "explain": "NAPP tushuntirishlariga ko'ra litsenziyali provayderlar orqali daromad soliqdan ozod; reestr o'zgaradi — napp.uzni tekshiring."
+    "explain": "Imtiyoz kriptoaktivlar bilan operatsiyalarga tegishli, foyda esa brokerda olingan. Yechish usuli uni deklaratsiya qilish majburiyatini o'zgartirmaydi."
   }
 ]
 </script>
@@ -5167,7 +5177,7 @@ Kripto kerak bo'lmasa — bank kanallari (2–3-usul) qonuniy va soliq hisobot u
     <span class="md-icon" title="Oxirgi yangilanish">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="23-dekabr, 2026 10:34:20 UTC">23-dekabr, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="1-yanvar, 2027 10:21:18 UTC">1-yanvar, 2027</span>
   </span>
 
     
@@ -5466,7 +5476,7 @@ Kripto kerak bo'lmasa — bank kanallari (2–3-usul) qonuniy va soliq hisobot u
       
     
   
-  <script src="../../../javascripts/widgets/chapter-quiz.js?v=20261228142954"></script>
+  <script src="../../../javascripts/widgets/chapter-quiz.js?v=20270101113354"></script>
   
 
   </body>

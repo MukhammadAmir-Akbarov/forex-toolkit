@@ -1379,10 +1379,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#rule-4-no-more-than-23-scale-ins" class="md-nav__link">
+  <a href="#rule-4-no-more-than-2-scale-ins" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Rule 4: No more than 2–3 scale-ins
+        Rule 4: No more than 2 scale-ins
       
     </span>
   </a>
@@ -4323,10 +4323,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#rule-4-no-more-than-23-scale-ins" class="md-nav__link">
+  <a href="#rule-4-no-more-than-2-scale-ins" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Rule 4: No more than 2–3 scale-ins
+        Rule 4: No more than 2 scale-ins
       
     </span>
   </a>
@@ -4586,58 +4586,65 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>BUY 0.01 @ 1.0850   ← opened, risk 1% of account
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>Price goes UP to 1.0875 (+25 pips profit)
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>First move SL to BE (see "Safe")
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>Now risk = 0
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>Now the base position's risk ≈ 0 (gaps and slippage remain)
 <a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>BUY 0.01 @ 1.0875   ← scale-in #1 on HH breakout
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>Price reaches 1.0900
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>Move SL of both positions above the scale-in entry
-<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>BUY 0.01 @ 1.0900   ← scale-in #2
-<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>
-<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>When the trend stops — close everything.
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>SL of both straight to 1.0865: base +15, scale-in −10 → the idea is not at a loss
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>Price reaches 1.0900
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>Move SL of both positions above the scale-in entry
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>BUY 0.005 @ 1.0900  ← scale-in #2
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>When the trend stops — close everything.
 </code></pre></div>
 <hr />
 <h2 id="-scaling-in-rules">📐 Scaling-in rules</h2>
 <h3 id="rule-1-safe-first-then-scale-in">Rule 1: "Safe" first, then scale in</h3>
 <p><strong>Do not add to a position that still carries a loss risk.</strong></p>
-<p>First:
-1. Move the base position <abbr title="Stop Loss — an order that auto-closes a trade at a preset loss level.">SL</abbr> to breakeven
-2. Wait for confirmation of the move (new HH / LL)
-3. Only then — scale in</p>
+<p>First:</p>
+<ol>
+<li>Move the base position <abbr title="Stop Loss — an order that auto-closes a trade at a preset loss level.">SL</abbr> to breakeven</li>
+<li>Wait for confirmation of the move (new HH / LL)</li>
+<li>Only then — scale in</li>
+</ol>
+<p><strong>Risk on the whole idea — the base plus all scale-ins — is no more than 1% of the account.</strong> Breakeven on the base does not cancel the scale-in's risk: it has its own stop and its own possible loss.</p>
 <h3 id="rule-2-scale-in-lot--base-position-lot-or-smaller">Rule 2: Scale-in lot = base position lot (or smaller)</h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Base position: 0.01
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>Scale-in #1: 0.01 (or 0.005)
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>Scale-in #2: 0.005 (even smaller)
 </code></pre></div>
 <p><strong>Never increase the lot on a scale-in!</strong> "I'm confident, I'll put 0.05" = a big mistake.</p>
+<p>If your broker does not offer a 0.005 lot (the minimum is usually 0.01) — do not round up, skip the second scale-in.</p>
 <h3 id="rule-3-scale-in-only-on-a-level-breakout">Rule 3: Scale in only on a level <abbr title="A price move through a support or resistance level.">breakout</abbr></h3>
-<p>Not "on gut feeling", but <strong>on structure</strong>:
-- For BUY: <abbr title="A price move through a support or resistance level.">breakout</abbr> of the previous HH (Higher High)
-- For SELL: <abbr title="A price move through a support or resistance level.">breakout</abbr> of the previous LL (Lower Low)</p>
-<h3 id="rule-4-no-more-than-23-scale-ins">Rule 4: No more than 2–3 scale-ins</h3>
+<p>Not "on gut feeling", but <strong>on structure</strong>:</p>
+<ul>
+<li>For BUY: <abbr title="A price move through a support or resistance level.">breakout</abbr> of the previous HH (Higher High)</li>
+<li>For SELL: <abbr title="A price move through a support or resistance level.">breakout</abbr> of the previous LL (Lower Low)</li>
+</ul>
+<h3 id="rule-4-no-more-than-2-scale-ins">Rule 4: No more than 2 scale-ins</h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Base position → scale-in 1 → scale-in 2 → STOP
 </code></pre></div>
-<p>If you are making 4–5 scale-ins on a single wave — that is <strong>pride and greed</strong>, not strategy.</p>
+<p>If you are making 3 or more scale-ins on a single wave — that is <strong>pride and greed</strong>, not strategy.</p>
 <h3 id="rule-5-on-the-last-scale-in-tighten-sl-under-the-previous-one">Rule 5: On the last scale-in, tighten <abbr title="Stop Loss — an order that auto-closes a trade at a preset loss level.">SL</abbr> under the previous one</h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>Base @ 1.0850 → SL 1.0850 (BE)
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>Scale-in 1 @ 1.0875 → SL of both 1.0865 (protects 15 pips on the base)
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>Scale-in 2 @ 1.0900 → SL of all 1.0885 (protects 25 pips of profit)
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>Scale-in 1 @ 1.0875 → SL of both 1.0865 (base +15 pips, scale-in 1 −10)
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>Scale-in 2 @ 1.0900 → SL of all 1.0885 (base +35, scale-in 1 +10, scale-in 2 −15)
 </code></pre></div>
 <hr />
 <h2 id="-when-to-scale-in-and-when-not-to">🎯 When to scale in and when NOT to</h2>
 <h3 id="-it-makes-sense-to-scale-in">✅ It MAKES SENSE to scale in:</h3>
 <ul>
-<li>A strong trending day (e.g. after FOMC)</li>
+<li>A strong trending day (after FOMC — only once the market has calmed down and the spread is back to normal)</li>
 <li>Breakout of a key level with confirmation</li>
 <li>In a swing (H4+) after consolidation</li>
 <li>The base position is already at breakeven</li>
-<li>High <abbr title="The size of price swings over a period.">volatility</abbr> in the market (Gold, EUR/USD on news)</li>
 </ul>
 <h3 id="-it-does-not-make-sense-to-scale-in">❌ It does NOT make sense to scale in:</h3>
 <ul>
 <li>In a flat / sideways market</li>
 <li>On Friday evening (position close is coming soon)</li>
 <li>If the base position is not yet at breakeven</li>
-<li>1–2 hours before a red news event</li>
+<li>Within 30 minutes before and after a red news event</li>
+<li><strong>During the news</strong> (Gold, EUR/USD): the spread widens and the stop may fill at a worse price — the real risk ends up larger than planned</li>
 <li>If you are already euphoric and "see it all clearly"</li>
 </ul>
 <hr />
@@ -4652,16 +4659,19 @@
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>Scale-in 1 (0.01) @ 1.0875 → +75 pips = $7.50
 <a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>Scale-in 2 (0.005) @ 1.0900 → +50 pips = $2.50
 <a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>Total: $20 on the same risk (because the base is at BE)
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>Total: $20
 </code></pre></div>
-<p><strong>Scaling in doubles the return with proper protection.</strong></p>
+<p>In this example the profit is twice as large — <strong>but only because price travelled the full 100 pips.</strong> If price reverses after scale-in 1 and hits the shared stop at 1.0865, you keep $0.50 (base +$1.50, scale-in −$1.00); without the scale-in it would have been $1.50.</p>
 <h3 id="with-incorrect-scaling-in-averaging">With incorrect scaling in (averaging):</h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>Base 0.01 @ 1.0850 → -30 pips = -$3
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>"Averaging" 0.02 @ 1.0820 → -30 pips = -$6
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>"Averaging again" 0.04 @ 1.0790 → -30 pips = -$12
-<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>Price drops another -50 → stopped out on everything = -$50+
-<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>
-<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>TOTAL: -$71 on a trade that should have been a $3 risk.
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>Base 0.01 @ 1.0850
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>"Averaging" 0.02 @ 1.0820 → already down $3
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>"Averaging again" 0.04 @ 1.0790 → already down $12
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>Price drops another -80, to 1.0710 → stopped out on everything:
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>  base   -140 pips = -$14
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>  second -110 pips = -$22
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>  third   -80 pips = -$32
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>TOTAL: -$68 on a trade that should have been a $3 risk.
 </code></pre></div>
 <hr />
 <h2 id="-the-biggest-scaling-in-mistakes">⚠️ The biggest scaling-in mistakes</h2>
@@ -4672,10 +4682,12 @@
 <h3 id="-scaling-in-the-opposite-direction-to-hedge">❌ Scaling in the opposite direction "to hedge"</h3>
 <p>This creates chaos in your head. If you want a hedge — close the position and open a new one in the opposite direction.</p>
 <h3 id="-scaling-in-a-third-or-fourth-time-without-analysis">❌ Scaling in a third or fourth time without analysis</h3>
-<p>After 2 scale-ins <strong>always</strong> evaluate:
-- Is the account over-exposed?
-- Are we at the top of the move?
-- What does the technical analysis say?</p>
+<p>After 2 scale-ins <strong>always</strong> evaluate:</p>
+<ul>
+<li>Is the account over-exposed?</li>
+<li>Are we at the top of the move?</li>
+<li>What does the technical analysis say?</li>
+</ul>
 <hr />
 <h2 id="-scaling-in-vs-pyramiding-vs-martingale">📊 Scaling In vs Pyramiding vs Martingale</h2>
 <table>
@@ -4690,12 +4702,12 @@
 <tr>
 <td><strong>Scaling in (correct)</strong></td>
 <td>Adding to a profit with a protected base</td>
-<td>✅ Yes</td>
+<td>⚠️ Only with risk ≤ 1% on the whole idea</td>
 </tr>
 <tr>
 <td><strong>Pyramiding</strong></td>
 <td>Same as scaling in, in trading literature</td>
-<td>✅ Yes</td>
+<td>⚠️ Same condition</td>
 </tr>
 <tr>
 <td><strong>Martingale</strong></td>
@@ -4723,9 +4735,9 @@
 <li>[ ] Scale-in lot ≤ base lot</li>
 <li>[ ] This is a scale-in on a level <abbr title="A price move through a support or resistance level.">breakout</abbr> (HH / LL), not "on gut feeling"</li>
 <li>[ ] I am not on scale-in 3+ (maximum 2)</li>
-<li>[ ] More than 1 hour until a red news event</li>
+<li>[ ] More than 30 minutes until a red news event, and more than 30 minutes since the last one</li>
 <li>[ ] After adding I immediately tighten the <abbr title="Stop Loss — an order that auto-closes a trade at a preset loss level.">SL</abbr> on both positions</li>
-<li>[ ] Total risk is still within 2–3% of the account</li>
+<li>[ ] Risk on the whole idea (base + all scale-ins) is no more than 1% of the account</li>
 </ul>
 <hr />
 <h2 id="-practitioner-quote">💬 Practitioner quote</h2>
@@ -4807,7 +4819,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 10, 2026 13:38:51 UTC">November 10, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="January 1, 2027 10:21:18 UTC">January 1, 2027</span>
   </span>
 
     
@@ -5106,7 +5118,7 @@
       
     
   
-  <script src="../../../javascripts/widgets/chapter-quiz.js?v=20261228142949"></script>
+  <script src="../../../javascripts/widgets/chapter-quiz.js?v=20270101113351"></script>
   
 
   </body>

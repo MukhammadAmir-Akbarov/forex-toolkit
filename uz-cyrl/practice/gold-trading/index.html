@@ -4376,9 +4376,9 @@ XAUUSD да 1 <abbr title="Narx o'zgarishining standart birligi (odatda 4-xona; 
 <td><strong>тескари</strong>, кучсизроқ</td>
 </tr>
 <tr>
-<td>Кучли соатлар (UTC)</td>
-<td>8:00-17:00</td>
-<td><strong>13:00-22:00</strong> (Лондон+NY)</td>
+<td>Кучли соатлар (UTC, қишда; ёзда бир соат олдин)</td>
+<td>08:00–17:00 (Лондон)</td>
+<td><strong>13:00–22:00</strong> (Ню-Ёрк)</td>
 </tr>
 <tr>
 <td>Аксиялар билан корреляция</td>
@@ -4395,13 +4395,15 @@ XAUUSD да 1 <abbr title="Narx o'zgarishining standart birligi (odatda 4-xona; 
 <hr />
 <h2 id="-oltin-qachon-koproq-harakat-qiladi">📅 Олтин қачон кўпроқ ҳаракат қилади</h2>
 <h3 id="hafta-kunlari-boyicha">Ҳафта кунлари бўйича</h3>
-<p>2024 йил канал статистикасидан:
-- <strong>Душанба</strong> — секин бошланиш, тузоқлар
-- <strong>Сешанба-Пайшанба</strong> — асосий ҳаракатлар
-- <strong>Жума</strong> — NY ёпилишига қараб юқори <abbr title="Narx tebranishlari amplitudasi; yuqori bo'lsa — keskinroq harakatlar.">волатиллик</abbr></p>
+<p>2024 йил канал статистикасидан:</p>
+<ul>
+<li><strong>Душанба</strong> — секин бошланиш, тузоқлар</li>
+<li><strong>Сешанба-Пайшанба</strong> — асосий ҳаракатлар</li>
+<li><strong>Жума</strong> — NY ёпилишига қараб юқори <abbr title="Narx tebranishlari amplitudasi; yuqori bo'lsa — keskinroq harakatlar.">волатиллик</abbr></li>
+</ul>
 <h3 id="sutkaning-vaqti-boyicha-utc">Сутканинг вақти бўйича (UTC)</h3>
 <pre class="mermaid"><code>gantt
-    title XAUUSD kunlik faolligi (UTC)
+    title XAUUSD kunlik faolligi (UTC, qish)
     dateFormat HH:mm
     axisFormat %H:%M
 
@@ -4411,7 +4413,7 @@ XAUUSD да 1 <abbr title="Narx o'zgarishining standart birligi (odatda 4-xona; 
     London + NY (cho'qqi) :crit, 13:00, 17:00
     NY (davom) :17:00, 22:00
     NY yopilgandan keyin :22:00, 24:00</code></pre>
-<p><strong>Энг юқори фаоллик:</strong> 13:00-17:00 UTC (Лондон ва Ню-Ёрк бир вақтда ишлаётганда).</p>
+<p><strong>Энг юқори фаоллик:</strong> Лондон ва Ню-Ёрк бир вақтда ишлаётганда — қишда 13:00–17:00 UTC = Тошкентда 18:00–22:00, ёзда 12:00–16:00 UTC = Тошкентда 17:00–21:00.</p>
 <h3 id="yangiliklar-boyicha-oltinni-nima-harakatlantiradi">Янгиликлар бўйича (олтинни нима ҳаракатлантиради)</h3>
 <table>
 <thead>
@@ -4425,27 +4427,27 @@ XAUUSD да 1 <abbr title="Narx o'zgarishining standart birligi (odatda 4-xona; 
 <tr>
 <td><strong>NFP</strong> (Нон-Фарм Пайроллс)</td>
 <td>🔴 Улкан</td>
-<td>Ойнинг 1-жума, 12:30 UTC</td>
+<td>Ойнинг 1-жума, қишда 13:30 UTC (Тошкентда 18:30), ёзда 12:30 UTC (17:30)</td>
 </tr>
 <tr>
 <td><strong>CPI</strong> (АҚШ инфляцияси)</td>
 <td>🔴 Улкан</td>
-<td>~10-15-сана, 12:30 UTC</td>
+<td>~10-15-сана, қишда 13:30 UTC (Тошкентда 18:30), ёзда 12:30 UTC (17:30)</td>
 </tr>
 <tr>
 <td><strong>FOMC</strong> (Фед мажлиси)</td>
 <td>🔴 Улкан</td>
-<td>Йилига 8 марта, 18:00 UTC</td>
+<td>Йилига 8 марта, қишда 19:00 UTC (Тошкентда 00:00), ёзда 18:00 UTC (23:00)</td>
 </tr>
 <tr>
-<td><strong>Повелл спееч</strong></td>
+<td><strong>Фед раисининг нутқи</strong></td>
 <td>🔴 Улкан</td>
 <td>жадвалга кўра</td>
 </tr>
 <tr>
 <td><strong>GDP</strong> (АҚШ ЯИМ)</td>
 <td>🟠 Кучли</td>
-<td>чораклик, 12:30 UTC</td>
+<td>чораклик, қишда 13:30 UTC (Тошкентда 18:30), ёзда 12:30 UTC (17:30)</td>
 </tr>
 <tr>
 <td><strong>PPI</strong> (АҚШ PPI)</td>
@@ -4510,7 +4512,7 @@ XAUUSD да 1 <abbr title="Narx o'zgarishining standart birligi (odatda 4-xona; 
 <p class="admonition-title">$100 билан олтин савдосига ҳали эрта</p>
 <p>0.01 <abbr title="Savdo hajmi birligi. 1 standart lot = 100 000 bazis valyuta birligi.">лот</abbr> — брокер минимуми, ундан кам қўйиб бўлмайди. $100 депозитда 100-200 пиплик
 стоп билан свинг битта савдода 1% эмас, <strong>10-20%</strong> хавф демакдир.
-Депозит кичик экан, демо ёки сентли ҳисобда машқ қилинг.</p>
+Депозит кичик экан, демо ёки сент ҳисобида машқ қилинг.</p>
 </div>
 <div class="admonition warning">
 <p class="admonition-title">Олтинда форехдаги каби кичик стоплар қўйиб бўлмайди</p>
@@ -4576,15 +4578,15 @@ XAUUSD да 1 <abbr title="Narx o'zgarishining standart birligi (odatda 4-xona; 
     "explain": "Hech qanday «instrument xarakterini bilish» matematikani bekor qilmaydi: risk ≤ depozitning 1%, hajm stop-lossdan hisoblanadi."
   },
   {
-    "q": "Oltin qaysi soatlarda (UTC) eng faol?",
+    "q": "Oltin qaysi soatlarda (UTC, qishda) eng faol?",
     "options": [
       "00:00–06:00",
-      "13:00–22:00 — London va Nyu-York kesishmasi",
+      "13:00–17:00 — London va Nyu-York kesishmasi",
       "22:00–07:00",
       "Kun bo'yi bir xil"
     ],
     "answer": 1,
-    "explain": "Oltinning asosiy harakatlari Londonda va ayniqsa Nyu-York kesishmasida bo'ladi."
+    "explain": "Oltinning asosiy harakatlari Londonda va ayniqsa Nyu-York kesishmasida bo'ladi (yozda u bir soat oldin: 12:00–16:00 UTC)."
   }
 ]
 </script>
@@ -4625,7 +4627,7 @@ XAUUSD да 1 <abbr title="Narx o'zgarishining standart birligi (odatda 4-xona; 
     <span class="md-icon" title="Oxirgi yangilanish">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="24-dekabr, 2026 06:41:51 UTC">24-декабр, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="1-yanvar, 2027 10:21:18 UTC">1-январ, 2027</span>
   </span>
 
     
@@ -4924,7 +4926,7 @@ XAUUSD да 1 <abbr title="Narx o'zgarishining standart birligi (odatda 4-xona; 
       
     
   
-  <script src="../../../javascripts/widgets/chapter-quiz.js?v=20261228142954"></script>
+  <script src="../../../javascripts/widgets/chapter-quiz.js?v=20270101113354"></script>
   
 
   </body>

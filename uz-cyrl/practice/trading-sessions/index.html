@@ -4055,14 +4055,18 @@
 <thead>
 <tr>
 <th>Сессия</th>
-<th>Соатлар (UTC)</th>
-<th>Тошкент (UTC+5)</th>
+<th>Қиш, UTC</th>
+<th>Қиш, Тошкент</th>
+<th>Ёз, UTC</th>
+<th>Ёз, Тошкент</th>
 <th>Характер</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>🇦🇺 Сидней</td>
+<td>21:00–06:00</td>
+<td>02:00–11:00</td>
 <td>22:00–07:00</td>
 <td>03:00–12:00</td>
 <td>Тинч, ҳафтани очади</td>
@@ -4071,28 +4075,36 @@
 <td>🇯🇵 Токио (Осиё)</td>
 <td>00:00–09:00</td>
 <td>05:00–14:00</td>
+<td>00:00–09:00</td>
+<td>05:00–14:00</td>
 <td>JPY, AUD; ўртача</td>
 </tr>
 <tr>
 <td>🇬🇧 Лондон (Эвропа)</td>
 <td>08:00–17:00</td>
 <td>13:00–22:00</td>
+<td>07:00–16:00</td>
+<td>12:00–21:00</td>
 <td>Энг юқори ҳажм, тор спредлар</td>
 </tr>
 <tr>
 <td>🇺🇸 Ню-Ёрк (АҚШ)</td>
 <td>13:00–22:00</td>
 <td>18:00–03:00</td>
+<td>12:00–21:00</td>
+<td>17:00–02:00</td>
 <td>Юқори ўзгарувчанлик, АҚШ янгиликлари</td>
 </tr>
 </tbody>
 </table>
 <div class="admonition warning">
 <p class="admonition-title">Ёзги вақт (DST)</p>
-<p>Лондон ва Ню-Ёрк ёзги/қишги вақтга ўтишда <strong>бир соатга силжийди</strong>
-(Ўзбекистонда бундай ўтиш йўқ). Шунинг учун юқоридаги соатлар ±1 соат тахминий
-кўрсаткич. Қуйидаги виджет ҳақиқий UTC ва сизнинг вақт минтақангизга қараб
-автоматик ҳисоблаб беради.</p>
+<p>Тошкент — йил бўйи UTC+5. Лондон ва Ню-Ёрк соатларини ўзгартиради, шунинг учун
+ёзда иккала сессия ҳам Тошкент вақти билан <strong>бир соат олдин</strong> бошланади. Токио
+соатини ўзгартирмайди. Сиднейда ёз ва қиш тескари, шунинг учун у бошқа томонга силжийди.</p>
+<p>Соатлар турли кунларда ўзгартирилади: Ню-Ёрк — мартнинг иккинчи якшанбаси ва ноябрнинг
+биринчи якшанбасида, Лондон — март ва октабрнинг охирги якшанбасида. Шу саналар
+орасида Ню-Ёрк ёзги жадвалда, Лондон эса қишкисида ишлайди.</p>
 </div>
 <hr />
 <div class="calc-widget" id="ts-widget">
@@ -4124,9 +4136,11 @@
 <h2 id="kesishishlar--pul-shu-yerda">Кесишишлар — пул шу ерда</h2>
 <p>Энг кучли ҳаракатлар <strong>икки сессия бир вақтда очиқ</strong> бўлганда юз беради:</p>
 <ul>
-<li><strong>Лондон + Ню-Ёрк</strong> (13:00–17:00 UTC / 18:00–22:00 Тошкент) — <strong>асосий дераза</strong>.
+<li><strong>Лондон + Ню-Ёрк</strong> — <strong>асосий ойна</strong>: қишда 13:00–17:00 UTC = Тошкентда 18:00–22:00,
+  ёзда 12:00–16:00 UTC = Тошкентда 17:00–21:00.
   Максимал ҳажм, энг тор спредлар, EUR/USD, GBP/USD бўйича энг яхши <abbr title="Aktivni narxni sezilarli o'zgartirmay sotib olish yoki sotish osonligi.">ликвидлик</abbr>.</li>
-<li><strong>Токио + Лондон</strong> (08:00–09:00 UTC) — қисқа дераза, Эвропа очилишини жонлантиради.</li>
+<li><strong>Токио + Лондон</strong> — қисқа ойна, Эвропа очилишини жонлантиради: қишда 08:00–09:00 UTC =
+  Тошкентда 13:00–14:00, ёзда 07:00–09:00 UTC = Тошкентда 12:00–14:00.</li>
 </ul>
 <p>Вақтингиз чекланган бўлса — <strong>Лондон/Ню-Ёрк кесишишида</strong> савдо қилинг. Мажор
 жуфтликлар бўйича кунлик ўзгарувчанликнинг асосий қисми айнан шу вақтга тўғри келади.</p>
@@ -4155,12 +4169,12 @@
 </table>
 <h2 id="amaliy-xulosalar">Амалий хулосалар</h2>
 <ol>
-<li><strong>Осиё сессияси EUR/GBP мажор жуфтликлари учун тинч.</strong> Флäтни ва сохта ёрилишларни
+<li><strong>Осиё сессияси EUR/GBP мажор жуфтликлари учун тинч.</strong> Флатни ва сохта ёрилишларни
    ўтказиб юборишингиз мумкин.</li>
-<li><strong>Жума ёпилишида ва Душанба очилишида савдо қилманг</strong> — спредлар кенгроқ, гаплар
+<li><strong>Жума ёпилишида ва Душанба очилишида савдо қилманг</strong> — спредлар кенгроқ, геплар
    бўлади.</li>
-<li><strong>АҚШ янгиликлари Ню-Ёрк сессиясида чиқади</strong> — <a href="../../docs/technical-analysis/">календарни</a>
-   текширинг ва релиздан олдин позицияга кирманг.</li>
+<li><strong>АҚШ янгиликлари Ню-Ёрк сессиясида чиқади</strong> — <a href="../news-trading-protocol/#2-iqtisodiy-kalendar--oqish-usuli">календарни</a>
+   текширинг ва релиздан 30 дақиқа олдин ва 30 дақиқа кейин савдо очманг.</li>
 <li><strong>Тор спред = кам харажат.</strong> Лондон/Ню-Ёрк га кириш тинч Осиё сессиясига қараганда
    арзонроқ. Фарқни <a href="../../tools/cost-calculator/">харажат калкуляторида</a> ҳисобланг.</li>
 </ol>
@@ -4178,12 +4192,12 @@
     "q": "Qaysi sessiya kesishmasi hajm va volatillik bo'yicha asosiy oyna?",
     "options": [
       "Tokio + Sidney",
-      "London + Nyu-York (13:00–17:00 UTC)",
+      "London + Nyu-York (qishda 13:00–17:00 UTC, yozda 12:00–16:00)",
       "Sidney + Tokio",
       "Nyu-York + Sidney"
     ],
     "answer": 1,
-    "explain": "London/Nyu-York kesishmasi — maksimal hajm, tor spredlar va EUR/USD, GBP/USD bo'yicha eng yaxshi likvidnost."
+    "explain": "London/Nyu-York kesishmasi — maksimal hajm, tor spredlar va EUR/USD, GBP/USD bo'yicha eng yaxshi likvidlik."
   },
   {
     "q": "Nega London va Nyu-York soatlari ±1 soatga «suzadi»?",
@@ -4194,7 +4208,7 @@
       "Bayram kunlari"
     ],
     "answer": 2,
-    "explain": "DST tufayli sessiyalar Toshkentga nisbatan bir soatga siljiydi; sahifadagi vidjet real UTC bo'yicha avtomatik hisoblaydi."
+    "explain": "DST tufayli sessiyalar Toshkentga nisbatan bir soatga siljiydi: London qishda 13:00 da, yozda 12:00 da ochiladi."
   },
   {
     "q": "Osiyo sessiyasi uchun nima xos?",
@@ -4233,7 +4247,7 @@
     <span class="md-icon" title="Oxirgi yangilanish">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="10-noyabr, 2026 13:38:51 UTC">10-ноябр, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="1-yanvar, 2027 10:21:18 UTC">1-январ, 2027</span>
   </span>
 
     
@@ -4532,9 +4546,9 @@
       
     
   
-  <script src="../../../javascripts/widgets/sessions.js?v=20261228142954"></script>
+  <script src="../../../javascripts/widgets/sessions.js?v=20270101113354"></script>
   
-  <script src="../../../javascripts/widgets/chapter-quiz.js?v=20261228142954"></script>
+  <script src="../../../javascripts/widgets/chapter-quiz.js?v=20270101113354"></script>
   
 
   </body>

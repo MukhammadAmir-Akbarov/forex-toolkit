@@ -45,7 +45,7 @@
     ru: {
       bad: "Заполни все числа: winrate 0–100 %, RR больше 0, просадка и нарушения 0–100 %.",
       ready: "🟢 Готов к маленькому реалу",
-      readyNote: "Все пункты выполнены. Начни с $100–300 и риска 0.5% на сделку, а первые недели сравнивай реал с демо — психология на живых деньгах другая.",
+      readyNote: "Все пункты выполнены. Начни с центового счёта на $100–300 и риска 0.5% на сделку, а первые недели сравнивай реал с демо — психология на живых деньгах другая.",
       early: "🔴 Рано. Подтяни пункты ниже",
       earlyNote: "Демо — бесплатная учёба. Каждый невыполненный пункт на реале стоит денег.",
       metrics: function (pf, e) { return "Profit Factor: <strong>" + pf + "</strong> · матожидание: <strong>" + e + " R</strong> на сделку"; },
@@ -63,7 +63,7 @@
     en: {
       bad: "Fill in every number: win rate 0–100%, RR above 0, drawdown and violations 0–100%.",
       ready: "🟢 Ready for a small live account",
-      readyNote: "Every item is met. Start with $100–300 and 0.5% risk per trade, and compare live to demo for the first weeks — psychology with real money is different.",
+      readyNote: "Every item is met. Start with a cent account of $100–300 and 0.5% risk per trade, and compare live to demo for the first weeks — psychology with real money is different.",
       early: "🔴 Too early. Work on the items below",
       earlyNote: "Demo is free tuition. Every unmet item costs real money on a live account.",
       metrics: function (pf, e) { return "Profit Factor: <strong>" + pf + "</strong> · expectancy: <strong>" + e + " R</strong> per trade"; },
@@ -81,7 +81,7 @@
     uz: {
       bad: "Barcha raqamlarni kiriting: winrate 0–100%, RR 0 dan katta, tushish va buzilishlar 0–100%.",
       ready: "🟢 Kichik real hisobga tayyor",
-      readyNote: "Barcha bandlar bajarilgan. $100–300 va har savdoda 0.5% risk bilan boshlang, birinchi haftalarda realni demo bilan solishtiring — haqiqiy pulda psixologiya boshqacha.",
+      readyNote: "Barcha bandlar bajarilgan. Sent hisobida $100–300 va har savdoda 0.5% risk bilan boshlang, birinchi haftalarda realni demo bilan solishtiring — haqiqiy pulda psixologiya boshqacha.",
       early: "🔴 Hali erta. Quyidagi bandlarni yaxshilang",
       earlyNote: "Demo — bepul o'qish. Bajarilmagan har bir band realda pul turadi.",
       metrics: function (pf, e) { return "Profit Factor: <strong>" + pf + "</strong> · matematik kutilma: savdoga <strong>" + e + " R</strong>"; },

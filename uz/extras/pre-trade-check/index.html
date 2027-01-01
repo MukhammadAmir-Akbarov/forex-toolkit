@@ -4449,7 +4449,7 @@
 <div class="pretrade-widget">
 
 <div id="pt-item-0" class="pretrade-item" onclick="ptToggle(0)">
-  <input type="checkbox" id="pt-cb-0" onclick="event.stopPropagation(); ptToggle(0)">
+  <input type="checkbox" id="pt-cb-0" onclick="event.stopPropagation(); ptSync(0)">
   <div class="pretrade-item-text">
     <div class="pretrade-item-title">🛑 Stop-loss o'rnatilgan</div>
     <div class="pretrade-item-hint">SL darajasi kirishdan oldin aniqlanib, terminald o'rnatilgan — «xayolda» emas</div>
@@ -4457,7 +4457,7 @@
 </div>
 
 <div id="pt-item-1" class="pretrade-item" onclick="ptToggle(1)">
-  <input type="checkbox" id="pt-cb-1" onclick="event.stopPropagation(); ptToggle(1)">
+  <input type="checkbox" id="pt-cb-1" onclick="event.stopPropagation(); ptSync(1)">
   <div class="pretrade-item-text">
     <div class="pretrade-item-title">💰 Xavf ≤ depozitning 1%</div>
     <div class="pretrade-item-hint">Lot hajmi shunday hisoblanganki, bu savdodagi zarar hisobning 1% ini oshirmaydi</div>
@@ -4465,7 +4465,7 @@
 </div>
 
 <div id="pt-item-2" class="pretrade-item" onclick="ptToggle(2)">
-  <input type="checkbox" id="pt-cb-2" onclick="event.stopPropagation(); ptToggle(2)">
+  <input type="checkbox" id="pt-cb-2" onclick="event.stopPropagation(); ptSync(2)">
   <div class="pretrade-item-text">
     <div class="pretrade-item-title">🧮 Pozitsiya hajmi kalkulyator bilan hisoblangan</div>
     <div class="pretrade-item-hint">Lot kalkulyatordan olingan — «ko'z bilan» yoki «odatdagidek» emas</div>
@@ -4473,7 +4473,7 @@
 </div>
 
 <div id="pt-item-3" class="pretrade-item" onclick="ptToggle(3)">
-  <input type="checkbox" id="pt-cb-3" onclick="event.stopPropagation(); ptToggle(3)">
+  <input type="checkbox" id="pt-cb-3" onclick="event.stopPropagation(); ptSync(3)">
   <div class="pretrade-item-text">
     <div class="pretrade-item-title">😤 Bu qaytarib olish savdosi (revenge trade) emas</div>
     <div class="pretrade-item-hint">Men hozirgina stop oldim va «pulni qaytarib olmoqchiman» degan sababdan kirmayman</div>
@@ -4481,15 +4481,15 @@
 </div>
 
 <div id="pt-item-4" class="pretrade-item" onclick="ptToggle(4)">
-  <input type="checkbox" id="pt-cb-4" onclick="event.stopPropagation(); ptToggle(4)">
+  <input type="checkbox" id="pt-cb-4" onclick="event.stopPropagation(); ptSync(4)">
   <div class="pretrade-item-text">
     <div class="pretrade-item-title">📅 Iqtisodiy kalendar tekshirilgan</div>
-    <div class="pretrade-item-hint">Yaqin 30 daqiqada muhim yangiliklar yo'q (NFP, foiz stavkasi qarori, CPI va h.k.)</div>
+    <div class="pretrade-item-hint">Yaqin 30 daqiqada muhim yangiliklar yo'q va oxirgisidan keyin 30 daqiqa o'tgan (NFP, foiz stavkasi qarori, CPI va h.k.)</div>
   </div>
 </div>
 
 <div id="pt-item-5" class="pretrade-item" onclick="ptToggle(5)">
-  <input type="checkbox" id="pt-cb-5" onclick="event.stopPropagation(); ptToggle(5)">
+  <input type="checkbox" id="pt-cb-5" onclick="event.stopPropagation(); ptSync(5)">
   <div class="pretrade-item-text">
     <div class="pretrade-item-title">📋 Setu savdo rejasiga mos keladi</div>
     <div class="pretrade-item-hint">Bu kirish mening treyding-rejamda tasvirlangan. Men «yangi g'oya»ni shoshilinch savdoga solmayman</div>
@@ -4497,15 +4497,15 @@
 </div>
 
 <div id="pt-item-6" class="pretrade-item" onclick="ptToggle(6)">
-  <input type="checkbox" id="pt-cb-6" onclick="event.stopPropagation(); ptToggle(6)">
+  <input type="checkbox" id="pt-cb-6" onclick="event.stopPropagation(); ptSync(6)">
   <div class="pretrade-item-text">
     <div class="pretrade-item-title">📐 RR ≥ 1.5 (potensial foyda xavfdan 1.5× va undan ko'p)</div>
-    <div class="pretrade-item-hint">TP gacha masofa SL gacha masofadan kamida 1.5 marta uzun</div>
+    <div class="pretrade-item-hint">TP gacha masofa SL gacha masofadan kamida 1.5 marta uzun, maqsad — 2 marta</div>
   </div>
 </div>
 
 <div id="pt-item-7" class="pretrade-item" onclick="ptToggle(7)">
-  <input type="checkbox" id="pt-cb-7" onclick="event.stopPropagation(); ptToggle(7)">
+  <input type="checkbox" id="pt-cb-7" onclick="event.stopPropagation(); ptSync(7)">
   <div class="pretrade-item-text">
     <div class="pretrade-item-title">🔢 Kunlik savdolar limiti oshirilmagan</div>
     <div class="pretrade-item-hint">Bugun kunlik maksimal savdolar soniga hali yetganim yo'q (odatda kuniga 2–3 ta maksimum)</div>
@@ -4550,20 +4550,26 @@
   var KEY_GREEN = 'ftk-pretrade-greenattempts';
 
   function getCount(key) {
-    return parseInt(localStorage.getItem(key) || '0', 10);
+    try { return parseInt(localStorage.getItem(key) || '0', 10) || 0; } catch (e) { return 0; }
   }
 
   function incCount(key) {
-    localStorage.setItem(key, getCount(key) + 1);
+    // Без try запрет хранилища оставлял человека без вердикта.
+    try { localStorage.setItem(key, getCount(key) + 1); } catch (e) {}
+  }
+
+  function ptSync(idx) {
+    var cb = document.getElementById('pt-cb-' + idx);
+    document.getElementById('pt-item-' + idx).classList.toggle('checked', cb.checked);
   }
 
   function ptToggle(idx) {
     var cb = document.getElementById('pt-cb-' + idx);
-    var item = document.getElementById('pt-item-' + idx);
     cb.checked = !cb.checked;
-    item.classList.toggle('checked', cb.checked);
+    ptSync(idx);
   }
 
+  window.ptSync = ptSync;
   window.ptToggle = ptToggle;
 
   window.ptCheck = function () {
@@ -4662,7 +4668,7 @@
 <h3 id="4-bu-qaytarib-olish-emas">4. Bu qaytarib olish emas</h3>
 <p>Stop oldingiz — «pulni hoziroq qaytarib olish» istagi paydo bo'ldimi? Bu <strong>revenge trade</strong>. Bunday savdolar statistik jihatdan zararli: siz mantiq emas, his-tuyg'ular bilan kirasiz. <a href="../anti-tilt-protocol/">Anti-Tilt protokoli</a> — sizning qurolingiz.</p>
 <h3 id="5-iqtisodiy-kalendar">5. Iqtisodiy kalendar</h3>
-<p>NFP, FRS qarori, CPI — bu «yadroviy» yangiliklar. Chiqish paytida spred kengayadi, stoplar sirpanadi. Yangi boshlovchilarga — yirik yangiliklar chiqishidan <strong>15–30 daqiqa oldin va keyin savdo qilmang</strong>.</p>
+<p>NFP, FRS qarori, CPI — bu «yadroviy» yangiliklar. Chiqish paytida spred kengayadi, stoplar sirpanadi. Shuning uchun yirik yangiliklardan <strong>30 daqiqa oldin va 30 daqiqa keyin yangi savdo ochmang</strong>.</p>
 <div class="admonition tip">
 <p class="admonition-title">Qayerda ko'rish mumkin</p>
 <p><a href="https://www.investing.com/economic-calendar/">Investing.com/economic-calendar</a> yoki <a href="https://www.forexfactory.com/calendar">ForexFactory.com</a> — bepul, «High Impact» hodisalarini filtrlang.</p>
@@ -4717,7 +4723,7 @@
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>☐  Xavf ≤ depozitning 1%
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>☐  Lot kalkulyator bilan hisoblangan
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>☐  Bu qaytarib olish EMAS
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>☐  Yangiliklar tekshirilgan (hodisagacha ≥ 30 daqiqa)
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>☐  Yangiliklar tekshirilgan (hodisadan ≥ 30 daqiqa oldin va keyin)
 <a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>☐  Setu savdo rejasida mavjud
 <a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>☐  RR ≥ 1.5
 <a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>☐  Kunlik savdolar limiti oshirilmagan
@@ -4762,7 +4768,7 @@ Tekshiruv ro'yxati odatga aylanmaguncha — qog'oz versiyasidan foydalaning.</p>
     <span class="md-icon" title="Oxirgi yangilanish">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="11-iyun, 2026 05:11:03 UTC">11-iyun, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="1-yanvar, 2027 10:21:18 UTC">1-yanvar, 2027</span>
   </span>
 
     

@@ -4509,10 +4509,12 @@
 
 <h1 id="telegram-bot-sozlash-boyicha-qollanma--signallarni-telegramda-oling">Telegram Bot sozlash bo'yicha qo'llanma — signallarni Telegramda oling</h1>
 <h2 id="bu-nima-beradi">Bu nima beradi</h2>
-<p>Har soatda (yoki jadval bo'yicha) skript:
-1. EUR/USD shamlarini yuklab oladi (yfinance)
-2. Bizning strategiyamizni qo'llaydi
-3. Yangi signal bo'lsa — Telegramda xabar yuboradi</p>
+<p>Har soatda (yoki jadval bo'yicha) skript:</p>
+<ol>
+<li>EUR/USD shamlarini yuklab oladi (yfinance)</li>
+<li>Bizning strategiyamizni qo'llaydi</li>
+<li>Yangi signal bo'lsa — Telegramda xabar yuboradi</li>
+</ol>
 <p>Xabar namunasi:
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>🚨 Forex Signal
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
@@ -4635,11 +4637,13 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>launchctl<span class="w"> </span>unload<span class="w"> </span>~/Library/LaunchAgents/com.amir.forex-alerts.plist
 </code></pre></div></p>
 <h3 id="v-variant-bulutli-server-doimiy-ishlash-uchun">V-variant: bulutli server (doimiy ishlash uchun)</h3>
-<p>Quyidagilarda joylashtirish mumkin:
-- <strong>Heroku</strong> (bepul tarif — 550 soat/oy)
-- <strong>PythonAnywhere</strong> (bepul, oddiy cron sozlash)
-- <strong>Render</strong> (bepul tarif)
-- <strong>VPS-dagi konteyner</strong> (agar mavjud bo'lsa)</p>
+<p>Quyidagilarda joylashtirish mumkin:</p>
+<ul>
+<li><strong>Heroku</strong> (bepul tarif — 550 soat/oy)</li>
+<li><strong>PythonAnywhere</strong> (bepul, oddiy cron sozlash)</li>
+<li><strong>Render</strong> (bepul tarif)</li>
+<li><strong>VPS-dagi konteyner</strong> (agar mavjud bo'lsa)</li>
+</ul>
 <p>Hozircha mahalliy ishga tushirishni o'zlashtirib oling — chuqurroq kirmaymiz.</p>
 <h2 id="6-qadam-tokenni-xavfsiz-saqlash">6-qadam: Tokenni xavfsiz saqlash</h2>
 <p><strong>⚠️ Tokenni hech qachon Git'ga pushmang!</strong></p>
@@ -4663,10 +4667,12 @@
 <a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="k">done</span>
 </code></pre></div>
 <h3 id="bot-buyruqlari-ikki-tomonlama-aloqa">Bot buyruqlari (ikki tomonlama aloqa)</h3>
-<p>Botga yozish imkoniyati:
-- <code>/status</code> → joriy ochiq signal
-- <code>/stats</code> → so'nggi signallar statistikasi
-- <code>/disable EURUSD</code> → juftni o'chirish</p>
+<p>Botga yozish imkoniyati:</p>
+<ul>
+<li><code>/status</code> → joriy ochiq signal</li>
+<li><code>/stats</code> → so'nggi signallar statistikasi</li>
+<li><code>/disable EURUSD</code> → juftni o'chirish</li>
+</ul>
 <p>Bu <code>python-telegram-bot</code> kutubxonasini talab qiladi:
 <div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>.venv/bin/pip<span class="w"> </span>install<span class="w"> </span>python-telegram-bot
 </code></pre></div></p>
@@ -4680,12 +4686,14 @@
 </ol>
 <h2 id="8-qadam-signallar-bilan-nima-qilish-kerak">8-qadam: Signallar bilan nima qilish kerak</h2>
 <p>Bot signal yubordi — bu savdo qilish <strong>buyrug'i emas</strong>. Bu <strong>bildirishnoma</strong> — skriptimiz setap topganini anglatadi.</p>
-<p>Savdoni ochishdan oldin:
-1. ✅ MT5 ni oching → setap haqiqatan borligini tekshiring (bot xato qilishi mumkin)
-2. ✅ <a href="../../extras/checklist-printable/">Chop etiladigan chek-list</a> bo'yicha o'ting
-3. ✅ <a href="https://github.com/MukhammadAmir-Akbarov/forex-toolkit/blob/main/tools/position_calculator.py">position_calculator.py</a> ni ishga tushiring
-4. ✅ Ochishdan OLDIN rejalashtirilgan parametrlarni jurnalga yozing
-5. ✅ <abbr title="Stop Loss — belgilangan zararda savdoni avtomatik yopadigan order.">SL</abbr> va <abbr title="Take Profit — belgilangan daromadda savdoni avtomatik yopadigan order.">TP</abbr> bilan savdoni oching</p>
+<p>Savdoni ochishdan oldin:</p>
+<ol>
+<li>✅ MT5 ni oching → setap haqiqatan borligini tekshiring (bot xato qilishi mumkin)</li>
+<li>✅ <a href="../../extras/checklist-printable/">Chop etiladigan chek-list</a> bo'yicha o'ting</li>
+<li>✅ <a href="https://github.com/MukhammadAmir-Akbarov/forex-toolkit/blob/main/tools/position_calculator.py">position_calculator.py</a> ni ishga tushiring</li>
+<li>✅ Ochishdan OLDIN rejalashtirilgan parametrlarni jurnalga yozing</li>
+<li>✅ <abbr title="Stop Loss — belgilangan zararda savdoni avtomatik yopadigan order.">SL</abbr> va <abbr title="Take Profit — belgilangan daromadda savdoni avtomatik yopadigan order.">TP</abbr> bilan savdoni oching</li>
+</ol>
 <p><strong>Hech qachon signaldan darhol tekshiruvsiz savdo oching.</strong></p>
 <h2 id="muammolarni-bartaraf-etish">Muammolarni bartaraf etish</h2>
 <h3 id="bot-start-ga-javob-bermayapti">Bot /start ga javob bermayapti</h3>

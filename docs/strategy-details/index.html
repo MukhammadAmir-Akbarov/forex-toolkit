@@ -4939,10 +4939,12 @@
 <h2 id="1-идея-стратегии">1. Идея стратегии</h2>
 <p><strong>Купить дешевле, продать дороже</strong> — банально, но именно за этим логика стратегии.</p>
 <p><strong>В сильном тренде цена не идёт по прямой</strong>: она делает импульсы и откаты. Эта стратегия ловит <strong>откаты в сторону тренда</strong>, а не самые экстремумы.</p>
-<p>Логика:
-- Если тренд восходящий (цена выше EMA200 на старшем таймфрейме) — <strong>мы только покупаем</strong>.
-- Покупаем не на пиках, а на <strong>откатах к динамической поддержке</strong> (EMA50).
-- Используем свечной паттерн как подтверждение, что <abbr title="Временное движение против основного тренда.">откат</abbr> закончился.</p>
+<p>Логика:</p>
+<ul>
+<li>Если тренд восходящий (цена выше EMA200 на старшем таймфрейме) — <strong>мы только покупаем</strong>.</li>
+<li>Покупаем не на пиках, а на <strong>откатах к динамической поддержке</strong> (EMA50).</li>
+<li>Используем свечной паттерн как подтверждение, что <abbr title="Временное движение против основного тренда.">откат</abbr> закончился.</li>
+</ul>
 <p>Это <strong>тренд-следящая стратегия</strong> (trend-following). Она проигрывает в боковике, но даёт хорошие <abbr title="Соотношение риск/прибыль (1:2 — на $1 риска целишься в $2 прибыли).">R:R</abbr> в тренде.</p>
 <hr />
 <h2 id="2-что-такое-полная-торговая-система">2. Что такое полная торговая система</h2>
@@ -4994,25 +4996,30 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">Название</span><span class="p">:</span><span class="w"> </span><span class="s">"EMA50</span><span class="nv"> </span><span class="s">Pullback</span><span class="nv"> </span><span class="s">by</span><span class="nv"> </span><span class="s">Trend"</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nt">Тип</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Trend-following</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nt">Рынки</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EUR/USD, GBP/USD (только мажоры, низкий спред)</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="nt">Время торговли</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Лондонская + американская сессия (12:00–22:00 UTC+3)</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">                </span><span class="l l-Scalar l-Scalar-Plain">Избегать азиатской (низкая ликвидность), пятничного вечера</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="nt">Таймфреймы</span><span class="p">:</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">Тренд</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">H4</span>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">Точка входа</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">H1</span>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="nt">Индикаторы</span><span class="p">:</span>
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EMA(50) на H1 — динамическая поддержка/сопротивление</span>
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EMA(200) на H4 — главный фильтр направления</span>
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RSI(14) на H1 — фильтр перегрева</span>
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>
-<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="nt">Риск-менеджмент</span><span class="p">:</span>
-<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">Риск на сделку</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.5% депозита (новичок) или 1% (опыт ≥ 6 мес)</span>
-<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">R:R минимум 1:2</span>
-<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Максимум 2 открытые сделки одновременно</span>
-<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Максимум 3 убыточные сделки в день → стоп на день</span>
-<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Максимум 6% просадки за неделю → пауза до понедельника</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="nt">Время торговли</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Лондонская + американская сессия</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">                </span><span class="l l-Scalar l-Scalar-Plain">зимой 08:00–22:00 UTC = 13:00–03:00 Ташкент</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">                </span><span class="l l-Scalar l-Scalar-Plain">летом 07:00–21:00 UTC = 12:00–02:00 Ташкент</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">                </span><span class="l l-Scalar l-Scalar-Plain">Избегать азиатской (низкая ликвидность), пятничного вечера</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="nt">Таймфреймы</span><span class="p">:</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">Тренд</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">H4</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">Точка входа</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">H1</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="nt">Индикаторы</span><span class="p">:</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EMA(50) на H1 — динамическая поддержка/сопротивление</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EMA(200) на H4 — главный фильтр направления</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RSI(14) на H1 — фильтр перегрева</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="nt">Риск-менеджмент</span><span class="p">:</span>
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">Риск на сделку</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.5% депозита (новичок) или 1% (опыт ≥ 6 мес)</span>
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">R:R минимум 1:1.5, цель 1:2</span>
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Максимум 2 открытые сделки одновременно</span>
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Максимум 3 убыточные сделки в день → стоп на день</span>
+<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Максимум 6% просадки за неделю → пауза до понедельника</span>
 </code></pre></div>
+<blockquote>
+<p><strong>Что проверяет код.</strong> Бэктестер (<code>bot/strategy.py</code>) не смотрит на время суток, день недели и новости: он ищет сигнал на каждой свече. Часы, пятницу и календарь ты проверяешь сам.</p>
+</blockquote>
 <hr />
 <h2 id="4-условия-входа-long">4. Условия входа Long</h2>
 <p><strong>ВСЕ условия должны выполниться. Если хотя бы одно нет — сделки НЕТ.</strong></p>
@@ -5028,11 +5035,13 @@
 <li>☐ Откат произошёл <strong>после восходящего импульса</strong>, а не из бокового движения</li>
 </ul>
 <h3 id="шаг-3-сигнал-свечи-на-h1">Шаг 3. Сигнал свечи на H1</h3>
-<p>Нужен <strong>минимум один</strong> из бычьих паттернов рядом с EMA50:
-- ☐ Молот (длинная нижняя тень, маленькое тело сверху, цвет любой)
-- ☐ Бычье поглощение (зелёная свеча покрыла тело красной)
-- ☐ Доджи на EMA50 + следующая зелёная свеча
-- ☐ Бычий пин-бар</p>
+<p>Нужен <strong>минимум один</strong> из бычьих паттернов рядом с EMA50:</p>
+<ul>
+<li>☐ Молот (длинная нижняя тень, маленькое тело сверху, цвет любой)</li>
+<li>☐ Бычье поглощение (зелёная свеча покрыла тело красной)</li>
+<li>☐ Доджи на EMA50 + следующая зелёная свеча</li>
+<li>☐ Бычий пин-бар</li>
+</ul>
 <h3 id="шаг-4-фильтр-rsi">Шаг 4. Фильтр <abbr title="Осциллятор 0–100: показывает перекупленность и перепроданность.">RSI</abbr></h3>
 <ul>
 <li>☐ <abbr title="Осциллятор 0–100: показывает перекупленность и перепроданность.">RSI</abbr>(14) на H1 находится в зоне <strong>40–65</strong></li>
@@ -5041,8 +5050,8 @@
 </ul>
 <h3 id="шаг-5-новостной-фильтр">Шаг 5. Новостной фильтр</h3>
 <ul>
-<li>☐ В ближайшие 2 часа <strong>нет красных</strong> новостей по EUR или USD</li>
-<li>☐ Это не пятница после 18:00 UTC+3</li>
+<li>☐ <strong>Нет красных</strong> новостей по EUR или USD за 30 минут до и после входа</li>
+<li>☐ Это не пятница после 18:00 по Ташкенту (13:00 UTC)</li>
 </ul>
 <h3 id="если-все-5-шагов---открываем-long">Если ВСЕ 5 шагов ☑ — открываем long.</h3>
 <hr />
@@ -5070,16 +5079,20 @@
 </ul>
 <h3 id="шаг-5-новостной-фильтр_1">Шаг 5. Новостной фильтр</h3>
 <ul>
-<li>☐ Нет красных новостей в ближайшие 2 часа</li>
+<li>☐ Нет красных новостей за 30 минут до и после входа</li>
 </ul>
 <hr />
 <h2 id="6-выход-из-сделки">6. Выход из сделки</h2>
 <h3 id="stop-loss">Stop Loss</h3>
-<p><strong>Для long:</strong>
-- За последним свинг-минимумом (последнее локальное дно перед сигналом) <strong>минус 5 <abbr title="Минимальное изменение цены (4-й знак; для JPY-пар — 2-й).">пипсов</abbr></strong>
-- Расстояние от входа до стопа = <code>Stop Distance</code> (в пипсах)</p>
-<p><strong>Для short:</strong>
-- За последним свинг-максимумом плюс 5 <abbr title="Минимальное изменение цены (4-й знак; для JPY-пар — 2-й).">пипсов</abbr></p>
+<p><strong>Для long:</strong></p>
+<ul>
+<li>За последним свинг-минимумом (последнее локальное дно перед сигналом) <strong>минус 5 <abbr title="Минимальное изменение цены (4-й знак; для JPY-пар — 2-й).">пипсов</abbr></strong></li>
+<li>Расстояние от входа до стопа = <code>Stop Distance</code> (в пипсах)</li>
+</ul>
+<p><strong>Для short:</strong></p>
+<ul>
+<li>За последним свинг-максимумом плюс 5 <abbr title="Минимальное изменение цены (4-й знак; для JPY-пар — 2-й).">пипсов</abbr></li>
+</ul>
 <blockquote>
 <p><strong>⚠️ Стоп НЕ ставится «на 20 <abbr title="Минимальное изменение цены (4-й знак; для JPY-пар — 2-й).">пипсов</abbr> потому что так захотелось».</strong> Стоп — это <strong>технический уровень</strong>, его <abbr title="Выход цены за уровень поддержки или сопротивления.">пробой</abbr> означает, что твоя гипотеза о тренде неверна.</p>
 </blockquote>
@@ -5088,17 +5101,21 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>TP = вход + 2 × Stop Distance  (для long)
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>TP = вход − 2 × Stop Distance  (для short)
 </code></pre></div></p>
-<p><strong>Вариант Б: До ближайшего значимого уровня сопротивления (H4)</strong>
-- Использовать, когда впереди есть очевидное препятствие
-- Проверь, что <abbr title="Соотношение риск/прибыль (1:2 — на $1 риска целишься в $2 прибыли).">R:R</abbr> хотя бы 1:1.5</p>
-<p><strong>Вариант В: Trailing stop</strong>
-- После прохода 1R прибыли — перенос стопа в <abbr title="Закрытие сделки в ноль; перенос стопа на цену входа.">безубыток</abbr> (на цену входа)
-- После прохода 2R — перенос стопа под/над последний свинг-low/high</p>
+<p><strong>Вариант Б: До ближайшего значимого уровня сопротивления (H4)</strong></p>
+<ul>
+<li>Использовать, когда впереди есть очевидное препятствие</li>
+<li>Проверь, что <abbr title="Соотношение риск/прибыль (1:2 — на $1 риска целишься в $2 прибыли).">R:R</abbr> хотя бы 1:1.5</li>
+</ul>
+<p><strong>Вариант В: Trailing stop</strong></p>
+<ul>
+<li>После прохода 1R прибыли — перенос стопа в <abbr title="Закрытие сделки в ноль; перенос стопа на цену входа.">безубыток</abbr> (на цену входа)</li>
+<li>После прохода 2R — перенос стопа под/над последний свинг-low/high</li>
+</ul>
 <p><strong>Рекомендация:</strong> первые 50 сделок — только <strong>вариант А</strong>. Это даёт чистые данные для статистики.</p>
 <h3 id="время-в-сделке">Время в сделке</h3>
 <ul>
 <li>Если сделка не двинулась в любую сторону за <strong>6 часов</strong> → закрыть руками. Импульс выдохся.</li>
-<li>Не оставляй позицию через выходные (закрой к пятнице 22:00 UTC+3) — <abbr title="Ценовой разрыв между закрытием одной свечи и открытием следующей.">гэп</abbr> в понедельник может пробить стоп.</li>
+<li>Не оставляй позицию через выходные (закрой в пятницу до 22:00 по Ташкенту = 17:00 UTC) — <abbr title="Ценовой разрыв между закрытием одной свечи и открытием следующей.">гэп</abbr> в понедельник может пробить стоп.</li>
 </ul>
 <hr />
 <h2 id="7-управление-позицией">7. Управление позицией</h2>
@@ -5106,11 +5123,13 @@
 <p>Формула:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Размер позиции (лоты) = (Депозит × Риск%) / (Stop Distance × Стоимость пипса за 1 лот)
 </code></pre></div>
-<p><strong>Пример:</strong>
-- Депозит: $1 000
-- Риск: 0.5% = $5
-- Stop Distance: 25 <abbr title="Минимальное изменение цены (4-й знак; для JPY-пар — 2-й).">пипсов</abbr>
-- Стоимость 1 <abbr title="Минимальное изменение цены (4-й знак; для JPY-пар — 2-й).">пипса</abbr> на 1 <abbr title="Единица объёма сделки. 1 стандартный лот = 100 000 единиц базовой валюты.">лот</abbr> EUR/USD: $10</p>
+<p><strong>Пример:</strong></p>
+<ul>
+<li>Депозит: $1 000</li>
+<li>Риск: 0.5% = $5</li>
+<li>Stop Distance: 25 <abbr title="Минимальное изменение цены (4-й знак; для JPY-пар — 2-й).">пипсов</abbr></li>
+<li>Стоимость 1 <abbr title="Минимальное изменение цены (4-й знак; для JPY-пар — 2-й).">пипса</abbr> на 1 <abbr title="Единица объёма сделки. 1 стандартный лот = 100 000 единиц базовой валюты.">лот</abbr> EUR/USD: $10</li>
+</ul>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Размер = $5 / (25 × $10) = $5 / $250 = 0.02 лота
 </code></pre></div>
 <p>Открываем <strong>0.02 <abbr title="Единица объёма сделки. 1 стандартный лот = 100 000 единиц базовой валюты.">лота</abbr></strong> (мини × 0.02 = микро 0.02).</p>
@@ -5231,10 +5250,12 @@
 </table>
 <p>Если <strong>Profit Factor &lt; 1.2 или Expectancy &lt; 0</strong> — стратегия не работает в текущем виде, дорабатывай.</p>
 <h3 id="форвард-тест-на-демо">Форвард-тест на демо</h3>
-<p>После хорошего бэктеста:
-- Минимум <strong>30 сделок на демо</strong> в реальном времени
-- Если результат совпадает с бэктестом → переход на реал
-- Если хуже → разбирайся: возможно, ты в реальности нарушаешь свои же правила</p>
+<p>После хорошего бэктеста:</p>
+<ul>
+<li>Минимум <strong>30 сделок на демо</strong> в реальном времени</li>
+<li>Если результат совпадает с бэктестом → переход на реал</li>
+<li>Если хуже → разбирайся: возможно, ты в реальности нарушаешь свои же правила</li>
+</ul>
 <hr />
 <h2 id="10-когда-стратегия-не-работает">10. Когда стратегия НЕ работает</h2>
 <p><strong>Никакая стратегия не работает всегда.</strong> Любая trend-following стратегия плохо себя ведёт в:</p>
@@ -5251,19 +5272,21 @@
 <li>Стопы выбиваются спайками</li>
 <li>Спреды расширяются в 3–5 раз</li>
 </ul>
-<p><strong>Решение:</strong> не открывать сделки за 2 часа до и после красных новостей. Закрыть открытые позиции перед NFP, если профит уже взят.</p>
+<p><strong>Решение:</strong> не открывать новые сделки за 30 минут до и 30 минут после красных новостей. Уже открытую позицию перед NFP закрыть или сократить, стоп не отодвигать.</p>
 <h3 id="низкая-ликвидность">Низкая <abbr title="Насколько легко купить/продать актив без сдвига цены.">ликвидность</abbr></h3>
 <ul>
-<li>Азиатская сессия (22:00–08:00 UTC+3) на EUR/USD</li>
+<li>Азиатская сессия до открытия Лондона (зимой 00:00–08:00 UTC = 05:00–13:00 Ташкент, летом 00:00–07:00 UTC = 05:00–12:00 Ташкент) на EUR/USD</li>
 <li>Пятница вечер</li>
 <li>Праздники (Рождество, Новый Год, Дни благодарения)</li>
 </ul>
 <p><strong>Решение:</strong> торговать только в лондонско-американское окно.</p>
 <h3 id="изменение-режима-рынка">Изменение режима рынка</h3>
-<p>Иногда рынок меняет «характер» — например, был тренд, стал шумный флэт. Если за последние 20 сделок Profit Factor упал ниже 1.0:
-- Поставь стратегию на паузу
-- Перепроверь <abbr title="Проверка стратегии на исторических данных.">бэктест</abbr> на свежих данных
-- Может потребоваться донастройка параметров</p>
+<p>Иногда рынок меняет «характер» — например, был тренд, стал шумный флэт. Если за последние 20 сделок Profit Factor упал ниже 1.0:</p>
+<ul>
+<li>Поставь стратегию на паузу</li>
+<li>Перепроверь <abbr title="Проверка стратегии на исторических данных.">бэктест</abbr> на свежих данных</li>
+<li>Может потребоваться донастройка параметров</li>
+</ul>
 <hr />
 <h2 id="11-как-улучшать-стратегию-через-журнал">11. Как улучшать стратегию через журнал</h2>
 <p><strong>Журнал сделок (см. <code>journal/</code>) — самый мощный инструмент роста.</strong></p>
@@ -5359,7 +5382,7 @@
     <span class="md-icon" title="Последнее обновление">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="10 ноября 2026 г. 10:34:27 UTC">10 ноября 2026 г.</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="1 января 2027 г. 10:21:18 UTC">1 января 2027 г.</span>
   </span>
 
     
@@ -5658,7 +5681,7 @@
       
     
   
-  <script src="../../javascripts/widgets/chapter-quiz.js?v=20261228142943"></script>
+  <script src="../../javascripts/widgets/chapter-quiz.js?v=20270101113347"></script>
   
 
   </body>

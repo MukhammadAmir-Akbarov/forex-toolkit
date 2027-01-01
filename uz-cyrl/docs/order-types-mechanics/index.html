@@ -4400,14 +4400,18 @@ MT5 ҳамда ТрадингВиевъдаги мисоллар кўриб чи
 <strong>силжиши</strong> мумкин. 1.08463 да <abbr title="Brokerga pozitsiyani ochish yoki yopish buyrug'i.">ордер</abbr> юбордингиз, 1.08471 да бажарилиб қолди.
 <abbr title="Orderlarni to'g'ridan-to'g'ri bozorga chiqaradigan hisob: haqiqiy spread + komissiya.">ECN</abbr> брокерда бу одатий ҳолат. Маркет-макер брокерда эса реқуоте бўлиши мумкин.</p>
 </div>
-<p><strong>Қачон ишлатиш:</strong>
-- Кутмасдан <strong>дарҳол</strong> кириш керак бўлганда
-- Қуйи вақт оралиғида савдо қилганда, кутиш имкони йўқ
-- Ҳажм кичик, етарли <abbr title="Aktivni narxni sezilarli o'zgartirmay sotib olish yoki sotish osonligi.">ликвидлик</abbr> мавжуд</p>
-<p><strong>Қачон ИШЛАТМАСЛИК:</strong>
-- Йирик янгиликлар (NFP, FOMC) дан 30 дақиқа олдин/кейин
-- Кенг спредли экзотик жуфтликларда
-- Нарх кириш нуқтангиздан аллақачон ўтиб кетган бўлса</p>
+<p><strong>Қачон ишлатиш:</strong></p>
+<ul>
+<li>Кутмасдан <strong>дарҳол</strong> кириш керак бўлганда</li>
+<li>Қуйи вақт оралиғида савдо қилганда, кутиш имкони йўқ</li>
+<li>Ҳажм кичик, етарли <abbr title="Aktivni narxni sezilarli o'zgartirmay sotib olish yoki sotish osonligi.">ликвидлик</abbr> мавжуд</li>
+</ul>
+<p><strong>Қачон ИШЛАТМАСЛИК:</strong></p>
+<ul>
+<li>Йирик янгиликлар (NFP, FOMC) дан 30 дақиқа олдин/кейин</li>
+<li>Кенг спредли экзотик жуфтликларда</li>
+<li>Нарх кириш нуқтангиздан аллақачон ўтиб кетган бўлса</li>
+</ul>
 <hr />
 <h2 id="2-limit-order">2. Лимит <abbr title="Brokerga pozitsiyani ochish yoki yopish buyrug'i.">ордер</abbr></h2>
 <p><strong>Кўрсатилган нархдан ёмонроқ бўлмаган нархда кириш</strong> — <abbr title="Brokerga pozitsiyani ochish yoki yopish buyrug'i.">ордер</abbr> бозор келгунча
@@ -4429,10 +4433,12 @@ MT5 ҳамда ТрадингВиевъдаги мисоллар кўриб чи
 Хато: лимитни жорий нархга жуда яқин қўйиш — у ҳар бир тик да бажариладиган
 псевдо-маркет ордерга айланади.</p>
 </div>
-<p><strong>Қачон ишлатиш:</strong>
-- Даражага пуллбаск бўйича кириш
-- Қўллаб-қувватлаш/қаршилик дан савдо
-- <strong>Яхшироқ нарх</strong> истайсиз ва кутишга тайёрсиз</p>
+<p><strong>Қачон ишлатиш:</strong></p>
+<ul>
+<li>Даражага пуллбаск бўйича кириш</li>
+<li>Қўллаб-қувватлаш/қаршилик дан савдо</li>
+<li><strong>Яхшироқ нарх</strong> истайсиз ва кутишга тайёрсиз</li>
+</ul>
 <hr />
 <h2 id="3-stop-order">3. Стоп <abbr title="Brokerga pozitsiyani ochish yoki yopish buyrug'i.">ордер</abbr></h2>
 <p><strong>Нарх даражани ёриб ўтганда кириш/чиқиш</strong> — нархга етганда «бозор билан» ишга тушади.</p>
@@ -4448,9 +4454,11 @@ MT5 ҳамда ТрадингВиевъдаги мисоллар кўриб чи
 <div class="admonition warning">
 <p class="admonition-title">Спред бўйича стоп <abbr title="Brokerga pozitsiyani ochish yoki yopish buyrug'i.">ордер</abbr></p>
 <p>Селл Стоп <strong>Бид</strong> бўйича ишга тушади, Бид эса Аскъдан спред миқдорича паст — демак,
-даражага биринчи бўлиб етади. Мисол: даража 1.08300, спред 1.3 <abbr title="Narx o'zgarishining standart birligi (odatda 4-xona; JPY juftlarida 2-xona).">пип</abbr>.
-- Бид = 1.08300 → <abbr title="Brokerga pozitsiyani ochish yoki yopish buyrug'i.">ордер</abbr> ишга тушади
-- Лекин Аск шу пайт = 1.08313 — позиция аллақачон спред ва слиппаге бўйича «зарарда»</p>
+даражага биринчи бўлиб етади. Мисол: даража 1.08300, спред 1.3 <abbr title="Narx o'zgarishining standart birligi (odatda 4-xona; JPY juftlarida 2-xona).">пип</abbr>.</p>
+<ul>
+<li>Бид = 1.08300 → <abbr title="Brokerga pozitsiyani ochish yoki yopish buyrug'i.">ордер</abbr> ишга тушади</li>
+<li>Лекин Аск шу пайт = 1.08313 — позиция аллақачон спред ва слиппаге бўйича «зарарда»</li>
+</ul>
 </div>
 <h3 id="stop-loss-va-take-profit">Стоп-Лосс ва Таке-Профит</h3>
 <p>Булар очиқ позицияга <strong>ҳимоя ордерлари</strong>:</p>
@@ -4996,7 +5004,7 @@ MT5 ҳамда ТрадингВиевъдаги мисоллар кўриб чи
       
     
   
-  <script src="../../../javascripts/widgets/chapter-quiz.js?v=20261228142954"></script>
+  <script src="../../../javascripts/widgets/chapter-quiz.js?v=20270101113354"></script>
   
 
   </body>

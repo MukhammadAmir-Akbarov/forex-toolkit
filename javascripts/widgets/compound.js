@@ -33,7 +33,7 @@
         return "📉 Отрицательная доходность — сценарий просадки. Через " + months + " мес. потеряешь " + loss + " от стартового.";
       },
       realistic: function (roi) {
-        return "ℹ️ " + roi + "/мес — реалистичный диапазон для опытных трейдеров. Большинство довольны 1-3%.";
+        return "ℹ️ " + roi + "/мес — сильный результат даже для опытных. Большинство счетов в минусе, а 1–3% — уже редкость.";
       },
     },
     en: {
@@ -56,7 +56,7 @@
         return "📉 Negative return — drawdown scenario. After " + months + " months you'd lose " + loss + " from the starting capital.";
       },
       realistic: function (roi) {
-        return "ℹ️ " + roi + "/month is a realistic range for experienced traders. Most are content with 1-3%.";
+        return "ℹ️ " + roi + "/month is a strong result even for experienced traders. Most accounts lose money, and 1–3% is already rare.";
       },
     },
     uz: {
@@ -79,7 +79,7 @@
         return "📉 Salbiy daromadlilik — drawdown stsenariyi. " + months + " oydan so'ng boshlang'ichdan " + loss + " yo'qotasiz.";
       },
       realistic: function (roi) {
-        return "ℹ️ " + roi + "/oy — tajribali treyderlar uchun realistik diapazon. Ko'pchilik 1-3% dan mamnun.";
+        return "ℹ️ " + roi + "/oy — tajribalilar uchun ham kuchli natija. Ko'pchilik hisoblar zararda, 1–3% ham kam uchraydi.";
       },
     },
   });

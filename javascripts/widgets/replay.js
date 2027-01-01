@@ -376,6 +376,7 @@
       this.textContent = table.hidden ? T.tableShow : T.tableHide;
     });
     renderTraining();
+    running = false; // прошлая сессия кончилась закрытым эпизодом
     resetFiltered();
   }
 
@@ -508,10 +509,9 @@
         return;
       }
       if (timedIndex >= ep.k.length) {
-        stopDecisionTimer();
+        closeDecision();
         stats.skips++;
         stats.history.push(historyItem("timeout", 0));
-        setControlsEnabled(false);
         drawChart(ep, ep.k.length - 1, true, null);
         showResult("timeout", 0);
         return;
@@ -663,20 +663,27 @@
     hint.className = "rp-hint" + (isError ? " rp-error" : "");
   }
 
+  /* Один эпизод — одно решение: сделка, пропуск или таймаут. После любого из
+     них до showEpisode() закрыты и кнопки, и график, и клавиши — иначе эпизод
+     попадает в статистику дважды. */
+  function closeDecision() {
+    running = true;
+    stopDecisionTimer();
+    setControlsEnabled(false);
+    document.getElementById("rp-start").disabled = true;
+  }
+
   function skipEpisode() {
     if (running) return;
-    stopDecisionTimer();
+    closeDecision();
     stats.skips++;
     stats.history.push(historyItem("skip", 0));
-    setControlsEnabled(false);
     showResult("skip", 0);
   }
 
   function startReplay() {
-    if (!validateLevels(true)) return;
-    running = true;
-    stopDecisionTimer();
-    setControlsEnabled(false);
+    if (running || !validateLevels(true)) return;
+    closeDecision();
     // В режиме «на время» решение фиксируется на текущей свече — вход и
     // выходы оцениваются только с неё, прошлое эпизода не переигрывается.
     var ep = currentEpisode();

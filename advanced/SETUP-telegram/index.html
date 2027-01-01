@@ -4509,10 +4509,12 @@
 
 <h1 id="telegram-bot-setup-guide--получай-сигналы-в-telegram">Telegram Bot Setup Guide — получай сигналы в Telegram</h1>
 <h2 id="что-это-даёт">Что это даёт</h2>
-<p>Каждый час (или по расписанию) скрипт:
-1. Скачивает свечи EUR/USD (yfinance)
-2. Применяет нашу стратегию
-3. Если есть свежий сигнал — присылает тебе сообщение в Telegram</p>
+<p>Каждый час (или по расписанию) скрипт:</p>
+<ol>
+<li>Скачивает свечи EUR/USD (yfinance)</li>
+<li>Применяет нашу стратегию</li>
+<li>Если есть свежий сигнал — присылает тебе сообщение в Telegram</li>
+</ol>
 <p>Пример сообщения:
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>🚨 Forex Signal
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
@@ -4635,11 +4637,13 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>launchctl<span class="w"> </span>unload<span class="w"> </span>~/Library/LaunchAgents/com.amir.forex-alerts.plist
 </code></pre></div></p>
 <h3 id="вариант-в-облачный-сервер-для-постоянной-работы">Вариант В: облачный сервер (для постоянной работы)</h3>
-<p>Можно развернуть на:
-- <strong>Heroku</strong> (бесплатный план — 550 часов/месяц)
-- <strong>PythonAnywhere</strong> (бесплатно, простая настройка cron)
-- <strong>Render</strong> (бесплатный план)
-- <strong>Контейнер на VPS</strong> (если есть)</p>
+<p>Можно развернуть на:</p>
+<ul>
+<li><strong>Heroku</strong> (бесплатный план — 550 часов/месяц)</li>
+<li><strong>PythonAnywhere</strong> (бесплатно, простая настройка cron)</li>
+<li><strong>Render</strong> (бесплатный план)</li>
+<li><strong>Контейнер на VPS</strong> (если есть)</li>
+</ul>
 <p>Не буду углубляться — сначала разберись с локальным запуском.</p>
 <h2 id="шаг-6-хранение-токена-безопасно">Шаг 6: Хранение токена безопасно</h2>
 <p><strong>⚠️ Никогда не пушь токен в Git!</strong></p>
@@ -4663,10 +4667,12 @@
 <a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="k">done</span>
 </code></pre></div>
 <h3 id="команды-бота-двусторонняя-связь">Команды бота (двусторонняя связь)</h3>
-<p>Сделать так, чтобы ты мог писать боту:
-- <code>/status</code> → текущий открытый сигнал
-- <code>/stats</code> → статистика последних сигналов
-- <code>/disable EURUSD</code> → выключить пару</p>
+<p>Сделать так, чтобы ты мог писать боту:</p>
+<ul>
+<li><code>/status</code> → текущий открытый сигнал</li>
+<li><code>/stats</code> → статистика последних сигналов</li>
+<li><code>/disable EURUSD</code> → выключить пару</li>
+</ul>
 <p>Это требует библиотеки <code>python-telegram-bot</code>:
 <div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>.venv/bin/pip<span class="w"> </span>install<span class="w"> </span>python-telegram-bot
 </code></pre></div></p>
@@ -4680,12 +4686,14 @@
 </ol>
 <h2 id="шаг-8-что-делать-с-сигналами">Шаг 8: Что делать с сигналами</h2>
 <p>Бот шлёт сигнал — <strong>это не команда</strong> торговать. Это <strong>уведомление</strong>, что наш скрипт нашёл сетап.</p>
-<p>Перед открытием сделки:
-1. ✅ Открой MT5 → проверь, действительно ли есть сетап (бот может ошибаться)
-2. ✅ Пройди по <a href="../../extras/checklist-printable/">printable чек-листу</a>
-3. ✅ Запусти <a href="https://github.com/MukhammadAmir-Akbarov/forex-toolkit/blob/main/tools/position_calculator.py">position_calculator.py</a>
-4. ✅ Запиши планируемые параметры в журнал ДО открытия
-5. ✅ Открой сделку с <abbr title="Stop Loss — ордер, автоматически закрывающий сделку при убытке.">SL</abbr> и <abbr title="Take Profit — ордер, фиксирующий прибыль на заданном уровне.">TP</abbr></p>
+<p>Перед открытием сделки:</p>
+<ol>
+<li>✅ Открой MT5 → проверь, действительно ли есть сетап (бот может ошибаться)</li>
+<li>✅ Пройди по <a href="../../extras/checklist-printable/">printable чек-листу</a></li>
+<li>✅ Запусти <a href="https://github.com/MukhammadAmir-Akbarov/forex-toolkit/blob/main/tools/position_calculator.py">position_calculator.py</a></li>
+<li>✅ Запиши планируемые параметры в журнал ДО открытия</li>
+<li>✅ Открой сделку с <abbr title="Stop Loss — ордер, автоматически закрывающий сделку при убытке.">SL</abbr> и <abbr title="Take Profit — ордер, фиксирующий прибыль на заданном уровне.">TP</abbr></li>
+</ol>
 <p><strong>Никогда не открывай сделку сразу по сигналу без проверки.</strong></p>
 <h2 id="troubleshooting">Troubleshooting</h2>
 <h3 id="бот-не-отвечает-на-start">Бот не отвечает на /start</h3>

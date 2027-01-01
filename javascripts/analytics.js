@@ -26,7 +26,18 @@
     training_task_completed: true,
     risk_profile_completed: true,
     broker_check_completed: true,
-    storage_persistence_requested: true
+    storage_persistence_requested: true,
+    chapter_quiz_passed: true,
+    journal_tax_summary_opened: true,
+    market_analytics_viewed: true,
+    multipair_answered: true,
+    news_sim_completed: true,
+    overfitting_revealed: true,
+    pattern_trainer_answered: true,
+    position_management_answered: true,
+    roadmap_diag_done: true,
+    strategy_ranking_revealed: true,
+    weekly_review_viewed: true
   };
   var pending = [];
 

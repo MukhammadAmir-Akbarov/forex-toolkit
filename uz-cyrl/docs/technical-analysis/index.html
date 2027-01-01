@@ -5229,9 +5229,11 @@
 </tr>
 </tbody>
 </table>
-<p><strong>Тана</strong> — Опен ва Слосе орасидаги тўртбурчак.
-- Агар <code>Close &gt; Open</code> — шам <strong>буқали</strong> (яшил/оқ).
-- Агар <code>Close &lt; Open</code> — шам <strong>айиқли</strong> (қизил/қора).</p>
+<p><strong>Тана</strong> — Опен ва Слосе орасидаги тўртбурчак.</p>
+<ul>
+<li>Агар <code>Close &gt; Open</code> — шам <strong>буқали</strong> (яшил/оқ).</li>
+<li>Агар <code>Close &lt; Open</code> — шам <strong>айиқли</strong> (қизил/қора).</li>
+</ul>
 <p><strong>Соялар (фитиллар)</strong> — тананинг юқори ва пастидаги чизиқлар, Ҳигҳ ва Лов гача. Улар <strong>нарх қаерга борган, лекин ўша ерда қолмаган</strong>ини кўрсатади.</p>
 <h3 id="shamdan-nima-oqish-mumkin">Шамдан нима ўқиш мумкин</h3>
 <ul>
@@ -5318,14 +5320,18 @@
 </blockquote>
 <p>Агар нарх 1.0810 қўллаб-қувватлашни пастга ёриб ўца — 1.0810 энди қайтишда қаршилик сифатида ишлайди.</p>
 <h3 id="darajalardan-qanday-savdo-qilish">Даражалардан қандай савдо қилиш</h3>
-<p><strong>1-вариант: отисиб кетиш (ребоунд)</strong>
-- Нарх кучли даражага яқинлашмоқда
-- Кичик таймфреймда — реверсал шам паттерни
-- Даражадан нариги томонда кичик стоп билан кириш</p>
-<p><strong>2-вариант: ёрилиш (бреакоут)</strong>
-- Нарх даражани кучли шам билан ёриб ўтади (катта тана, катта ҳажм)
-- <strong>Ретестни</strong> кутиш — даражага пастдан/юқоридан қайтиш
-- Ёрилиш йўналишида ретестдан отиб кетишда кириш</p>
+<p><strong>1-вариант: отисиб кетиш (ребоунд)</strong></p>
+<ul>
+<li>Нарх кучли даражага яқинлашмоқда</li>
+<li>Кичик таймфреймда — реверсал шам паттерни</li>
+<li>Даражадан нариги томонда кичик стоп билан кириш</li>
+</ul>
+<p><strong>2-вариант: ёрилиш (бреакоут)</strong></p>
+<ul>
+<li>Нарх даражани кучли шам билан ёриб ўтади (катта тана, катта ҳажм)</li>
+<li><strong>Ретестни</strong> кутиш — даражага пастдан/юқоридан қайтиш</li>
+<li>Ёрилиш йўналишида ретестдан отиб кетишда кириш</li>
+</ul>
 <hr />
 <h2 id="6-harakatlanuvchi-ortachalar-ma--ema">6. Ҳаракатланувчи ўртачалар (<abbr title="Siljuvchi o'rtacha (Moving Average).">MA</abbr> / <abbr title="Eksponensial siljuvchi o'rtacha — so'nggi shamlar ko'proq og'irlikka ega.">EMA</abbr>)</h2>
 <p>Ҳаракатланувчи ўртача — сўнгги Н давр учун <strong>силлиқланган нарх</strong>. Трендни ва даражаларни аниқлашга ёрдам беради.</p>
@@ -5359,15 +5365,21 @@
 </tbody>
 </table>
 <h3 id="qanday-ishlatish">Қандай ишлатиш</h3>
-<p><strong>1. Йўналиш филтри</strong>
-- Нарх &gt; EMA200 → фақат <abbr title="Sotib olish — narx o'sishiga tikish.">лонг</abbr> да савдо қилиш
-- Нарх &lt; EMA200 → фақат <abbr title="Sotish — narx tushishiga tikish.">шорт</abbr> да савдо қилиш</p>
-<p><strong>2. Динамик қўллаб-қувватлаш/қаршилик</strong>
-- Юқорига трендда нарх EMA50 га қайтиб, отиб кетади → кириш нуқтаси
-- Тушувчи трендда — аксинча</p>
-<p><strong>3. Кесишишлар (Сроссоверс)</strong>
-- <strong>Олтин хоч (Голден Сросс):</strong> EMA50 EMA200 ни пастдан юқорига кесиб ўтади → буқали сигнал
-- <strong>Ўлим хочи (Деатҳ Сросс):</strong> EMA50 EMA200 ни юқоридан пастга кесиб ўтади → айиқли сигнал</p>
+<p><strong>1. Йўналиш филтри</strong></p>
+<ul>
+<li>Нарх &gt; EMA200 → фақат <abbr title="Sotib olish — narx o'sishiga tikish.">лонг</abbr> да савдо қилиш</li>
+<li>Нарх &lt; EMA200 → фақат <abbr title="Sotish — narx tushishiga tikish.">шорт</abbr> да савдо қилиш</li>
+</ul>
+<p><strong>2. Динамик қўллаб-қувватлаш/қаршилик</strong></p>
+<ul>
+<li>Юқорига трендда нарх EMA50 га қайтиб, отиб кетади → кириш нуқтаси</li>
+<li>Тушувчи трендда — аксинча</li>
+</ul>
+<p><strong>3. Кесишишлар (Сроссоверс)</strong></p>
+<ul>
+<li><strong>Олтин хоч (Голден Сросс):</strong> EMA50 EMA200 ни пастдан юқорига кесиб ўтади → буқали сигнал</li>
+<li><strong>Ўлим хочи (Деатҳ Сросс):</strong> EMA50 EMA200 ни юқоридан пастга кесиб ўтади → айиқли сигнал</li>
+</ul>
 <blockquote>
 <p><strong>⚠️ Кечикиш.</strong> <abbr title="Siljuvchi o'rtacha (Moving Average).">MA</abbr> ҳар доим нархдан орқада қолади, чунки ўтган маълумотлар асосида ҳисобланади. Тез бозорларда сигнал ҳаракатдан кейин келади. <abbr title="Siljuvchi o'rtacha (Moving Average).">MA</abbr> ни ягона филтр сифатида ишлатманг.</p>
 </blockquote>
@@ -5410,12 +5422,16 @@
 <h3 id="rsi-dan-qanday-foydalanish-kerak-emas"><abbr title="0–100 osillyator: ortiqcha sotib olinganlik va sotilganlikni o'lchaydi.">RSI</abbr> дан қандай фойдаланиш керак эмас</h3>
 <p>❌ «<abbr title="0–100 osillyator: ortiqcha sotib olinganlik va sotilganlikni o'lchaydi.">RSI</abbr> &gt; 70 — сотамиз, <abbr title="0–100 osillyator: ortiqcha sotib olinganlik va sotilganlikni o'lchaydi.">RSI</abbr> &lt; 30 — сотиб оламиз» — кучли трендда <abbr title="0–100 osillyator: ortiqcha sotib olinganlik va sotilganlikni o'lchaydi.">RSI</abbr> ҳафталар давомида 70+ зонасида қолиши мумкин, ва у бўйича <abbr title="Sotish — narx tushishiga tikish.">шорт</abbr> = аниқ мағлубият.</p>
 <h3 id="rsi-dan-togri-foydalanish"><abbr title="0–100 osillyator: ortiqcha sotib olinganlik va sotilganlikni o'lchaydi.">RSI</abbr> дан тўғри фойдаланиш</h3>
-<p><strong>1. Орқага қайтишдаги кириш нуқтасини тасдиқлаш</strong>
-- Юқорига трендда орқага қайтишни кутамиз
-- Агар <abbr title="0–100 osillyator: ortiqcha sotib olinganlik va sotilganlikni o'lchaydi.">RSI</abbr> 40–45 га тушиб, юқорига бурила бошласа → импулс тикланмоқда → мумкин бўлган кириш</p>
-<p><strong>2. Дивергенсия (фарқланиш)</strong> — кучли сигнал
-- <strong>Буқали <abbr title="Narx va indikator yo'nalishi tafovuti — trend zaiflashuvi signali.">дивергенсия</abbr>:</strong> нарх янги минимумга тушади, <abbr title="0–100 osillyator: ortiqcha sotib olinganlik va sotilganlikni o'lchaydi.">RSI</abbr> эса йўқ (олдинги минимумдан юқори). → Сотишлар заифлашмоқда, юқорига реверсал мумкин.
-- <strong>Айиқли <abbr title="Narx va indikator yo'nalishi tafovuti — trend zaiflashuvi signali.">дивергенсия</abbr>:</strong> нарх янги максимумга чиқади, <abbr title="0–100 osillyator: ortiqcha sotib olinganlik va sotilganlikni o'lchaydi.">RSI</abbr> эса йўқ. → Харидлар заифлашмоқда, пастга реверсал мумкин.</p>
+<p><strong>1. Орқага қайтишдаги кириш нуқтасини тасдиқлаш</strong></p>
+<ul>
+<li>Юқорига трендда орқага қайтишни кутамиз</li>
+<li>Агар <abbr title="0–100 osillyator: ortiqcha sotib olinganlik va sotilganlikni o'lchaydi.">RSI</abbr> 40–45 га тушиб, юқорига бурила бошласа → импулс тикланмоқда → мумкин бўлган кириш</li>
+</ul>
+<p><strong>2. Дивергенсия (фарқланиш)</strong> — кучли сигнал</p>
+<ul>
+<li><strong>Буқали <abbr title="Narx va indikator yo'nalishi tafovuti — trend zaiflashuvi signali.">дивергенсия</abbr>:</strong> нарх янги минимумга тушади, <abbr title="0–100 osillyator: ortiqcha sotib olinganlik va sotilganlikni o'lchaydi.">RSI</abbr> эса йўқ (олдинги минимумдан юқори). → Сотишлар заифлашмоқда, юқорига реверсал мумкин.</li>
+<li><strong>Айиқли <abbr title="Narx va indikator yo'nalishi tafovuti — trend zaiflashuvi signali.">дивергенсия</abbr>:</strong> нарх янги максимумга чиқади, <abbr title="0–100 osillyator: ortiqcha sotib olinganlik va sotilganlikni o'lchaydi.">RSI</abbr> эса йўқ. → Харидлар заифлашмоқда, пастга реверсал мумкин.</li>
+</ul>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Narx:  /\    /\
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>      /  \  /  \      ← yangi maksimum (yuqorida)
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>     /    \/    \
@@ -5426,9 +5442,11 @@
 <a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>     /    \/  \       = ayiqli divergensiya
 <a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>              \
 </code></pre></div>
-<p><strong>3. Қизиб кетиш филтри</strong>
-- <abbr title="0–100 osillyator: ortiqcha sotib olinganlik va sotilganlikni o'lchaydi.">RSI</abbr> &gt; 75 бўлса <abbr title="Sotib olish — narx o'sishiga tikish.">лонг</abbr> кирмаслик (сигнал бўлса ҳам)
-- <abbr title="0–100 osillyator: ortiqcha sotib olinganlik va sotilganlikni o'lchaydi.">RSI</abbr> &lt; 25 бўлса <abbr title="Sotish — narx tushishiga tikish.">шорт</abbr> кирмаслик</p>
+<p><strong>3. Қизиб кетиш филтри</strong></p>
+<ul>
+<li><abbr title="0–100 osillyator: ortiqcha sotib olinganlik va sotilganlikni o'lchaydi.">RSI</abbr> &gt; 75 бўлса <abbr title="Sotib olish — narx o'sishiga tikish.">лонг</abbr> кирмаслик (сигнал бўлса ҳам)</li>
+<li><abbr title="0–100 osillyator: ortiqcha sotib olinganlik va sotilganlikni o'lchaydi.">RSI</abbr> &lt; 25 бўлса <abbr title="Sotish — narx tushishiga tikish.">шорт</abbr> кирмаслик</li>
+</ul>
 <hr />
 <h2 id="8-macd">8. <abbr title="Trend va momentum indikatori: ikki EMA farqi va signal chizig'i.">MACD</abbr></h2>
 <p><strong><abbr title="Trend va momentum indikatori: ikki EMA farqi va signal chizig'i.">MACD</abbr> (Мовинг Авераге Сонвергенсе Дивергенсе)</strong> — битта воситада <abbr title="Narxning barqaror yo'nalishi: yuqoriga, pastga yoki yon tomonga.">тренд</abbr> + моментум.</p>
@@ -5439,16 +5457,22 @@
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>Gistogramma = MACD - signal
 </code></pre></div>
 <h3 id="signallar">Сигналлар</h3>
-<p><strong>1. <abbr title="Trend va momentum indikatori: ikki EMA farqi va signal chizig'i.">MACD</abbr> ва сигнал кесишиши</strong>
-- <abbr title="Trend va momentum indikatori: ikki EMA farqi va signal chizig'i.">MACD</abbr> сигнал чизиғини <strong>пастдан юқорига</strong> кесиб ўтади → буқали сигнал
-- <abbr title="Trend va momentum indikatori: ikki EMA farqi va signal chizig'i.">MACD</abbr> сигнал чизиғини <strong>юқоридан пастга</strong> кесиб ўтади → айиқли сигнал
-- <strong>Кучли флатда нотўғри сигналлар беради</strong> — <abbr title="Narxning barqaror yo'nalishi: yuqoriga, pastga yoki yon tomonga.">тренд</abbr> билан филтрланг</p>
-<p><strong>2. Нол чизиғини кесиб ўтиш</strong>
-- <abbr title="Trend va momentum indikatori: ikki EMA farqi va signal chizig'i.">MACD</abbr> 0 дан юқори → буқалар назорат қилмоқда
-- <abbr title="Trend va momentum indikatori: ikki EMA farqi va signal chizig'i.">MACD</abbr> 0 дан паст → айиқлар назорат қилмоқда
-- 0 ни пастдан юқорига кесиб ўтиш = буқали тренднинг кучайиши</p>
-<p><strong>3. Дивергенсия</strong> (<abbr title="0–100 osillyator: ortiqcha sotib olinganlik va sotilganlikni o'lchaydi.">RSI</abbr> дагидек)
-- Нарх янги экстремумга чиқади, <abbr title="Trend va momentum indikatori: ikki EMA farqi va signal chizig'i.">MACD</abbr> эса йўқ → заифлашиш, реверсал мумкин</p>
+<p><strong>1. <abbr title="Trend va momentum indikatori: ikki EMA farqi va signal chizig'i.">MACD</abbr> ва сигнал кесишиши</strong></p>
+<ul>
+<li><abbr title="Trend va momentum indikatori: ikki EMA farqi va signal chizig'i.">MACD</abbr> сигнал чизиғини <strong>пастдан юқорига</strong> кесиб ўтади → буқали сигнал</li>
+<li><abbr title="Trend va momentum indikatori: ikki EMA farqi va signal chizig'i.">MACD</abbr> сигнал чизиғини <strong>юқоридан пастга</strong> кесиб ўтади → айиқли сигнал</li>
+<li><strong>Кучли флатда нотўғри сигналлар беради</strong> — <abbr title="Narxning barqaror yo'nalishi: yuqoriga, pastga yoki yon tomonga.">тренд</abbr> билан филтрланг</li>
+</ul>
+<p><strong>2. Нол чизиғини кесиб ўтиш</strong></p>
+<ul>
+<li><abbr title="Trend va momentum indikatori: ikki EMA farqi va signal chizig'i.">MACD</abbr> 0 дан юқори → буқалар назорат қилмоқда</li>
+<li><abbr title="Trend va momentum indikatori: ikki EMA farqi va signal chizig'i.">MACD</abbr> 0 дан паст → айиқлар назорат қилмоқда</li>
+<li>0 ни пастдан юқорига кесиб ўтиш = буқали тренднинг кучайиши</li>
+</ul>
+<p><strong>3. Дивергенсия</strong> (<abbr title="0–100 osillyator: ortiqcha sotib olinganlik va sotilganlikni o'lchaydi.">RSI</abbr> дагидек)</p>
+<ul>
+<li>Нарх янги экстремумга чиқади, <abbr title="Trend va momentum indikatori: ikki EMA farqi va signal chizig'i.">MACD</abbr> эса йўқ → заифлашиш, реверсал мумкин</li>
+</ul>
 <h3 id="macd-ishlamaydigan-holatlar"><abbr title="Trend va momentum indikatori: ikki EMA farqi va signal chizig'i.">MACD</abbr> ишламайдиган ҳолатлар</h3>
 <ul>
 <li><strong>Кичик таймфреймларда</strong> (M1–M15) — жуда кўп шовқин</li>
@@ -5473,46 +5497,60 @@
 <li><strong>Пастки тасмага тегиш</strong> — нисбатан паст нарх</li>
 </ul>
 <h3 id="bollinger-bands-strategiyalari">Боллингер Бандс стратегиялари</h3>
-<p><strong>1. Ўртачага қайтиш (меан реверсион) — флат учун</strong>
-- Нарх пастки тасмага тегди → <abbr title="Sotib olish — narx o'sishiga tikish.">лонг</abbr> қидириш
-- Нарх юқори тасмага тегди → <abbr title="Sotish — narx tushishiga tikish.">шорт</abbr> қидириш
-- Мақсад — ўрта чизиқ
-- <strong>ФАҚАТ флатда ишлайди</strong>, трендда зарар келтиради</p>
-<p><strong>2. Сқуеезе дан чиқиш</strong>
-- Тасмалар максимал даражада торайлади
-- Тасмалардан бирини ёриб ўтадиган кескин шамни кутамиз
-- Ёрилиш йўналишида кирамиз
-- Стоп — қарама-қарши тасма орқасида</p>
-<p><strong>3. «Тасма бўйлаб юриш» (валкинг тҳе банд)</strong>
-- Кучли <abbr title="Narxning barqaror yo'nalishi: yuqoriga, pastga yoki yon tomonga.">тренд</abbr> → нарх юқори (<abbr title="Sotib olish — narx o'sishiga tikish.">лонг</abbr>) ёки пастки (<abbr title="Sotish — narx tushishiga tikish.">шорт</abbr>) тасма БЎЙЛАБ кетади
-- Бу <strong><abbr title="Narxning barqaror yo'nalishi: yuqoriga, pastga yoki yon tomonga.">тренд</abbr> кучининг белгиси</strong>, реверсал сигнали эмас
-- Янги бошловчиларнинг кенг тарқалган хатоси: «юқори тасмага тегди» деб <abbr title="Sotish — narx tushishiga tikish.">шорт</abbr> қилиш</p>
+<p><strong>1. Ўртачага қайтиш (меан реверсион) — флат учун</strong></p>
+<ul>
+<li>Нарх пастки тасмага тегди → <abbr title="Sotib olish — narx o'sishiga tikish.">лонг</abbr> қидириш</li>
+<li>Нарх юқори тасмага тегди → <abbr title="Sotish — narx tushishiga tikish.">шорт</abbr> қидириш</li>
+<li>Мақсад — ўрта чизиқ</li>
+<li><strong>ФАҚАТ флатда ишлайди</strong>, трендда зарар келтиради</li>
+</ul>
+<p><strong>2. Сқуеезе дан чиқиш</strong></p>
+<ul>
+<li>Тасмалар максимал даражада торайлади</li>
+<li>Тасмалардан бирини ёриб ўтадиган кескин шамни кутамиз</li>
+<li>Ёрилиш йўналишида кирамиз</li>
+<li>Стоп — қарама-қарши тасма орқасида</li>
+</ul>
+<p><strong>3. «Тасма бўйлаб юриш» (валкинг тҳе банд)</strong></p>
+<ul>
+<li>Кучли <abbr title="Narxning barqaror yo'nalishi: yuqoriga, pastga yoki yon tomonga.">тренд</abbr> → нарх юқори (<abbr title="Sotib olish — narx o'sishiga tikish.">лонг</abbr>) ёки пастки (<abbr title="Sotish — narx tushishiga tikish.">шорт</abbr>) тасма БЎЙЛАБ кетади</li>
+<li>Бу <strong><abbr title="Narxning barqaror yo'nalishi: yuqoriga, pastga yoki yon tomonga.">тренд</abbr> кучининг белгиси</strong>, реверсал сигнали эмас</li>
+<li>Янги бошловчиларнинг кенг тарқалган хатоси: «юқори тасмага тегди» деб <abbr title="Sotish — narx tushishiga tikish.">шорт</abbr> қилиш</li>
+</ul>
 <hr />
 <h2 id="10-grafik-patternlar">10. График паттернлар</h2>
 <p>Бу нархнинг ой давомида иштирокчилар психологияси асосида графикда чизадиган шакллари.</p>
 <p><img alt="Grafik patternlar" src="../../../docs/images/chart-patterns.png" /></p>
 <h3 id="bosh-va-yelkalar-head--shoulders">Бош ва елкалар (Ҳеад &amp; Шоулдерс)</h3>
-<p><strong>Реверсал</strong> чўққи паттерни:
-- Чап елка → орқага қайтиш → бош (юқорироқ) → орқага қайтиш → ўнг елка (тахминан чап елка даражасида)
-- <strong>Бўйин чизиғи</strong> (несклине) — елкалар остидаги қўллаб-қувватлаш
-- Бўйин чизиғини пастга ёриш = <abbr title="Sotish — narx tushishiga tikish.">шорт</abbr> сигнали
-- <strong>Мақсад</strong> = бош чўққисидан бўйингача бўлган масофа, бўйндан пастга ўлчанган</p>
+<p><strong>Реверсал</strong> чўққи паттерни:</p>
+<ul>
+<li>Чап елка → орқага қайтиш → бош (юқорироқ) → орқага қайтиш → ўнг елка (тахминан чап елка даражасида)</li>
+<li><strong>Бўйин чизиғи</strong> (несклине) — елкалар остидаги қўллаб-қувватлаш</li>
+<li>Бўйин чизиғини пастга ёриш = <abbr title="Sotish — narx tushishiga tikish.">шорт</abbr> сигнали</li>
+<li><strong>Мақсад</strong> = бош чўққисидан бўйингача бўлган масофа, бўйндан пастга ўлчанган</li>
+</ul>
 <p>Кўзгу паттерни — <strong>тескари бош ва елкалар</strong> (пастда, ўсишдан олдин).</p>
 <h3 id="ikki-choqqi--ikki-tub">Икки чўққи / икки туб</h3>
-<p><strong>Реверсал</strong>:
-- Нарх икки марта даражани ёришга уринади, уддасидан чиқа олмайди
-- Икки чўққи = бўйин чизиғини ёришдан кейин <abbr title="Sotish — narx tushishiga tikish.">шорт</abbr> сигнали
-- Икки туб = <abbr title="Sotib olish — narx o'sishiga tikish.">лонг</abbr> сигнали</p>
+<p><strong>Реверсал</strong>:</p>
+<ul>
+<li>Нарх икки марта даражани ёришга уринади, уддасидан чиқа олмайди</li>
+<li>Икки чўққи = бўйин чизиғини ёришдан кейин <abbr title="Sotish — narx tushishiga tikish.">шорт</abbr> сигнали</li>
+<li>Икки туб = <abbr title="Sotib olish — narx o'sishiga tikish.">лонг</abbr> сигнали</li>
+</ul>
 <p>Чўққилар/тублар орасидаги вақт масофаси қанчалик катта бўлса, паттерн шунчалик кучли.</p>
 <h3 id="uchburchaklar">Учбурчаклар</h3>
-<p><strong>Тренд давоми:</strong>
-- <strong>Юқорига учбурчак</strong> — юқорида горизонтал қаршилик, пастда юқорига йўналган қўллаб-қувватлаш. Кўпинча юқорига ёриш.
-- <strong>Пастга учбурчак</strong> — горизонтал қўллаб-қувватлаш, пастга йўналган қаршилик. Кўпинча пастга ёриш.
-- <strong>Симметрик учбурчак</strong> — икки томон яқинлашади. Ҳар қайси томонга ёриш, йўналиш олдиндан аниқланмайди.</p>
+<p><strong>Тренд давоми:</strong></p>
+<ul>
+<li><strong>Юқорига учбурчак</strong> — юқорида горизонтал қаршилик, пастда юқорига йўналган қўллаб-қувватлаш. Кўпинча юқорига ёриш.</li>
+<li><strong>Пастга учбурчак</strong> — горизонтал қўллаб-қувватлаш, пастга йўналган қаршилик. Кўпинча пастга ёриш.</li>
+<li><strong>Симметрик учбурчак</strong> — икки томон яқинлашади. Ҳар қайси томонга ёриш, йўналиш олдиндан аниқланмайди.</li>
+</ul>
 <h3 id="bayroq--vimpel">Байроқ / вимпел</h3>
-<p><strong>Тренд давоми:</strong>
-- Кучли импулс → қисқа ёнма-ён/қийшиқ консолидация → импулс йўналишида давом этиш
-- Интрадей савдода энг кўп «савдо қилинадиган» паттерн</p>
+<p><strong>Тренд давоми:</strong></p>
+<ul>
+<li>Кучли импулс → қисқа ёнма-ён/қийшиқ консолидация → импулс йўналишида давом этиш</li>
+<li>Интрадей савдода энг кўп «савдо қилинадиган» паттерн</li>
+</ul>
 <h3 id="patternlar-haqida-muhim">Паттернлар ҳақида муҳим</h3>
 <p>⚠️ <strong>Паттернлар субъективдир.</strong> Бир хил графикни 5 трейдер ҳар хил кўради. Шунинг учун:</p>
 <ol>
@@ -5553,18 +5591,22 @@
 </table>
 <h3 id="moslashtirish-qoidasi">Мослаштириш қоидаси</h3>
 <p><strong>Савдони фақат барча таймфреймлар бир хил нарса кўрсатаётганда очинг.</strong></p>
-<p>Лонг-сетуп мисоли:
-- D1: юқорига <abbr title="Narxning barqaror yo'nalishi: yuqoriga, pastga yoki yon tomonga.">тренд</abbr> (HH/HL)
-- H4: нарх EMA200 дан юқори, қўллаб-қувватлаш зонасига орқага қайтди
-- H1: EMA50 дан буқали паттерн (болға, қамраб олиш)</p>
+<p>Лонг-сетуп мисоли:</p>
+<ul>
+<li>D1: юқорига <abbr title="Narxning barqaror yo'nalishi: yuqoriga, pastga yoki yon tomonga.">тренд</abbr> (HH/HL)</li>
+<li>H4: нарх EMA200 дан юқори, қўллаб-қувватлаш зонасига орқага қайтди</li>
+<li>H1: EMA50 дан буқали паттерн (болға, қамраб олиш)</li>
+</ul>
 <p>Агар D1 тушувчи, H1 эса «буқали реверсал» чизаётган бўлса — бу <strong>контртренддир</strong> ва деярли ҳар доим тузоқ.</p>
 <hr />
 <h2 id="12-indikatorlarni-ortiqcha-toplash-haqida">12. Индикаторларни ортиқча тўплаш ҳақида</h2>
-<p>Кенг тарқалган хато: платформани очиб, «ишончлилик учун» 7 та индикатор осиш. Бу:
-- қарор қабул қилишни секинлаштиради,
-- <strong>назорат иллузияси</strong> яратади,
-- қарама-қарши сигналлар беради (бири буй, бошқаси селл — фалаж),
-- аниқликни оширмайди.</p>
+<p>Кенг тарқалган хато: платформани очиб, «ишончлилик учун» 7 та индикатор осиш. Бу:</p>
+<ul>
+<li>қарор қабул қилишни секинлаштиради,</li>
+<li><strong>назорат иллузияси</strong> яратади,</li>
+<li>қарама-қарши сигналлар беради (бири буй, бошқаси селл — фалаж),</li>
+<li>аниқликни оширмайди.</li>
+</ul>
 <h3 id="yangi-boshlovchi-uchun-minimal-toplam">Янги бошловчи учун минимал тўплам</h3>
 <ol>
 <li><strong>Нарх + шамлар</strong> (ҳар доим)</li>
@@ -5598,11 +5640,11 @@
 <a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>
 <a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>─── BAJARISH ───
 <a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a>☐ Stop hisoblab qo'yildimi (swing / daraja orqasida)?
-<a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a>☐ Teyk hisoblandimi, R:R ≥ 1:2?
+<a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a>☐ Teyk hisoblandimi, R:R ≥ 1:1.5 (maqsad 1:2)?
 <a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a>☐ Pozitsiya hajmi = 0.5–1% xavf?
 <a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a>
 <a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a>─── YANGILIKLAR FILTRI ───
-<a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a>☐ Keyingi 2 soatda qizil yangiliklar yo'qmi?
+<a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a>☐ Kirishdan 30 daqiqa oldin va keyin qizil yangiliklar yo'qmi?
 <a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a>☐ Juma kechqurun emasmi (bozor yopiladi)?
 <a id="__codelineno-3-22" name="__codelineno-3-22" href="#__codelineno-3-22"></a>
 <a id="__codelineno-3-23" name="__codelineno-3-23" href="#__codelineno-3-23"></a>─── PSIXOLOGIYA ───
@@ -5678,7 +5720,7 @@
     <span class="md-icon" title="Oxirgi yangilanish">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="24-dekabr, 2026 06:41:51 UTC">24-декабр, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="1-yanvar, 2027 10:21:18 UTC">1-январ, 2027</span>
   </span>
 
     
@@ -5977,7 +6019,7 @@
       
     
   
-  <script src="../../../javascripts/widgets/chapter-quiz.js?v=20261228142954"></script>
+  <script src="../../../javascripts/widgets/chapter-quiz.js?v=20270101113354"></script>
   
 
   </body>

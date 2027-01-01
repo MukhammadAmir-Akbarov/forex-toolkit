@@ -4375,9 +4375,9 @@ as an example of what you must <strong>not</strong> do.</p>
 <td><strong>inverse</strong>, weaker</td>
 </tr>
 <tr>
-<td>Active hours (UTC)</td>
-<td>8:00-17:00</td>
-<td><strong>13:00-22:00</strong> (London+NY)</td>
+<td>Active hours (UTC, winter; one hour earlier in summer)</td>
+<td>08:00–17:00 (London)</td>
+<td><strong>13:00–22:00</strong> (New York)</td>
 </tr>
 <tr>
 <td>Correlation with equities</td>
@@ -4394,13 +4394,15 @@ as an example of what you must <strong>not</strong> do.</p>
 <hr />
 <h2 id="-when-gold-moves-the-most">📅 When gold moves the most</h2>
 <h3 id="by-day-of-the-week">By day of the week</h3>
-<p>From the channel's 2024 statistics:
-- <strong>Monday</strong> — slow start, traps
-- <strong>Tuesday-Thursday</strong> — the main moves
-- <strong>Friday</strong> — high <abbr title="The size of price swings over a period.">volatility</abbr> into the NY close</p>
+<p>From the channel's 2024 statistics:</p>
+<ul>
+<li><strong>Monday</strong> — slow start, traps</li>
+<li><strong>Tuesday-Thursday</strong> — the main moves</li>
+<li><strong>Friday</strong> — high <abbr title="The size of price swings over a period.">volatility</abbr> into the NY close</li>
+</ul>
 <h3 id="by-time-of-day-utc">By time of day (UTC)</h3>
 <pre class="mermaid"><code>gantt
-    title XAUUSD activity throughout the day (UTC)
+    title XAUUSD activity throughout the day (UTC, winter)
     dateFormat HH:mm
     axisFormat %H:%M
 
@@ -4410,7 +4412,7 @@ as an example of what you must <strong>not</strong> do.</p>
     London + NY (peak) :crit, 13:00, 17:00
     NY (continuation) :17:00, 22:00
     After NY close :22:00, 24:00</code></pre>
-<p><strong>Peak activity:</strong> 13:00-17:00 UTC (when both London and New York are trading simultaneously).</p>
+<p><strong>Peak activity:</strong> when both London and New York are trading simultaneously — 13:00–17:00 UTC = 18:00–22:00 Tashkent in winter, 12:00–16:00 UTC = 17:00–21:00 Tashkent in summer.</p>
 <h3 id="by-news-event-what-moves-gold">By news event (what moves gold)</h3>
 <table>
 <thead>
@@ -4424,27 +4426,27 @@ as an example of what you must <strong>not</strong> do.</p>
 <tr>
 <td><strong>NFP</strong> (Non-Farm Payrolls)</td>
 <td>🔴 Enormous</td>
-<td>1st Friday of the month, 12:30 UTC</td>
+<td>1st Friday of the month, winter 13:30 UTC (18:30 Tashkent), summer 12:30 UTC (17:30)</td>
 </tr>
 <tr>
 <td><strong>CPI</strong> (US inflation)</td>
 <td>🔴 Enormous</td>
-<td>~10th–15th, 12:30 UTC</td>
+<td>~10th–15th, winter 13:30 UTC (18:30 Tashkent), summer 12:30 UTC (17:30)</td>
 </tr>
 <tr>
 <td><strong>FOMC</strong> (Fed meeting)</td>
 <td>🔴 Enormous</td>
-<td>8 times a year, 18:00 UTC</td>
+<td>8 times a year, winter 19:00 UTC (00:00 Tashkent), summer 18:00 UTC (23:00)</td>
 </tr>
 <tr>
-<td><strong>Powell speech</strong></td>
+<td><strong>Fed Chair speech</strong></td>
 <td>🔴 Enormous</td>
 <td>as scheduled</td>
 </tr>
 <tr>
 <td><strong>GDP</strong> (US GDP)</td>
 <td>🟠 Strong</td>
-<td>quarterly, 12:30 UTC</td>
+<td>quarterly, winter 13:30 UTC (18:30 Tashkent), summer 12:30 UTC (17:30)</td>
 </tr>
 <tr>
 <td><strong>PPI</strong> (US PPI)</td>
@@ -4575,15 +4577,15 @@ While the balance is small, practise on a demo or a cent account.</p>
     "explain": "No 'feel for the instrument' cancels the math: risk ≤ 1% of the deposit, position size is calculated from the stop-loss."
   },
   {
-    "q": "During which hours (UTC) is gold most active?",
+    "q": "During which hours (UTC, winter) is gold most active?",
     "options": [
       "00:00–06:00",
-      "13:00–22:00 — the London/New York overlap",
+      "13:00–17:00 — the London/New York overlap",
       "22:00–07:00",
       "The same around the clock"
     ],
     "answer": 1,
-    "explain": "Gold's main moves happen in London and especially during the New York overlap."
+    "explain": "Gold's main moves happen in London and especially during the New York overlap (one hour earlier in summer: 12:00–16:00 UTC)."
   }
 ]
 </script>
@@ -4625,7 +4627,7 @@ While the balance is small, practise on a demo or a cent account.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 23, 2026 19:29:55 UTC">December 23, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="January 1, 2027 10:21:18 UTC">January 1, 2027</span>
   </span>
 
     
@@ -4924,7 +4926,7 @@ While the balance is small, practise on a demo or a cent account.</p>
       
     
   
-  <script src="../../../javascripts/widgets/chapter-quiz.js?v=20261228142949"></script>
+  <script src="../../../javascripts/widgets/chapter-quiz.js?v=20270101113351"></script>
   
 
   </body>

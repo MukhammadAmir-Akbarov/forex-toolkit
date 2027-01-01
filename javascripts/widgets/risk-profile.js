@@ -25,7 +25,7 @@
 
   var T = F.pick({
     ru: {
-      start: "Начать тест", intro: "30 вопросов, около 10 минут. Отвечай честно — результат видишь только ты, он остаётся в браузере и никуда не отправляется.",
+      start: "Начать тест", intro: "30 вопросов, около 10 минут. Отвечай честно — результат видишь только ты, он остаётся в браузере и никуда не отправляется. С клавиатуры: стрелки — выбрать вариант, Enter или пробел — дальше.",
       of: function (i, n) { return "Вопрос " + i + " из " + n; },
       back: "Назад", retake: "Пройти заново", result: "Твой результат",
       score: "Баллы", weakTitle: "Слабые зоны — с них и начинай",
@@ -46,7 +46,7 @@
       }
     },
     en: {
-      start: "Start the test", intro: "30 questions, about 10 minutes. Answer honestly — only you see the result, it stays in your browser and is never sent anywhere.",
+      start: "Start the test", intro: "30 questions, about 10 minutes. Answer honestly — only you see the result, it stays in your browser and is never sent anywhere. Keyboard: arrows choose an option, Enter or Space moves on.",
       of: function (i, n) { return "Question " + i + " of " + n; },
       back: "Back", retake: "Take it again", result: "Your result",
       score: "Points", weakTitle: "Weak areas — start here",
@@ -67,7 +67,7 @@
       }
     },
     uz: {
-      start: "Testni boshlash", intro: "30 ta savol, taxminan 10 daqiqa. Rostini javob bering — natijani faqat siz ko'rasiz, u brauzeringizda qoladi va hech qayerga yuborilmaydi.",
+      start: "Testni boshlash", intro: "30 ta savol, taxminan 10 daqiqa. Rostini javob bering — natijani faqat siz ko'rasiz, u brauzeringizda qoladi va hech qayerga yuborilmaydi. Klaviaturada: yo'nalish tugmalari — variant tanlash, Enter yoki bo'sh joy tugmasi — keyingi savol.",
       of: function (i, n) { return i + " / " + n + "-savol"; },
       back: "Orqaga", retake: "Qayta topshirish", result: "Sizning natijangiz",
       score: "Ball", weakTitle: "Zaif tomonlar — shulardan boshlang",
@@ -189,11 +189,25 @@
         F.escape(T.back) + '</button></div>' : "") +
       '</div>';
 
-    var first = root.querySelector('input[name="rp-answer"]');
+    var first = root.querySelector('input[name="rp-answer"]:checked') ||
+      root.querySelector('input[name="rp-answer"]');
     if (first) first.focus();
+    // Стрелка в radio-группе сама выбирает вариант и шлёт click, как мышь.
+    // Это ещё просмотр, а не ответ: дальше ведут только клик, Enter и пробел.
+    var browsing = false;
     root.querySelectorAll('input[name="rp-answer"]').forEach(function (input) {
-      input.addEventListener("change", function () {
+      input.addEventListener("keydown", function (event) {
+        browsing = event.key.indexOf("Arrow") === 0;
+        // repeat: зажатый Enter не должен пролистать тест до конца.
+        if (event.key === "Enter" && !event.repeat) {
+          event.preventDefault();
+          input.click();
+        }
+      });
+      input.addEventListener("keyup", function () { browsing = false; });
+      input.addEventListener("click", function () {
         answers[step] = Number(input.value);
+        if (browsing) return;
         step++;
         if (step >= questions.length) renderResult();
         else renderStep();
