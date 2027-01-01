@@ -1,4 +1,4 @@
-const CACHE = "fx-toolkit-v6";
+const CACHE = "fx-toolkit-v7";
 const CORE = [
   "./",
   "./en/",
@@ -36,6 +36,11 @@ const CORE = [
   "./javascripts/widgets/monte-carlo.js",
   "./javascripts/widgets/risk-of-ruin.js",
   "./javascripts/widgets/journal.js",
+  "./javascripts/widgets/journal-money.js",
+  "./javascripts/widgets/journal-entry.js",
+  "./javascripts/widgets/journal-report.js",
+  "./javascripts/widgets/account-compare.js",
+  "./javascripts/widgets/plan-limits.js",
   "./javascripts/widgets/replay.js",
   "./javascripts/widgets/_share-card.js",
   "./javascripts/widgets/dashboard.js",

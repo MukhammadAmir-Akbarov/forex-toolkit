@@ -2,6 +2,7 @@
  * Калькулятор размера позиции — общая логика для всех локалей.
  * compute() идентичен tools/position_calculator.py:
  *   lots = (balance * risk% / 100) / (stopPips * pipValue), округление вниз до 0.01.
+ * Центовый счёт: баланс и цена пипса в 100 раз меньше, формула та же.
  * pip value: статичная таблица либо live-курс (api.frankfurter.app / ECB).
  * Строки локализованы через таблицу T; математика и id-шники — единые.
  */
@@ -33,6 +34,13 @@
       minLot: function (actual, planned) {
         return "⚠️ Для твоего риска нужно меньше 0.01 лота, а это минимум брокера. С 0.01 лота ты рискуешь " + actual + " вместо " + planned + ". Лучше пропустить сделку или найти вход с более близким стопом.";
       },
+      tryCent: "На центовом счёте лот обычно в 100 раз меньше: выбери его в поле «Тип счёта» и сравни.",
+      centBalance: "Депозит (центы, USC)",
+      centUsd: function (usd) { return "В долларах это " + usd + "."; },
+      centNote: function (lots, standard) {
+        return "🪙 " + lots + " — это лот центового счёта. По деньгам он равен " + standard +
+          " обычного лота. Расчёт верен, если у брокера пипс EUR/USD на 1 лот центового счёта стоит 10 центов. Сверь это и минимальный лот в условиях счёта.";
+      },
     },
     en: {
       errBalance: "Balance must be greater than 0.",
@@ -55,6 +63,13 @@
       minLot: function (actual, planned) {
         return "⚠️ Your risk needs less than 0.01 lot, which is the broker minimum. With 0.01 lot you risk " + actual + " instead of " + planned + ". Better skip the trade or find an entry with a closer stop.";
       },
+      tryCent: "On a cent account the lot is usually 100 times smaller: pick it under “Account type” and compare.",
+      centBalance: "Account balance (cents, USC)",
+      centUsd: function (usd) { return "In dollars that is " + usd + "."; },
+      centNote: function (lots, standard) {
+        return "🪙 " + lots + " is a cent-account lot. In money it equals " + standard +
+          " of a standard lot. The result holds if one EUR/USD pip on 1 lot of your broker's cent account is worth 10 cents. Check that and the minimum lot in the account terms.";
+      },
     },
     uz: {
       errBalance: "Balans 0 dan katta bo'lishi kerak.",
@@ -76,6 +91,13 @@
       },
       minLot: function (actual, planned) {
         return "⚠️ Sizning xavfingiz uchun 0.01 lotdan kam kerak, bu esa broker minimumi. 0.01 lot bilan " + planned + " o'rniga " + actual + " xavf ostida bo'ladi. Savdoni o'tkazib yuboring yoki stop yaqinroq bo'lgan kirishni toping.";
+      },
+      tryCent: "Sent hisobida lot odatda 100 baravar kichik: uni «Hisob turi» maydonida tanlab, solishtiring.",
+      centBalance: "Hisob balansi (sent, USC)",
+      centUsd: function (usd) { return "Dollarda bu " + usd + "."; },
+      centNote: function (lots, standard) {
+        return "🪙 " + lots + " — bu sent hisobining loti. Pul hisobida u oddiy lotning " + standard +
+          " qismiga teng. Brokeringizning sent hisobida 1 lot uchun EUR/USD pipi 10 sent tursa, hisob-kitob to'g'ri. Buni va eng kichik lotni hisob shartlaridan tekshiring.";
       },
     },
   });
@@ -119,26 +141,39 @@
     return { value: pipValueQuote * quoteToUsd, source: "ECB: " + quote + "/USD = " + quoteToUsd.toFixed(4) };
   }
 
-  function compute(balance, riskPct, stopPips, pipValue) {
+  // cent — баланс введён в центах, а лот в 100 раз меньше обычного. Всё, что
+  // возвращаем, в долларах; лоты — того счёта, который выбран.
+  function compute(balance, riskPct, stopPips, pipValue, cent) {
+    if (cent) {
+      balance /= 100;
+      pipValue /= 100;
+    }
     var riskAmount = (balance * riskPct) / 100;
     var lots = riskAmount / (stopPips * pipValue);
     var lotsRounded = Math.floor(lots * 100 + 1e-9) / 100;
     if (lotsRounded < 0.01) lotsRounded = 0.01;
     var actualRisk = lotsRounded * stopPips * pipValue;
     var actualRiskPct = (actualRisk / balance) * 100;
-    return { riskAmount: riskAmount, lots: lots, lotsRounded: lotsRounded, actualRisk: actualRisk, actualRiskPct: actualRiskPct };
+    return { balance: balance, pipValue: pipValue, riskAmount: riskAmount, lots: lots, lotsRounded: lotsRounded, actualRisk: actualRisk, actualRiskPct: actualRiskPct };
   }
+  window.__fxPosition = compute;
 
   var fmtPct = function (v) { return v.toFixed(2) + "%"; };
   var fmtLots = function (v) { return v.toFixed(4); };
   var fmtLotsR = function (v) { return v.toFixed(2); };
+
+  var account = document.getElementById("pc-account");
+  var balanceInput = document.getElementById("pc-balance");
+  var balanceLabel = document.getElementById("pc-balance-label");
+  var usdLabel = balanceLabel.textContent;
 
   var runs = 0;
 
   async function recalc(event) {
     // Курс приходит с задержкой: ответ по прошлой паре не должен затереть новую.
     var run = ++runs;
-    var balance = parseFloat(document.getElementById("pc-balance").value);
+    var balance = parseFloat(balanceInput.value);
+    var cent = account.value === "cent";
     var riskPct = parseFloat(document.getElementById("pc-risk").value);
     var stopPips = parseFloat(document.getElementById("pc-stop").value);
     var pair = document.getElementById("pc-pair").value;
@@ -147,6 +182,9 @@
     var result = document.getElementById("pc-result");
     var warnings = document.getElementById("pc-warnings");
     warnings.innerHTML = "";
+    balanceLabel.textContent = cent ? T.centBalance : usdLabel;
+    document.getElementById("pc-balance-usd").textContent =
+      cent && balance > 0 ? T.centUsd(F.money(balance / 100)) : "";
 
     var errors = [];
     if (!(balance > 0)) errors.push(T.errBalance);
@@ -179,17 +217,21 @@
       }
     }
 
-    var r = compute(balance, riskPct, stopPips, pipValue);
+    var r = compute(balance, riskPct, stopPips, pipValue, cent);
+    // Терминал центового счёта показывает центы, а человек думает в долларах — пишем оба.
+    var sum = function (usd) {
+      return cent ? F.int(Math.round(usd * 1e4) / 100) + "¢ (" + F.money(usd, 4) + ")" : F.money(usd);
+    };
 
-    document.getElementById("pc-out-balance").textContent = F.money(balance);
-    document.getElementById("pc-out-risk-plan").textContent = fmtPct(riskPct) + " = " + F.money(r.riskAmount);
+    document.getElementById("pc-out-balance").textContent = sum(r.balance);
+    document.getElementById("pc-out-risk-plan").textContent = fmtPct(riskPct) + " = " + sum(r.riskAmount);
     document.getElementById("pc-out-stop").textContent = stopPips + T.pips +
       (F.pip.isGold(pair) ? T.move(F.money(stopPips * F.pip.size(pair))) : "");
     document.getElementById("pc-out-pair").textContent = pair;
-    document.getElementById("pc-out-pip").textContent = F.money(pipValue) + T.pipUnit + " (" + pipSource + ")";
+    document.getElementById("pc-out-pip").textContent = sum(r.pipValue) + T.pipUnit + " (" + pipSource + ")";
     document.getElementById("pc-out-lots-exact").textContent = fmtLots(r.lots);
     document.getElementById("pc-out-lots-rounded").textContent = fmtLotsR(r.lotsRounded);
-    document.getElementById("pc-out-actual").textContent = F.money(r.actualRisk) + " (" + fmtPct(r.actualRiskPct) + ")";
+    document.getElementById("pc-out-actual").textContent = sum(r.actualRisk) + " (" + fmtPct(r.actualRiskPct) + ")";
 
     // I21: показываем реальный риск в сумах, если задан курс USD→UZS.
     var uzs = parseFloat(document.getElementById("pc-uzs").value);
@@ -214,8 +256,12 @@
     }
     if (r.lots < 0.01 - 1e-9) {
       cls = cls === "ok" ? "warn" : cls;
-      warnings.innerHTML += '<div class="pc-warn">' + T.minLot(F.money(r.actualRisk), F.money(r.riskAmount)) + " " +
-        F.pip.depositNote(stopPips, pipValue, riskPct) + "</div>";
+      warnings.innerHTML += '<div class="pc-warn">' + T.minLot(sum(r.actualRisk), sum(r.riskAmount)) + " " +
+        F.pip.depositNote(stopPips, r.pipValue, riskPct) + (cent ? "" : " " + T.tryCent) + "</div>";
+    }
+    if (cent) {
+      warnings.innerHTML += '<div class="pc-warn pc-info">' +
+        T.centNote(fmtLotsR(r.lotsRounded), fmtLots(r.lotsRounded / 100)) + "</div>";
     }
     if (F.pip.isGold(pair)) {
       warnings.innerHTML += '<div class="pc-warn pc-info">' + F.pip.goldNote(stopPips, pipValue) + "</div>";
@@ -231,10 +277,21 @@
     }
   }
 
-  ["pc-balance", "pc-risk", "pc-stop", "pc-pair", "pc-live", "pc-uzs"].forEach(function (id) {
+  // Сумма остаётся той же: $100 становятся 10 000 центов и обратно.
+  account.addEventListener("change", function () {
+    if (!(balanceInput.value > 0)) return;
+    balanceInput.value = account.value === "cent" ? Math.round(balanceInput.value * 10000) / 100 : balanceInput.value / 100;
+  });
+  ["pc-account", "pc-balance", "pc-risk", "pc-stop", "pc-pair", "pc-live", "pc-uzs"].forEach(function (id) {
     var el = document.getElementById(id);
     el.addEventListener("input", recalc);
     el.addEventListener("change", recalc);
+  });
+  var pairSelect = document.getElementById("pc-pair");
+  F.pip.priceStop(document.getElementById("pc-price-stop"), document.getElementById("pc-stop"), {
+    pair: function () { return pairSelect.value; },
+    size: function () { return F.pip.size(pairSelect.value); },
+    watch: [pairSelect]
   });
   document.getElementById("pc-calc-btn").addEventListener("click", recalc);
 

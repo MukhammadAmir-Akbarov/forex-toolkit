@@ -37,6 +37,11 @@
    :focus-visible — иначе страница прыгала бы от нажатия пальцем. */
 #mentor-check-widget input:focus-visible { scroll-margin-block:7.5rem 14rem }
 @media(max-height:560px){#mc-verdict.is-check,#mc-verdict.is-stop{position:static}#mentor-check-widget input:focus-visible{scroll-margin-block:7.5rem 2rem}}
+/* «Стоп ценой» в калькуляторе позиции и в «Перед сделкой». */
+.fx-price-stop { grid-column:1/-1;min-width:0 }
+.fx-price-stop details { margin:0 }
+.fx-price-stop__fields { display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.8rem;margin:.8rem 0 }
+.fx-price-stop__fields input,.fx-price-stop__fields select { width:100%;box-sizing:border-box }
 .fx-chart { display:block;width:100%;height:auto;margin-top:1rem;border:1px solid var(--md-default-fg-color--lightest);border-radius:8px }
 @media(max-width:700px){.fx-tool-grid,.fx-position-row,.fx-metrics{grid-template-columns:1fr}.fx-position-row .fx-remove{width:100%}}
 
@@ -133,13 +138,14 @@
 .pc-result-row {
   display: flex;
   justify-content: space-between;
+  gap: 0.8rem;
   font-size: 0.92rem;
   padding: 0.2rem 0;
   border-bottom: 1px dashed var(--md-default-fg-color--lightest);
 }
 
 .pc-result-row span:first-child { color: var(--md-default-fg-color--light); }
-.pc-result-row span:last-child { font-weight: 600; font-family: var(--md-code-font-family); }
+.pc-result-row span:last-child { text-align: right; font-weight: 600; font-family: var(--md-code-font-family); }
 
 .pc-headline {
   font-size: 2.2rem;
@@ -490,6 +496,25 @@
   font: inherit;
 }
 .journal-review-wide { grid-column: 1 / -1; }
+/* Ручная запись, отметки и сравнение счетов (journal-entry.js, account-compare.js) */
+.md-typeset .journal-manual { margin: 1rem 0 0; font-size: 0.82rem; }
+.journal-marks__group { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.7rem; }
+.journal-marks__group > span { flex: 1 0 100%; font-size: 0.78rem; font-weight: 600; }
+.journal-button:disabled { opacity: 0.5; cursor: default; }
+#account-compare th,
+#account-compare td { white-space: normal; }
+/* Отчёт за неделю или месяц и стоп-правила (journal-report.js) */
+.journal-weekly-report .journal-actions { align-items: center; justify-content: flex-start; }
+.journal-weekly__metrics strong { overflow-wrap: anywhere; }
+.journal-curve { display: block; width: 100%; }
+.journal-curve line { stroke: var(--md-default-fg-color--lighter); stroke-dasharray: 4; }
+.journal-curve polyline { fill: none; stroke: #3b82f6; stroke-width: 2; }
+.journal-curve .is-plus { fill: #16a34a; }
+.journal-curve .is-minus { fill: #dc2626; }
+.journal-curve__ends { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.72rem; }
+@media (max-width: 600px) {
+  .journal-widget .journal-weekly__metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 .journal-dashboard { display: none; margin-top: 1.2rem; }
 .journal-filters {
   display: grid;
@@ -764,8 +789,10 @@
 
 /* Onboarding wizard on the home page */
 .fx-onboarding { margin: 1.4rem 0; }
+.md-typeset .fx-onboarding summary { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+.fx-onboarding details .calc-widget { border: 0; padding: 0; margin: 0.8rem 0; background: none; }
 .fx-onb__q { border: 0; padding: 0; margin: 0 0 0.9rem; }
-.fx-onb__q label { display: block; padding: 0.25rem 0; cursor: pointer; }
+.fx-onb__q label { display: flex; align-items: center; gap: 0.5rem; padding: 0.25rem 0; cursor: pointer; }
 .fx-onboarding ol li { margin-bottom: 0.4rem; }
 
 /* Мобильная ширина: таблицы результатов шире экрана в 375px (сложный процент —
@@ -844,3 +871,21 @@
 .mc-verdict.warn { border-left-color: #f59e0b; background: rgba(245,158,11,0.07); }
 .mc-verdict.bad  { border-left-color: #dc2626; background: rgba(220,38,38,0.07); }
 .mc-verdict strong { display: block; font-size: 1.05rem; margin-bottom: 0.4rem; }
+
+/* ── Подписка на сигналы (tools/signal-cost) ─────────────────────────── */
+.signal-sub { text-align: center; margin: -0.6rem 0 1rem; }
+.md-typeset ol.signal-steps { list-style: none; margin: 0 0 0.8rem; padding: 0; }
+.md-typeset ol.signal-steps li {
+  display: grid;
+  grid-template-columns: 4.2rem 1fr 3.4rem;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.3rem;
+  font-size: 0.75rem;
+}
+.signal-steps b { text-align: right; font-family: var(--md-code-font-family); }
+.signal-bar { height: 0.7rem; border-radius: 999px; overflow: hidden; background: var(--md-default-fg-color--lightest); }
+.signal-bar i { display: block; height: 100%; min-width: 2px; background: var(--md-primary-fg-color); }
+
+/* ── Тексты заявлений (uz/money-sent): строки переносятся, а не уезжают вбок ── */
+.md-typeset .letter pre > code { white-space: pre-wrap; overflow-wrap: anywhere; }

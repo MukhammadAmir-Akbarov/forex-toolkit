@@ -1146,6 +1146,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../practice/first-trade-phone/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    📱 Демо-счёт и первая сделка с телефона
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../practice/gold-trading/" class="md-nav__link">
         
   
@@ -1363,6 +1391,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/copy-trading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    👥 Копитрейдинг и ПАММ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1470,6 +1526,34 @@
     
   
     🆘 Ответственная торговля
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lost-deposit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Я слил депозит — что делать
   
 
     
@@ -2787,6 +2871,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../tools/signal-cost/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    📨 Цена подписки на сигналы
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tools/prop-challenge/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    🎟️ Проп-фирма и шанс пройти
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../tools/risk-exposure-calculator/" class="md-nav__link">
         
   
@@ -3811,7 +3951,7 @@
   <span class="md-ellipsis">
     
   
-    ❓ Forex nima? (с чего начать)
+    ❓ Forex nima?
   
 
     
@@ -3924,6 +4064,34 @@
     
   
     🚨 Защита от скама
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../uz/money-sent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Я уже перевёл деньги
   
 
     
@@ -4460,7 +4628,7 @@
   <input type="checkbox" id="pt-cb-1" aria-labelledby="pt-title-1" onclick="event.stopPropagation(); ptSync(1)">
   <div class="pretrade-item-text">
     <div class="pretrade-item-title" id="pt-title-1">💰 Риск ≤ 1% от депозита</div>
-    <div class="pretrade-item-hint">Размер лота рассчитан так, что потеря по этой сделке не превысит 1% счёта</div>
+    <div class="pretrade-item-hint">Размер лота рассчитан так, что потеря по этой сделке не превысит лимит. Потолок — 1% счёта</div>
   </div>
 </div>
 
@@ -4508,7 +4676,7 @@
   <input type="checkbox" id="pt-cb-7" aria-labelledby="pt-title-7" onclick="event.stopPropagation(); ptSync(7)">
   <div class="pretrade-item-text">
     <div class="pretrade-item-title" id="pt-title-7">🔢 Дневной лимит сделок не превышен</div>
-    <div class="pretrade-item-hint">Сегодня я ещё не достиг своего максимума сделок за день (обычно 2–3 максимум)</div>
+    <div class="pretrade-item-hint">Сегодня я ещё не достиг своего максимума сделок за день (обычно 2–3) и не дошёл до дневного лимита убытка</div>
   </div>
 </div>
 
@@ -4574,20 +4742,9 @@
 
   window.ptCheck = function () {
     var failed = [];
-    var labels = [
-      'Стоп-лосс выставлен',
-      'Риск ≤ 1% от депозита',
-      'Размер позиции посчитан калькулятором',
-      'Это не отыгрыш (revenge trade)',
-      'Проверен экономический календарь',
-      'Сетап соответствует торговому плану',
-      'RR ≥ 1.5',
-      'Дневной лимит сделок не превышен'
-    ];
-
     for (var i = 0; i < TOTAL; i++) {
       if (!document.getElementById('pt-cb-' + i).checked) {
-        failed.push(labels[i]);
+        failed.push(document.getElementById('pt-title-' + i).textContent);
       }
     }
 
@@ -4657,6 +4814,8 @@
 }());
 </script>
 
+<div id="plan-limits"></div>
+
 <hr />
 <h2 id="-зачем-каждый-пункт">📖 Зачем каждый пункт</h2>
 <h3 id="1-стоп-лосс-выставлен">1. Стоп-лосс выставлен</h3>
@@ -4705,6 +4864,7 @@
 </table>
 <h3 id="8-дневной-лимит-сделок">8. Дневной лимит сделок</h3>
 <p>Больше сделок — не значит больше прибыли. У новичков «перегруз» (overtrading) — одна из топ-3 причин слива. Реши заранее: максимум <strong>2–3 сделки в день</strong>. Если лимит достигнут — компьютер закрыт.</p>
+<p>Свои числа впиши под чек-листом, в «Мои лимиты», или в <a href="../trading-plan-template/">торговом плане</a>. Лимиты там одни и те же, и их же проверяет <a href="../../tools/trade-desk/">«Перед сделкой»</a>.</p>
 <hr />
 <h2 id="-что-делать-если-не-можешь-поставить-галочку">🧠 Что делать, если не можешь поставить галочку?</h2>
 <div class="admonition danger">
@@ -4767,7 +4927,7 @@
     <span class="md-icon" title="Последнее обновление">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="1 января 2027 г. 11:56:15 UTC">1 января 2027 г.</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="1 января 2027 г. 12:51:28 UTC">1 января 2027 г.</span>
   </span>
 
     
@@ -5065,6 +5225,8 @@
         <script src="../../javascripts/hero.js"></script>
       
     
+  
+  <script src="../../javascripts/widgets/plan-limits.js?v=20270101134648"></script>
   
 
   </body>

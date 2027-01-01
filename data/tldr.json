@@ -115,9 +115,9 @@
     "uz": "Butun loyiha bitta sxemada: darslik, asboblar va amaliyot qanday bog'langan. Bo'limlar orasida adashganda foydali."
   },
   "extras/pre-trade-check": {
-    "ru": "Интерактивный «зелёный свет» перед входом: шесть вопросов, и только потом кнопка Buy. Пропустил хоть один — сделки нет.",
-    "en": "An interactive “green light” before entry: six questions, and only then the Buy button. Miss even one — no trade.",
-    "uz": "Kirishdan oldingi interaktiv «yashil chiroq»: olti savol va faqat shundan keyin Buy tugmasi. Bittasini o'tkazsan — bitim yo'q."
+    "ru": "Интерактивный «зелёный свет» перед входом: восемь вопросов, и только потом кнопка Buy. Пропустил хоть один — сделки нет.",
+    "en": "An interactive “green light” before entry: eight questions, and only then the Buy button. Miss even one — no trade.",
+    "uz": "Kirishdan oldingi interaktiv «yashil chiroq»: sakkizta savol va faqat shundan keyin Buy tugmasi. Bittasini o'tkazib yuborsangiz — bitim yo'q."
   },
   "extras/progress": {
     "ru": "Трекер пути новичка: галочки по этапам от первого урока до реала. Прогресс хранится в браузере и мотивирует не бросить на середине.",
@@ -128,6 +128,11 @@
     "ru": "Главный навык трейдера — не анализ, а самоконтроль: FOMO, месть рынку, страх входа. Страница про то, как не быть своим же врагом.",
     "en": "A trader's core skill is not analysis but self-control: FOMO, revenge trading, fear of entry. A page about not being your own enemy.",
     "uz": "Treyderning asosiy mahorati — tahlil emas, o'zini boshqarish: FOMO, bozordan qasos, kirish qo'rquvi. O'z dushmaning bo'lmaslik haqida sahifa."
+  },
+  "extras/lost-deposit": {
+    "ru": "Сегодня — не пополнять и не оставаться одному. Завтра — посчитать долги. Через неделю — разобрать сделки. Тех, кто обещает вернуть деньги за процент, не слушай.",
+    "en": "Today — don't top up and don't stay alone. Tomorrow — count your debts. In a week — review the trades. Don't listen to anyone who offers to recover your money for a percentage.",
+    "uz": "Bugun — hisobni to'ldirmang va yolg'iz qolmang. Ertaga — qarzlarni hisoblang. Bir haftadan keyin — savdolarni tahlil qiling. Pulni foiz evaziga qaytarishni va'da qilganlarga quloq solmang."
   },
   "extras/responsible-trading": {
     "ru": "Граница между торговлей и игровой зависимостью: признаки, лимиты, куда обращаться. Если узнал себя — остановись, это важнее стратегии.",
@@ -155,9 +160,9 @@
     "uz": "O'zi yozib olish uchun qisqa ssenariylar seriyasi: mavzular, huklar, tuzilma. Boshqalarga tushuntirib o'rganadiganlar uchun."
   },
   "first-15": {
-    "ru": "Что сделать в первые 15 минут на сайте: прочитать главное, открыть демо, посчитать риск. Быстрый старт без блужданий.",
-    "en": "What to do in your first 15 minutes on the site: read the essentials, open a demo, compute risk. A fast start without wandering.",
-    "uz": "Saytdagi birinchi 15 daqiqada nima qilish kerak: asosiyini o'qish, demo ochish, xavfni hisoblash. Adashmagan holda tezkor start."
+    "ru": "Что сделать в первые 15 минут на сайте: прочитать главное, посчитать лот, потренироваться на истории, сохранить план. Первый шаг маршрута новичка.",
+    "en": "What to do in your first 15 minutes on the site: read the essentials, size a lot, practise on history, save a plan. The first step of the beginner's route.",
+    "uz": "Saytdagi birinchi 15 daqiqada nima qilish kerak: asosiyini o'qish, lotni hisoblash, tarixda mashq qilish, rejani saqlash. Yangi boshlovchi yo'lining birinchi qadami."
   },
   "forex-guide": {
     "ru": "Главный учебник проекта: от «что такое валютная пара» до первой стратегии. Читается по порядку, остальное — приложения к нему.",
@@ -228,6 +233,11 @@
     "ru": "Рынок движется волнами накопления и распределения, а не случайно. Понимание фазы помогает не покупать на вершине чужого цикла.",
     "en": "The market moves in waves of accumulation and distribution, not randomly. Reading the phase keeps you from buying the top of someone else's cycle.",
     "uz": "Bozor tasodifiy emas, to'plash va taqsimlash to'lqinlari bilan yuradi. Fazani tushunish begona siklning cho'qqisida sotib olishdan saqlaydi."
+  },
+  "practice/first-trade-phone": {
+    "ru": "MetaTrader 5 на телефоне с нуля: официальный магазин, демо-счёт, лот из калькулятора, стоп и цель до входа, запись в журнал. Без денег и за полчаса.",
+    "en": "MetaTrader 5 on a phone from scratch: official store, demo account, lot from the calculator, stop and target before entry, a journal entry. No money, half an hour.",
+    "uz": "Telefonda MetaTrader 5 noldan: rasmiy do'kon, demo hisob, kalkulyatordan lot, kirishdan oldin stop va maqsad, jurnalga yozuv. Pulsiz, yarim soatda."
   },
   "practice/gold-trading": {
     "ru": "Золото — не «тот же EUR/USD»: шире стопы, сильнее реакция на новости, другой характер движения. Переходить с отдельными правилами риска.",
@@ -344,6 +354,11 @@
     "en": "What to do while a trade is open: trailing, breakeven, partial close — on real market episodes. Decisions get rehearsed here, not during a live drawdown.",
     "uz": "Bitim ochiq turganda nima qilish: tral, seyf, qisman yopish — real bozor epizodlarida. Qarorlar jonli minusda emas, shu yerda mashq qilinadi."
   },
+  "tools/prop-challenge": {
+    "ru": "Сколько попыток и взносов уходит на один пройденный челлендж проп-фирмы, сколько людей доходит до выплаты и на чём зарабатывает сама фирма. Посчитай до оплаты.",
+    "en": "How many attempts and fees one passed prop firm challenge takes, how many people reach a payout, and how the firm itself earns. Work it out before you pay.",
+    "uz": "Prop-firma chellenjidan bir marta o'tishga qancha urinish va badal ketadi, necha kishi pul olishgacha yetadi va firmaning o'zi nimadan ishlaydi. To'lashdan oldin hisoblang."
+  },
   "tools/quiz": {
     "ru": "Быстрый квиз «готов ли к реалу»: десять вопросов о риске и дисциплине. Честнее, чем самооценка.",
     "en": "A quick “ready for real?” quiz: ten questions on risk and discipline. More honest than self-assessment.",
@@ -395,14 +410,19 @@
     "uz": "O'zbekiston va MDH treyderlari bilan qayerda muloqot qilish: kanallar, chatlar, resurslar. Plyus firibgarlar eng ko'p qayerda yashirinishi haqida ogohlantirish."
   },
   "uz/forex-nima": {
-    "ru": "Что такое форекс простыми словами — для читателя из Узбекистана: обмен валют, курс, заработок на разнице. Точка входа для полного новичка.",
-    "en": "What forex is in plain words — for a reader from Uzbekistan: currency exchange, rates, earning on the difference. The entry point for a total beginner.",
-    "uz": "Foreks nima oddiy so'zlar bilan — O'zbekistonlik o'quvchi uchun: valyuta almashinuvi, kurs, farqdan daromad. To'liq boshlovchi uchun kirish nuqtasi."
+    "ru": "Что такое форекс простыми словами — для читателя из Узбекистана: обмен валют, курс, заработок на разнице. Прочитал — переходи к «Первым 15 минутам».",
+    "en": "What forex is in plain words — for a reader from Uzbekistan: currency exchange, rates, earning on the difference. Once you have read it, go to “First 15 minutes”.",
+    "uz": "Foreks nima oddiy so'zlar bilan — O'zbekistonlik o'quvchi uchun: valyuta almashinuvi, kurs, farqdan daromad. O'qib bo'lgach, «Dastlabki 15 daqiqa»ga o'ting."
   },
   "uz/law-faq": {
     "ru": "Легальность форекса в Узбекистане: что можно, что в серой зоне, что с налогами. Не юридическая консультация, но честная карта вопроса.",
     "en": "Forex legality in Uzbekistan: what's allowed, what's grey-zone, what's up with taxes. Not legal advice, but an honest map of the question.",
     "uz": "O'zbekistonda foreks qonuniyligi: nima mumkin, nima kulrang zonada, soliqlar qanday. Yuridik maslahat emas, lekin savolning halol xaritasi."
+  },
+  "uz/money-sent": {
+    "ru": "Сразу: заблокируй карту, сообщи банку, позвони 102 и больше ничего не плати. Ниже — шаги по часам и готовые тексты заявлений в банк и полицию.",
+    "en": "Right now: block the card, tell the bank, call 102 and pay nothing more. Below are hour-by-hour steps and ready statements for the bank and the police.",
+    "uz": "Darhol: kartani bloklang, bankka xabar bering, 102 ga qo'ng'iroq qiling va boshqa hech narsa to'lamang. Quyida — soatma-soat qadamlar, bank va politsiyaga tayyor arizalar."
   },
   "uz/scam-protection": {
     "ru": "Как не отдать деньги мошенникам: признаки «гарантированной прибыли», проверка брокера, типичные схемы в Узбекистане. Прочти раньше, чем тебе напишут в Telegram.",
@@ -430,9 +450,9 @@
     "uz": "Brokerdan O'zbekistonga pul chiqarish: kartalar, to'lov tizimlari, muddatlar, konvertatsiya tuzoqlari. Birinchi depozitdan oldin o'qing, «qotib qolganda» emas."
   },
   "КАК-ПОЛЬЗОВАТЬСЯ": {
-    "ru": "Экскурсия по проекту: что где лежит и в каком порядке открывать. Начни здесь, если сайт кажется большим.",
-    "en": "A tour of the project: what lives where and in what order to open it. Start here if the site feels big.",
-    "uz": "Loyiha bo'ylab ekskursiya: nima qayerda va qaysi tartibda ochish kerak. Sayt katta tuyulsa, shu yerdan boshlang."
+    "ru": "Экскурсия по проекту: что где лежит и как запускать Python-скрипты. Это справка: учёба начинается с «Первых 15 минут».",
+    "en": "A tour of the project: what lives where and how to run the Python scripts. It is a reference: learning starts with “First 15 minutes”.",
+    "uz": "Loyiha bo'ylab ekskursiya: nima qayerda va Python-skriptlar qanday ishga tushiriladi. Bu ma'lumotnoma: o'qish «Dastlabki 15 daqiqa»dan boshlanadi."
   },
   "tools/weekly-review": {
     "ru": "Три крупнейших движения последней недели по восьми парам — с графиками и ходом в ATR. Плюс метод, как за 15 минут найти причину движения в календаре новостей.",
@@ -453,5 +473,15 @@
     "ru": "10 задач по 20 секунд: депозит, риск%, стоп — назови лот. Лот = (депозит × риск%) ÷ (стоп × $10); типовые ошибки ×10 и ÷10 разбираются после каждого ответа.",
     "en": "10 problems, 20 seconds each: deposit, risk%, stop — name the lot. Lot = (deposit × risk%) ÷ (stop × $10); the classic ×10 and ÷10 mistakes are broken down after each answer.",
     "uz": "10 ta masala, har biri 20 soniya: depozit, risk%, stop — lotni ayting. Lot = (depozit × risk%) ÷ (stop × $10); ×10 va ÷10 odatiy xatolar har javobdan keyin tahlil qilinadi."
+  },
+  "tools/signal-cost": {
+    "ru": "Подписка за $30 при депозите $200 — это 15% в месяц только на выход в ноль, а сильный результат — 1–3%. «Десять сигналов подряд» из тысячи каналов даст один и без умения.",
+    "en": "A $30 subscription on a $200 deposit means 15% a month just to break even, while 1–3% is a strong result. Out of a thousand channels one gets “ten in a row” with no skill at all.",
+    "uz": "$200 depozitda $30 lik obuna — faqat nolga chiqish uchun oyiga 15% degani, kuchli natija esa 1–3%. Mingta kanaldan bittasi mahoratsiz ham «ketma-ket o'nta» signalni topadi."
+  },
+  "practice/copy-trading": {
+    "ru": "Копитрейдинг и ПАММ: решает другой, теряешь ты. Смотри на просадку, срок и число сделок, а не на прибыль. Ровный график часто рисует мартингейл.",
+    "en": "Copy trading and PAMM: someone else decides, you lose. Look at the drawdown, track record and number of trades, not the profit. A smooth chart is often drawn by a martingale.",
+    "uz": "Kopitreyding va PAMM: qarorni boshqa odam qiladi, pulni siz yo'qotasiz. Foydaga emas, cho'kish, muddat va savdolar soniga qarang. Tekis grafikni ko'pincha martingeyl chizadi."
   }
 }

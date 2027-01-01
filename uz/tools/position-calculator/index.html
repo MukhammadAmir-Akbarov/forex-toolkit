@@ -1146,6 +1146,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../practice/first-trade-phone/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    📱 Demo hisob va telefonda birinchi savdo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../practice/gold-trading/" class="md-nav__link">
         
   
@@ -1363,6 +1391,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/copy-trading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    👥 Kopitreyding va PAMM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1465,6 +1521,34 @@
     
   
     🆘 Mas'uliyatli savdo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../extras/lost-deposit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Depozitni kuydirdim — nima qilish kerak
   
 
     
@@ -2516,6 +2600,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#sent-hisobi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sent hisobi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#eng-yaxshi-amaliyot" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2693,6 +2788,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../signal-cost/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    📨 Signallarga obuna narxi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../prop-challenge/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    🎟️ Prop-firma va o'tish ehtimoli
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../risk-exposure-calculator/" class="md-nav__link">
         
   
@@ -2728,7 +2879,7 @@
   <span class="md-ellipsis">
     
   
-    ✅ Savdodan oldin
+    ✅ Savdodan oldingi ekran
   
 
     
@@ -3717,7 +3868,7 @@
   <span class="md-ellipsis">
     
   
-    ❓ Forex nima? (shu yerdan boshlang)
+    ❓ Forex nima?
   
 
     
@@ -3830,6 +3981,34 @@
     
   
     🚨 Firibgarlikdan himoya
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../uz/money-sent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pulni o'tkazib yubordim
   
 
     
@@ -4022,6 +4201,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#sent-hisobi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sent hisobi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#eng-yaxshi-amaliyot" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4102,6 +4292,7 @@
   color: var(--md-default-fg-color);
 }
 .pos-calc-form input[type=number],
+.pos-calc-form input[type=text],
 .pos-calc-form select {
   margin-top: 0.3rem;
   padding: 0.55rem 0.7rem;
@@ -4198,18 +4389,21 @@
 
 <form class="pos-calc-form" onsubmit="return false">
   <label>
-    Hisob balansi (USD)
+    Hisob turi
+    <select id="pc-account" autocomplete="off">
+      <option value="standard">Oddiy (dollar)</option>
+      <option value="cent">Sent hisobi (sent)</option>
+    </select>
+  </label>
+  <label>
+    <span id="pc-balance-label">Hisob balansi (USD)</span>
     <input type="number" id="pc-balance" value="1000" min="1" step="any" autocomplete="off">
+    <span class="pc-meta" id="pc-balance-usd"></span>
   </label>
   <label>
     Savdoga xavf (%)
     <input type="number" id="pc-risk" value="0.5" min="0.01" max="10" step="any" autocomplete="off">
     <span class="pc-meta">Yangi boshlovchiga 0.5% tavsiya etiladi, ko'pi bilan 1%.</span>
-  </label>
-  <label>
-    Stop-loss (pips)
-    <input type="number" id="pc-stop" value="25" min="1" step="any" autocomplete="off">
-    <span class="pc-meta">Kirish nuqtasidan stopgacha bo'lgan masofa.</span>
   </label>
   <label>
     Valyuta jufti
@@ -4227,6 +4421,12 @@
       <option value="EURGBP">EUR / GBP</option>
     </select>
   </label>
+  <label class="pc-row-wide">
+    Stop-loss (pips)
+    <input type="number" id="pc-stop" value="25" min="1" step="any" autocomplete="off">
+    <span class="pc-meta">Kirish nuqtasidan stopgacha bo'lgan masofa.</span>
+  </label>
+  <div id="pc-price-stop" class="fx-price-stop pc-row-wide"></div>
   <label>
     USD→UZS kursi (so'm, ixtiyoriy)
     <input type="number" id="pc-uzs" value="12600" min="0" step="any" autocomplete="off">
@@ -4260,10 +4460,11 @@
 <hr />
 <h2 id="qanday-foydalanish-kerak">Qanday foydalanish kerak</h2>
 <ol>
-<li><strong>Balans</strong> — joriy hisob balansi USD da (yoki valyutangizning USD ekvivalenti).</li>
+<li><strong>Hisob turi</strong> — oddiy yoki <a href="#sent-hisobi">sent hisobi</a>.</li>
+<li><strong>Balans</strong> — joriy balans: oddiy hisobda dollarda, sent hisobida sentda, terminal qanday ko'rsatsa, shunday.</li>
 <li><strong>Savdoga xavf</strong> — bir savdoda yo'qotishga tayyor bo'lgan balans foizi. Yangi boshlovchi: <strong>0.5%</strong>.</li>
-<li><strong>Stop-loss</strong> — kirish nuqtasidan stopgacha bo'lgan masofa, grafik tahlilingizdan (<abbr title="Sotib olish — narx oshishiga tikish.">long</abbr> uchun oxirgi minimumdan past, <abbr title="Sotish — narx tushishiga tikish.">short</abbr> uchun oxirgi maksimumdan yuqori).</li>
 <li><strong>Juftlik</strong> — nima bilan savdo qilyapsiz.</li>
+<li><strong>Stop-loss</strong> — kirish nuqtasidan stopgacha bo'lgan masofa, grafik tahlilingizdan (<abbr title="Sotib olish — narx oshishiga tikish.">long</abbr> uchun oxirgi minimumdan past, <abbr title="Sotish — narx tushishiga tikish.">short</abbr> uchun oxirgi maksimumdan yuqori). Faqat narxlarni bilsangiz, shu maydon ostidagi qatorni ochib, kirish va stop narxini yozing: <abbr title="Narx o'zgarishining standart birligi (odatda 4-raqam; JPY juftliklarida 2-raqam).">pip</abbr> o'zi hisoblanadi, iyena va oltinda ham.</li>
 <li><strong>Jonli kursdan foydalanish</strong> — USDJPY va <abbr title="Narx o'zgarishining standart birligi (odatda 4-raqam; JPY juftliklarida 2-raqam).">pip</abbr> qiymati kursga bog'liq bo'lgan boshqa juftliklar uchun. Bepul ro'yxatdan o'tmasdan ishlovchi API orqali ECB kurslarini oladi.</li>
 </ol>
 <p>Terminalda <strong>faqat yumalangan <abbr title="Savdo hajmi birligi. 1 standart lot = asosiy valyutaning 100 000 birligi.">lot</abbr> qiymatini</strong> kiriting — bu real ochish mumkin bo'lgan miqdor.</p>
@@ -4301,6 +4502,47 @@
 </table>
 <p>Yo'qotish vaqtida: 25 <abbr title="Narx o'zgarishining standart birligi (odatda 4-raqam; JPY juftliklarida 2-raqam).">pips</abbr> × $10/<abbr title="Narx o'zgarishining standart birligi (odatda 4-raqam; JPY juftliklarida 2-raqam).">pip</abbr> × 0.02 <abbr title="Savdo hajmi birligi. 1 standart lot = asosiy valyutaning 100 000 birligi.">lot</abbr> = <strong>$5</strong> = balansning 0.5%. Aniq.</p>
 <hr />
+<h2 id="sent-hisobi">Sent hisobi</h2>
+<p>Sent hisobida terminal pulni sentda ko'rsatadi: $100 — bu 10 000 sent (USC). Lot pul hisobida odatda oddiysidan 100 baravar kichik, shuning uchun 1 lotda EUR/USD pipi $10 emas, 10 sent turadi. $100 bilan 0.5% qoidasi faqat shu yerda sig'ishining sababi ham shu:</p>
+<table>
+<thead>
+<tr>
+<th>$100, xavf 0.5%, stop 25 <abbr title="Narx o'zgarishining standart birligi (odatda 4-raqam; JPY juftliklarida 2-raqam).">pips</abbr>, EUR/USD</th>
+<th>Oddiy hisob</th>
+<th>Sent hisobi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Terminaldagi balans</td>
+<td>100 USD</td>
+<td>10 000 USC</td>
+</tr>
+<tr>
+<td>Rejadagi xavf</td>
+<td>$0.50</td>
+<td>50 sent = $0.50</td>
+</tr>
+<tr>
+<td>Kerakli <abbr title="Savdo hajmi birligi. 1 standart lot = asosiy valyutaning 100 000 birligi.">lot</abbr></td>
+<td>0.002 — minimumdan kichik</td>
+<td>0.20</td>
+</tr>
+<tr>
+<td>Ochsangiz, xavf</td>
+<td>$2.50 (2.5%), <abbr title="Savdo hajmi birligi. 1 standart lot = asosiy valyutaning 100 000 birligi.">lot</abbr> 0.01</td>
+<td>$0.50 (0.5%)</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Bu broker sharti, hamma uchun qoida emas</p>
+<ul>
+<li><strong>Lot hajmi.</strong> Hisob shartlaridan <abbr title="Narx o'zgarishining standart birligi (odatda 4-raqam; JPY juftliklarida 2-raqam).">pip</abbr> qiymatini toping: 1 lotda EUR/USD uchun u 10 sent bo'lishi kerak. Bu 1 000 birlikli <abbr title="Savdo hajmi birligi. 1 standart lot = asosiy valyutaning 100 000 birligi.">lot</abbr>. Brokeringizda boshqacha bo'lsa, bu hisob-kitob to'g'ri kelmaydi.</li>
+<li><strong>Eng kichik <abbr title="Savdo hajmi birligi. 1 standart lot = asosiy valyutaning 100 000 birligi.">lot</abbr>.</strong> Ko'pincha 0.01, lekin 0.1 ham bo'ladi — hisob shartlariga qarang. Kalkulyator minimumdan kichik son ko'rsatsa, savdoni o'tkazib yuboring.</li>
+</ul>
+</div>
+<hr />
 <h2 id="eng-yaxshi-amaliyot">Eng yaxshi amaliyot</h2>
 <div class="admonition warning">
 <p class="admonition-title">Stopsiz hisoblamang</p>
@@ -4321,6 +4563,7 @@
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="c1"># yoki jonli kurs bilan:</span>
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>.venv/bin/python<span class="w"> </span>tools/position_calculator.py<span class="w"> </span>--balance<span class="w"> </span><span class="m">1000</span><span class="w"> </span>--risk<span class="w"> </span><span class="m">0</span>.5<span class="w"> </span>--stop<span class="w"> </span><span class="m">25</span><span class="w"> </span>--pair<span class="w"> </span>USDJPY<span class="w"> </span>--live
 </code></pre></div>
+<p>Sent hisobi uchun <code>--balance</code>ga sentni yozing: $100 o'rniga 10000. Shunda <abbr title="Savdo hajmi birligi. 1 standart lot = asosiy valyutaning 100 000 birligi.">lot</abbr> sent hisobining loti bo'ladi, javobdagi <code>$</code> belgili summalar esa — sent.</p>
 <p>Qulay bo'lganidan foydalaning. Saytdagi kalkulyator to'liq oflayn ishlaydi (birinchi yuklashdan keyin) va sizning raqamlaringizni hech qayerga yubormaydi — barcha hisoblash brauzerda.</p>
 <!-- UZ lug'at: atamalarga izohlar. hooks/glossary_tooltips.py uni o'zbekcha sahifalarga
      qo'shadi. Kalit so'z matndagi yozilishi bilan bir xil bo'lishi shart.
@@ -4346,7 +4589,7 @@
     <span class="md-icon" title="Oxirgi yangilanish">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="1-yanvar, 2027 11:56:15 UTC">1-yanvar, 2027</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="1-yanvar, 2027 12:51:28 UTC">1-yanvar, 2027</span>
   </span>
 
     
@@ -4645,9 +4888,9 @@ Ta'lim materiali, moliyaviy maslahat emas
       
     
   
-  <script src="../../../javascripts/widgets/_pip-math.js?v=20270101123948"></script>
+  <script src="../../../javascripts/widgets/_pip-math.js?v=20270101134658"></script>
   
-  <script src="../../../javascripts/widgets/position.js?v=20270101123948"></script>
+  <script src="../../../javascripts/widgets/position.js?v=20270101134658"></script>
   
 
   </body>

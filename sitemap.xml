@@ -225,6 +225,14 @@
         <xhtml:link rel="alternate" hreflang="uz" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz/extras/glossary/"/><xhtml:link rel="alternate" hreflang="uz-Cyrl" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz-cyrl/extras/glossary/"/>
     </url>
     <url>
+        <loc>https://mukhammadamir-akbarov.github.io/forex-toolkit/extras/lost-deposit/</loc>
+        <lastmod>2027-01-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/extras/lost-deposit/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/en/extras/lost-deposit/"/>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz/extras/lost-deposit/"/><xhtml:link rel="alternate" hreflang="uz-Cyrl" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz-cyrl/extras/lost-deposit/"/>
+    </url>
+    <url>
         <loc>https://mukhammadamir-akbarov.github.io/forex-toolkit/extras/market-data-sources/</loc>
         <lastmod>2027-01-01</lastmod>
         <changefreq>daily</changefreq>
@@ -401,12 +409,28 @@
         <xhtml:link rel="alternate" hreflang="uz" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz/practice/breakeven-protocol/"/><xhtml:link rel="alternate" hreflang="uz-Cyrl" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz-cyrl/practice/breakeven-protocol/"/>
     </url>
     <url>
+        <loc>https://mukhammadamir-akbarov.github.io/forex-toolkit/practice/copy-trading/</loc>
+        <lastmod>2027-01-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/practice/copy-trading/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/en/practice/copy-trading/"/>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz/practice/copy-trading/"/><xhtml:link rel="alternate" hreflang="uz-Cyrl" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz-cyrl/practice/copy-trading/"/>
+    </url>
+    <url>
         <loc>https://mukhammadamir-akbarov.github.io/forex-toolkit/practice/cycle-theory/</loc>
         <lastmod>2027-01-01</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="ru" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/practice/cycle-theory/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/en/practice/cycle-theory/"/>
         <xhtml:link rel="alternate" hreflang="uz" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz/practice/cycle-theory/"/><xhtml:link rel="alternate" hreflang="uz-Cyrl" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz-cyrl/practice/cycle-theory/"/>
+    </url>
+    <url>
+        <loc>https://mukhammadamir-akbarov.github.io/forex-toolkit/practice/first-trade-phone/</loc>
+        <lastmod>2027-01-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/practice/first-trade-phone/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/en/practice/first-trade-phone/"/>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz/practice/first-trade-phone/"/><xhtml:link rel="alternate" hreflang="uz-Cyrl" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz-cyrl/practice/first-trade-phone/"/>
     </url>
     <url>
         <loc>https://mukhammadamir-akbarov.github.io/forex-toolkit/practice/gold-trading/</loc>
@@ -617,6 +641,14 @@
         <xhtml:link rel="alternate" hreflang="uz" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz/tools/position-management/"/><xhtml:link rel="alternate" hreflang="uz-Cyrl" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz-cyrl/tools/position-management/"/>
     </url>
     <url>
+        <loc>https://mukhammadamir-akbarov.github.io/forex-toolkit/tools/prop-challenge/</loc>
+        <lastmod>2027-01-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/tools/prop-challenge/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/en/tools/prop-challenge/"/>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz/tools/prop-challenge/"/><xhtml:link rel="alternate" hreflang="uz-Cyrl" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz-cyrl/tools/prop-challenge/"/>
+    </url>
+    <url>
         <loc>https://mukhammadamir-akbarov.github.io/forex-toolkit/tools/quiz/</loc>
         <lastmod>2027-01-01</lastmod>
         <changefreq>daily</changefreq>
@@ -663,6 +695,14 @@
         <xhtml:link rel="alternate" hreflang="ru" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/tools/seasonality/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/en/tools/seasonality/"/>
         <xhtml:link rel="alternate" hreflang="uz" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz/tools/seasonality/"/><xhtml:link rel="alternate" hreflang="uz-Cyrl" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz-cyrl/tools/seasonality/"/>
+    </url>
+    <url>
+        <loc>https://mukhammadamir-akbarov.github.io/forex-toolkit/tools/signal-cost/</loc>
+        <lastmod>2027-01-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/tools/signal-cost/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/en/tools/signal-cost/"/>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz/tools/signal-cost/"/><xhtml:link rel="alternate" hreflang="uz-Cyrl" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz-cyrl/tools/signal-cost/"/>
     </url>
     <url>
         <loc>https://mukhammadamir-akbarov.github.io/forex-toolkit/tools/sizing-drill/</loc>
@@ -735,6 +775,14 @@
         <xhtml:link rel="alternate" hreflang="ru" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz/law-faq/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/en/uz/law-faq/"/>
         <xhtml:link rel="alternate" hreflang="uz" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz/uz/law-faq/"/><xhtml:link rel="alternate" hreflang="uz-Cyrl" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz-cyrl/uz/law-faq/"/>
+    </url>
+    <url>
+        <loc>https://mukhammadamir-akbarov.github.io/forex-toolkit/uz/money-sent/</loc>
+        <lastmod>2027-01-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz/money-sent/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/en/uz/money-sent/"/>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz/uz/money-sent/"/><xhtml:link rel="alternate" hreflang="uz-Cyrl" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz-cyrl/uz/money-sent/"/>
     </url>
     <url>
         <loc>https://mukhammadamir-akbarov.github.io/forex-toolkit/uz/scam-protection/</loc>
@@ -1001,6 +1049,14 @@
         <xhtml:link rel="alternate" hreflang="uz" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz/extras/glossary/"/><xhtml:link rel="alternate" hreflang="uz-Cyrl" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz-cyrl/extras/glossary/"/>
     </url>
     <url>
+        <loc>https://mukhammadamir-akbarov.github.io/forex-toolkit/en/extras/lost-deposit/</loc>
+        <lastmod>2027-01-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/en/extras/lost-deposit/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/extras/lost-deposit/"/>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz/extras/lost-deposit/"/><xhtml:link rel="alternate" hreflang="uz-Cyrl" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz-cyrl/extras/lost-deposit/"/>
+    </url>
+    <url>
         <loc>https://mukhammadamir-akbarov.github.io/forex-toolkit/en/extras/market-data-sources/</loc>
         <lastmod>2027-01-01</lastmod>
         <changefreq>daily</changefreq>
@@ -1177,12 +1233,28 @@
         <xhtml:link rel="alternate" hreflang="uz" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz/practice/breakeven-protocol/"/><xhtml:link rel="alternate" hreflang="uz-Cyrl" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz-cyrl/practice/breakeven-protocol/"/>
     </url>
     <url>
+        <loc>https://mukhammadamir-akbarov.github.io/forex-toolkit/en/practice/copy-trading/</loc>
+        <lastmod>2027-01-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/en/practice/copy-trading/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/practice/copy-trading/"/>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz/practice/copy-trading/"/><xhtml:link rel="alternate" hreflang="uz-Cyrl" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz-cyrl/practice/copy-trading/"/>
+    </url>
+    <url>
         <loc>https://mukhammadamir-akbarov.github.io/forex-toolkit/en/practice/cycle-theory/</loc>
         <lastmod>2027-01-01</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/en/practice/cycle-theory/"/>
         <xhtml:link rel="alternate" hreflang="ru" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/practice/cycle-theory/"/>
         <xhtml:link rel="alternate" hreflang="uz" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz/practice/cycle-theory/"/><xhtml:link rel="alternate" hreflang="uz-Cyrl" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz-cyrl/practice/cycle-theory/"/>
+    </url>
+    <url>
+        <loc>https://mukhammadamir-akbarov.github.io/forex-toolkit/en/practice/first-trade-phone/</loc>
+        <lastmod>2027-01-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/en/practice/first-trade-phone/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/practice/first-trade-phone/"/>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz/practice/first-trade-phone/"/><xhtml:link rel="alternate" hreflang="uz-Cyrl" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz-cyrl/practice/first-trade-phone/"/>
     </url>
     <url>
         <loc>https://mukhammadamir-akbarov.github.io/forex-toolkit/en/practice/gold-trading/</loc>
@@ -1393,6 +1465,14 @@
         <xhtml:link rel="alternate" hreflang="uz" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz/tools/position-management/"/><xhtml:link rel="alternate" hreflang="uz-Cyrl" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz-cyrl/tools/position-management/"/>
     </url>
     <url>
+        <loc>https://mukhammadamir-akbarov.github.io/forex-toolkit/en/tools/prop-challenge/</loc>
+        <lastmod>2027-01-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/en/tools/prop-challenge/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/tools/prop-challenge/"/>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz/tools/prop-challenge/"/><xhtml:link rel="alternate" hreflang="uz-Cyrl" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz-cyrl/tools/prop-challenge/"/>
+    </url>
+    <url>
         <loc>https://mukhammadamir-akbarov.github.io/forex-toolkit/en/tools/quiz/</loc>
         <lastmod>2027-01-01</lastmod>
         <changefreq>daily</changefreq>
@@ -1439,6 +1519,14 @@
         <xhtml:link rel="alternate" hreflang="en" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/en/tools/seasonality/"/>
         <xhtml:link rel="alternate" hreflang="ru" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/tools/seasonality/"/>
         <xhtml:link rel="alternate" hreflang="uz" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz/tools/seasonality/"/><xhtml:link rel="alternate" hreflang="uz-Cyrl" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz-cyrl/tools/seasonality/"/>
+    </url>
+    <url>
+        <loc>https://mukhammadamir-akbarov.github.io/forex-toolkit/en/tools/signal-cost/</loc>
+        <lastmod>2027-01-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/en/tools/signal-cost/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/tools/signal-cost/"/>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz/tools/signal-cost/"/><xhtml:link rel="alternate" hreflang="uz-Cyrl" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz-cyrl/tools/signal-cost/"/>
     </url>
     <url>
         <loc>https://mukhammadamir-akbarov.github.io/forex-toolkit/en/tools/sizing-drill/</loc>
@@ -1511,6 +1599,14 @@
         <xhtml:link rel="alternate" hreflang="en" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/en/uz/law-faq/"/>
         <xhtml:link rel="alternate" hreflang="ru" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz/law-faq/"/>
         <xhtml:link rel="alternate" hreflang="uz" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz/uz/law-faq/"/><xhtml:link rel="alternate" hreflang="uz-Cyrl" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz-cyrl/uz/law-faq/"/>
+    </url>
+    <url>
+        <loc>https://mukhammadamir-akbarov.github.io/forex-toolkit/en/uz/money-sent/</loc>
+        <lastmod>2027-01-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/en/uz/money-sent/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz/money-sent/"/>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz/uz/money-sent/"/><xhtml:link rel="alternate" hreflang="uz-Cyrl" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz-cyrl/uz/money-sent/"/>
     </url>
     <url>
         <loc>https://mukhammadamir-akbarov.github.io/forex-toolkit/en/uz/scam-protection/</loc>
@@ -1777,6 +1873,14 @@
         <xhtml:link rel="alternate" hreflang="ru" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/extras/glossary/"/>
     </url>
     <url>
+        <loc>https://mukhammadamir-akbarov.github.io/forex-toolkit/uz/extras/lost-deposit/</loc>
+        <lastmod>2027-01-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz/extras/lost-deposit/"/><xhtml:link rel="alternate" hreflang="uz-Cyrl" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz-cyrl/extras/lost-deposit/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/en/extras/lost-deposit/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/extras/lost-deposit/"/>
+    </url>
+    <url>
         <loc>https://mukhammadamir-akbarov.github.io/forex-toolkit/uz/extras/market-data-sources/</loc>
         <lastmod>2027-01-01</lastmod>
         <changefreq>daily</changefreq>
@@ -1953,12 +2057,28 @@
         <xhtml:link rel="alternate" hreflang="ru" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/practice/breakeven-protocol/"/>
     </url>
     <url>
+        <loc>https://mukhammadamir-akbarov.github.io/forex-toolkit/uz/practice/copy-trading/</loc>
+        <lastmod>2027-01-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz/practice/copy-trading/"/><xhtml:link rel="alternate" hreflang="uz-Cyrl" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz-cyrl/practice/copy-trading/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/en/practice/copy-trading/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/practice/copy-trading/"/>
+    </url>
+    <url>
         <loc>https://mukhammadamir-akbarov.github.io/forex-toolkit/uz/practice/cycle-theory/</loc>
         <lastmod>2027-01-01</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="uz" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz/practice/cycle-theory/"/><xhtml:link rel="alternate" hreflang="uz-Cyrl" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz-cyrl/practice/cycle-theory/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/en/practice/cycle-theory/"/>
         <xhtml:link rel="alternate" hreflang="ru" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/practice/cycle-theory/"/>
+    </url>
+    <url>
+        <loc>https://mukhammadamir-akbarov.github.io/forex-toolkit/uz/practice/first-trade-phone/</loc>
+        <lastmod>2027-01-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz/practice/first-trade-phone/"/><xhtml:link rel="alternate" hreflang="uz-Cyrl" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz-cyrl/practice/first-trade-phone/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/en/practice/first-trade-phone/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/practice/first-trade-phone/"/>
     </url>
     <url>
         <loc>https://mukhammadamir-akbarov.github.io/forex-toolkit/uz/practice/gold-trading/</loc>
@@ -2169,6 +2289,14 @@
         <xhtml:link rel="alternate" hreflang="ru" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/tools/position-management/"/>
     </url>
     <url>
+        <loc>https://mukhammadamir-akbarov.github.io/forex-toolkit/uz/tools/prop-challenge/</loc>
+        <lastmod>2027-01-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz/tools/prop-challenge/"/><xhtml:link rel="alternate" hreflang="uz-Cyrl" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz-cyrl/tools/prop-challenge/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/en/tools/prop-challenge/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/tools/prop-challenge/"/>
+    </url>
+    <url>
         <loc>https://mukhammadamir-akbarov.github.io/forex-toolkit/uz/tools/quiz/</loc>
         <lastmod>2027-01-01</lastmod>
         <changefreq>daily</changefreq>
@@ -2215,6 +2343,14 @@
         <xhtml:link rel="alternate" hreflang="uz" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz/tools/seasonality/"/><xhtml:link rel="alternate" hreflang="uz-Cyrl" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz-cyrl/tools/seasonality/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/en/tools/seasonality/"/>
         <xhtml:link rel="alternate" hreflang="ru" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/tools/seasonality/"/>
+    </url>
+    <url>
+        <loc>https://mukhammadamir-akbarov.github.io/forex-toolkit/uz/tools/signal-cost/</loc>
+        <lastmod>2027-01-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz/tools/signal-cost/"/><xhtml:link rel="alternate" hreflang="uz-Cyrl" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz-cyrl/tools/signal-cost/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/en/tools/signal-cost/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/tools/signal-cost/"/>
     </url>
     <url>
         <loc>https://mukhammadamir-akbarov.github.io/forex-toolkit/uz/tools/sizing-drill/</loc>
@@ -2287,6 +2423,14 @@
         <xhtml:link rel="alternate" hreflang="uz" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz/uz/law-faq/"/><xhtml:link rel="alternate" hreflang="uz-Cyrl" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz-cyrl/uz/law-faq/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/en/uz/law-faq/"/>
         <xhtml:link rel="alternate" hreflang="ru" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz/law-faq/"/>
+    </url>
+    <url>
+        <loc>https://mukhammadamir-akbarov.github.io/forex-toolkit/uz/uz/money-sent/</loc>
+        <lastmod>2027-01-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz/uz/money-sent/"/><xhtml:link rel="alternate" hreflang="uz-Cyrl" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz-cyrl/uz/money-sent/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/en/uz/money-sent/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz/money-sent/"/>
     </url>
     <url>
         <loc>https://mukhammadamir-akbarov.github.io/forex-toolkit/uz/uz/scam-protection/</loc>
@@ -2525,6 +2669,13 @@
         <xhtml:link rel="alternate" hreflang="en" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/en/extras/glossary/"/>
         <xhtml:link rel="alternate" hreflang="ru" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/extras/glossary/"/>
     </url><url>
+        <loc>https://mukhammadamir-akbarov.github.io/forex-toolkit/uz-cyrl/extras/lost-deposit/</loc>
+        <lastmod>2027-01-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz/extras/lost-deposit/"/><xhtml:link rel="alternate" hreflang="uz-Cyrl" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz-cyrl/extras/lost-deposit/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/en/extras/lost-deposit/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/extras/lost-deposit/"/>
+    </url><url>
         <loc>https://mukhammadamir-akbarov.github.io/forex-toolkit/uz-cyrl/extras/market-data-sources/</loc>
         <lastmod>2027-01-01</lastmod>
         <changefreq>daily</changefreq>
@@ -2679,12 +2830,26 @@
         <xhtml:link rel="alternate" hreflang="en" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/en/practice/breakeven-protocol/"/>
         <xhtml:link rel="alternate" hreflang="ru" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/practice/breakeven-protocol/"/>
     </url><url>
+        <loc>https://mukhammadamir-akbarov.github.io/forex-toolkit/uz-cyrl/practice/copy-trading/</loc>
+        <lastmod>2027-01-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz/practice/copy-trading/"/><xhtml:link rel="alternate" hreflang="uz-Cyrl" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz-cyrl/practice/copy-trading/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/en/practice/copy-trading/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/practice/copy-trading/"/>
+    </url><url>
         <loc>https://mukhammadamir-akbarov.github.io/forex-toolkit/uz-cyrl/practice/cycle-theory/</loc>
         <lastmod>2027-01-01</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="uz" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz/practice/cycle-theory/"/><xhtml:link rel="alternate" hreflang="uz-Cyrl" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz-cyrl/practice/cycle-theory/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/en/practice/cycle-theory/"/>
         <xhtml:link rel="alternate" hreflang="ru" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/practice/cycle-theory/"/>
+    </url><url>
+        <loc>https://mukhammadamir-akbarov.github.io/forex-toolkit/uz-cyrl/practice/first-trade-phone/</loc>
+        <lastmod>2027-01-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz/practice/first-trade-phone/"/><xhtml:link rel="alternate" hreflang="uz-Cyrl" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz-cyrl/practice/first-trade-phone/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/en/practice/first-trade-phone/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/practice/first-trade-phone/"/>
     </url><url>
         <loc>https://mukhammadamir-akbarov.github.io/forex-toolkit/uz-cyrl/practice/gold-trading/</loc>
         <lastmod>2027-01-01</lastmod>
@@ -2868,6 +3033,13 @@
         <xhtml:link rel="alternate" hreflang="en" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/en/tools/position-management/"/>
         <xhtml:link rel="alternate" hreflang="ru" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/tools/position-management/"/>
     </url><url>
+        <loc>https://mukhammadamir-akbarov.github.io/forex-toolkit/uz-cyrl/tools/prop-challenge/</loc>
+        <lastmod>2027-01-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz/tools/prop-challenge/"/><xhtml:link rel="alternate" hreflang="uz-Cyrl" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz-cyrl/tools/prop-challenge/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/en/tools/prop-challenge/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/tools/prop-challenge/"/>
+    </url><url>
         <loc>https://mukhammadamir-akbarov.github.io/forex-toolkit/uz-cyrl/tools/quiz/</loc>
         <lastmod>2027-01-01</lastmod>
         <changefreq>daily</changefreq>
@@ -2909,6 +3081,13 @@
         <xhtml:link rel="alternate" hreflang="uz" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz/tools/seasonality/"/><xhtml:link rel="alternate" hreflang="uz-Cyrl" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz-cyrl/tools/seasonality/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/en/tools/seasonality/"/>
         <xhtml:link rel="alternate" hreflang="ru" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/tools/seasonality/"/>
+    </url><url>
+        <loc>https://mukhammadamir-akbarov.github.io/forex-toolkit/uz-cyrl/tools/signal-cost/</loc>
+        <lastmod>2027-01-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz/tools/signal-cost/"/><xhtml:link rel="alternate" hreflang="uz-Cyrl" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz-cyrl/tools/signal-cost/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/en/tools/signal-cost/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/tools/signal-cost/"/>
     </url><url>
         <loc>https://mukhammadamir-akbarov.github.io/forex-toolkit/uz-cyrl/tools/sizing-drill/</loc>
         <lastmod>2027-01-01</lastmod>
@@ -2972,6 +3151,13 @@
         <xhtml:link rel="alternate" hreflang="uz" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz/uz/law-faq/"/><xhtml:link rel="alternate" hreflang="uz-Cyrl" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz-cyrl/uz/law-faq/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/en/uz/law-faq/"/>
         <xhtml:link rel="alternate" hreflang="ru" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz/law-faq/"/>
+    </url><url>
+        <loc>https://mukhammadamir-akbarov.github.io/forex-toolkit/uz-cyrl/uz/money-sent/</loc>
+        <lastmod>2027-01-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz/uz/money-sent/"/><xhtml:link rel="alternate" hreflang="uz-Cyrl" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz-cyrl/uz/money-sent/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/en/uz/money-sent/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://mukhammadamir-akbarov.github.io/forex-toolkit/uz/money-sent/"/>
     </url><url>
         <loc>https://mukhammadamir-akbarov.github.io/forex-toolkit/uz-cyrl/uz/scam-protection/</loc>
         <lastmod>2027-01-01</lastmod>

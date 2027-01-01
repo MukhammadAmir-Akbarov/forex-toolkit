@@ -1146,6 +1146,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../practice/first-trade-phone/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    📱 Demo hisob va telefonda birinchi savdo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../practice/gold-trading/" class="md-nav__link">
         
   
@@ -1363,6 +1391,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/copy-trading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    👥 Kopitreyding va PAMM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1470,6 +1526,34 @@
     
   
     🆘 Mas'uliyatli savdo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lost-deposit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Depozitni kuydirdim — nima qilish kerak
   
 
     
@@ -2787,6 +2871,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../tools/signal-cost/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    📨 Signallarga obuna narxi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tools/prop-challenge/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    🎟️ Prop-firma va o'tish ehtimoli
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../tools/risk-exposure-calculator/" class="md-nav__link">
         
   
@@ -2822,7 +2962,7 @@
   <span class="md-ellipsis">
     
   
-    ✅ Savdodan oldin
+    ✅ Savdodan oldingi ekran
   
 
     
@@ -3811,7 +3951,7 @@
   <span class="md-ellipsis">
     
   
-    ❓ Forex nima? (shu yerdan boshlang)
+    ❓ Forex nima?
   
 
     
@@ -3924,6 +4064,34 @@
     
   
     🚨 Firibgarlikdan himoya
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../uz/money-sent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pulni o'tkazib yubordim
   
 
     
@@ -4460,7 +4628,7 @@
   <input type="checkbox" id="pt-cb-1" aria-labelledby="pt-title-1" onclick="event.stopPropagation(); ptSync(1)">
   <div class="pretrade-item-text">
     <div class="pretrade-item-title" id="pt-title-1">💰 Xavf ≤ depozitning 1%</div>
-    <div class="pretrade-item-hint">Lot hajmi shunday hisoblanganki, bu savdodagi zarar hisobning 1% ini oshirmaydi</div>
+    <div class="pretrade-item-hint">Lot hajmi shunday hisoblanganki, bu savdodagi zarar limitdan oshmaydi. Eng yuqori chegara — hisobning 1% i</div>
   </div>
 </div>
 
@@ -4508,7 +4676,7 @@
   <input type="checkbox" id="pt-cb-7" aria-labelledby="pt-title-7" onclick="event.stopPropagation(); ptSync(7)">
   <div class="pretrade-item-text">
     <div class="pretrade-item-title" id="pt-title-7">🔢 Kunlik savdolar limiti oshirilmagan</div>
-    <div class="pretrade-item-hint">Bugun kunlik maksimal savdolar soniga hali yetganim yo'q (odatda kuniga 2–3 ta maksimum)</div>
+    <div class="pretrade-item-hint">Bugun kunlik maksimal savdolar soniga hali yetganim yo'q (odatda 2–3 ta) va kunlik zarar limitiga ham yetganim yo'q</div>
   </div>
 </div>
 
@@ -4574,20 +4742,9 @@
 
   window.ptCheck = function () {
     var failed = [];
-    var labels = [
-      'Stop-loss o\'rnatilgan',
-      'Xavf ≤ depozitning 1%',
-      'Pozitsiya hajmi kalkulyator bilan hisoblangan',
-      'Bu qaytarib olish savdosi (revenge trade) emas',
-      'Iqtisodiy taqvim tekshirilgan',
-      'Setu savdo rejasiga mos keladi',
-      'RR ≥ 1.5',
-      'Kunlik savdolar limiti oshirilmagan'
-    ];
-
     for (var i = 0; i < TOTAL; i++) {
       if (!document.getElementById('pt-cb-' + i).checked) {
-        failed.push(labels[i]);
+        failed.push(document.getElementById('pt-title-' + i).textContent);
       }
     }
 
@@ -4657,6 +4814,8 @@
 }());
 </script>
 
+<div id="plan-limits"></div>
+
 <hr />
 <h2 id="-har-bir-band-nima-uchun-kerak">📖 Har bir band nima uchun kerak</h2>
 <h3 id="1-stop-loss-ornatilgan">1. Stop-loss o'rnatilgan</h3>
@@ -4705,6 +4864,7 @@
 </table>
 <h3 id="8-kunlik-savdolar-limiti">8. Kunlik savdolar limiti</h3>
 <p>Ko'proq savdo — ko'proq foyda degani emas. Yangi boshlovchilarda «haddan ortiq savdo» (overtrading) — hisob yo'qotishning 3 ta asosiy sababidan biri. Oldindan hal qiling: kuniga maksimum <strong>2–3 ta savdo</strong>. Limitga yetildi — kompyuter yopildi.</p>
+<p>O'z sonlaringizni tekshiruv ro'yxati ostidagi «Mening limitlarim»ga yoki <a href="../trading-plan-template/">savdo rejasiga</a> yozing. Ikkala joyda limitlar bir xil, ularni <a href="../../tools/trade-desk/">«Savdodan oldingi ekran»</a> ham tekshiradi.</p>
 <hr />
 <h2 id="-belgi-qoya-olmayotgan-bolsangiz-nima-qilish-kerak">🧠 Belgi qo'ya olmayotgan bo'lsangiz nima qilish kerak?</h2>
 <div class="admonition danger">
@@ -4769,7 +4929,7 @@ Tekshiruv ro'yxati odatga aylanmaguncha — qog'oz versiyasidan foydalaning.</p>
     <span class="md-icon" title="Oxirgi yangilanish">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="1-yanvar, 2027 11:56:15 UTC">1-yanvar, 2027</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="1-yanvar, 2027 12:51:28 UTC">1-yanvar, 2027</span>
   </span>
 
     
@@ -5067,6 +5227,8 @@ Ta'lim materiali, moliyaviy maslahat emas
         <script src="../../../javascripts/hero.js"></script>
       
     
+  
+  <script src="../../../javascripts/widgets/plan-limits.js?v=20270101134658"></script>
   
 
   </body>

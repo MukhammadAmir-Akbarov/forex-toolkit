@@ -640,6 +640,46 @@ html { scroll-behavior: smooth; }
   padding: 0.6rem 1.75rem;
 }
 
+/* Переход на другой язык и срочные входы: обычные ссылки, высота под палец. */
+.fx-lang {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin: 0 0 0.6rem;
+}
+.fx-urgent {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.6rem;
+  max-width: 44rem;
+  margin: 1.3rem auto 0;
+}
+.fx-urgent p {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.md-typeset .fx-lang a,
+.md-typeset .fx-urgent a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.3rem 1rem;
+  border: 1px solid var(--fx-border);
+  border-radius: var(--fx-radius);
+  background: var(--fx-surface);
+  color: var(--md-default-fg-color);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.md-typeset .fx-urgent a { border-color: #ef4444; }
+.md-typeset .fx-lang a:hover,
+.md-typeset .fx-urgent a:hover { border-color: var(--fx-accent); }
+
 /* Статистическая строка под CTA. */
 .fx-hero__stats {
   display: flex;
@@ -773,7 +813,7 @@ html { scroll-behavior: smooth; }
   margin-top: 1rem;
   font-size: 0.69rem;
   font-weight: 600;
-  color: var(--md-default-fg-color--lighter);
+  color: var(--md-default-fg-color--light);
   letter-spacing: 0.02em;
 }
 .fx-tick__dot {
@@ -811,7 +851,7 @@ html { scroll-behavior: smooth; }
 .fx-tick__sep { margin: 0 0.25rem; opacity: 0.3; }
 
 /* --------------------------------------------------------------------------
-   12e. Онбординг-шаги (.fx-path) — «Читай → Считай → Тренируйся → Журнал»
+   12e. Маршрут новичка (.fx-path) — 4 шага
    -------------------------------------------------------------------------- */
 
 .fx-path {
@@ -1351,8 +1391,10 @@ label[for="__drawer"].fx-menu-hint::after {
   margin-top: 0.5rem;
 }
 .fx-tick__rate--loaded { display: inline-block; }
-.fx-tick__rate--up   { color: #22c55e; border-color: rgba(34, 197, 94, 0.3); }
-.fx-tick__rate--down { color: #ef4444; border-color: rgba(239, 68, 68, 0.3); }
+.fx-tick__rate--up   { color: #15803d; border-color: rgba(34, 197, 94, 0.3); }
+.fx-tick__rate--down { color: #b91c1c; border-color: rgba(239, 68, 68, 0.3); }
+[data-md-color-scheme="slate"] .fx-tick__rate--up   { color: #22c55e; }
+[data-md-color-scheme="slate"] .fx-tick__rate--down { color: #f87171; }
 
 /* --------------------------------------------------------------------------
    21. Animated gradient blobs — hero-фон (плавающие цветные шары)
@@ -1755,7 +1797,9 @@ label[for="__drawer"].fx-menu-hint::after {
 @media (max-width: 480px) {
   .fx-hero { padding: 0.25rem 0 0.75rem; }
 
-  .fx-hero__eyebrow { font-size: 0.65rem; }
+  /* Место первого экрана — кнопкам и срочным ссылкам. */
+  .fx-hero__eyebrow,
+  .fx-hero__subtitle br { display: none; }
 
   .fx-hero__subtitle {
     font-size: 0.9rem;
@@ -2055,6 +2099,7 @@ label[for="__drawer"].fx-menu-hint::after {
 .journal-quality__metrics span,
 .journal-weekly__metrics span {
   display: block;
+  hyphens: auto;
   font-size: 0.72rem;
   color: var(--md-default-fg-color--light);
 }

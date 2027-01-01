@@ -1147,6 +1147,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../practice/first-trade-phone/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    📱 Демо ҳисоб ва телефонда биринчи савдо
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../practice/gold-trading/" class="md-nav__link">
         
   
@@ -1364,6 +1392,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/copy-trading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    👥 Копитрейдинг ва PAMM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1466,6 +1522,34 @@
     
   
     🆘 Масъулиятли савдо
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../extras/lost-deposit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Депозитни куйдирдим — нима қилиш керак
   
 
     
@@ -2517,6 +2601,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#sent-hisobi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Сент ҳисоби
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#eng-yaxshi-amaliyot" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2694,6 +2789,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../signal-cost/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    📨 Сигналларга обуна нархи
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../prop-challenge/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    🎟️ Проп-фирма ва ўтиш эҳтимоли
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../risk-exposure-calculator/" class="md-nav__link">
         
   
@@ -2729,7 +2880,7 @@
   <span class="md-ellipsis">
     
   
-    ✅ Савдодан олдин
+    ✅ Савдодан олдинги экран
   
 
     
@@ -3718,7 +3869,7 @@
   <span class="md-ellipsis">
     
   
-    ❓ Форех нима? (шу ердан бошланг)
+    ❓ Форех нима?
   
 
     
@@ -3831,6 +3982,34 @@
     
   
     🚨 Фирибгарликдан ҳимоя
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../uz/money-sent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Пулни ўтказиб юбордим
   
 
     
@@ -4023,6 +4202,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#sent-hisobi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Сент ҳисоби
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#eng-yaxshi-amaliyot" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4103,6 +4293,7 @@
   color: var(--md-default-fg-color);
 }
 .pos-calc-form input[type=number],
+.pos-calc-form input[type=text],
 .pos-calc-form select {
   margin-top: 0.3rem;
   padding: 0.55rem 0.7rem;
@@ -4199,18 +4390,21 @@
 
 <form class="pos-calc-form" onsubmit="return false">
   <label>
-    Ҳисоб баланси (USD)
+    Ҳисоб тури
+    <select id="pc-account" autocomplete="off">
+      <option value="standard">Оддий (доллар)</option>
+      <option value="cent">Сент ҳисоби (сент)</option>
+    </select>
+  </label>
+  <label>
+    <span id="pc-balance-label">Ҳисоб баланси (USD)</span>
     <input type="number" id="pc-balance" value="1000" min="1" step="any" autocomplete="off">
+    <span class="pc-meta" id="pc-balance-usd"></span>
   </label>
   <label>
     Савдога хавф (%)
     <input type="number" id="pc-risk" value="0.5" min="0.01" max="10" step="any" autocomplete="off">
     <span class="pc-meta">Янги бошловчига 0.5% тавсия этилади, кўпи билан 1%.</span>
-  </label>
-  <label>
-    Стоп-лосс (пипс)
-    <input type="number" id="pc-stop" value="25" min="1" step="any" autocomplete="off">
-    <span class="pc-meta">Кириш нуқтасидан стопгача бўлган масофа.</span>
   </label>
   <label>
     Валюта жуфти
@@ -4228,6 +4422,12 @@
       <option value="EURGBP">EUR / GBP</option>
     </select>
   </label>
+  <label class="pc-row-wide">
+    Стоп-лосс (пипс)
+    <input type="number" id="pc-stop" value="25" min="1" step="any" autocomplete="off">
+    <span class="pc-meta">Кириш нуқтасидан стопгача бўлган масофа.</span>
+  </label>
+  <div id="pc-price-stop" class="fx-price-stop pc-row-wide"></div>
   <label>
     USD→UZS курси (сўм, ихтиёрий)
     <input type="number" id="pc-uzs" value="12600" min="0" step="any" autocomplete="off">
@@ -4261,10 +4461,11 @@
 <hr />
 <h2 id="qanday-foydalanish-kerak">Қандай фойдаланиш керак</h2>
 <ol>
-<li><strong>Баланс</strong> — жорий ҳисоб баланси USD да (ёки валютангизнинг USD эквиваленти).</li>
+<li><strong>Ҳисоб тури</strong> — оддий ёки <a href="#sent-hisobi">сент ҳисоби</a>.</li>
+<li><strong>Баланс</strong> — жорий баланс: оддий ҳисобда долларда, сент ҳисобида сентда, терминал қандай кўрсатса, шундай.</li>
 <li><strong>Савдога хавф</strong> — бир савдода йўқотишга тайёр бўлган баланс фоизи. Янги бошловчи: <strong>0.5%</strong>.</li>
-<li><strong>Стоп-лосс</strong> — кириш нуқтасидан стопгача бўлган масофа, график таҳлилингиздан (<abbr title="Sotib olish — narx oshishiga tikish.">лонг</abbr> учун охирги минимумдан паст, <abbr title="Sotish — narx tushishiga tikish.">шорт</abbr> учун охирги максимумдан юқори).</li>
 <li><strong>Жуфтлик</strong> — нима билан савдо қиляпсиз.</li>
+<li><strong>Стоп-лосс</strong> — кириш нуқтасидан стопгача бўлган масофа, график таҳлилингиздан (<abbr title="Sotib olish — narx oshishiga tikish.">лонг</abbr> учун охирги минимумдан паст, <abbr title="Sotish — narx tushishiga tikish.">шорт</abbr> учун охирги максимумдан юқори). Фақат нархларни билсангиз, шу майдон остидаги қаторни очиб, кириш ва стоп нархини ёзинг: <abbr title="Narx o'zgarishining standart birligi (odatda 4-raqam; JPY juftliklarida 2-raqam).">пип</abbr> ўзи ҳисобланади, иена ва олтинда ҳам.</li>
 <li><strong>Жонли курсдан фойдаланиш</strong> — USDJPY ва <abbr title="Narx o'zgarishining standart birligi (odatda 4-raqam; JPY juftliklarida 2-raqam).">пип</abbr> қиймати курсга боғлиқ бўлган бошқа жуфтликлар учун. Бепул рўйхатдан ўтмасдан ишловчи API орқали ECB курсларини олади.</li>
 </ol>
 <p>Терминалда <strong>фақат юмаланган <abbr title="Savdo hajmi birligi. 1 standart lot = asosiy valyutaning 100 000 birligi.">лот</abbr> қийматини</strong> киритинг — бу реал очиш мумкин бўлган миқдор.</p>
@@ -4302,6 +4503,47 @@
 </table>
 <p>Йўқотиш вақтида: 25 <abbr title="Narx o'zgarishining standart birligi (odatda 4-raqam; JPY juftliklarida 2-raqam).">пипс</abbr> × $10/<abbr title="Narx o'zgarishining standart birligi (odatda 4-raqam; JPY juftliklarida 2-raqam).">пип</abbr> × 0.02 <abbr title="Savdo hajmi birligi. 1 standart lot = asosiy valyutaning 100 000 birligi.">лот</abbr> = <strong>$5</strong> = баланснинг 0.5%. Аниқ.</p>
 <hr />
+<h2 id="sent-hisobi">Сент ҳисоби</h2>
+<p>Сент ҳисобида терминал пулни сентда кўрсатади: $100 — бу 10 000 сент (USC). Лот пул ҳисобида одатда оддийсидан 100 баравар кичик, шунинг учун 1 лотда EUR/USD пипи $10 эмас, 10 сент туради. $100 билан 0.5% қоидаси фақат шу ерда сиғишининг сабаби ҳам шу:</p>
+<table>
+<thead>
+<tr>
+<th>$100, хавф 0.5%, стоп 25 <abbr title="Narx o'zgarishining standart birligi (odatda 4-raqam; JPY juftliklarida 2-raqam).">пипс</abbr>, EUR/USD</th>
+<th>Оддий ҳисоб</th>
+<th>Сент ҳисоби</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Терминалдаги баланс</td>
+<td>100 USD</td>
+<td>10 000 USC</td>
+</tr>
+<tr>
+<td>Режадаги хавф</td>
+<td>$0.50</td>
+<td>50 сент = $0.50</td>
+</tr>
+<tr>
+<td>Керакли <abbr title="Savdo hajmi birligi. 1 standart lot = asosiy valyutaning 100 000 birligi.">лот</abbr></td>
+<td>0.002 — минимумдан кичик</td>
+<td>0.20</td>
+</tr>
+<tr>
+<td>Очсангиз, хавф</td>
+<td>$2.50 (2.5%), <abbr title="Savdo hajmi birligi. 1 standart lot = asosiy valyutaning 100 000 birligi.">лот</abbr> 0.01</td>
+<td>$0.50 (0.5%)</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Бу брокер шарти, ҳамма учун қоида эмас</p>
+<ul>
+<li><strong>Лот ҳажми.</strong> Ҳисоб шартларидан <abbr title="Narx o'zgarishining standart birligi (odatda 4-raqam; JPY juftliklarida 2-raqam).">пип</abbr> қийматини топинг: 1 лотда EUR/USD учун у 10 сент бўлиши керак. Бу 1 000 бирликли <abbr title="Savdo hajmi birligi. 1 standart lot = asosiy valyutaning 100 000 birligi.">лот</abbr>. Брокерингизда бошқача бўлса, бу ҳисоб-китоб тўғри келмайди.</li>
+<li><strong>Энг кичик <abbr title="Savdo hajmi birligi. 1 standart lot = asosiy valyutaning 100 000 birligi.">лот</abbr>.</strong> Кўпинча 0.01, лекин 0.1 ҳам бўлади — ҳисоб шартларига қаранг. Калкулятор минимумдан кичик сон кўрсатса, савдони ўтказиб юборинг.</li>
+</ul>
+</div>
+<hr />
 <h2 id="eng-yaxshi-amaliyot">Энг яхши амалиёт</h2>
 <div class="admonition warning">
 <p class="admonition-title">Стопсиз ҳисобламанг</p>
@@ -4322,6 +4564,7 @@
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="c1"># yoki jonli kurs bilan:</span>
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>.venv/bin/python<span class="w"> </span>tools/position_calculator.py<span class="w"> </span>--balance<span class="w"> </span><span class="m">1000</span><span class="w"> </span>--risk<span class="w"> </span><span class="m">0</span>.5<span class="w"> </span>--stop<span class="w"> </span><span class="m">25</span><span class="w"> </span>--pair<span class="w"> </span>USDJPY<span class="w"> </span>--live
 </code></pre></div>
+<p>Сент ҳисоби учун <code>--balance</code>га сентни ёзинг: $100 ўрнига 10000. Шунда <abbr title="Savdo hajmi birligi. 1 standart lot = asosiy valyutaning 100 000 birligi.">лот</abbr> сент ҳисобининг лоти бўлади, жавобдаги <code>$</code> белгили суммалар эса — сент.</p>
 <p>Қулай бўлганидан фойдаланинг. Сайтдаги калкулятор тўлиқ офлайн ишлайди (биринчи юклашдан кейин) ва сизнинг рақамларингизни ҳеч қаерга юбормайди — барча ҳисоблаш браузерда.</p>
 <!-- UZ lug'at: atamalarga izohlar. hooks/glossary_tooltips.py uni o'zbekcha sahifalarga
      qo'shadi. Kalit so'z matndagi yozilishi bilan bir xil bo'lishi shart.
@@ -4347,7 +4590,7 @@
     <span class="md-icon" title="Oxirgi yangilanish">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="1-yanvar, 2027 11:56:15 UTC">1-январ, 2027</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="1-yanvar, 2027 12:51:28 UTC">1-январ, 2027</span>
   </span>
 
     
@@ -4646,9 +4889,9 @@
       
     
   
-  <script src="../../../javascripts/widgets/_pip-math.js?v=20270101123948"></script>
+  <script src="../../../javascripts/widgets/_pip-math.js?v=20270101134658"></script>
   
-  <script src="../../../javascripts/widgets/position.js?v=20270101123948"></script>
+  <script src="../../../javascripts/widgets/position.js?v=20270101134658"></script>
   
 
   </body>
