@@ -206,8 +206,8 @@ def format_result(r: PositionResult) -> str:
         if r.pair.startswith("XAU")
         else ""
     )
-    if r.actual_risk_percent > 2.0:
-        warning += "\n⚠️  Реальный риск > 2% депозита. Это много для новичка."
+    if r.actual_risk_percent > 1 + 1e-9:
+        warning += "\n⚠️  Реальный риск > 1% депозита. Это выше правила для новичка."
 
     return f"""
 ╭─────────────────────────────────────────╮

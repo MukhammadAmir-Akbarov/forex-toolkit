@@ -59,14 +59,20 @@ def print_report(deposit: float, limit: float, positions: list[Position]) -> Non
 
     print("\nСильные связи между позициями:")
     found = False
+    unknown = []
     for index, first in enumerate(positions):
         for second in positions[index + 1 :]:
             correlation = get_correlation(first.pair, second.pair)
-            if abs(correlation) >= 0.7:
+            if correlation is None:
+                unknown.append(f"{first.pair} / {second.pair}")
+            elif abs(correlation) >= 0.7:
                 found = True
                 print(f"  {first.pair} / {second.pair}: {correlation:+.2f}")
     if not found:
         print("  нет известных сильных связей")
+    if unknown:
+        print("\nНет данных о связи, считаем худший случай (риски складываются):")
+        print("  " + ", ".join(unknown))
 
 
 def main() -> int:

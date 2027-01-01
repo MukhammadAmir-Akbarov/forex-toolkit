@@ -27,11 +27,12 @@ def normalize_pair(pair: str) -> str:
     return value
 
 
-def get_correlation(pair_a: str, pair_b: str) -> float:
+def get_correlation(pair_a: str, pair_b: str) -> float | None:
+    """Корреляция из таблицы; ``None`` — данных нет, а не «связи нет»."""
     a, b = normalize_pair(pair_a), normalize_pair(pair_b)
     if a == b:
         return 1.0
-    return CORRELATIONS.get((a, b), CORRELATIONS.get((b, a), 0.0))
+    return CORRELATIONS.get((a, b), CORRELATIONS.get((b, a)))
 
 
 @dataclass(frozen=True)
@@ -51,20 +52,19 @@ class Position:
 
 
 def effective_risk(positions: list[Position]) -> float:
-    """Return covariance-style risk using the static correlation table."""
+    """Return covariance-style risk using the static correlation table.
+
+    Пары без данных считаем худшим случаем: их риски складываются целиком.
+    Ноль вместо них занижал бы оценку там, где мы просто ничего не знаем.
+    """
     variance = sum(position.risk_usd**2 for position in positions)
     for index, first in enumerate(positions):
         first_sign = 1 if first.direction == "long" else -1
         for second in positions[index + 1 :]:
             second_sign = 1 if second.direction == "long" else -1
-            variance += (
-                2
-                * get_correlation(first.pair, second.pair)
-                * first_sign
-                * second_sign
-                * first.risk_usd
-                * second.risk_usd
-            )
+            rho = get_correlation(first.pair, second.pair)
+            joint = 1.0 if rho is None else rho * first_sign * second_sign
+            variance += 2 * joint * first.risk_usd * second.risk_usd
     return math.sqrt(max(0.0, variance))
 
 

@@ -93,9 +93,8 @@ class TestRiskExposure:
         assert c < -0.5
 
     def test_unknown_correlation(self):
-        # Несуществующая пара → 0
-        c = get_correlation("XAUUSD", "USDCAD")
-        assert c == 0.0
+        # Нет данных — это не «связи нет»
+        assert get_correlation("XAUUSD", "USDCAD") is None
 
     def test_effective_risk_increases_with_correlation(self):
         """Скоррелированные позиции в одну сторону увеличивают риск."""
