@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 
+import pandas as pd
+import pytest
+
 from strategies import breakout, mean_reversion, three_soldiers, london_open
 from strategies.common import Direction, ema, sma, atr, bollinger
 
@@ -100,3 +103,27 @@ class TestLondonOpen:
         )
         # default RangeIndex
         assert london_open.detect(df) == []
+
+    @pytest.mark.parametrize("index_tz", ["UTC", "Europe/London", None])
+    @pytest.mark.parametrize(
+        "day,open_hour_utc", [("2026-01-12", 8), ("2026-07-13", 7)]
+    )
+    def test_range_is_the_first_london_hour(self, day, open_hour_utc, index_tz):
+        """Лондон открывается в 08:00 местного: 08:00 UTC зимой, 07:00 летом.
+
+        Широкий диапазон и пробой стоят только на первом часе. Стратегия,
+        которая берёт диапазон с другого часа, сигналов здесь не увидит.
+        """
+        index = pd.date_range(day, periods=72, freq="h", tz="UTC")
+        df = pd.DataFrame(
+            {"open": 1.1, "high": 1.1002, "low": 1.0998, "close": 1.1}, index=index
+        )
+        df.loc[index.hour == open_hour_utc, ["high", "low"]] = [1.1010, 1.0990]
+        df.loc[index.hour == open_hour_utc + 1, ["high", "close"]] = 1.1015
+        # Пояс индекса — это запись, а не другое время: ответ обязан совпасть.
+        df.index = index.tz_convert(index_tz)
+
+        signals = london_open.detect(df)
+
+        assert [index[s.bar_index].hour for s in signals] == [open_hour_utc + 1] * 3
+        assert {(s.direction, s.stop) for s in signals} == {(Direction.LONG, 1.0990)}

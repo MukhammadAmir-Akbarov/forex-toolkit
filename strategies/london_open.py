@@ -1,8 +1,11 @@
 """
 London Open Range стратегия.
 
-Идея: определяем диапазон первого часа лондонской сессии (10:00-11:00 UTC).
-Пробой этого диапазона = сигнал на вход в направлении пробоя.
+Идея: определяем диапазон первого часа лондонской сессии — 08:00-09:00 по
+местному времени Лондона. Пробой этого диапазона = сигнал на вход в направлении
+пробоя.
+
+Час считаем по Лондону, а не по UTC: зимой это 08:00 UTC, летом 07:00 UTC.
 """
 from __future__ import annotations
 
@@ -13,8 +16,8 @@ from .common import Direction, Signal
 
 def detect(
     df: pd.DataFrame,
-    range_start_hour: int = 10,  # UTC
-    range_end_hour: int = 11,
+    range_start_hour: int = 8,  # местное время Лондона
+    range_end_hour: int = 9,
     rr: float = 2.0,
     pip_size: float = 0.0001,
 ) -> list[Signal]:
@@ -23,6 +26,8 @@ def detect(
       1. Находим high/low первого часа Лондона
       2. Пробой high → long, пробой low → short
       3. Один сигнал в день
+
+    Индекс может быть в любом поясе; индекс без пояса считаем UTC.
     """
     signals: list[Signal] = []
     if not isinstance(df.index, pd.DatetimeIndex):
@@ -30,10 +35,12 @@ def detect(
     if len(df) < 50:
         return signals
 
-    # Группируем по дням
+    # Группируем по лондонским дням
+    utc = df.index if df.index.tz is not None else df.index.tz_localize("UTC")
+    london = utc.tz_convert("Europe/London")
     df_local = df.copy()
-    df_local["date"] = df_local.index.date
-    df_local["hour"] = df_local.index.hour
+    df_local["date"] = london.date
+    df_local["hour"] = london.hour
 
     for date, day_df in df_local.groupby("date"):
         # Свечи в диапазоне начального часа
