@@ -103,6 +103,14 @@ widgets: [onboarding]
 
     [📥 Скачать PDF](https://github.com/MukhammadAmir-Akbarov/forex-toolkit/releases/latest/download/forex-handbook.pdf){ .md-button .md-button--primary }
 
+-   📱 **EPUB для телефона** (~0.9 MB)
+
+    ---
+
+    Тот же учебник для «Книг» на iPhone и читалок на Android: размер букв можно менять.
+
+    [📥 Скачать EPUB](https://github.com/MukhammadAmir-Akbarov/forex-toolkit/releases/latest/download/forex-handbook.epub){ .md-button }
+
 -   📄 **Word-версия** (~0.9 MB)
 
     ---

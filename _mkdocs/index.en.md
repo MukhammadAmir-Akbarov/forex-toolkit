@@ -103,13 +103,21 @@ widgets: [onboarding]
 
     [📥 Download PDF](https://github.com/MukhammadAmir-Akbarov/forex-toolkit/releases/latest/download/forex-handbook-en.pdf){ .md-button .md-button--primary }
 
+-   📱 **EPUB for your phone** (~0.9 MB)
+
+    ---
+
+    The same handbook for Apple Books and Android readers: you can change the text size.
+
+    [📥 Download EPUB](https://github.com/MukhammadAmir-Akbarov/forex-toolkit/releases/latest/download/forex-handbook-en.epub){ .md-button }
+
 -   📄 **Word version** (~0.9 MB)
 
     ---
 
-    The handbook in editable `.docx` format, in Russian only.
+    The same handbook in editable `.docx` format.
 
-    [📥 Download DOCX (Russian)](https://github.com/MukhammadAmir-Akbarov/forex-toolkit/releases/latest/download/forex-guide-rus.docx){ .md-button }
+    [📥 Download DOCX](https://github.com/MukhammadAmir-Akbarov/forex-toolkit/releases/latest/download/forex-guide-en.docx){ .md-button }
 
 -   🛠️ **Source code**
 

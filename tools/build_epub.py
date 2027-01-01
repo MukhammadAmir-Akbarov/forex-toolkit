@@ -52,7 +52,11 @@ table { border-collapse: collapse; width: 100%; font-size: .8em; margin: 1em 0; 
 th, td { border: 1px solid #999; padding: .3em; text-align: left; }
 /* Читалка листает страницами: всё, что шире экрана, просто обрезается. */
 body { overflow-wrap: anywhere; }
-th, td { hyphens: auto; -webkit-hyphens: auto; }
+/* Слова рвём посередине, только когда иначе не влезть: столбцов много или
+   шрифт крупный. */
+th, td { overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; }
+.wide th, .wide td { overflow-wrap: anywhere; }
+@media (max-width: 19em) { th, td { overflow-wrap: anywhere; } }
 th { background: #e5e7eb; color: #111; }
 pre { white-space: pre-wrap; line-height: 1.3; margin: 1em 0; }
 .note { border-left: .25em solid #dc2626; margin: 1em 0; padding: .2em .8em; }
@@ -83,7 +87,8 @@ def table(rows: list[list[list[Run]]]) -> str:
         return f"<tr>{cells}</tr>"
 
     body = "".join(line("td", row) for row in rows[1:])
-    return f"<table><thead>{line('th', rows[0])}</thead><tbody>{body}</tbody></table>"
+    wide = ' class="wide"' if len(rows[0]) > 6 else ""
+    return f"<table{wide}><thead>{line('th', rows[0])}</thead><tbody>{body}</tbody></table>"
 
 
 def xhtml(blocks: list[Block], images: dict[Path, str]) -> tuple[str, list]:

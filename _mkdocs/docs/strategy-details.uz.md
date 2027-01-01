@@ -50,7 +50,7 @@ Har qanday strategiya — bu **6 ta aniq qoidalar** to'plami:
 | 5 | **Stop-loss qayerda** | Oxirgi swing-minimum orqasida + 5 pips |
 | 6 | **Take-profit qayerda** | Stopgacha bo'lgan masofaning 2×, R:R 1:2 |
 
-**Barcha 6 qoida bo'lmasasaving — bu strategiya emas, bu improvizatsiya.**
+**Barcha 6 qoida bo'lmasa — bu strategiya emas, bu improvizatsiya.**
 
 ---
 

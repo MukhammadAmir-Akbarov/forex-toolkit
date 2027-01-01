@@ -99,17 +99,25 @@ widgets: [onboarding]
 
     ---
 
-    To'liq darslik PDF formatida: chop etish va internetsiz o'qish uchun. Hozircha rus tilida.
+    To'liq darslik PDF formatida: chop etish va internetsiz o'qish uchun.
 
-    [📥 PDF yuklab olish (rus tilida)](https://github.com/MukhammadAmir-Akbarov/forex-toolkit/releases/latest/download/forex-handbook.pdf){ .md-button .md-button--primary }
+    [📥 PDF yuklab olish](https://github.com/MukhammadAmir-Akbarov/forex-toolkit/releases/latest/download/forex-handbook-uz.pdf){ .md-button .md-button--primary }
+
+-   📱 **Telefon uchun EPUB** (~0.9 MB)
+
+    ---
+
+    Xuddi shu darslik iPhone'dagi «Books» va Android'dagi kitob o'qish ilovalari uchun: harflar hajmini o'zgartirsa bo'ladi.
+
+    [📥 EPUB yuklab olish](https://github.com/MukhammadAmir-Akbarov/forex-toolkit/releases/latest/download/forex-handbook-uz.epub){ .md-button }
 
 -   📄 **Word versiyasi** (~0.9 MB)
 
     ---
 
-    Xuddi shu darslik, tahrirlash mumkin bo'lgan `.docx` formatida. Hozircha rus tilida.
+    Xuddi shu darslik, tahrirlash mumkin bo'lgan `.docx` formatida.
 
-    [📥 DOCX yuklab olish (rus tilida)](https://github.com/MukhammadAmir-Akbarov/forex-toolkit/releases/latest/download/forex-guide-rus.docx){ .md-button }
+    [📥 DOCX yuklab olish](https://github.com/MukhammadAmir-Akbarov/forex-toolkit/releases/latest/download/forex-guide-uz.docx){ .md-button }
 
 -   🛠️ **Dastur kodi**
 
