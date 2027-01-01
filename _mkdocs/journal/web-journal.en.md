@@ -198,7 +198,7 @@ An MT5 report has no risk per trade, so the average R of such trades is unknown:
 the table shows a dash. If you need R, keep a CSV with a `risk_usd` column.
 
 What to do if live results are worse is covered in
-[Demo vs Real](demo-vs-real-comparison.md).
+[“Demo and live account”](README.md#demo-real).
 
 ## Weekly and monthly report
 

@@ -488,7 +488,7 @@ widgets: [roadmap-diag]
 | 2. **Anti-Tilt протокол** — что делать при срыве | [extras/anti-tilt-protocol.md](extras/anti-tilt-protocol.md) | 30 мин |
 | 3. Заполнить **личный торговый план** | [extras/trading-plan-template.md](extras/trading-plan-template.md) | 1 час |
 | 4. Освоить **калькулятор позиции** | [Калькулятор](tools/position-calculator.md) | 15 мин |
-| 5. **Daily routine** — режим дня трейдера | [extras/daily-routine.md](extras/daily-routine.md) | 30 мин |
+| 5. **Daily routine** — режим дня трейдера | [journal/README.md](journal/README.md#day) | 30 мин |
 | 6. **Источники данных** — что мониторить | [extras/market-data-sources.md](extras/market-data-sources.md) | 1 час |
 
 ### ✅ Контрольная точка
@@ -541,7 +541,7 @@ widgets: [roadmap-diag]
 | Шаг | Где это | Время |
 |---|---|---|
 | 1. **Анализатор журнала** — AI-инсайты | `python tools/journal_analyzer.py` | 30 мин |
-| 2. **Журнал ошибок** — выписать что повторяется | [journal/mistakes-log.md](journal/mistakes-log.md) | 1 час |
+| 2. **Журнал ошибок** — выписать что повторяется | [journal/README.md](journal/README.md#month) | 1 час |
 | 3. Прочитать **сравнение стратегий** | `python strategies/compare.py` | 1 час |
 | 4. **Walk-forward optimization** — проверь робастность | `python advanced/walk_forward.py` | 30 мин |
 | 5. **Monte Carlo** — оцени риск разорения | `python tools/monte_carlo.py --winrate 0.5 --rr 2` | 15 мин |
@@ -568,7 +568,7 @@ widgets: [roadmap-diag]
 
 | Шаг | Где это | Время |
 |---|---|---|
-| 1. Прочитать **Demo vs Real** | [journal/demo-vs-real-comparison.md](journal/demo-vs-real-comparison.md) | 30 мин |
+| 1. Прочитать **Демо и реальный счёт** | [journal/README.md](journal/README.md#demo-real) | 30 мин |
 | 2. **Открыть реальный счёт**: центовый на $100-300 или обычный от $500 | У того же брокера, что демо | 1-2 дня (верификация) |
 | 3. На обычном счёте — **только микро-лоты** (0.01) | Терминал | — |
 | 4. **Риск 0.5%** на сделку, потолок 1% — без исключений | Калькулятор позиции | каждая сделка |

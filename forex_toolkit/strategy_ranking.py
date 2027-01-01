@@ -31,6 +31,9 @@ class StrategyResult:
     past_trades: int
     future_r: float
     future_trades: int
+    past_zero: float | None = None
+    """Спред в пипсах, при котором прибыль кончается; `None` — её и так нет."""
+    future_zero: float | None = None
 
     def as_dict(self) -> dict:
         return {
@@ -39,6 +42,8 @@ class StrategyResult:
             "past_trades": self.past_trades,
             "future_r": round(self.future_r, 3),
             "future_trades": self.future_trades,
+            "past_zero": self.past_zero,
+            "future_zero": self.future_zero,
         }
 
 
@@ -117,10 +122,26 @@ def rank_correlation(xs: list[float], ys: list[float]) -> float:
     return cov / (var_x * var_y) ** 0.5
 
 
+def zero_spread(half: dict) -> float | None:
+    """При каком спреде половина истории уходит в ноль."""
+    total, cost = float(half.get("total_r") or 0.0), float(half.get("r_per_pip") or 0.0)
+    return total / cost if total > 0 and cost > 0 else None
+
+
 def to_results(
-    document: dict, *, min_trades: int = DEFAULT_MIN_TRADES
+    document: dict, *, min_trades: int = DEFAULT_MIN_TRADES, spread: float = 0.0
 ) -> tuple[list[StrategyResult], int]:
-    """Отбирает стратегии, у которых сделок хватило на обеих половинах."""
+    """Отбирает стратегии, у которых сделок хватило на обеих половинах.
+
+    `spread` в пипсах вычитается из каждой сделки: при стопе в N пипсов один
+    пипс стоит 1/N R, сумма по сделкам лежит в наборе как `r_per_pip`.
+    """
+
+    def after_spread(half: dict) -> float:
+        return float(half.get("total_r") or 0.0) - spread * float(
+            half.get("r_per_pip") or 0.0
+        )
+
     kept, skipped = [], 0
     for entry in document.get("strategies") or []:
         past = entry.get("past") or {}
@@ -133,20 +154,22 @@ def to_results(
         kept.append(
             StrategyResult(
                 name=str(entry.get("name") or "?"),
-                past_r=float(past.get("total_r") or 0.0),
+                past_r=after_spread(past),
                 past_trades=past_trades,
-                future_r=float(future.get("total_r") or 0.0),
+                future_r=after_spread(future),
                 future_trades=future_trades,
+                past_zero=zero_spread(past),
+                future_zero=zero_spread(future),
             )
         )
     return kept, skipped
 
 
 def summarize(
-    document: dict, *, min_trades: int = DEFAULT_MIN_TRADES
+    document: dict, *, min_trades: int = DEFAULT_MIN_TRADES, spread: float = 0.0
 ) -> Summary | None:
     """Сводка по устойчивости рейтинга. `None`, если сравнивать нечего."""
-    results, skipped = to_results(document, min_trades=min_trades)
+    results, skipped = to_results(document, min_trades=min_trades, spread=spread)
     if len(results) < 2:
         return None
 

@@ -44,6 +44,7 @@ SHOWCASE_DATA = (
     "overfitting.json",
     "multipair.json",
     "strategies.json",
+    "long-history.json",
     "replay-episodes.json",
     "market-analytics.json",
     "weekly-review.json",

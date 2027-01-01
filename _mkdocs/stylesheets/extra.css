@@ -2674,6 +2674,14 @@ label[for="__drawer"].fx-menu-hint::after {
   font-size: 0.88rem;
   color: var(--md-default-fg-color--light);
 }
+.sr-spread label { font-weight: 600; font-variant-numeric: tabular-nums; }
+.sr-spread input {
+  display: block;
+  width: 100%;
+  max-width: 28rem;
+  min-height: 44px;
+  accent-color: var(--md-primary-fg-color);
+}
 
 /* ── Ведение открытой позиции ─────────────────────────────────────────── */
 .pm-plans { display: flex; flex-direction: column; gap: 0.5rem; margin: 0.8rem 0; }

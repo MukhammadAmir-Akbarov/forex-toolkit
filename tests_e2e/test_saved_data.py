@@ -145,9 +145,7 @@ PAGES = (
     "",
     "extras/dashboard/",
     "extras/progress/",
-    "extras/pre-trade-check/",
     "journal/web-journal/",
-    "journal/demo-vs-real-comparison/",
     "tools/trade-desk/",
     "tools/trade-desk/",
     "tools/replay-trainer/?queue=1",
@@ -256,19 +254,6 @@ def test_backup_carries_progress_and_pretrade_counters(pw_page, site_url):
         assert page.evaluate("k => localStorage.getItem(k)", key) == value
 
 
-@pytest.mark.parametrize("prefix", ["", "en/", "uz/"])
-def test_pretrade_checkbox_itself_can_be_ticked(pw_page, site_url, prefix):
-    """Клик по самой галочке снимал её обратно — работал только клик по строке."""
-    page = pw_page
-    page.goto(f"{site_url}/{prefix}extras/pre-trade-check/")
-    for index in range(8):
-        page.click(f"#pt-cb-{index}")
-        assert page.is_checked(f"#pt-cb-{index}")
-        assert "checked" in page.get_attribute(f"#pt-item-{index}", "class")
-    page.click("#pt-item-0 .pretrade-item-title")
-    assert not page.is_checked("#pt-cb-0")
-
-
 @pytest.mark.parametrize("prefix", ["en/", "uz/"])
 def test_translated_home_stays_in_its_language(pw_page, site_url, prefix):
     page = pw_page
@@ -324,10 +309,6 @@ NO_STORAGE = """Object.defineProperty(window, 'localStorage', {
 def test_checks_answer_without_browser_storage(pw_page, site_url):
     page = pw_page
     page.add_init_script(NO_STORAGE)
-    page.goto(f"{site_url}/extras/pre-trade-check/")
-    page.evaluate("ptCheck()")
-    assert page.inner_text("#pt-result").strip()
-
     page.goto(f"{site_url}/tools/quiz/")
     page.evaluate("quizStart(); qIdx = QUIZ.length; quizFinish()")
     assert "%" in page.inner_text("#quiz-result")

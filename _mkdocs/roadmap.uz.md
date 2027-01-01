@@ -488,7 +488,7 @@ widgets: [roadmap-diag]
 | 2. **Anti-Tilt protokol** — o'zingizni yo'qotganda nima qilish | [extras/anti-tilt-protocol.md](extras/anti-tilt-protocol.md) | 30 daq |
 | 3. Shaxsiy **savdo rejasini** to'ldirish | [extras/trading-plan-template.md](extras/trading-plan-template.md) | 1 soat |
 | 4. **Pozitsiya kalkulyatorini** o'zlashtirish | [Kalkulyator](tools/position-calculator.md) | 15 daq |
-| 5. **Kunlik tartib** — treyderning kun rejimi | [extras/daily-routine.md](extras/daily-routine.md) | 30 daq |
+| 5. **Kunlik tartib** — treyderning kun rejimi | [journal/README.md](journal/README.md#day) | 30 daq |
 | 6. **Ma'lumotlar manbalari** — nimani kuzatish | [extras/market-data-sources.md](extras/market-data-sources.md) | 1 soat |
 
 ### ✅ Nazorat nuqtasi
@@ -541,7 +541,7 @@ widgets: [roadmap-diag]
 | Qadam | Qayerda | Vaqt |
 |---|---|---|
 | 1. **Jurnal analizatori** — AI insaytlar | `python tools/journal_analyzer.py` | 30 daq |
-| 2. **Xatolar jurnali** — takrorlanadiganlarini yozish | [journal/mistakes-log.md](journal/mistakes-log.md) | 1 soat |
+| 2. **Xatolar jurnali** — takrorlanadiganlarini yozish | [journal/README.md](journal/README.md#month) | 1 soat |
 | 3. **Strategiyalar taqqoslash** | `python strategies/compare.py` | 1 soat |
 | 4. **Walk-forward optimizatsiya** — barqarorlikni tekshirish | `python advanced/walk_forward.py` | 30 daq |
 | 5. **Monte Carlo** — vayron bo'lish xavfini baholash | `python tools/monte_carlo.py --winrate 0.5 --rr 2` | 15 daq |
@@ -568,7 +568,7 @@ widgets: [roadmap-diag]
 
 | Qadam | Qayerda | Vaqt |
 |---|---|---|
-| 1. **Demo vs Real** ni o'qish | [journal/demo-vs-real-comparison.md](journal/demo-vs-real-comparison.md) | 30 daq |
+| 1. **Demo va real hisob** ni o'qish | [journal/README.md](journal/README.md#demo-real) | 30 daq |
 | 2. **Real hisob** ochish: $100-300 ga sent hisobi yoki $500 dan oddiy | Demo bilan bir xil brokerda | 1-2 kun (KYC) |
 | 3. Oddiy hisobda — **faqat mikro-lot** (0.01) | Terminal | — |
 | 4. Savdoga **0.5% xavf**, ko'pi bilan 1% — istisnosiz | Pozitsiya kalkulyatori | har savdo |

@@ -134,7 +134,7 @@ Bu o'sha [o'quv yo'l xaritasi](../roadmap.md), faqat kunlarga bo'lingan. Bittasi
 ### 51–57-kunlar
 - [ ] **Bir hafta savdo qilmaslik.** Tahlil.
 - [ ] Jurnalni [veb-jurnalga](../journal/web-journal.md) yuklash — ko'rsatkichlarni ko'rish
-- [ ] `journal/mistakes-log.md` ochish — **5 ta asosiy xatoni** yozib chiqish
+- [ ] [Xatolar tahlilini](../journal/README.md#month) ochish — **5 ta asosiy xatoni** yozib chiqish
 - [ ] Har bir xato uchun — **tizimli yechim** («harakat qilaman» emas)
 - [ ] `extras/psychology.md` ni yana bir bor o'qish — qaysi naqshlarni taniyapman?
 
@@ -176,7 +176,7 @@ Bu o'sha [o'quv yo'l xaritasi](../roadmap.md), faqat kunlarga bo'lingan. Bittasi
 ### 85–91-kunlar
 - [ ] Oylik hisobot tuzish: `.venv/bin/python journal/monthly_report.py --month 2026-05` (o'z oyingizni qo'ying)
 - [ ] Dastlabki 30 savdo bilan solishtirish — rivojlanish bormi?
-- [ ] `journal/demo-vs-real-comparison.md` o'qish (realga tayyorgarlik)
+- [ ] [«Demo va real hisob»](../journal/README.md#demo-real) bo'limini o'qish (realga tayyorgarlik)
 
 ### 92–95-kunlar
 - [ ] Tarixni yuklab olish: `.venv/bin/python advanced/data_downloader.py --symbol EURUSD`

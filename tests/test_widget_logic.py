@@ -650,6 +650,43 @@ def test_strategy_ranking_matches_python() -> None:
     assert got["order_held"] == expected.order_held
 
 
+def test_spread_in_the_ranking_matches_python_and_the_simulator() -> None:
+    """Ползунок вычитает спред из суммы, симулятор — из каждой сделки."""
+    import pandas as pd
+    from strategy_scan import _measure
+
+    from forex_toolkit.strategy_ranking import summarize
+
+    path = ROOT / "_mkdocs" / "data" / "strategies.json"
+    document = json.loads(path.read_text(encoding="utf-8"))
+    for spread in (0.5, 1.5, 3.0):
+        got = call("strategy-ranking", "__fxStrategyRanking", document, 20, spread)
+        expected = summarize(document, min_trades=20, spread=spread)
+        assert got["results"] == [
+            pytest.approx(r.as_dict(), abs=1e-3) for r in expected.results
+        ]
+        assert round(got["rank_correlation"], 6) == round(expected.rank_correlation, 6)
+
+    # Три сделки: обычный стоп, гэп за стоп и цель. Стопы разные — 10, 20 и 5 пипсов.
+    from backtest import simulate
+    from strategy import Direction, Signal
+
+    bars = [(1.1, 1.1, 1.1), (1.1, 1.1, 1.0985), (1.1, 1.1, 1.1), (1.095, 1.096, 1.094)]
+    bars += [(1.1, 1.1, 1.1), (1.1, 1.102, 1.1)]
+    frame = pd.DataFrame(bars, columns=["open", "high", "low"])
+    frame["close"] = frame["open"]
+    signals = [
+        Signal(i, i, Direction.LONG, 1.1, 1.1 - stop, 1.1 + 2 * stop, 0, 2, "")
+        for i, stop in ((0, 0.0010), (2, 0.0020), (4, 0.0005))
+    ]
+    half = _measure(frame, lambda df, pip_size: signals, 0.0001)
+    paid = simulate(frame, signals, pip_size=0.0001, spread_pips=1.5)
+    assert half["trades"] == 3 and half["total_r"] == pytest.approx(-1 - 2.5 + 2)
+    assert sum(t.pnl_r for t in paid) == pytest.approx(
+        half["total_r"] - 1.5 * half["r_per_pip"], abs=1e-3
+    )
+
+
 def test_rank_correlation_matches_python_including_ties() -> None:
     """Равные значения — место, где зеркала легче всего разъезжаются."""
     from forex_toolkit.strategy_ranking import rank_correlation

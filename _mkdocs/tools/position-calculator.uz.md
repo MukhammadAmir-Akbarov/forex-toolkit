@@ -201,7 +201,7 @@ Yumalash          ←  pastga 0.01 gacha (broker minimumi) — real xavf
     <div class="pc-result-row"><span>Juftlik</span><span id="pc-out-pair">—</span></div>
     <div class="pc-result-row"><span>Pip qiymati</span><span id="pc-out-pip">—</span></div>
     <div class="pc-result-row"><span>Hajm (aniq)</span><span id="pc-out-lots-exact">—</span></div>
-    <div class="pc-result-row"><span>Hajm (yumalangan)</span><span id="pc-out-lots-rounded">—</span></div>
+    <div class="pc-result-row"><span>Hajm (yaxlitlangan)</span><span id="pc-out-lots-rounded">—</span></div>
     <div class="pc-result-row"><span>Real xavf</span><span id="pc-out-actual">—</span></div>
     <div class="pc-result-row" id="pc-out-uzs-row"><span>Xavf so'mda</span><span id="pc-out-uzs">—</span></div>
   </div>
@@ -222,7 +222,7 @@ Yumalash          ←  pastga 0.01 gacha (broker minimumi) — real xavf
 5. **Stop-loss** — kirish nuqtasidan stopgacha bo'lgan masofa, grafik tahlilingizdan (long uchun oxirgi minimumdan past, short uchun oxirgi maksimumdan yuqori). Faqat narxlarni bilsangiz, shu maydon ostidagi qatorni ochib, kirish va stop narxini yozing: pip o'zi hisoblanadi, iyena va oltinda ham.
 6. **Jonli kursdan foydalanish** — USDJPY va pip qiymati kursga bog'liq bo'lgan boshqa juftliklar uchun. Bepul ro'yxatdan o'tmasdan ishlovchi API orqali ECB kurslarini oladi.
 
-Terminalda **faqat yumalangan lot qiymatini** kiriting — bu real ochish mumkin bo'lgan miqdor.
+Terminalda **faqat yaxlitlangan lot qiymatini** kiriting — bu real ochish mumkin bo'lgan miqdor.
 
 ---
 

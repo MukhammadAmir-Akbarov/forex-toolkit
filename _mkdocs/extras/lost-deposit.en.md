@@ -108,7 +108,7 @@ the rule that was missing.
 |---|---|---|
 | How much did I lose in one trade? | 0.5% of the account, 1% at most | [Position calculator](../tools/position-calculator.md) |
 | Was the stop set before entry? | Yes, in every trade | [Managing a position](../tools/position-management.md) |
-| Did I add to a losing trade? | No, never | [Mistakes log](../journal/mistakes-log.md) |
+| Did I add to a losing trade? | No, never | [Mistakes log](../journal/README.md#month) |
 | Did I trade on news? | No: no new trades 30 minutes before and after major news | [News trading](../practice/news-trading-protocol.md) |
 | Did I open a trade to win money back? | No: a pause after a losing streak | [Anti-Tilt protocol](anti-tilt-protocol.md) |
 | Was this money spare? | Yes, no debts and not living money | [Responsible trading](responsible-trading.md) |

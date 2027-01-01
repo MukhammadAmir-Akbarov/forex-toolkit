@@ -825,6 +825,10 @@
   min-width: 0;
 }
 
+/* «Отправить в Telegram» внизу страниц (overrides/partials/comments.html) */
+.fx-share { margin-top: 2rem; }
+@media print { .fx-share { display: none; } }
+
 /* ── Риск разорения (tools/risk-of-ruin) ─────────────────────────────── */
 .mc-canvas-wrap {
   margin-top: 1.2rem;
@@ -889,3 +893,42 @@
 
 /* ── Тексты заявлений (uz/money-sent): строки переносятся, а не уезжают вбок ── */
 .md-typeset .letter pre > code { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* Таблицы с фразами на телефоне переносят строки: общее правило сайта тянет их
+   вбок, и второй столбец — сам ответ — оказывается за краем экрана. */
+.md-typeset :is(.print-sheet, .fit-tables) .md-typeset__table { width: auto; }
+.md-typeset .print-sheet table:not([class]) th:empty { min-width: 0; }
+
+/* ── Лист для печати (extras/checklist-printable): на бумагу идут только сами листы ── */
+@media print {
+  .md-content__inner:has(> .print-sheet) > :not(.print-sheet) { display: none !important; }
+  .md-content__inner::before { display: none; }
+  .print-sheet + .print-sheet { break-before: page; }
+  .md-typeset .print-sheet { font-size: 9pt; line-height: 1.25; }
+  .md-typeset .print-sheet :is(h2, blockquote) { color: #000; background: none; }
+  .md-typeset .print-sheet h2 { margin: 0 0 2mm; padding: 0; border: 0; }
+  .md-typeset .print-sheet :is(p, blockquote) { margin: 2mm 0; }
+  .md-typeset .print-sheet .md-typeset__scrollwrap { margin: 0; overflow: visible; }
+  .md-typeset .print-sheet .md-typeset__table { display: block; margin: 0; padding: 0; }
+  .md-typeset .print-sheet table:not([class]) {
+    display: table;
+    width: 100%;
+    margin: 0 0 3mm;
+    border: 0;
+    background: none;
+    font-size: inherit;
+    box-shadow: none;
+  }
+  .md-typeset .print-sheet table:not([class]) :is(th, td) {
+    min-width: 0;
+    padding: 1mm 1.5mm;
+    border: 0.3pt solid #888;
+    color: #000;
+    background: none;
+  }
+  /* Второй лист заполняют ручкой: строки выше, последняя колонка шире. */
+  .md-typeset .print-sheet + .print-sheet td { height: 8mm; vertical-align: middle; }
+  .md-typeset .print-sheet + .print-sheet th { font-size: 7.5pt; }
+  .md-typeset .print-sheet + .print-sheet th:last-child { width: 28%; }
+  .md-typeset .print-sheet + .print-sheet th:nth-child(2):last-child { width: 62%; }
+}

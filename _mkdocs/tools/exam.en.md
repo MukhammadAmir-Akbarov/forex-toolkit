@@ -559,11 +559,11 @@ widgets: [exam]
 
 Passed the exam? Congratulations — you have absorbed the fundamentals. But the real
 exam is the **market**. Start on [demo](../forex-guide.md#6-demo-account--a-mandatory-stage), keep a
-[journal](../journal/trading-journal-template.md), size your risk with the
+[journal](../journal/web-journal.md), size your risk with the
 [position calculator](position-calculator.md), and go live with a **small** size.
 
 Didn't pass? No problem — go back to the [main guide](../index.md) and the
-[pre-trade checklist](../extras/pre-trade-check.md), then try again.
+[pre-trade checklist](trade-desk.md), then try again.
 
 ---
 

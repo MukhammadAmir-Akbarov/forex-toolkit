@@ -33,10 +33,6 @@ def open_wizard(page) -> None:
     page.wait_for_selector("#onb-redo")
 
 
-def open_verdict(page) -> None:
-    page.evaluate("ptCheck()")
-
-
 def open_exam(page) -> None:
     page.click("#exam-start-btn")
     page.click("#exam-options button >> nth=0")
@@ -55,7 +51,6 @@ def open_lot(page) -> None:
 SCREENS = {
     "search": ("/", open_search),
     "wizard": ("/", open_wizard),
-    "pre-trade": ("/extras/pre-trade-check/", open_verdict),
     "exam": ("/tools/exam/", open_exam),
     "broker": ("/tools/broker-check/", open_broker),
     "position": ("/tools/position-calculator/", open_lot),

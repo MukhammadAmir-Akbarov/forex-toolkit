@@ -110,7 +110,7 @@ yetishmagan qoidani qidiring.
 |---|---|---|
 | Bitta savdoda qancha yo'qotdim? | Hisobning 0.5% i, ko'pi bilan 1% | [Pozitsiya kalkulyatori](../tools/position-calculator.md) |
 | Stop savdoga kirishdan oldin turganmidi? | Ha, har bir savdoda | [Pozitsiyani boshqarish](../tools/position-management.md) |
-| Zarardagi savdoga qo'shganmanmi? | Yo'q, hech qachon | [Xatolar jurnali](../journal/mistakes-log.md) |
+| Zarardagi savdoga qo'shganmanmi? | Yo'q, hech qachon | [Xatolar jurnali](../journal/README.md#month) |
 | Yangiliklarda savdo qilganmanmi? | Yo'q: muhim yangilikdan 30 daqiqa oldin va keyin yangi savdo ochilmaydi | [Yangiliklarda savdo](../practice/news-trading-protocol.md) |
 | Yo'qotganni qaytarish uchun savdo ochganmanmi? | Yo'q: ketma-ket zararlardan keyin tanaffus | [Anti-Tilt protokoli](anti-tilt-protocol.md) |
 | Bu pul bo'sh pul edimi? | Ha, qarzsiz va tirikchilik puli emas | [Mas'uliyatli savdo](responsible-trading.md) |
