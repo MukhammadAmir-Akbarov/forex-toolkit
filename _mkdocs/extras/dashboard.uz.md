@@ -1,5 +1,5 @@
 ---
-widgets: [_share-card, dashboard]
+widgets: [_ics, _share-card, dashboard]
 ---
 
 # 🧭 O'quvchi kabineti
@@ -24,6 +24,17 @@ widgets: [_share-card, dashboard]
 3. Replay mashqida bir nechta epizod bajaring.
 4. Intizom va natijani ko'rish uchun veb-jurnalga CSV yuklang.
 5. Bu yerga qayting: kabinet keyingi qadamni tavsiya qiladi.
+
+## Telefon taqvimidagi eslatmalar
+
+Sayt telefoningizni uyg'ota olmaydi, taqvim esa uyg'ota oladi. Tugmani bosing va yuklangan faylni oching: hodisa eslatmasi bilan qo'shiladi.
+
+<div class="fx-tool-actions">
+  <button type="button" class="calc-button" data-ics="cards">📅 Kartochkalar: har kuni 20:00 da</button>
+  <button type="button" class="calc-button" data-ics="week">📅 Hafta tahlili: seshanba, 19:00</button>
+</div>
+
+Vaqtni taqvimning o'zida o'zgartirasiz, keraksiz hodisani ham o'sha yerda o'chirasiz. Soliq muddatlari — [soliq kalkulyatori](../uz/tax-calculator.md#nima-deklaratsiya-qilish-kerak) sahifasida.
 
 ## Zaxira nusxasi va telefonga ko'chirish
 

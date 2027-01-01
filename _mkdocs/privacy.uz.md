@@ -49,6 +49,7 @@ Saytdagi qolgan hamma narsa ishlayveradi.
 | `open.er-api.com` | bosh sahifada: ochilganda va har 5 daqiqada | yevro kursi so'rovi, hamma uchun bir xil |
 | `api.frankfurter.app` | pip va pozitsiya kalkulyatorlarida, joriy kurs belgisi qo'yilgan bo'lsa | tanlangan juftlikning ikki valyutasi |
 | `unpkg.com` | sxemali sahifalarda, masalan yo'l xaritasida | sxemani chizadigan dastur so'rovi |
+| `telegram.org` | faqat [mini-ilova](tools/mini-app.md) sahifasida | sahifani Telegram bilan bog'laydigan skript so'rovi |
 | `giscus.app` | sahifa pastidagi izohlargacha tushganingizda | sahifa manzili |
 
 Bu saytlarning har biri IP-manzilingiz va brauzeringizni ko'radi. Depozit, lot, risk va
@@ -63,7 +64,8 @@ Yozish uchun GitHub orqali kirish kerak. Izohni hamma akkauntingiz nomi bilan ko
 unga GitHub siyosati amal qiladi.
 
 **Havolalar va «Ulashish».** Broker, regulyator va manba saytlari faqat havolani
-bosganingizda ochiladi. Natija rasmini o'zingiz, o'zingiz tanlagan joyga yuborasiz.
+bosganingizda ochiladi. Sahifa pastidagi «Telegramda yuborish» ham oddiy havola: u Telegramga
+sahifa manzili va sarlavhasini beradi, kimga yuborishni o'zingiz tanlaysiz. Natija rasmini o'zingiz, o'zingiz tanlagan joyga yuborasiz.
 
 ## Internetsiz ishlash va eslatmalar
 
@@ -83,9 +85,9 @@ Bu yozuvlarni brauzeringizdan foydalanadigan har bir kishi ko'ra oladi.
 | **O'qish**: o'qilgan sahifalar, mashg'ulot kunlari, kvizlar, imtihon, yo'l xaritasi diagnostikasi, «Mening progressim», trenajyor rekordlari | `fx-progress-v1`, `fx-activity-v1`, `fx-quiz-v1`, `forex_quiz_best`, `forex_exam_…`, `forex_first15_v1`, `forex_onboarding_v1`, `forex_challenge_v1`, `forex_replay_stats`, `ftk_roadmap_diag_v1`, `ftk-progress-…`, `ftk_…_best` |
 | **Kartochkalar va xatolar**: nimani yodladingiz, kunlar seriyasi, testlardagi xatolar, mashqlar navbati | `ftk-flash-…`, `forex_mistake_cards_v1`, `forex_training_queue_v1` |
 | **Savdolar**: to'liq jurnal, uning xulosasi, risk tarixi, rejalar, strategiyalar | `forex_journal_…`, `forex_trade_drafts_v1`, `forex_strategy_playbooks_v1` |
-| **Hisob-kitob va tekshiruvlar**: kalkulyator sozlamalari va ular uchun jurnaldan olingan summalar, oxirgi vayron bo'lish xavfi, tayyorlik testi natijasi, savdo oldidan tekshiruvlar soni | `forex_tool_settings_v1`, `ftk-mc-last`, `forex_risk_profile_v1`, `ftk-pretrade-…` |
+| **Hisob-kitob va tekshiruvlar**: kalkulyator sozlamalari va ular uchun jurnaldan olingan summalar, oxirgi vayron bo'lish xavfi, tayyorlik testi natijasi, realga tayyorlik tekshiruvi urinishlari va demo hisobning boshlang'ich depoziti, savdo oldidan tekshiruvlar soni | `forex_tool_settings_v1`, `ftk-mc-last`, `forex_risk_profile_v1`, `ftk-readiness-tries`, `ftk-pretrade-…` |
 | **Xizmat ma'lumotlari**: oxirgi nusxa sanasi, o'zbek kirill yoki lotin yozuvi | `forex_data_meta_v1`, `fx-uz-script` |
-| **Mayda belgilar**, nusxaga kirmaydi: eslatmalar, sahifa baholari, menyu maslahati, yorug' yoki qorong'i ko'rinish, o'chirilgan hisoblagich, izohlarga kirish | `ftk-remind-…`, `fx-feedback:…`, `fx_menu_seen_v1`, `__palette`, `skipgc`, `giscus-session` |
+| **Mayda belgilar**, nusxaga kirmaydi: eslatmalar, sahifa baholari, menyu maslahati, «Saytni brauzerda oching» eslatmasi, yorug' yoki qorong'i ko'rinish, o'chirilgan hisoblagich, izohlarga kirish | `ftk-remind-…`, `fx-feedback:…`, `fx_menu_seen_v1`, `ftk-tg-banner`, `__palette`, `skipgc`, `giscus-session` |
 
 ## Nusxani yuklab olish va ma'lumotlarni o'chirish
 

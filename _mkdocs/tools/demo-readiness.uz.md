@@ -5,9 +5,11 @@ widgets: [readiness]
 # 🚦 Realga tayyormanmi? — demo bo'yicha xulosa
 
 !!! abstract "«Shekilli chiqyapti» o'rniga halol javob"
-    Demo hisobingiz statistikasini kiriting — vosita uni [realga o'tish chek-listi](../journal/demo-vs-real-comparison.md) bilan solishtiradi va to'g'ridan-to'g'ri aytadi: **tayyor** yoki **hali erta, mana nimani yaxshilash kerak**. «Deyarli» yo'q: bajarilmagan har bir band realda pul turadi.
+    Demo hisobingiz statistikasini kiriting — vosita uni quyidagi jadvaldagi chegaralar bilan solishtiradi va to'g'ridan-to'g'ri aytadi: **tayyor** yoki **hali erta, mana nimani yaxshilash kerak**. «Deyarli» yo'q: bajarilmagan har bir band realda pul turadi.
 
-    Raqamlarni [savdo jurnali](../journal/README.md) yoki MT5 hisobotidan oling. Hech narsa serverga yuborilmaydi.
+    Shu brauzerda [veb-jurnal](../journal/web-journal.md) yuritasizmi? Raqamlar «Demo» deb belgilangan savdolardan o'zi olinadi. Jurnal bo'lmasa, ularni MT5 hisobotidan oling. Hech narsa serverga yuborilmaydi.
+
+    Har bir tekshiruv tarixda qoladi: bir oydan keyin qaytsangiz, avval qanday edi va hozir qanday — ko'rasiz.
 
 ---
 
@@ -15,12 +17,12 @@ widgets: [readiness]
 
 <div class="calc-widget">
 
-<div class="calc-row"><label>Demoda necha oy savdo qilyapsiz</label><input type="number" id="rd-months" min="0" step="1" value="1"></div>
-<div class="calc-row"><label>Yopilgan savdolar soni</label><input type="number" id="rd-trades" min="0" step="1" value="20"></div>
-<div class="calc-row"><label>Winrate (foydali savdolar ulushi)</label><input type="number" id="rd-winrate" min="0" max="100" step="1" value="45"><span>%</span></div>
-<div class="calc-row"><label>O'rtacha RR (o'rtacha foyda / o'rtacha zarar)</label><input type="number" id="rd-rr" min="0.1" step="0.1" value="1.5"></div>
-<div class="calc-row"><label>Demo hisobining maksimal cho'kishi</label><input type="number" id="rd-dd" min="0" max="100" step="1" value="12"><span>%</span></div>
-<div class="calc-row"><label>O'z qoidalaringiz buzilgan savdolar</label><input type="number" id="rd-viol" min="0" max="100" step="1" value="10"><span>%</span></div>
+<div class="calc-row"><label for="rd-months">Demoda necha oy savdo qilyapsiz</label><input type="number" id="rd-months" min="0" step="1" value="1"></div>
+<div class="calc-row"><label for="rd-trades">Yopilgan savdolar soni</label><input type="number" id="rd-trades" min="0" step="1" value="20"></div>
+<div class="calc-row"><label for="rd-winrate">Winrate (foydali savdolar ulushi)</label><input type="number" id="rd-winrate" min="0" max="100" step="1" value="45"><span>%</span></div>
+<div class="calc-row"><label for="rd-rr">O'rtacha RR (o'rtacha foyda / o'rtacha zarar)</label><input type="number" id="rd-rr" min="0.1" step="0.1" value="1.5"></div>
+<div class="calc-row"><label for="rd-dd">Demo hisobining maksimal cho'kishi</label><input type="number" id="rd-dd" min="0" max="100" step="1" value="12"><span>%</span></div>
+<div class="calc-row"><label for="rd-viol">O'z qoidalaringiz buzilgan savdolar</label><input type="number" id="rd-viol" min="0" max="100" step="1" value="10"><span>%</span></div>
 <div class="calc-row"><label><input type="checkbox" id="rd-journal"> Har bir savdo uchun jurnal yuritaman</label></div>
 <div class="calc-row"><label><input type="checkbox" id="rd-canlose"> Real uchun summani to'liq yo'qotishga tayyorman</label></div>
 
@@ -51,7 +53,7 @@ Profit Factor winrate va RR dan hisoblanadi: `PF = winrate × RR / (1 − winrat
 ## 🔗 Keyin nima
 
 - [Tayyorlik testi](risk-profile.md) — psixologiya va moliyaviy zaxira (bu xulosani to'ldiradi)
-- [Demo vs Real](../journal/demo-vs-real-comparison.md) — realga asta-sekin qanday o'tish
+- [Demo va real hisob](../journal/README.md#demo-real) — realga asta-sekin qanday o'tish
 - [Bankrotlik riski](risk-of-ruin.md) — statistikangiz yomon seriyalarga qanday bardosh beradi
 
 ---

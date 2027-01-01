@@ -1,6 +1,6 @@
 ---
 verified: 2027-01-01
-widgets: [tax]
+widgets: [_ics, tax]
 ---
 
 # 🧾 Soliq kalkulyatori (O'zbekiston)
@@ -177,6 +177,13 @@ So'mda           =  Summa ($) × USD→UZS kursi
 - **Qancha:** sof foydadan JShDS **12%** — 2026-yil uchun ham, 2027-yil uchun ham.
 - **Qachon:** deklaratsiya — hisobot yilidan keyingi yilning **1-apreligacha**, soliq — **1-iyunigacha**. 2026-yil uchun bu 2027-yil 1-aprel va 1-iyun.
 - **Qayerda:** [my.soliq.uz](https://my.soliq.uz) shaxsiy kabineti yoki soliq inspeksiyasi bo'limi.
+
+Muddatlarni yodda saqlab yurmaslik uchun ularni telefon taqvimiga qo'shing. Eslatma ikki hafta oldin va bir kun oldin keladi.
+
+<div class="fx-tool-actions">
+  <button type="button" class="calc-button" data-ics="declaration">📅 Deklaratsiya topshirish</button>
+  <button type="button" class="calc-button" data-ics="payment">📅 Soliqni to'lash</button>
+</div>
 
 Manbalar: [Soliq kodeksi](https://lex.uz/docs/4674902), 381-modda (stavka), 393-modda (chet eldagi daromad), 397-modda (topshirish muddati), 398-modda (to'lash muddati)
 va Soliq qo'mitasining [2025-yil deklaratsiyasi haqidagi xabari](https://gov.uz/oz/soliq/news/view/144996).

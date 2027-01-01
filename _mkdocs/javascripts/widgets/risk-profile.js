@@ -31,7 +31,9 @@
       score: "Баллы", weakTitle: "Слабые зоны — с них и начинай",
       strong: "Во всех категориях результат выше половины.",
       savedAt: function (d) { return "Пройден: " + d; },
-      previous: "Прошлый результат", again: "Пройди тест снова через 6 месяцев и сравни.",
+      previous: "Прошлый результат", earlier: "Раньше",
+      change: function (d) { return "Что изменилось с " + d; }, was: "Было", now: "Стало", total: "Итог",
+      again: "Пройди тест снова через 6 месяцев и сравни.",
       categories: {
         finance: "Финансы", time: "Время и обучение", psychology: "Психология",
         character: "Характер", experience: "Опыт", health: "Здоровье",
@@ -52,7 +54,9 @@
       score: "Points", weakTitle: "Weak areas — start here",
       strong: "Every category scored above half.",
       savedAt: function (d) { return "Taken: " + d; },
-      previous: "Previous result", again: "Take the test again in 6 months and compare.",
+      previous: "Previous result", earlier: "Earlier",
+      change: function (d) { return "What changed since " + d; }, was: "Before", now: "Now", total: "Total",
+      again: "Take the test again in 6 months and compare.",
       categories: {
         finance: "Finance", time: "Time and learning", psychology: "Psychology",
         character: "Character", experience: "Experience", health: "Health",
@@ -73,7 +77,9 @@
       score: "Ball", weakTitle: "Zaif tomonlar — shulardan boshlang",
       strong: "Barcha toifalarda natija yarmidan yuqori.",
       savedAt: function (d) { return "Topshirilgan: " + d; },
-      previous: "Oldingi natija", again: "6 oydan keyin testni qayta topshiring va solishtiring.",
+      previous: "Oldingi natija", earlier: "Avvalroq",
+      change: function (d) { return d + " dan beri nima o'zgardi"; }, was: "Avval", now: "Hozir", total: "Jami",
+      again: "6 oydan keyin testni qayta topshiring va solishtiring.",
       categories: {
         finance: "Moliya", time: "Vaqt va o'rganish", psychology: "Psixologiya",
         character: "Xarakter", experience: "Tajriba", health: "Salomatlik",
@@ -135,33 +141,76 @@
     };
   }
 
-  function save(summary) {
+  // Процент по каждой категории — чтобы в следующий раз показать, где сдвинулось.
+  function shares(summary) {
+    var result = {};
+    Object.keys(summary.category_max).forEach(function (category) {
+      var top = summary.category_max[category];
+      result[category] = top > 0 ? Math.round(summary.categories[category] / top * 100) : 0;
+    });
+    return result;
+  }
+
+  // last — прошлая попытка: уходит в историю, там только дата и процент.
+  function save(summary, last) {
     try {
       localStorage.setItem(KEY, JSON.stringify({
         percent: Math.round(summary.percent * 10) / 10,
         band: summary.band,
         weak: summary.weak_categories,
-        takenAt: new Date().toISOString()
+        shares: shares(summary),
+        takenAt: new Date().toISOString(),
+        history: last ? last.history.concat({ d: last.takenAt, p: last.percent }).slice(-11) : []
       }));
     } catch (error) {}
   }
 
+  // Запись могла приехать из чужой резервной копии: дальше идут только числа и даты.
   function previous() {
     try {
       var value = JSON.parse(localStorage.getItem(KEY) || "null");
-      return value && typeof value.percent === "number" ? value : null;
+      if (!value || typeof value.percent !== "number") return null;
+      value.history = (Array.isArray(value.history) ? value.history : []).filter(function (old) {
+        return old && typeof old.p === "number" && dayOf(old.d);
+      });
+      return value;
     } catch (error) { return null; }
+  }
+
+  function dayOf(iso) {
+    var when = new Date(iso);
+    return isNaN(when.getTime()) ? "" : when.toLocaleDateString(F.numLocale);
+  }
+
+  // Было → стало. Категории — только те, что изменились.
+  function changeHtml(last, summary) {
+    var day = last && dayOf(last.takenAt);
+    if (!day) return "";
+    var now = shares(summary), before = last.shares || {};
+    var row = function (name, was, is) {
+      return '<tr><td>' + F.escape(name) + '</td><td>' + was + '</td><td><strong>' + is + '</strong></td></tr>';
+    };
+    return '<h4>' + F.escape(T.change(day)) + '</h4><table class="calc-table" style="font-size:.7rem"><thead><tr><th></th><th>' +
+      F.escape(T.was) + ', %</th><th>' + F.escape(T.now) + ', %</th></tr></thead><tbody>' +
+      row(T.total, last.percent.toFixed(1), summary.percent.toFixed(1)) +
+      Object.keys(now).filter(function (category) {
+        return typeof before[category] === "number" && before[category] !== now[category];
+      }).map(function (category) {
+        return row(T.categories[category] || category, before[category], now[category]);
+      }).join("") + '</tbody></table>';
   }
 
   function renderIntro() {
     var last = previous();
     var earlier = "";
     if (last) {
-      var when = new Date(last.takenAt);
       earlier = '<p class="risk-profile__previous"><strong>' + F.escape(T.previous) + ':</strong> ' +
-        last.percent.toFixed(1) + '% — ' + F.escape(T.bands[last.band].title) +
-        (isNaN(when.getTime()) ? "" : ' · ' + F.escape(T.savedAt(when.toLocaleDateString(F.numLocale)))) +
-        '</p>';
+        last.percent.toFixed(1) + '% — ' + F.escape((T.bands[last.band] || {}).title) +
+        (dayOf(last.takenAt) ? ' · ' + F.escape(T.savedAt(dayOf(last.takenAt))) : "") +
+        '</p>' + (last.history.length ? '<p class="risk-profile__again"><strong>' + F.escape(T.earlier) + ':</strong> ' +
+          last.history.slice().reverse().map(function (old) {
+            return F.escape(dayOf(old.d)) + ' — ' + old.p.toFixed(1) + '%';
+          }).join(" · ") + '</p>' : "");
     }
     root.innerHTML = '<div class="risk-profile"><p>' + F.escape(T.intro) + '</p>' + earlier +
       '<div class="fx-tool-actions"><button type="button" id="rp-start">' +
@@ -219,7 +268,8 @@
 
   function renderResult() {
     var summary = summarise();
-    save(summary);
+    var last = previous();
+    save(summary, last);
     window.__fxRiskProfile = summary;
     var band = T.bands[summary.band];
     var weak = summary.weak_categories.length
@@ -238,7 +288,7 @@
       '<div class="risk-profile__score"><strong>' + summary.percent.toFixed(1) + '%</strong>' +
       '<span>' + F.escape(T.score) + ': ' + summary.total + ' / ' + summary.max_score + '</span></div>' +
       '<h4 class="risk-profile__verdict">' + F.escape(band.title) + '</h4>' +
-      '<p>' + F.escape(band.text) + '</p>' + weak +
+      '<p>' + F.escape(band.text) + '</p>' + weak + changeHtml(last, summary) +
       '<p class="risk-profile__again">' + F.escape(T.again) + '</p>' +
       '<div class="fx-tool-actions"><button type="button" class="fx-secondary" id="rp-retake">' +
       F.escape(T.retake) + '</button></div></div>';

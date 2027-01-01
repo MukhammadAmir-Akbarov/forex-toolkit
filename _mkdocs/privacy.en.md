@@ -49,6 +49,7 @@ keeps working.
 | `open.er-api.com` | on the home page: when it opens and every 5 minutes | a request for the euro rate, the same for everyone |
 | `api.frankfurter.app` | in the pip and position calculators, if the live rate box is ticked | the two currencies of the chosen pair |
 | `unpkg.com` | on pages with diagrams, such as the roadmap | a request for the program that draws the diagram |
+| `telegram.org` | only on the [mini app](tools/mini-app.md) page | a request for the script that links the page with Telegram |
 | `giscus.app` | when you scroll down to the comments at the bottom of a page | the page address |
 
 Each of these sites sees your IP address and browser. Your deposit, lot, risk and any
@@ -63,7 +64,8 @@ write one, you sign in with GitHub. Everyone can see the comment under your acco
 and GitHub's policy applies to it.
 
 **Links and “Share”.** Broker, regulator and source sites open only when you click a
-link. You send the result picture yourself, to wherever you choose.
+link. “Send via Telegram” at the bottom of pages is also a plain link: it passes the page
+address and title to Telegram, and you choose who gets them. You send the result picture yourself, to wherever you choose.
 
 ## Offline use and reminders
 
@@ -84,9 +86,9 @@ Anyone who uses your browser can see these records.
 | **Learning**: pages read, study days, quizzes, the exam, the roadmap diagnostic, “My progress”, trainer records | `fx-progress-v1`, `fx-activity-v1`, `fx-quiz-v1`, `forex_quiz_best`, `forex_exam_…`, `forex_first15_v1`, `forex_onboarding_v1`, `forex_challenge_v1`, `forex_replay_stats`, `ftk_roadmap_diag_v1`, `ftk-progress-…`, `ftk_…_best` |
 | **Flashcards and mistakes**: what you have learned, the day streak, mistakes from tests, the training queue | `ftk-flash-…`, `forex_mistake_cards_v1`, `forex_training_queue_v1` |
 | **Trades**: the whole journal, its summary, risk history, plans, strategies | `forex_journal_…`, `forex_trade_drafts_v1`, `forex_strategy_playbooks_v1` |
-| **Calculations and checks**: calculator settings and the journal amounts used in them, the last risk of ruin, the readiness test result, the count of pre-trade checks | `forex_tool_settings_v1`, `ftk-mc-last`, `forex_risk_profile_v1`, `ftk-pretrade-…` |
+| **Calculations and checks**: calculator settings and the journal amounts used in them, the last risk of ruin, the readiness test result, your “Am I ready for a live account?” attempts and the starting demo deposit, the count of pre-trade checks | `forex_tool_settings_v1`, `ftk-mc-last`, `forex_risk_profile_v1`, `ftk-readiness-tries`, `ftk-pretrade-…` |
 | **Service data**: the date of the last backup, Uzbek Cyrillic or Latin script | `forex_data_meta_v1`, `fx-uz-script` |
-| **Small marks**, not included in the backup: reminders, page ratings, the menu hint, the theme, the counter switch, the comments sign-in | `ftk-remind-…`, `fx-feedback:…`, `fx_menu_seen_v1`, `__palette`, `skipgc`, `giscus-session` |
+| **Small marks**, not included in the backup: reminders, page ratings, the menu hint, the “Open the site in your browser” banner, the theme, the counter switch, the comments sign-in | `ftk-remind-…`, `fx-feedback:…`, `fx_menu_seen_v1`, `ftk-tg-banner`, `__palette`, `skipgc`, `giscus-session` |
 
 ## How to download a copy and delete the data
 

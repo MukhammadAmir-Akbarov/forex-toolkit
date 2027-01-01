@@ -1,5 +1,5 @@
 ---
-widgets: [_share-card, dashboard]
+widgets: [_ics, _share-card, dashboard]
 ---
 
 # 🧭 Student Dashboard
@@ -24,6 +24,17 @@ widgets: [_share-card, dashboard]
 3. Complete a few episodes in the Replay trainer.
 4. Upload a CSV to the web journal to see discipline and results.
 5. Come back here: the dashboard will suggest your next step.
+
+## Reminders in your phone's calendar
+
+A website cannot wake your phone, but a calendar can. Tap a button and open the downloaded file: the event is added with an alert.
+
+<div class="fx-tool-actions">
+  <button type="button" class="calc-button" data-ics="cards">📅 Flashcards: daily at 20:00</button>
+  <button type="button" class="calc-button" data-ics="week">📅 Weekly review: Tuesday, 19:00</button>
+</div>
+
+Change the time or delete the event in the calendar itself. Tax deadlines are on the [tax calculator](../uz/tax-calculator.md#what-to-declare) page.
 
 ## Backup and moving to your phone
 

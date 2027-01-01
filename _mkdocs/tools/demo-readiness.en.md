@@ -5,9 +5,11 @@ widgets: [readiness]
 # 🚦 Am I ready for live? — demo verdict
 
 !!! abstract "An honest answer instead of “it kind of works”"
-    Enter your demo account stats — the tool checks them against the [demo-to-live checklist](../journal/demo-vs-real-comparison.md) and tells you straight: **ready** or **too early, and here is what to work on**. There is no “almost”: every unmet item costs real money on a live account.
+    Enter your demo account stats — the tool checks them against the thresholds in the table below and tells you straight: **ready** or **too early, and here is what to work on**. There is no “almost”: every unmet item costs real money on a live account.
 
-    Take the numbers from your [trading journal](../journal/README.md) or MT5 report. Nothing is sent to a server.
+    Do you keep the [web journal](../journal/web-journal.md) in this browser? The numbers fill in by themselves, from trades marked “Demo”. No journal? Take them from your MT5 report. Nothing is sent to a server.
+
+    Every check stays in the history: come back in a month and you will see before and now.
 
 ---
 
@@ -15,12 +17,12 @@ widgets: [readiness]
 
 <div class="calc-widget">
 
-<div class="calc-row"><label>Months trading on demo</label><input type="number" id="rd-months" min="0" step="1" value="1"></div>
-<div class="calc-row"><label>Closed trades</label><input type="number" id="rd-trades" min="0" step="1" value="20"></div>
-<div class="calc-row"><label>Win rate (share of winning trades)</label><input type="number" id="rd-winrate" min="0" max="100" step="1" value="45"><span>%</span></div>
-<div class="calc-row"><label>Average RR (average win / average loss)</label><input type="number" id="rd-rr" min="0.1" step="0.1" value="1.5"></div>
-<div class="calc-row"><label>Max drawdown of the demo account</label><input type="number" id="rd-dd" min="0" max="100" step="1" value="12"><span>%</span></div>
-<div class="calc-row"><label>Trades that broke your own rules</label><input type="number" id="rd-viol" min="0" max="100" step="1" value="10"><span>%</span></div>
+<div class="calc-row"><label for="rd-months">Months trading on demo</label><input type="number" id="rd-months" min="0" step="1" value="1"></div>
+<div class="calc-row"><label for="rd-trades">Closed trades</label><input type="number" id="rd-trades" min="0" step="1" value="20"></div>
+<div class="calc-row"><label for="rd-winrate">Win rate (share of winning trades)</label><input type="number" id="rd-winrate" min="0" max="100" step="1" value="45"><span>%</span></div>
+<div class="calc-row"><label for="rd-rr">Average RR (average win / average loss)</label><input type="number" id="rd-rr" min="0.1" step="0.1" value="1.5"></div>
+<div class="calc-row"><label for="rd-dd">Max drawdown of the demo account</label><input type="number" id="rd-dd" min="0" max="100" step="1" value="12"><span>%</span></div>
+<div class="calc-row"><label for="rd-viol">Trades that broke your own rules</label><input type="number" id="rd-viol" min="0" max="100" step="1" value="10"><span>%</span></div>
 <div class="calc-row"><label><input type="checkbox" id="rd-journal"> I journal every trade</label></div>
 <div class="calc-row"><label><input type="checkbox" id="rd-canlose"> I can afford to lose the whole live amount</label></div>
 
@@ -51,7 +53,7 @@ Profit Factor is derived from win rate and RR: `PF = winrate × RR / (1 − winr
 ## 🔗 What next
 
 - [Readiness test](risk-profile.md) — psychology and financial cushion (complements this verdict)
-- [Demo vs Real](../journal/demo-vs-real-comparison.md) — how to move to live gradually
+- [Demo and live account](../journal/README.md#demo-real) — how to move to live gradually
 - [Risk of ruin](risk-of-ruin.md) — how your stats survive bad streaks
 
 ---

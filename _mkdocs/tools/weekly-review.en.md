@@ -1,5 +1,5 @@
 ---
-widgets: [weekly-review]
+widgets: [_ics, weekly-review]
 ---
 
 # 📅 The week on the market: three biggest moves
@@ -44,6 +44,12 @@ make a shared move, and three “different” trades on them would be one bet.
 
 Fifteen minutes of this review each week is what separates “watching charts”
 from understanding the market.
+
+The reminder comes every Tuesday at 19:00: by then the page covers the past week. You can change the day and time in the calendar itself.
+
+<div class="fx-tool-actions">
+  <button type="button" class="calc-button" data-ics="week">📅 Remind me every week</button>
+</div>
 
 ## Updates
 

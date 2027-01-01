@@ -15,7 +15,8 @@ widgets: [risk-profile]
 !!! danger "Rostini javob bering"
     Natijani faqat siz ko'rasiz. U brauzeringizda qoladi va hech qayerga
     yuborilmaydi. Testni aldash oson — lekin buning evaziga ball emas, pulingiz
-    to'lanadi.
+    to'lanadi. Keyinroq qayta topshirsangiz, test avvalgi va hozirgi natijani
+    yonma-yon ko'rsatadi.
 
 [Yo'l xaritasi](../roadmap.md) bu testni birinchi haftaga qo'yadi. 50% dan past
 natija — taqiq emas, avval zaif tomonlarni yopish uchun sabab: olti oylik
