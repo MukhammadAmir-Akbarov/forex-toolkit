@@ -95,7 +95,8 @@ Written in the format `BASE/QUOTE`, for example `EUR/USD`. The price shows **how
 
 - **Pip** — the standard unit of price change. For most pairs it is the 4th decimal place. EUR/USD moving from 1.0850 to 1.0851 = +1 pip.
 - For JPY pairs, a pip is the 2nd decimal: USD/JPY 150.25 → 150.26 = +1 pip.
-- **Point (pipette)** — 1/10 of a pip (the 5th decimal). Modern brokers display prices with 5 decimal places.
+- **Point** — in this handbook, the same thing as a pip: "20 points" and "20 pips" mean the same.
+- **Pipette** — 1/10 of a pip (the 5th decimal; the 3rd for JPY pairs). Modern brokers display prices with 5 decimal places. Careful: in MT5 the word **point** means exactly this pipette, so 100 points in MT5 = 10 pips.
 
 ### Lot — Position Size
 
@@ -211,8 +212,8 @@ A regulator forces the broker to follow rules: segregated client accounts, trans
 ### What to Look At When Choosing
 
 1. **License** — verify it on the regulator's website (FCA: register.fca.org.uk; CySEC: cysec.gov.cy)
-2. **Account type** — Standard / ECN / Pro. A beginner doesn't need ECN — start with Standard or a Cent account.
-3. **Minimum deposit** — $10–$100 for a cent account, $100–$500 for standard
+2. **Account type** — Cent / Standard / ECN / Pro. A beginner doesn't need ECN. With $100–300 open only a cent account; Standard — from $500.
+3. **Minimum deposit** — $10–$100 for a cent account; for Standard a broker often asks for $100, but staying within 1% risk takes $500 or more
 4. **Spreads** — EUR/USD should be 0.5 to 2 pips during liquid hours
 5. **Execution** — Market Execution is preferable to Instant Execution
 6. **Deposits/withdrawals** — must include methods convenient for you (card, USDT, bank)
@@ -310,7 +311,7 @@ At the end of the week — review: which trades followed the plan? Which were em
 - ✅ Clear entry/exit rules written down
 - ✅ A trading journal that is actually kept
 - ✅ Risk management rules never broken, not even once
-- ⚠️ And a **minimum live deposit** — $100–$300, no more. Psychology changes on a live account: even if you were profitable on demo, the first weeks on real money are a new chapter.
+- ⚠️ And a **minimum live deposit** — $100–$300 on a cent account, no more: on a standard one, 0.01 lot with a 30-pip stop is already 1–3% of that deposit. Psychology changes on a live account: even if you were profitable on demo, the first weeks on real money are a new chapter.
 
 ---
 
@@ -343,9 +344,9 @@ Size = $10 / (30 × $10) = 0.033 lots
 
 You round to 0.03 — that's your position.
 
-### Rule #2: Risk/Reward Ratio (R:R) ≥ 1:2
+### Rule #2: Risk/Reward Ratio (R:R) — Minimum 1:1.5, Target 1:2
 
-For every $1 of risk, aim for at least $2 of potential profit.
+For every $1 of risk, aim for $2 of potential profit or more. If it comes out below $1.5, do not open the trade.
 
 Why this is critical: even if you are right only 50% of the time, at R:R = 1:2 you are still profitable.
 
@@ -463,17 +464,17 @@ To start — **technical analysis on H1/H4 + avoiding trades during high-impact 
 1. H4 timeframe — price is above EMA200 (uptrend)
 2. On H1 — price has pulled back to EMA50 and forms a bullish candle (hammer, engulfing)
 3. RSI(14) on H1 > 40 and not overbought
-4. No major news events in the next 2 hours
+4. No major news events within 30 minutes before or after entry
 
 ### Entry Conditions (Short)
 1. Price below EMA200 on H4 (downtrend)
 2. On H1 — price has pulled back up to EMA50, forms a bearish candle
 3. RSI(14) < 60
-4. No major news events in the next 2 hours
+4. No major news events within 30 minutes before or after entry
 
 ### Trade Management
 - **Stop Loss:** beyond the last swing high (for short) / swing low (for long) + 5–10 pips
-- **Take Profit:** at least **2 × the distance to the stop** (R:R = 1:2)
+- **Take Profit:** **2 × the distance to the stop** (R:R = 1:2)
 - **Position size:** using the formula from section 7 — 0.5–1% deposit risk
 - **Working timeframe:** H1 for entry, H4 for trend direction. **Don't drop down to M1/M5** — that's noise and stress.
 
@@ -484,9 +485,9 @@ To start — **technical analysis on H1/H4 + avoiding trades during high-impact 
 ☐ Signal on H1 (pullback to EMA50 + candle) present?
 ☐ RSI not at extremes?
 ☐ Stop-loss calculated?
-☐ Take-profit ≥ 2× stop?
+☐ Take-profit ≥ 1.5× stop (target 2×)?
 ☐ Position size matches 0.5–1% risk?
-☐ No major news in the next 2 hours?
+☐ No major news within 30 minutes before or after entry?
 ☐ Am I calm, not trying to "win it back"?
 ```
 
@@ -568,8 +569,8 @@ To start — **technical analysis on H1/H4 + avoiding trades during high-impact 
 - ☐ Loss or inconsistent? — back to refinement
 
 ### Month 5: Going Live With a Micro-Deposit
-- ☐ Deposit **$100–$300** (no more)
-- ☐ Micro-lots (0.01) or even a cent account (where 0.01 lot = $10 real, not $1,000)
+- ☐ Deposit **$100–$300** on a cent account (no more)
+- ☐ Lot size — from the calculator. On a cent account 0.01 lot is usually $10 real, not $1,000
 - ☐ 0.5% risk per trade
 - ☐ Same strategy, same journal
 - ☐ Be ready to lose that $100–$300
@@ -631,7 +632,7 @@ If you've read this far, you are already ahead of 90% of beginners who immediate
 
 ### This Document Is Not Financial Advice
 
-I am an AI assistant, not a licensed financial advisor. Everything written here is general educational information. Decisions about trading, broker selection, and risk size are **yours alone, and your responsibility alone**. Before trading with real money, consult an independent financial advisor and a tax professional.
+This is educational material, not advice from a licensed financial advisor. Everything written here is general educational information. Decisions about trading, broker selection, and risk size are **yours alone, and your responsibility alone**. Before trading with real money, consult an independent financial advisor and a tax professional.
 
 ---
 

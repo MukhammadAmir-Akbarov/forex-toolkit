@@ -204,8 +204,9 @@
   }
 
   function finishRound() {
-    var last = state.tape.slice(0, REVEAL_TICKS);
-    var move = last.length ? last[0].price - last[last.length - 1].price : 0;
+    // Отсчёт — от цены, на которой человек делал прогноз, то есть от принта
+    // ПЕРЕД доигровкой: цена в ленте записана уже после своего тика.
+    var move = state.mid - state.tape[REVEAL_TICKS].price;
     var hit = (move > 0 && state.prediction === "up") ||
               (move < 0 && state.prediction === "down");
     state.result = move === 0 ? "flat" : hit ? "hit" : "miss";

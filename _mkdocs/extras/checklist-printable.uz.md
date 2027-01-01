@@ -28,7 +28,7 @@
 
 ```
 ☐  Stop Loss texnik jihatdan hisoblangan (sving + 5 pip ortida)
-☐  Take Profit ≥ 2× Stop Loss (R:R minimum 1:2)
+☐  Take Profit ≥ 1.5× Stop Loss (R:R minimum 1:1.5, maqsad 1:2)
 ☐  Pozitsiya hajmi = depozitdan 0.5–1% risk
 ☐  Kalkulyatorni ishga tushirdim: .venv/bin/python tools/position_calculator.py
 ☐  Ochiq savdolar bormi? Umumiy risk ≤ 2%
@@ -37,9 +37,10 @@
 ## ⏰ VAQT VA YANGILIKLAR
 
 ```
-☐  Keyingi 2 soatda qizil yangiliklar yo'q
-☐  London / Amerika sessiyasi (12:00–22:00 UTC+3)
-☐  Juma kechqurun emas (18:00 dan keyin)
+☐  Kirishdan 30 daqiqa oldin va keyin qizil yangiliklar yo'q
+☐  London / Amerika sessiyasi (qishda 08:00–22:00 UTC =
+   Toshkentda 13:00–03:00, yozda bir soat oldin)
+☐  Juma kechqurun emas (Toshkent vaqti bilan 18:00 dan keyin)
 ☐  Amerika sessiyasi yopilishidan oldingi so'nggi soat emas
 ```
 

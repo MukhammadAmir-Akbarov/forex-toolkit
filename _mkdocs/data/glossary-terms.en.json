@@ -269,7 +269,7 @@
  },
  {
   "term": "Pip",
-  "short": "the standard unit of price change. Usually the 4th decimal place."
+  "short": "the standard unit of price change. Usually the 4th decimal place (0.0001), for yen pairs the 2nd (0.01)."
  },
  {
   "term": "Engulfing",
@@ -293,11 +293,11 @@
  },
  {
   "term": "Pipette",
-  "short": "1/10 of a pip (the 5th decimal place)."
+  "short": "1/10 of a pip: the 5th decimal place, for yen pairs the 3rd."
  },
  {
   "term": "Point",
-  "short": "1/10 of a pip (the 5th decimal place)."
+  "short": "in this handbook, the same as a pip. Careful: in MT5 the word point means a pipette, 10 times smaller: 100 points = 10 pips."
  },
  {
   "term": "Reversal",

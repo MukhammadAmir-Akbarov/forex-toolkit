@@ -98,7 +98,21 @@ def pw_page(_browser):
 
     context.route("**/*", keep_tests_local)
     page = context.new_page()
+    # Сломанный скрипт оставлял страницу без виджета, а тест рядом проходил.
+    crashes: list[str] = []
+
+    def remember(error) -> None:
+        # Не наше: внешние адреса режет сам тест (mermaid с unpkg); __md_get —
+        # чтение настроек темой, при запрете хранилища она бросает сама;
+        # importScripts — поиск темы без сети, когда тест её отключил.
+        text = f"{error}\n{error.stack}"
+        foreign = ("Invalid script: https://", "__md_get", "'importScripts'")
+        if not any(mark in text for mark in foreign):
+            crashes.append(f"{page.url}: {error}")
+
+    page.on("pageerror", remember)
     try:
         yield page
     finally:
         context.close()
+    assert not crashes, f"ошибки JavaScript на странице: {crashes}"

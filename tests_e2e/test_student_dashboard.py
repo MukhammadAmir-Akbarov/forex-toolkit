@@ -19,17 +19,23 @@ def test_student_dashboard_empty_state(pw_page, site_url, prefix):
     assert page.text_content("#sd-next-text").strip()
 
 
-def test_student_dashboard_reads_existing_local_state(pw_page, site_url):
+@pytest.mark.parametrize("exam_passed", [True, False])
+def test_student_dashboard_reads_existing_local_state(pw_page, site_url, exam_passed):
+    """Всё прочитано, журнал чистый — но без экзамена «осторожно на реал» нельзя."""
     page = pw_page
     page.goto(f"{site_url}/extras/dashboard/")
     page.evaluate(
         """
-        () => {
-          localStorage.setItem('fx-progress-v1', JSON.stringify(
-            Array.from({length: 90}, (_, i) => '/demo/page-' + i + '/')
-          ));
-          localStorage.setItem('forex_exam_passed', '1');
-          localStorage.setItem('forex_exam_best', '92');
+        (examPassed) => {
+          // Главная в меню есть, кнопки «пройдено» на ней нет — не отмечаем.
+          const links = '.md-nav--primary .md-nav__link[href]';
+          const menu = [...document.querySelectorAll(links)]
+            .map((a) => new URL(a.href))
+            .filter((url) => url.host === location.host && url.pathname !== '/')
+            .map((url) => url.pathname);
+          localStorage.setItem('fx-progress-v1', JSON.stringify([...new Set(menu)]));
+          if (examPassed) localStorage.setItem('forex_exam_passed', '1');
+          localStorage.setItem('forex_exam_best', examPassed ? '92' : '79');
           localStorage.setItem(
             'forex_replay_stats',
             JSON.stringify({
@@ -44,15 +50,22 @@ def test_student_dashboard_reads_existing_local_state(pw_page, site_url):
             })
           );
         }
-        """
+        """,
+        exam_passed,
     )
     page.reload()
     page.wait_for_selector("#student-dashboard .sd-hero")
 
-    assert "92%" in page.text_content("#student-dashboard")
     assert "12 сделок" in page.text_content("#student-dashboard")
-    assert "Live Caution" in page.text_content("#student-dashboard")
-    assert "флэт" in page.text_content("#sd-next-text")
+    level = page.locator(".sd-pill").first.inner_text()
+    if exam_passed:
+        assert "92%" in page.text_content("#student-dashboard")
+        assert "Live Caution" in level
+        assert "флэт" in page.text_content("#sd-next-text")
+    else:
+        assert "Live Caution" not in level
+        assert "экзамен" in page.text_content("#sd-next-text")
+    assert page.locator(".sd-badge.is-on", has_text="Весь учебник").count() == 1
 
 
 @pytest.mark.parametrize("backup_version", [1, 2, 3, 4])

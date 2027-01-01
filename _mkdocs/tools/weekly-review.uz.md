@@ -29,7 +29,7 @@ bo'lgan bo'lsa — o'sha kunning yangiliklar kalendarini oching: stavkalar, CPI,
 NFP. Haftaga yoyilgan xod ko'pincha bitta yangilik emas, trend bo'yicha
 pozitsiyalarni qayta joylashtirishdir.
 
-**Uchtalasi ham bir yo'nalishdamı?** GBP/USD, EUR/USD va NZD/USD birga yursa,
+**Uchtalasi ham bir yo'nalishdami?** GBP/USD, EUR/USD va NZD/USD birga yursa,
 gap funt yoki kivida emas — dollarda. Buni [korrelyatsiya xaritasi](market-analytics.md)
 tekshirishga yordam beradi: bog'liq juftliklar ko'pincha umumiy harakat qiladi
 va ulardagi uchta «turli» bitim bitta garov bo'lardi.

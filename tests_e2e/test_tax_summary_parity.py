@@ -162,7 +162,7 @@ def test_journal_hands_the_profit_to_the_withdrawal_calculator(pw_page, site_url
     assert link.count() == 1, "нет ссылки на расчёт вывода"
 
     href = link.first.get_attribute("href")
-    assert "withdrawal-guide" in href and "amount=" in href, href
+    assert "withdrawal-guide/#amount=" in href, href
     amount = int(href.split("amount=")[1])
     assert amount > 0, "передана неположительная сумма"
 

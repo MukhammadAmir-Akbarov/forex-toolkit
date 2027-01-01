@@ -378,15 +378,26 @@
       var riskPct = (risk * 100).toFixed(1);
       var verdictClass, verdictTitle, verdictBody;
 
-      if (probLoss >= 50) {
+      /* Матожидание в R: меньше нуля — стратегия теряет деньги при любом риске */
+      var ev = wr * rr - (1 - wr);
+
+      if (Math.abs(ev) < 0.005) {
         verdictClass = 'bad';
-        verdictTitle = 'DANGER: this strategy loses more than it earns';
+        verdictTitle = 'Break-even strategy: there is no edge';
+        verdictBody  = 'Expected value is about 0R per trade, and that is before spread and commission. With them the average result is a loss. You need a different Win Rate or RR, proven on your own statistics.';
+      } else if (ev < 0) {
+        verdictClass = 'bad';
+        verdictTitle = 'This strategy loses money: on average every trade costs you';
+        verdictBody  = 'Expected value is ' + ev.toFixed(2) + 'R per trade. The longer you trade, the bigger the loss, and a smaller risk only stretches it out. You need a different Win Rate or RR, proven on your own statistics.';
+      } else if (probLoss >= 50) {
+        verdictClass = 'bad';
+        verdictTitle = 'DANGER: more than half of the scenarios end in a loss';
         verdictBody  = 'With a risk of ' + riskPct + '% per trade and your parameters, '
           + f1(probLoss) + '% of all traders finish in the red over ' + nT + ' trades. '
           + 'This is not bad luck — it is mathematics. '
           + (probHalf > 10 ? 'Probability of losing half your account: ' + f1(probHalf) + '%. ' : '')
           + 'Fix the problem before trading real money: '
-          + 'increase RR, raise Win Rate, or reduce risk per trade.';
+          + 'reduce risk per trade or test the strategy on more trades.';
       } else if (probLoss >= 30) {
         verdictClass = 'warn';
         verdictTitle = 'WARNING: one in three scenarios ends in a loss';

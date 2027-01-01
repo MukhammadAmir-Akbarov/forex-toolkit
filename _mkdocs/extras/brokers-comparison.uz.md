@@ -132,11 +132,11 @@ verified: 2026-11-01
 ### 3-qadam: Haqiqiy test
 1. **Demo-hisob** oching (pulsiz) → interfeysni sinab ko'ring
 2. **Qo'llab-quvvatlash** bilan bog'laning — savol bering, javob vaqtini tekshiring
-3. **Darhol katta summa kiritmang** — realga $100–$300 bilan boshlang
+3. **Darhol katta summa kiritmang** — $100–$300 bilan sent hisobida boshlang. Bunday hisob jadvaldagi hamma brokerda ham bo'lavermaydi: ro'yxatdan o'tishdan oldin hisob turlari orasidan Cent ni toping (ba'zida u Micro deb ataladi) yoki qo'llab-quvvatlash xizmatidan so'rang
 
 ### 4-qadam: Pul chiqarish
 1. To'ldirgandan so'ng **darhol $20-30 chiqarishga harakat qiling**
-2. Agar chiqarish 1-3 kunda muammosiz o'tdi → brokerga ishonish mumkin
+2. Agar chiqarish 1-3 kunda muammosiz o'tdi → yaxshi belgi, lekin kafolat emas: firibgarlar ko'proq pul kiritishingiz uchun dastlabki kichik summalarni ko'pincha to'laydi
 3. Agar kechiktirishdi yoki g'alati hujjatlar talab qilishdi → hisobni yoping
 
 ## Qizil bayroqlar — hisob OCHMANG
@@ -179,7 +179,7 @@ Signallar uchun oyiga $200 to'laysiz. 100 obunachidan:
 
 1. **Barcha o'tkazmalarni to'xtating**
 2. Barcha **hujjatlarni** to'plang (ko'chirmalar, skrinshot, yozishmalar)
-3. **Regulyatörga shikoyat bering** (agar broker litsenziyalangan bo'lsa)
+3. **Regulyatorga shikoyat bering** (agar broker litsenziyalangan bo'lsa)
 4. **Mahalliy huquq-tartibot organlariga ariza bering** (agar jinoiy tarkib bo'lsa)
 5. Kripto birjasida (agar pul USDT orqali o'tgan bo'lsa) — hamyoningizni muzlatib, ularning qo'llab-quvvatlashiga murojaat qiling
 6. **«Pulni qaytarish bo'yicha mutaxassislar»ga to'lamang** — bu ikkinchi firibgarlik to'lqini
@@ -188,7 +188,7 @@ Signallar uchun oyiga $200 to'laysiz. 100 obunachidan:
 
 **Broker tanlashga bir hafta sarflash, yo'qotishdan keyin tiklanishga bir oy sarflashdan yaxshiroq.**
 
-Yuqoridagi top-5 broker — vaqt sinovidan o'tgan. Ulardan istalgan biri «200% bonus bilan yangi yosh broker»dan **KO'P MARTA xavfsizroq**.
+Yuqoridagi top-5 broker uzoq yillardan beri ishlaydi va FCA / CySEC / ASIC litsenziyalariga ega. Bu firibgarlik xavfini kamaytiradi, lekin **savdoni xavfsiz qilmaydi** va zarardan himoya qilmaydi. Hisobingiz qaysi yuridik shaxsda ochilishini tekshiring: offshore bo'linmada himoya kuchsizroq. «200% bonus bilan yangi yosh broker» esa — qizil bayroq.
 
 ---
 

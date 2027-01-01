@@ -62,8 +62,8 @@ and enter `10%` per month — it will show "not realistic" and the annual equiva
 
 ## What realistic trading actually delivers
 
-- An experienced, disciplined trader: a rough target of **20–40% per year** —
-  and even that comes with drawdowns, bad months, and zero guarantee.
+- For the few who trade consistently, **20–40% per year** (1.5–3% per month) is
+  already a strong result — with drawdowns, bad months, and zero guarantee.
 - A beginner in year one: **more often in the red**. According to ESMA data,
   **74–89% of retail traders lose money**.
 - Even a good strategy with a 50% win rate and 1:1 risk/reward ratio produces

@@ -15,6 +15,7 @@
 from __future__ import annotations
 
 import argparse
+import re
 import sys
 import webbrowser
 from urllib.parse import quote
@@ -43,7 +44,7 @@ REGULATORS = {
     },
     "NFA": {
         "name": "National Futures Association (US)",
-        "search_url": "https://www.nfa.futures.org/BasicNet/basic-profile.aspx?nfaid={name}",
+        "search_url": "https://www.nfa.futures.org/BasicNet/",
         "verify_url": "https://www.nfa.futures.org/BasicNet/",
         "country": "🇺🇸 США",
     },
@@ -107,13 +108,24 @@ def check_fca_register(broker_name: str) -> dict:
         return {"url": url, "error": str(e)}
 
 
+def _squeeze(name: str) -> str:
+    return re.sub(r"[\s._-]+", "", name.lower())
+
+
 def check_known(broker_name: str) -> dict | None:
-    """Проверка в нашей встроенной базе."""
-    key = broker_name.lower().strip()
+    """Лицензии из базы — только при полном совпадении имени."""
     for known_key, data in KNOWN_BROKERS.items():
-        if known_key in key or key in known_key:
+        if _squeeze(known_key) == _squeeze(broker_name):
             return {known_key: data}
     return None
+
+
+def looks_like_known(broker_name: str) -> str | None:
+    """Известный брокер, имя которого есть внутри чужого: «Exness-Invest Pro»."""
+    if check_known(broker_name):
+        return None
+    key = _squeeze(broker_name)
+    return next((name for name in KNOWN_BROKERS if _squeeze(name) in key), None)
 
 
 def print_report(broker: str, results: dict, open_urls: bool = False) -> None:
@@ -132,6 +144,9 @@ def print_report(broker: str, results: dict, open_urls: bool = False) -> None:
             for reg, info in regs.items():
                 print(f"    • {reg}: {info}")
         print()
+    elif similar := looks_like_known(broker):
+        print(f"⚠️  Похоже на «{similar}», но название не совпадает.")
+        print("    Мошенники копируют имена. Сверь название, номер и адрес сайта.\n")
     else:
         print("⚠️  Брокер не в нашей базе. Проверь вручную ниже.\n")
 

@@ -104,7 +104,7 @@
 - _____ % drawdown of the deposit (I recommend 6%)
 
 **Minimum R:R:**
-- _____ (I recommend 1:2)
+- _____ (I recommend 1:1.5, target 1:2)
 
 ---
 
@@ -118,9 +118,9 @@ I open a trade **only if ALL of the following are met:**
 ☐  Candlestick pattern in the required direction
 ☐  RSI(14) is not in an extreme zone (40-65 for long, 35-60 for short)
 ☐  Stop is technically justified (behind the swing + buffer)
-☐  R:R ≥ 1:2
+☐  R:R ≥ 1:1.5 (target 1:2)
 ☐  Position size calculated using the calculator
-☐  No high-impact news in the next 2 hours
+☐  No high-impact news within 30 minutes before or after entry
 ☐  I am calm and not "chasing losses"
 ☐  There have not yet been 3 losses today
 ```
@@ -138,7 +138,7 @@ I open a trade **only if ALL of the following are met:**
 - ❌ Averaging into a losing position — forbidden
 
 **What counts as force majeure:**
-- Carrying over through a weekend / public holiday (close by 22:00 Friday)
+- Carrying over through a weekend / public holiday (close by 22:00 Friday, Tashkent time)
 - A strong news impulse against your position (if you caught it before 60-70% of the move)
 - Technical issues with the broker
 
@@ -204,9 +204,9 @@ I open a trade **only if ALL of the following are met:**
 - [ ] Journal maintained for every trade
 
 **Parameters of the first live account:**
-- Deposit: $ _______ (no more than $300)
+- Deposit: $ _______ (cent account $100–300, or standard from $500)
 - Broker: ________________________
-- Account type: ____________________ (Cent / Standard / Pro)
+- Account type: ____________________ (Cent for $100–300, Standard from $500)
 - Leverage: 1:____ (no more than 1:30)
 
 **First 30 trades on live:**

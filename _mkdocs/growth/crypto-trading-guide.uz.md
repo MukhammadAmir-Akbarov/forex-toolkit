@@ -170,8 +170,8 @@ Kichik summalar (< $500) — savdo uchun birjada qoldiring.
 
 ## O'zbekistonda kripto bo'yicha soliqlar
 
-2026 holatiga ko'ra O'zbekistonda:
-- NAPP tushuntirishiga ko'ra, **NAPP litsenziyasiga ega provayderlar orqali** olingan daromad soliqdan ozod
+2027-yil yanvar holatiga ko'ra O'zbekistonda:
+- NAPP litsenziyasiga ega provayderlar orqali **kriptoaktivlar bilan operatsiyalar** 2029-yil 1-yanvargacha soliqqa tortilmaydi ([PQ-3832](https://lex.uz/docs/3806053))
 - Litsenziyali provayderlarni chetlab o'tish — bu soliq masalasi emas, **qonunbuzarlik**
 - Forex foydasi — alohida masala: u deklaratsiya qilinadi (JShDS 12%), [qonunlar va soliqlar](../uz/law-faq.md) ga qarang
 - ⚠️ Tartibga solish o'zgarib turadi — soliq.uz va napp.uz saytlarida dolzarbini tekshiring

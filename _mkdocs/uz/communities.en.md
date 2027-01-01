@@ -108,7 +108,7 @@ verified: 2026-08-05
 2. **mql5.com forum** — Russian-language
 3. **BabyPips forum** — English-language, very beginner-friendly
 4. **TradingView Ideas** under popular setups — comment and ask
-5. **Here** — with me, in this chat
+5. **[This project's Discussions](https://github.com/MukhammadAmir-Akbarov/forex-toolkit/discussions)** — questions about the site's materials
 
 ---
 
@@ -120,8 +120,7 @@ Top books in Russian (available at Asaxiy, Kitobxon, BookHouse):
 2. **John Murphy** — "Technical Analysis of the Financial Markets"
 3. **Steve Nison** — "Japanese Candlestick Charting Techniques" / "Beyond Candlesticks"
 4. **Mark Douglas** — "The Disciplined Trader" / "Trading in the Zone"
-5. **Kurt Magdon** — "Confidence in Your Trading System"
-6. **Michael Lewis** — "Liar's Poker" (not about forex, but about financial culture)
+5. **Michael Lewis** — "Liar's Poker" (not about forex, but about financial culture)
 
 ---
 

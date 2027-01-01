@@ -12,7 +12,7 @@ widgets: [roadmap-diag]
     - 📚 **Nimani o'qish** — loyihaning aniq sahifalari
     - ✅ **Nazorat nuqtasi** — keyingi bosqichga o'tish mezoni
 
-    Nazorat nuqtalarini yopmaguningizcha **keyingi darajaga o'tmang**. Aks holda pulingizni behuda yo'qotasiz.
+    Nazorat nuqtalarini yopmaguningizcha **keyingi bosqichga o'tmang**. Aks holda pulingizni behuda yo'qotasiz.
 
 <div id="roadmap-diag"></div>
 
@@ -36,13 +36,13 @@ widgets: [roadmap-diag]
       "pul chiqarish uchun broker komissiyasi",
       "pozitsiyani ertaga o'tkazish to'lovi",
       "sotib olish (Ask) va sotish (Bid) narxi orasidagi farq",
-      "depozitni ko'paytiradigan kaldıraç"
+      "depozitni ko'paytiradigan richag"
     ],
     "answer": 2
   },
   {
     "level": 0,
-    "q": "Depozit $1000, kaldıraç 1:100. Broker qanday hajmli pozitsiya ochishga ruxsat beradi?",
+    "q": "Depozit $1000, richag 1:100. Broker qanday hajmli pozitsiya ochishga ruxsat beradi?",
     "options": [
       "$100 000 gacha",
       "$10 000 gacha",
@@ -101,7 +101,7 @@ widgets: [roadmap-diag]
     "options": [
       "sotuvchilar bozorni to'liq nazorat qiladi",
       "hajm bozordan ketgan",
-      "xaridorlar pasayishni qaytarib bergan",
+      "xaridorlar pasayishni to'xtatgan",
       "tez orada gep bo'ladi"
     ],
     "answer": 2
@@ -143,7 +143,7 @@ widgets: [roadmap-diag]
     "level": 2,
     "q": "Savdo rejasi nima uchun kerak?",
     "options": [
-      "Brokerimizni hayratda qoldirish uchun",
+      "Brokerni hayratda qoldirish uchun",
       "Qarorlar bitimdan oldin, hissiyotda emas, qabul qilinishi uchun",
       "Kamroq soliq to'lash uchun",
       "Yangiliklarni taxmin qilish uchun"
@@ -166,7 +166,7 @@ widgets: [roadmap-diag]
     "q": "Nega bektestdagi «ideal» parametrlar xavfli?",
     "options": [
       "Broker ularni taqiqlaydi",
-      "Ular o'tmishga moslangan va kelajakda yemirilishi mumkin",
+      "Ular o'tmishga moslangan va kelajakda ishlamasligi mumkin",
       "Spred ularni buzadi",
       "Ular terminal xotirasini ko'p egallaydi"
     ],
@@ -179,7 +179,7 @@ widgets: [roadmap-diag]
       "Strategiyani besh bitim bilan emas, statistika bilan baholash uchun",
       "Terminalni «qizdirish» uchun",
       "Bu brokerlarning talabi",
-      "Kaldıraçni oshirish uchun"
+      "Richagni oshirish uchun"
     ],
     "answer": 0
   },
@@ -221,8 +221,8 @@ widgets: [roadmap-diag]
     "q": "Nega o'rtacha R bitta bitim natijasidan muhimroq?",
     "options": [
       "Bitta bitim — shovqin, seriya tizimni ko'rsatadi",
-      "Shunga hisoblash tezroq",
-      "Jurnal shart talab qiladi",
+      "Shunday hisoblash tezroq",
+      "Jurnal shuni talab qiladi",
       "Stoplar qisqaradi"
     ],
     "answer": 0
@@ -273,7 +273,7 @@ widgets: [roadmap-diag]
       </div>
       <p class="fx-rm__goal">Foreks nima ekanini tushunish va u sizga to'g'ri kelishini tekshirish.</p>
       <div class="fx-rm__tags">
-        <span class="fx-rm__tag">Pips · Lot · Spred · Kaldıraç</span>
+        <span class="fx-rm__tag">Pips · Lot · Spred · Richag</span>
         <a href="../КАК-ПОЛЬЗОВАТЬСЯ/" class="fx-rm__tag">Qanday foydalanish →</a>
       </div>
     </div>
@@ -346,19 +346,19 @@ widgets: [roadmap-diag]
       </div>
       <p class="fx-rm__goal">Natijalarni tahlil qilish, savdo jurnalini yuritish, xatolarni takroriy tuzatish.</p>
       <div class="fx-rm__tags">
-        <span class="fx-rm__tag">Winrate > 50% · RR ≥ 1.5</span>
+        <span class="fx-rm__tag">Matematik kutilma 0 dan yuqori · RR ≥ 1.5</span>
         <a href="../journal/web-journal/" class="fx-rm__tag">Jurnal →</a>
         <a href="../tools/winrate-rr-calculator/" class="fx-rm__tag">WinRate × RR →</a>
       </div>
     </div>
   </div>
 
-  <!-- Carra nuqtasi -->
+  <!-- Qaror nuqtasi -->
   <div class="fx-rm__item">
     <div class="fx-rm__badge" style="color:#ef4444;border-color:#ef4444;">?</div>
     <div class="fx-rm__card fx-rm__card--decision">
       <div class="fx-rm__header">
-        <div class="fx-rm__title">5-bosqich: Real hisobga tayyormisiz?</div>
+        <div class="fx-rm__title">Tekshiruv: real hisobga tayyormisiz?</div>
       </div>
       <p class="fx-rm__goal">Yakuniy imtihondan o'ting. Natija chegaradan past bo'lsa — 4-bosqichga qayting.</p>
       <div class="fx-rm__tags">
@@ -378,9 +378,9 @@ widgets: [roadmap-diag]
     <div class="fx-rm__card fx-rm__card--accent">
       <div class="fx-rm__header">
         <div class="fx-rm__title">5-bosqich: Real hisob</div>
-        <span class="fx-rm__time">$100–300</span>
+        <span class="fx-rm__time">sent hisobi yoki $500+</span>
       </div>
-      <p class="fx-rm__goal">Minimal depozit bilan real hisob ochish. Bitimga 0.5% xavf, istisnosiz.</p>
+      <p class="fx-rm__goal">Sent hisobi yoki $500 dan oddiy hisob ochish. Bitimga 0.5% xavf, ko'pi bilan 1%. Pul kamroq bo'lsa — demoda davom etish.</p>
       <div class="fx-rm__tags">
         <span class="fx-rm__tag">0.5% xavf · Mikro lotlar</span>
         <a href="../extras/brokers-comparison/" class="fx-rm__tag">Brokerlar →</a>
@@ -422,17 +422,20 @@ widgets: [roadmap-diag]
 
 | Qadam | Qayerda | Vaqt |
 |---|---|---|
-| 1. «Loyihadan qanday foydalanish» ni o'qish | [Bosh sahifa](index.md) | 30 daq |
+| 1. «Loyihadan qanday foydalanish» ni o'qish | [Bosh sahifa](index.md) → [Qanday foydalanish](КАК-ПОЛЬЗОВАТЬСЯ.md) | 30 daq |
 | 2. Tuzilmani tushunish: qo'llanma, asboblar, strategiyalar | [README](https://github.com/MukhammadAmir-Akbarov/forex-toolkit/blob/main/README.md) | 15 daq |
-| 3. 30 savolli tayyorgarlik testini topshirish | [Tayyorlik testi](tools/risk-profile.md) — brauzerda | 20 daq |
-| 4. Python va bog'liqliklarni o'rnatish | Ko'rsatma | 30 daq |
+| 3. 30 savolli tayyorlik testini topshirish | [Tayyorlik testi](tools/risk-profile.md) — brauzerda | 20 daq |
+| 4. Python o'rnatish (shart emas: sayt usiz ham ishlaydi) | [Ko'rsatmaga](КАК-ПОЛЬЗОВАТЬСЯ.md) qarang | 30 daq |
 
 ### ✅ Nazorat nuqtasi
 
-- [ ] Men **pip**, **lot**, **spred**, **leverage** nima ekanini bilaman
+- [ ] Men **pips**, **lot**, **spred**, **richag** nima ekanini bilaman
 - [ ] **Forexda 74-89% pul yo'qotishini** tushunaman
-- [ ] Tayyorgarlik testi **> 50%** ko'rsatdi
-- [ ] **Python o'rnatilgan**, `pytest` o'tadi
+- [ ] Tayyorlik testi **> 50%** ko'rsatdi
+- [ ] Python o'rnatgan bo'lsam: u **ishlaydi**, `pytest` o'tadi
+
+!!! danger "Agar test < 50% bo'lsa"
+    Forexga hali erta. Avval — moliyaviy yostiq va [omonat](uz/trading-vs-deposit.md), keyin **ETF / indeks investitsiyasi**: [Stocks basics](growth/stocks-basics.md) sahifasiga qarang. Bu ta'na emas — bu matematika.
 
 ---
 
@@ -451,7 +454,7 @@ widgets: [roadmap-diag]
 | 2. Texnik tahlil grafiklar bilan | [docs/technical-analysis.md](docs/technical-analysis.md) | ~3 soat |
 | 3. Lug'at — notanish atamalarni yozib oling | [extras/glossary.md](extras/glossary.md) | o'qish davomida |
 | 4. FAQ — asosiy savollarga javob | [extras/faq.md](extras/faq.md) | 1 soat |
-| 5. Tartibga solinadigan brokerda **demo-hisob** ochish | [Brokerlar (UZ)](uz/brokers-uz.md) | 30 daq |
+| 5. Tartibga solinadigan brokerda **demo-hisob** ochish | [Brokerlar taqqoslovi](extras/brokers-comparison.md) va [O'zbekiston uchun brokerlar](uz/brokers-uz.md) | 30 daq |
 | 6. MT5 / TradingView interfeysini o'zlashtirish | YouTube + amaliyot | 2-3 soat |
 
 ### ✅ Nazorat nuqtasi
@@ -469,14 +472,14 @@ widgets: [roadmap-diag]
 !!! info "Maqsad"
     **Asosiy raqibingiz — o'zingiz** ekanligini tushunish va buni boshqarishni o'rganish.
 
-⏱️ **Muddat**: 1-2 hafta.
+⏱️ **Muddat**: 1-2 hafta (amaliyot bilan parallel o'qing).
 
 ### Harakatlar
 
 | Qadam | Qayerda | Vaqt |
 |---|---|---|
-| 1. **Psixologiya** bo'limi | [extras/psychology.md](extras/psychology.md) | ~2 soat |
-| 2. **Anti-Tilt protokol** | [extras/anti-tilt-protocol.md](extras/anti-tilt-protocol.md) | 30 daq |
+| 1. **Psixologiya** bo'limi (to'liq) | [extras/psychology.md](extras/psychology.md) | ~2 soat |
+| 2. **Anti-Tilt protokol** — o'zingizni yo'qotganda nima qilish | [extras/anti-tilt-protocol.md](extras/anti-tilt-protocol.md) | 30 daq |
 | 3. Shaxsiy **savdo rejasini** to'ldirish | [extras/trading-plan-template.md](extras/trading-plan-template.md) | 1 soat |
 | 4. **Pozitsiya kalkulyatorini** o'zlashtirish | [Kalkulyator](tools/position-calculator.md) | 15 daq |
 | 5. **Kunlik tartib** — treyderning kun rejimi | [extras/daily-routine.md](extras/daily-routine.md) | 30 daq |
@@ -487,15 +490,15 @@ widgets: [roadmap-diag]
 - [ ] Trading Plan **to'ldirilgan va chop etilgan**
 - [ ] **3 ketma-ket yo'qotishdan keyin** nima qilishni bilaman (anti-tilt)
 - [ ] Pozitsiya kalkulyatoridan **foydalana olaman**
-- [ ] **Xavfni hisoblamasdan** pozitsiya ochmayman
-- [ ] Kunlik tartibimni **yozganman**
+- [ ] **Xavfni hisoblamasdan** hech qachon pozitsiya ochmayman
+- [ ] Kunlik tartibimni **yozganman** (qachon yangilik o'qiyman, qachon grafiklarga qarayman)
 
 ---
 
 ## 3-bosqich: Birinchi strategiya
 
 !!! info "Maqsad"
-    **Bitta strategiyani chuqur** o'zlashtirish, demoda 30+ savdo qilish, **jurnal yuritish**.
+    **Bitta strategiyani chuqur** o'zlashtirish, demoda 50+ savdo qilish, **jurnal yuritish**.
 
 ⏱️ **Muddat**: 1-2 oy. **Shoshilmang.**
 
@@ -508,12 +511,12 @@ widgets: [roadmap-diag]
 | 3. EUR/USD uchun **real ma'lumotlarni** yuklab olish | `python advanced/data_downloader.py --symbol EURUSD --years 2` | 10 daq |
 | 4. **Real spred** bilan bektest | `python bot/backtest.py --csv data/EURUSD_1h.csv --spread-pips 2 --max-consecutive-losses 3` | 30 daq |
 | 5. **Savdo jurnalini** ochish | `python tools/journal_cli.py --help` | 5 daq |
-| 6. EMA50 strategiyasi bo'yicha **demoda 30+ savdo** | Broker terminali | 1-2 oy |
+| 6. EMA50 strategiyasi bo'yicha **demoda 50+ savdo** | Broker terminali | 1-2 oy |
 | 7. **Har bir savdo** jurnalda, kirish sababi va his-tuyg'ular bilan | `journal_cli.py add` | 5 daq/savdo |
 
 ### ✅ Nazorat nuqtasi
 
-- [ ] Jurnalda kirish tasvirlari bilan **30+ yozuv**
+- [ ] Jurnalda kirish tasvirlari bilan **50+ yozuv**
 - [ ] `journal_dashboard.py` ni ishga tushirib o'z statistikamni **o'qiy olaman**
 - [ ] Demoda win rate va Profit Factor **barqaror**
 - [ ] So'nggi 10 ta savdoda Trading Plan ni **buzmadim**
@@ -534,8 +537,8 @@ widgets: [roadmap-diag]
 | 1. **Jurnal analizatori** — AI insaytlar | `python tools/journal_analyzer.py` | 30 daq |
 | 2. **Xatolar jurnali** — takrorlanadiganlarini yozish | [journal/mistakes-log.md](journal/mistakes-log.md) | 1 soat |
 | 3. **Strategiyalar taqqoslash** | `python strategies/compare.py` | 1 soat |
-| 4. **Walk-forward optimizatsiya** | `python advanced/walk_forward.py` | 30 daq |
-| 5. **Monte Carlo** — vayron bo'lish xavfi | `python tools/monte_carlo.py --winrate 0.5 --rr 2` | 15 daq |
+| 4. **Walk-forward optimizatsiya** — barqarorlikni tekshirish | `python advanced/walk_forward.py` | 30 daq |
+| 5. **Monte Carlo** — vayron bo'lish xavfini baholash | `python tools/monte_carlo.py --winrate 0.5 --rr 2` | 15 daq |
 | 6. Tuzatishlar bilan **yana 30 demo savdo** | Terminal | 1 oy |
 
 ### ✅ Nazorat nuqtasi
@@ -543,7 +546,7 @@ widgets: [roadmap-diag]
 - [ ] **3 ta asosiy xatomni** bilaman va yozganman
 - [ ] Yangi savdolarda kamida bittasini **tuzatdim**
 - [ ] Win rate **barqaror** (80% → 20% → 70% sakrash yo'q)
-- [ ] Demoda **3 oydan ortiq** o'tdi
+- [ ] Demoda **3 oy** o'tdi
 - [ ] Real yo'qotishlarga **psixologik tayyorman**
 
 ---
@@ -560,11 +563,30 @@ widgets: [roadmap-diag]
 | Qadam | Qayerda | Vaqt |
 |---|---|---|
 | 1. **Demo vs Real** ni o'qish | [journal/demo-vs-real-comparison.md](journal/demo-vs-real-comparison.md) | 30 daq |
-| 2. $100-300 ga **real hisob** ochish | Demo bilan bir xil brokerda | 1-2 kun (KYC) |
-| 3. Faqat **mikro-lot** (0.01) | Terminal | — |
-| 4. Savdoga **0.5% xavf** — istisnosiz | Pozitsiya kalkulyatori | har savdo |
+| 2. **Real hisob** ochish: $100-300 ga sent hisobi yoki $500 dan oddiy | Demo bilan bir xil brokerda | 1-2 kun (KYC) |
+| 3. Oddiy hisobda — **faqat mikro-lot** (0.01) | Terminal | — |
+| 4. Savdoga **0.5% xavf**, ko'pi bilan 1% — istisnosiz | Pozitsiya kalkulyatori | har savdo |
 | 5. **Birinchi real savdo** alohida yoziladi | `journal_cli.py add` | — |
 | 6. Jurnal bilan **30 real savdo** | 1-2 oy | 5 daq/savdo |
+
+!!! warning "Nega oddiy hisobda $100–300 emas"
+    Oddiy hisobdagi eng kichik savdo — 0.01 lot. EUR/USD da bu bir pips uchun $0.10. Xavfga sig'adigan eng keng stop mana shunday:
+
+    | Depozit | 1% xavf | 0.01 lotda stop | 0.5% xavf | 0.01 lotda stop |
+    |---|---|---|---|---|
+    | $100 | $1 | 10 pips | $0.50 | 5 pips |
+    | $300 | $3 | 30 pips | $1.50 | 15 pips |
+    | $500 | $5 | 50 pips | $2.50 | 25 pips |
+    | $1000 | $10 | 100 pips | $5 | 50 pips |
+
+    Odatdagi stop — 30–50 pips, ya'ni har savdoga $3–5. $100 depozitda bu 3–5%: 1% qoidasi kirishdan oldinoq buziladi. $300 da — 1–1.7%: qoidaga shunday stoplarning faqat eng qisqasi sig'adi. Stopni 5–15 pipsgacha qisqartirish foyda bermaydi: narxning oddiy tebranishi uni urib ketadi.
+
+    Qoidani ikki variant saqlaydi:
+
+    - **Sent hisobi.** Undagi lot odatda 100 baravar kichik, shuning uchun $100 da ham 0.5% xavf sig'adi. Kalkulyatorga balans sentlarda yoziladi. Lotning aniq hajmi broker shartlarida ko'rsatilgan.
+    - **$500 va undan ko'p yig'ilguncha demo.** $500 da 50 pips stop — roppa-rosa 1%. Shunday stop bilan 0.5% ni saqlash uchun $1000 kerak.
+
+    Bu hisob-kitob, qancha pul kiritish haqidagi maslahat emas.
 
 !!! danger "Real pulning asosiy qoidasi"
     **Yashashga, ijaraga, ovqatga kerakli pul bilan savdo qilmang.**
@@ -574,9 +596,9 @@ widgets: [roadmap-diag]
 ### ✅ Nazorat nuqtasi
 
 - [ ] Jurnalda **30+ real savdo**
-- [ ] Hech bir savdoda **0.5% xavfdan oshmadim**
+- [ ] Hech bir savdoda **1% xavfdan oshmadim**, odatda 0.5% ni saqladim
 - [ ] Balans **15% dan ortiq tushmadi**
-- [ ] His-tuyg'usiz qarorlar bilan **prosadkani chiday olaman**
+- [ ] Hissiy qarorlarsiz **prosadkaga chiday olaman**
 
 ---
 
@@ -595,13 +617,22 @@ graph LR
     A --> C[💱 Crypto / Stocks]
     A --> D[🤖 Avtomatlashtirish]
     A --> E[👥 Mentorlik / kontent]
+
+    B --> B1[growth/order-flow-volume-profile.md]
+    C --> C1[growth/crypto-trading-guide.md]
+    C --> C2[growth/stocks-basics.md]
+    D --> D1[MT5 EA — EMA50Pullback.mq5]
+    D --> D2[Telegram alerts kengaytirish]
+    D --> D3[Yangi strategiyalar bilan o'z bektesteringiz]
+    E --> E1[O'z blogingiz / YouTube]
+    E --> E2[Shu loyihada PR orqali boshqalarga yordam]
 ```
 
 ### Bu bosqichda NIMA QILMASLIK kerak
 
 - ❌ Xavfni keskin **5-10% gacha oshirish**
 - ❌ **Pulli signallarga** obuna bo'lish
-- ❌ Jurnalni tashlab qo'yish — u **yanada muhimroq** bo'ladi
+- ❌ Jurnalni tashlab qo'yish — o'sishingizni ko'rish uchun u **yanada muhimroq** bo'ladi
 - ❌ Boshqalarga o'rgatish, **o'zingiz 2+ yil barqaror** daromad ko'rsatmaguningizcha
 
 ---
@@ -610,13 +641,13 @@ graph LR
 
 !!! warning "O'tkazib yubormang"
     1. **Kerakli pul bilan savdo qilmang**
-    2. Reaga o'tishdan oldin **kamida 3 oy demo**
+    2. Realga o'tishdan oldin **kamida 3 oy demo**
     3. **Doim stop-loss qo'ying**
     4. Savdoga **xavf ≤ 1%** (yangi boshlovchi 0.5%)
     5. Har savdoda **jurnal yuriting**
     6. Oson pul va'dalariga **ishonmang**
     7. Faqat g'alabalarni emas, **yo'qotishlarni ham tahlil qiling**
-    8. «Gurular» dan **uzoq turing** — pulli signallar yo'q
+    8. «Gurular» dan **uzoq turing** — pulli signallarga obuna bo'lmang
 
 ## 📍 Hozir qaerdasiz?
 
@@ -634,6 +665,6 @@ graph LR
 
 ## ⚠️ Mas'uliyatdan ozod qilish
 
-Bu — **o'quv** marshrut. Muddatlar — taxminiy. Har kim o'z tezligida o'rganadi. Tayyor emasligingizni his qilsangiz — **shoshilmang**. Depozit yo'qotgandan ko'ra qo'shimcha bir oy demo'da qolish yaxshi.
+Bu — **o'quv** marshrut. Muddatlar — taxminiy. Har kim o'z tezligida o'rganadi. Tayyor emasligingizni his qilsangiz — **shoshilmang**. Depozit yo'qotgandan ko'ra qo'shimcha bir oy demoda qolish yaxshi.
 
 **Hech qanday «yo'l xaritasi» foydani kafolatlamaydi.** Yakuniy natija faqat sizga bog'liq — intizom, xavf-menejment va psixologiya.

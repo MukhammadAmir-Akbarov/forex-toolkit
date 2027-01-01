@@ -127,7 +127,7 @@ MB ritorikasidagi kalit so'zlar:
 ### Voqea yozuvining tuzilishi
 
 ```
-Juma, 7 iyun, 13:30 UTC
+Juma, 7 iyun, 12:30 UTC (Toshkentda 17:30)
 🔴 USD  Qishloq xo'jaligi sektor tashqari ish o'rinlari
          Oldingi: 175K
          Prognoz: 185K
@@ -177,7 +177,7 @@ Stavkani tushirish → valyuta kamroq jozibador → kurs tushadi
 
 ### Non-Farm Payrolls (NFP)
 
-**Har oyning birinchi juma kuni, 13:30 UTC da** e'lon qilinadi.
+**Har oyning birinchi juma kuni** e'lon qilinadi: qishda 13:30 UTC = Toshkentda 18:30, yozda 12:30 UTC = Toshkentda 17:30.
 Bir oyda **nechta ish o'rni yaratilganini** ko'rsatadi (qishloq xo'jaligisiz).
 
 ```
@@ -301,7 +301,7 @@ Texnik deydi: EUR/USD asosiy qarshilikda, RSI haddan tashqari sotib olingan
       "Oyning oxirgi savdo kunida"
     ],
     "answer": 0,
-    "explain": "NFP — oyning birinchi jumasida, 13:30 UTC. AQSH iqtisodiyoti oy davomida qancha ish o'rni yaratganini ko'rsatadi."
+    "explain": "NFP — oyning birinchi jumasida: qishda 13:30 UTC (Toshkentda 18:30), yozda 12:30 UTC (17:30). AQSH iqtisodiyoti oy davomida qancha ish o'rni yaratganini ko'rsatadi."
   },
   {
     "q": "Bozorda Risk OFF rejimi (qo'rquv, riskdan qochish). Odatda nima mustahkamlanadi?",

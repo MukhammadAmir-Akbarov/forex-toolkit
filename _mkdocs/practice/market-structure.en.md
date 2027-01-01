@@ -54,7 +54,7 @@ They do **not trade every minute**, but their decisions move the entire market:
 !!! warning "When the central bank speaks — the market listens"
     If the Fed announces an unexpected rate change, the price of gold can jump 300+ pips **in 1 second**. **No stop-loss will trigger without slippage.**
 
-    That is why you should **close positions or hedge** in the **30 minutes before and after** FOMC/ECB meetings.
+    That is why you should **open no new trades** in the **30 minutes before and 30 minutes after** FOMC/ECB meetings, and **close open positions in advance** or hedge them.
 
 ---
 
@@ -190,8 +190,8 @@ Do not place a stop at 1.0800 (a round number) or right below the last low.
 
 ### 2. Do not trade during **low-liquidity periods**
 
-- **Sunday evening UTC** — the market has just opened
-- **23:00–02:00 UTC** — between the NY and Tokyo sessions
+- **Sunday evening UTC** (the night before Monday in Tashkent) — the market has just opened
+- **22:00–00:00 UTC** (03:00–05:00 Tashkent; from 21:00 UTC = 02:00 Tashkent in summer) — between the NY and Tokyo sessions
 - **US public holidays** — spread widens, moves are erratic
 
 ### 3. Be careful with **B-Book brokers**

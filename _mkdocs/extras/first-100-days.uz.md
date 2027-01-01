@@ -210,7 +210,7 @@
 - Trading Plan to'ldirilgan va imzolangan
 
 **Nima qilish kerak:**
-- ✅ **Cent-akkaunt** yoki mini-depozit **$100–300** ochish
+- ✅ **$100–300** depozitli **sent hisobi** ochish
 - ✅ Realdagi birinchi oy — **yarmi xavf** (0.25%)
 - ✅ Faqat EUR/USD, faqat H1
 - ✅ Kuniga maksimal 1–2 savdo

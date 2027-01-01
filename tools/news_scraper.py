@@ -126,7 +126,7 @@ def main() -> int:
         print(f"Всего событий: {len(events)}")
         high = sum(1 for e in events if "🔴" in e.get("impact", ""))
         if high > 0:
-            print(f"⚠️  Красных: {high} — не торгуй за 2 часа до них")
+            print(f"⚠️  Красных: {high} — новые сделки не открывай за 30 минут до и после них")
 
     print("\n💡 Полный календарь: https://www.forexfactory.com/calendar")
     return 0

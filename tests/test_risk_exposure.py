@@ -50,3 +50,10 @@ def test_allocation_lots_and_summary() -> None:
 def test_invalid_position(position: tuple[str, str, float]) -> None:
     with pytest.raises(ValueError):
         Position(*position)
+
+
+def test_unknown_relationship_is_the_worst_case() -> None:
+    """Пары без данных считались независимыми — оценка риска занижалась."""
+    for direction in ("long", "short"):
+        positions = [Position("XAUUSD", "long", 10), Position("EURUSD", direction, 10)]
+        assert effective_risk(positions) == pytest.approx(20)

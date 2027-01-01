@@ -19,7 +19,10 @@ widgets: [chapter-quiz]
     **Wallet in Telegram**, and the **Asterium** exchange and licensed
     crypto shops. **UzNEX (Kobea) lost its licence on 25 May 2026** —
     the registry changes; check the current list at [napp.uz](https://napp.uz).
-    Income through licensed providers, according to NAPP clarifications, is exempt from tax.
+    Crypto-asset transactions are not taxed until 1 January 2029
+    ([PP-3832, clause 2](https://lex.uz/docs/3806048), checked in January 2027).
+    **This does not exempt forex profit**: you earned it at a broker, not on crypto.
+    Withdrawing via USDT does not change that — the profit must be declared.
 
     If you don't want to deal with crypto — use the bank channels below
     (SWIFT / Visa-Mastercard / Wise): they are legal and simpler for reporting purposes.
@@ -226,7 +229,7 @@ widgets: [chapter-quiz]
   document.addEventListener('DOMContentLoaded', function() {
     // Журнал знает прибыль за год и присылает её сюда: показанная там сумма
     // не равна тому, что придёт на карту, а раньше это была только сноска.
-    var fromJournal = new URLSearchParams(window.location.search).get('amount');
+    var fromJournal = new URLSearchParams(window.location.hash.slice(1)).get('amount');
     var asNumber = parseFloat(fromJournal);
     if (isFinite(asNumber) && asNumber > 0) {
       document.getElementById('wd-amount').value = Math.min(asNumber, 100000).toFixed(0);
@@ -243,7 +246,7 @@ widgets: [chapter-quiz]
 
 ## The Golden Rule
 
-**Never withdraw everything in a single transfer.** Split into 2–3 parts and test with a small amount first.
+**Withdraw in a single amount and keep the documents at hand.** Do not split the withdrawal: a series of small transfers looks like an attempt to get around controls. Check that the broker pays at all in advance — with one test withdrawal of $20–30 right after funding.
 
 ---
 
@@ -302,12 +305,12 @@ Example withdrawal of $1,000:
 
 ### Pros
 - Fast
-- Income through a licensed provider, per NAPP clarifications, is exempt from tax
 - Low fees
 
 ### Cons
 - Exchange verification required (passport + selfie)
 - Only available through licensed providers — regular P2P sellers cannot be used
+- Tax on forex profit does not disappear: the exemption covers only crypto-asset transactions
 
 ---
 
@@ -331,7 +334,7 @@ Example withdrawal of $1,000:
 ### Cons
 - Slow
 - Bank may request documents (source of funds)
-- Easier when withdrawing via a business entity; personal accounts sometimes see delays
+- Personal accounts sometimes see delays
 
 ---
 
@@ -400,8 +403,12 @@ See [tax-calculator.py](https://github.com/MukhammadAmir-Akbarov/forex-toolkit/b
 Key points:
 - **Net annual income** is declared (profits − losses)
 - Personal income tax 12% (as of 2026)
-- Tax return filed by 1 April of the following year
+- Tax return filed by 1 April of the following year, tax paid by 1 June
 - Paid on the **annual total**, not on each individual trade
+- The withdrawal method changes nothing: card, SWIFT or USDT — forex profit is declared the same way
+- The [PP-3832](https://lex.uz/docs/3806048) exemption is only for transactions with crypto assets themselves. We found no separate clarification on forex profit withdrawn in USDT: if in doubt, ask the tax authority — [1198](tel:1198)
+
+Source: [Tax Code](https://lex.uz/docs/4674893), Art. 381, 393, 397, 398 (checked in January 2027).
 
 ---
 
@@ -420,7 +427,7 @@ Key points:
 |---|---|
 | soliq.uz | Official website of the Tax Committee |
 | Personal taxpayer account | my.soliq.uz |
-| soliq contact centre | 1198 |
+| soliq contact centre | [1198](tel:1198) |
 
 ---
 
@@ -453,15 +460,15 @@ Key points:
     "explain": "Banking channels (SWIFT, cards, Wise) are legal and simpler for reporting — the guide recommends them to anyone not using crypto."
   },
   {
-    "q": "What about tax on income withdrawn via licensed crypto providers?",
+    "q": "You made a profit on forex and withdrew it in USDT via a licensed provider. What about tax?",
     "options": [
-      "Always 12% personal income tax",
-      "Per NAPP clarifications such income is tax-exempt",
-      "50% tax",
-      "No tax under any circumstances"
+      "No tax: crypto is exempt",
+      "Forex profit is declared: 12% personal income tax",
+      "You only pay if the bank asks",
+      "50% tax"
     ],
     "answer": 1,
-    "explain": "Per NAPP clarifications, income via licensed providers is tax-exempt; the register changes — check napp.uz."
+    "explain": "The exemption covers crypto-asset transactions, while the profit was earned at a broker. The withdrawal method does not change the duty to declare it."
   }
 ]
 </script>

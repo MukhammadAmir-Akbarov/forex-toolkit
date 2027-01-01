@@ -132,11 +132,11 @@ verified: 2026-11-01
 ### Step 3: Real Test
 1. Open a **demo account** (no money required) → try the interface
 2. Contact **support** — ask a question, check the response time
-3. **Do not deposit a large amount right away** — start with $100–$300 on a live account
+3. **Do not deposit a large amount right away** — start with $100–$300 on a cent account. Not every broker in the table has one: before registering, look for Cent (sometimes called Micro) in the list of account types or ask support
 
 ### Step 4: Withdrawal
 1. After funding, **immediately try to withdraw** $20–$30
-2. If the withdrawal goes through in 1–3 days without issues → the broker can be trusted
+2. If the withdrawal goes through in 1–3 days without issues → a good sign, but not a guarantee: scammers often pay out the first small amounts so that you deposit more
 3. If they delayed it or asked for unusual documents → close the account
 
 ## Red Flags — Do NOT Open an Account
@@ -188,7 +188,7 @@ You pay $200/month for signals. Out of 100 subscribers:
 
 **It is better to spend a week choosing a broker than a month recovering from a loss.**
 
-The top-5 brokers listed above have stood the test of time. Any one of them is **MANY TIMES safer** than some "new young broker with a 200% bonus."
+The top-5 brokers above have been around for a long time and hold FCA / CySEC / ASIC licences. That lowers the risk of fraud, but it **does not make trading safe** and does not protect you from losses. Check which legal entity your account is opened with: an offshore subsidiary gives weaker protection. And a "new young broker with a 200% bonus" is a red flag.
 
 ---
 

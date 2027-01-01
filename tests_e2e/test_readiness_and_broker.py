@@ -89,7 +89,9 @@ def test_broker_check_builds_official_registry_links(pw_page, site_url):
     assert links.count() == len(REGULATORS)
     hrefs = [links.nth(i).get_attribute("href") for i in range(links.count())]
     assert any("register.fca.org.uk" in href for href in hrefs)
-    assert all("IC%20Markets" in href or "finma.ch" in href for href in hrefs)
+    # У FINMA и NFA поиск по имени через адрес не работает — ведём на сам реестр.
+    by_hand = ("finma.ch", "nfa.futures.org")
+    assert all("IC%20Markets" in h or any(r in h for r in by_hand) for h in hrefs)
     # Известный брокер: показываем исторические номера лицензий.
     assert "335692" in result.inner_text()
 
@@ -106,8 +108,9 @@ def test_broker_check_escalates_with_red_flags(pw_page, site_url):
     verdict = page.locator("#bc-verdict")
     assert "Явных красных флагов нет" in verdict.inner_text()
     flags = page.locator(".bc-flag")
-    for index in range(3):
-        flags.nth(index).check()
+    flags.nth(1).check()
+    assert "Есть тревожные признаки" in verdict.inner_text()
+    flags.nth(0).check()
     assert "схему по отъёму денег" in verdict.inner_text()
     assert "is-warning" in (result.get_attribute("class") or "")
 

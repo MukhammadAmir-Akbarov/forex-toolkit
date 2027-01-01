@@ -108,7 +108,7 @@ verified: 2026-08-05
 2. **mql5.com forum** — ruscha
 3. **BabyPips forum** — inglizcha, yangi boshlovchilarga juda do'stona
 4. **TradingView Ideas** mashhur setuplar ostida — izoh qoldiring, so'rang
-5. **Bu yerda** — men bilan, ushbu chatda
+5. **[Ushbu loyihaning Discussions bo'limi](https://github.com/MukhammadAmir-Akbarov/forex-toolkit/discussions)** — sayt materiallari bo'yicha savollar
 
 ---
 
@@ -120,8 +120,7 @@ Ruscha top kitoblar (Asaxiy, Kitobxon, BookHouse'da bor):
 2. **Jon Merfi** — «Moliyaviy bozorlarning texnik tahlili»
 3. **Stiv Nison** — «Yapon shamchalari» / «Yapon shamchalari orqasida»
 4. **Mark Duglas** — «Intizomli treyder» / «Zona treydingisi»
-5. **Kurt Magdon** — «Savdo tizimiga ishonch»
-6. **Maykl Lyuis** — «Yolg'onchilar pokeri» (forex haqida emas, lekin moliya madaniyati haqida)
+5. **Maykl Lyuis** — «Yolg'onchilar pokeri» (forex haqida emas, lekin moliya madaniyati haqida)
 
 ---
 

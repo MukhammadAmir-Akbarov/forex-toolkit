@@ -62,7 +62,7 @@ Treyderlar amaliyotida xavfli fikr ham uchraydi:
 | Yangiliklarga reaksiya (NFP, CPI, FOMC) | o'rtacha | **juda kuchli** |
 | Geopolitikaga ta'siri | zaif | **kuchli** (urushlar, inqirozlar) |
 | DXY (USD indeksi) bilan aloqa | **teskari**, juda kuchli | **teskari**, kuchsizroq |
-| Kuchli soatlar (UTC) | 8:00-17:00 | **13:00-22:00** (London+NY) |
+| Kuchli soatlar (UTC, qishda; yozda bir soat oldin) | 08:00–17:00 (London) | **13:00–22:00** (Nyu-York) |
 | Aksiyalar bilan korrelyatsiya | past | inqirozlarda **teskari** |
 | Mavsumiyligi | zaif | **kuchli** (qish/bahorda kuchliroq) |
 
@@ -81,7 +81,7 @@ Treyderlar amaliyotida xavfli fikr ham uchraydi:
 
 ```mermaid
 gantt
-    title XAUUSD kunlik faolligi (UTC)
+    title XAUUSD kunlik faolligi (UTC, qish)
     dateFormat HH:mm
     axisFormat %H:%M
 
@@ -93,17 +93,17 @@ gantt
     NY yopilgandan keyin :22:00, 24:00
 ```
 
-**Eng yuqori faollik:** 13:00-17:00 UTC (London va Nyu-York bir vaqtda ishlayotganda).
+**Eng yuqori faollik:** London va Nyu-York bir vaqtda ishlayotganda — qishda 13:00–17:00 UTC = Toshkentda 18:00–22:00, yozda 12:00–16:00 UTC = Toshkentda 17:00–21:00.
 
 ### Yangiliklar bo'yicha (oltinni nima harakatlantiradi)
 
 | Yangilik | Ta'sir | Qachon |
 |---|---|---|
-| **NFP** (Non-Farm Payrolls) | 🔴 Ulkan | Oyning 1-juma, 12:30 UTC |
-| **CPI** (AQSh inflyatsiyasi) | 🔴 Ulkan | ~10-15-sana, 12:30 UTC |
-| **FOMC** (Fed majlisi) | 🔴 Ulkan | Yiliga 8 marta, 18:00 UTC |
-| **Powell speech** | 🔴 Ulkan | jadvalga ko'ra |
-| **GDP** (AQSh YaIM) | 🟠 Kuchli | choraklik, 12:30 UTC |
+| **NFP** (Non-Farm Payrolls) | 🔴 Ulkan | Oyning 1-juma, qishda 13:30 UTC (Toshkentda 18:30), yozda 12:30 UTC (17:30) |
+| **CPI** (AQSh inflyatsiyasi) | 🔴 Ulkan | ~10-15-sana, qishda 13:30 UTC (Toshkentda 18:30), yozda 12:30 UTC (17:30) |
+| **FOMC** (Fed majlisi) | 🔴 Ulkan | Yiliga 8 marta, qishda 19:00 UTC (Toshkentda 00:00), yozda 18:00 UTC (23:00) |
+| **Fed raisining nutqi** | 🔴 Ulkan | jadvalga ko'ra |
+| **GDP** (AQSh YaIM) | 🟠 Kuchli | choraklik, qishda 13:30 UTC (Toshkentda 18:30), yozda 12:30 UTC (17:30) |
 | **PPI** (AQSh PPI) | 🟡 O'rtacha | ~12-15-sana |
 | **Core PCE** | 🟡 O'rtacha | ~25-30-sana |
 | **ADP** (bandlik) | 🟢 Zaif | NFP dan bir kun oldin |
@@ -128,7 +128,7 @@ O'z lotingizni [pozitsiya kalkulyatorida](../tools/position-calculator.md) hisob
 !!! danger "$100 bilan oltin savdosiga hali erta"
     0.01 lot — broker minimumi, undan kam qo'yib bo'lmaydi. $100 depozitda 100-200 piplik
     stop bilan swing bitta savdoda 1% emas, **10-20%** xavf demakdir.
-    Depozit kichik ekan, demo yoki sentli hisobda mashq qiling.
+    Depozit kichik ekan, demo yoki sent hisobida mashq qiling.
 
 !!! warning "Oltinda forexdagi kabi kichik stoplar qo'yib bo'lmaydi"
     Oltinda 5-10 pip stop = yangiliklar yoki shunchaki «shovqin» da **kafolatlangan** chiqarish. Minimum 20-25 pip.
@@ -201,15 +201,15 @@ Batafsil: [Ma'lumot va signal manbalari](../extras/market-data-sources.md)
     "explain": "Hech qanday «instrument xarakterini bilish» matematikani bekor qilmaydi: risk ≤ depozitning 1%, hajm stop-lossdan hisoblanadi."
   },
   {
-    "q": "Oltin qaysi soatlarda (UTC) eng faol?",
+    "q": "Oltin qaysi soatlarda (UTC, qishda) eng faol?",
     "options": [
       "00:00–06:00",
-      "13:00–22:00 — London va Nyu-York kesishmasi",
+      "13:00–17:00 — London va Nyu-York kesishmasi",
       "22:00–07:00",
       "Kun bo'yi bir xil"
     ],
     "answer": 1,
-    "explain": "Oltinning asosiy harakatlari Londonda va ayniqsa Nyu-York kesishmasida bo'ladi."
+    "explain": "Oltinning asosiy harakatlari Londonda va ayniqsa Nyu-York kesishmasida bo'ladi (yozda u bir soat oldin: 12:00–16:00 UTC)."
   }
 ]
 </script>

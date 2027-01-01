@@ -48,7 +48,7 @@ forex-journal import-mt5 report.html --out journal/mt5-trades.csv
     <p class="journal-status" id="journal-status" aria-live="polite"></p>
     <p class="journal-privacy">🔒 Data stays on this device.</p>
   </div>
-  <div class="journal-error" id="journal-error"></div>
+  <div class="journal-error" id="journal-error" role="alert"></div>
 
   <div class="journal-dashboard" id="journal-dashboard">
     <div class="journal-filters">

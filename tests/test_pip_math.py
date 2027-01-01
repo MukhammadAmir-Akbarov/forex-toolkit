@@ -66,7 +66,14 @@ def test_helper_is_declared_before_the_calculators() -> None:
         for path in WIDGETS.glob("*.js")
         if "F.pip." in path.read_text(encoding="utf-8")
     }
-    assert users == {"position", "pip", "margin", "cost", "trade-desk"}
+    assert users == {
+        "position",
+        "pip",
+        "margin",
+        "cost",
+        "trade-desk",
+        "risk-exposure",
+    }
     pages = 0
     for page in DOCS.rglob("*.md"):
         found = re.search(

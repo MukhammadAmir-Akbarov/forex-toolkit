@@ -29,7 +29,7 @@
 
 ```
 ☐  Stop Loss calculated technically (beyond swing + 5 pips)
-☐  Take Profit ≥ 2× Stop Loss (R:R minimum 1:2)
+☐  Take Profit ≥ 1.5× Stop Loss (R:R minimum 1:1.5, target 1:2)
 ☐  Position size = 0.5–1% risk of deposit
 ☐  Ran the calculator: .venv/bin/python tools/position_calculator.py
 ☐  Any open trades? Total risk ≤ 2%
@@ -38,9 +38,10 @@
 ## ⏰ TIME AND NEWS
 
 ```
-☐  No red-impact news in the next 2 hours
-☐  London / US session (12:00–22:00 UTC+3)
-☐  Not Friday evening (after 18:00)
+☐  No red-impact news within 30 minutes before or after entry
+☐  London / US session (winter 08:00–22:00 UTC =
+   13:00–03:00 Tashkent, one hour earlier in summer)
+☐  Not Friday evening (after 18:00 Tashkent time)
 ☐  Not the last hour before US session close
 ```
 

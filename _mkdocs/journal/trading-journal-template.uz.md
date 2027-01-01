@@ -18,7 +18,7 @@
 - **H1 tuzilmasi:** higher highs, higher lows ✓
 - **Signal:** 14:00 shamdon — EMA50 da to'g'ridan-to'g'ri bullish engulfing ✓
 - **RSI(14):** 52 (neytral, chegaralarda emas) ✓
-- **Yangiliklar:** yaqin 2 soatda qizil yangilik yo'q ✓
+- **Yangiliklar:** kirishdan 30 daqiqa oldin va keyin qizil yangilik yo'q ✓
 - **Chek-list:** barcha 5 ta ☑
 
 ### Savdo parametrlari

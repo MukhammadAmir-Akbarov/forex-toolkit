@@ -613,7 +613,7 @@ document.addEventListener('DOMContentLoaded', ftkRender);
     One study session per day is better than a marathon once a week. The streak is about consistency, not volume.
 
 !!! info "Data is stored in the browser"
-    If you clear your browser cache or switch to a different browser, your progress will not transfer. No manual saving is needed: everything happens automatically with every change.
+    Every mark is saved automatically. But if you clear your browser data or switch to another browser, your progress will not move by itself. Download a backup in the [dashboard](dashboard.md) beforehand and load it in the new browser: these marks are included.
 
 ---
 

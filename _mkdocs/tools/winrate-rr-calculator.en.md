@@ -115,7 +115,7 @@ RR = 0.8 (takes profit early, waits for a "better price")
 ## 🎯 Key Takeaways
 
 1. **Win Rate is not the main thing** — what matters is the WR + RR combination
-2. **RR 1:2 or higher** — the gold standard for a beginner
+2. **RR of at least 1:1.5, target 1:2 or higher** — the gold standard for a beginner
 3. **Never move TP closer** "because price slowed down"
 4. **Never move SL further** "because it almost reached"
 5. **Calculate EV** before you start, not "we'll see how it goes"

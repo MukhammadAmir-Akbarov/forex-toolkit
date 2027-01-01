@@ -72,8 +72,9 @@ Halol belgilang. **Uch yoki undan ko'p «ha» — to'xtash sababi.**
 
     - **Psixolog/psixoterapevt** — har qanday xulq-atvor qaramligi kabi murojaat
       qil (mexanizm ludomaniya bilan bir xil).
-    - **Ishonch telefonlari va inqiroz liniyalari** — shahringizdagi/poliklinikadagi
-      dolzarb kontaktlarni aniqlashtir.
+    - **Yordam telefonlari** — tekshirilgan raqamlar
+      [favqulodda aloqa kartasida](emergency-card.md) jamlangan. O'zingga zarar yetkazish
+      haqida o'ylar bo'lsa — darhol [103](tel:103) yoki [112](tel:112) ga qo'ng'iroq qil.
     - **Yaqin odamlar** — oila qo'llab-quvvatlashi chiqish imkonini statistik oshiradi.
 
     Qaramlik davolanadi. Muammoni qanchalik erta tan olsang — chiqish shuncha oson.

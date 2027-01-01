@@ -47,7 +47,7 @@ This is the main thing the calculator shows. The return does not act linearly:
 | Monthly return | Capital for $500 in hand |
 |---|---|
 | 3% (optimistic) | ≈ $18,900 |
-| 1.5% (realistic) | ≈ $37,900 |
+| 1.5% (already a strong result) | ≈ $37,900 |
 | 1% (boring but honest) | ≈ $56,800 |
 
 The gap between "3% a month" and "1% a month" sounds small. In capital it is

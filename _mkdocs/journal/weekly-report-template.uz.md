@@ -156,7 +156,7 @@ Jami savdolar: 18
  - 1 marta: struktura tasdiqlanmasdan savdo ochdim (ikkinchi juma savdosi)
 
 📝 Keyingi haftaga rejam:
- - Dushanbada 13:00 UTC gacha kirmaslik
+ - Dushanbada London ochilguncha kirmaslik (08:00 UTC = Toshkentda 13:00, yozda bir soat oldin)
  - 2 ta stop ketma-ket bo'lsa — kamida 4 soat tanaffus
  - Lot asosiy hajmdan 3x dan oshmasin (5x chegarada edi)
 ```

@@ -101,7 +101,7 @@ Agar real hisobdagi natija yomonroq bo'lsa — savol ber:
 **Muammo:** demo-psixologiya va real-psixologiya o'rtasidagi bo'shliq.
 
 **Yechim:**
-1. **Cent-hisobdan** boshlang: $10 = 1000 sent. Psixologik jihatdan og'riq kamroq.
+1. **Sent hisobidan** boshlang: $10 = 1000 sent. Psixologik jihatdan og'riq kamroq.
 2. Odatlanib ketgandan so'ng — oddiy hisob, lekin pozitsiya hajmi **hisob-kitobdan 5 marta kichik**
 3. Asta-sekin (oyiga 20% ga) hisob-kitobga ko'taring
 
@@ -116,7 +116,7 @@ Birinchi haqiqiy hisobdan oldin tekshiring:
 - [ ] Demoda Profit Factor ≥ 1.5
 - [ ] Savdolarning 5% dan kamrog'i qoidabuzarlik bilan
 - [ ] Jurnal demoda **har bir savdo** bo'yicha yuritilgan
-- [ ] Boshlang'ich summa — **$100–$300** (ko'pi emas)
+- [ ] Boshlang'ich summa — **$100–$300** sent hisobida (ko'pi emas)
 - [ ] Bu summani **to'liq yo'qotishga tayyor**san
 - [ ] Hayotingiz bu pulga bog'liq emas
 

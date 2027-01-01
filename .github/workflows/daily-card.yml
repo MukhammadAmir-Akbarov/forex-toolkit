@@ -5,9 +5,11 @@ name: Daily card
 # TELEGRAM_BOT_TOKEN и TELEGRAM_CHAT_ID (адрес канала вида @kanal).
 on:
   schedule:
-    # 03:23 UTC — 08:23 в Ташкенте. Неровная минута: в начале часа
-    # расписания GitHub опаздывают сильнее всего.
-    - cron: "23 3 * * *"
+    # GitHub запускает расписание с опозданием на 7–9 часов: запуск на 08:23 по
+    # Ташкенту 25–31.12.2026 приходил в 15:19–16:53. Поэтому ставим несколько
+    # запусков заранее: отправит первый, который придёт после 8 утра, остальные
+    # увидят отметку дня и выйдут.
+    - cron: "23 18,20,22,0,2,3,5 * * *"
   workflow_dispatch:
 
 permissions:
@@ -39,6 +41,11 @@ jobs:
         run: |
           if [ -z "$TOKEN" ] && [ -z "$CHAT" ]; then
             echo "::notice::Канал не подключён: нет TELEGRAM_BOT_TOKEN и TELEGRAM_CHAT_ID."
+            exit 0
+          fi
+          hour=$(date +%-H)
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && { [ "$hour" -lt 8 ] || [ "$hour" -ge 21 ]; }; then
+            echo "::notice::В Ташкенте $hour ч: карточку шлём с 8 до 21, ждём следующего запуска."
             exit 0
           fi
           echo "day=$(date +%F)" >> "$GITHUB_OUTPUT"

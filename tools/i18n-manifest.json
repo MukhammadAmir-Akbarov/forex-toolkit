@@ -45,17 +45,17 @@
     },
     "docs/broker-mechanics-101.md": {
       "locales": {
-        "en": "4cd79b6b4a318595a2c31fe64ffbf6df81c1fca0d063772c8bec4024f0d0227d",
-        "uz": "4cd79b6b4a318595a2c31fe64ffbf6df81c1fca0d063772c8bec4024f0d0227d"
+        "en": "c7b222ef0dcbb1fa3efe466fafd158f40216a670d94ad216ea6279e023d14097",
+        "uz": "c7b222ef0dcbb1fa3efe466fafd158f40216a670d94ad216ea6279e023d14097"
       },
-      "ru_sha256": "4cd79b6b4a318595a2c31fe64ffbf6df81c1fca0d063772c8bec4024f0d0227d"
+      "ru_sha256": "c7b222ef0dcbb1fa3efe466fafd158f40216a670d94ad216ea6279e023d14097"
     },
     "docs/fundamental-analysis-guide.md": {
       "locales": {
-        "en": "183c8821464a54599b8b32cc26595b816b89fe3734094534fc93ace61403c94b",
-        "uz": "183c8821464a54599b8b32cc26595b816b89fe3734094534fc93ace61403c94b"
+        "en": "01b6e10580fe85f32f61648766eab868fcc96cac677ac360ffc184e4b58f9fb7",
+        "uz": "01b6e10580fe85f32f61648766eab868fcc96cac677ac360ffc184e4b58f9fb7"
       },
-      "ru_sha256": "183c8821464a54599b8b32cc26595b816b89fe3734094534fc93ace61403c94b"
+      "ru_sha256": "01b6e10580fe85f32f61648766eab868fcc96cac677ac360ffc184e4b58f9fb7"
     },
     "docs/order-types-mechanics.md": {
       "locales": {
@@ -73,45 +73,45 @@
     },
     "docs/strategy-details.md": {
       "locales": {
-        "en": "0e319b70c99b252bc059d20f40e407ecd4bdb450d00fa44e0518322275293236",
-        "uz": "0e319b70c99b252bc059d20f40e407ecd4bdb450d00fa44e0518322275293236"
+        "en": "4bca299c15ee1ed2c76923e253355491f8a69e81402c70c8b40011f9d82b2a39",
+        "uz": "4bca299c15ee1ed2c76923e253355491f8a69e81402c70c8b40011f9d82b2a39"
       },
-      "ru_sha256": "0e319b70c99b252bc059d20f40e407ecd4bdb450d00fa44e0518322275293236"
+      "ru_sha256": "4bca299c15ee1ed2c76923e253355491f8a69e81402c70c8b40011f9d82b2a39"
     },
     "docs/technical-analysis.md": {
       "locales": {
-        "en": "c64cdc2006df54c28b851560b57ae9ce7a7a0830fdd4c736f7abf4445dec8329",
-        "uz": "c64cdc2006df54c28b851560b57ae9ce7a7a0830fdd4c736f7abf4445dec8329"
+        "en": "122294475ac7bf4ecc3c93fe59c4729b946ce9a4ac04ad62b065bccdada94d43",
+        "uz": "122294475ac7bf4ecc3c93fe59c4729b946ce9a4ac04ad62b065bccdada94d43"
       },
-      "ru_sha256": "c64cdc2006df54c28b851560b57ae9ce7a7a0830fdd4c736f7abf4445dec8329"
+      "ru_sha256": "122294475ac7bf4ecc3c93fe59c4729b946ce9a4ac04ad62b065bccdada94d43"
     },
     "extras/anti-tilt-protocol.md": {
       "locales": {
-        "en": "01591771a1b812004ac96687bae0705806d0f29c3edbf3c92508dd9563b2880c",
-        "uz": "01591771a1b812004ac96687bae0705806d0f29c3edbf3c92508dd9563b2880c"
+        "en": "a6a402803af028f708c28084dabcb12b9582209f62840dd5811b18f4a0d13cf8",
+        "uz": "a6a402803af028f708c28084dabcb12b9582209f62840dd5811b18f4a0d13cf8"
       },
-      "ru_sha256": "01591771a1b812004ac96687bae0705806d0f29c3edbf3c92508dd9563b2880c"
+      "ru_sha256": "a6a402803af028f708c28084dabcb12b9582209f62840dd5811b18f4a0d13cf8"
     },
     "extras/brokers-comparison.md": {
       "locales": {
-        "en": "199d76c9f9e3dabb71cd7a9c4f6a51233646a3d7d798ce35f1669ed0f162faf1",
-        "uz": "199d76c9f9e3dabb71cd7a9c4f6a51233646a3d7d798ce35f1669ed0f162faf1"
+        "en": "78943eb889b92175f79ba59b5086ede81a6e8a70aa9acdda1996e0ba3ebdc9ef",
+        "uz": "78943eb889b92175f79ba59b5086ede81a6e8a70aa9acdda1996e0ba3ebdc9ef"
       },
-      "ru_sha256": "199d76c9f9e3dabb71cd7a9c4f6a51233646a3d7d798ce35f1669ed0f162faf1"
+      "ru_sha256": "78943eb889b92175f79ba59b5086ede81a6e8a70aa9acdda1996e0ba3ebdc9ef"
     },
     "extras/checklist-printable.md": {
       "locales": {
-        "en": "a2c41aaa93ccf7509a0f0ee9f601447c6b93efc3bdc543703a0b9fb857dfa7d4",
-        "uz": "a2c41aaa93ccf7509a0f0ee9f601447c6b93efc3bdc543703a0b9fb857dfa7d4"
+        "en": "cfc1c128b8fe12d9a8acb876ba46e969baf2d130981097d82de4f787caecad8b",
+        "uz": "cfc1c128b8fe12d9a8acb876ba46e969baf2d130981097d82de4f787caecad8b"
       },
-      "ru_sha256": "a2c41aaa93ccf7509a0f0ee9f601447c6b93efc3bdc543703a0b9fb857dfa7d4"
+      "ru_sha256": "cfc1c128b8fe12d9a8acb876ba46e969baf2d130981097d82de4f787caecad8b"
     },
     "extras/daily-routine.md": {
       "locales": {
-        "en": "ae7a18e838ec851d3afd089deed8010d572d24c308bd233d7048fbc3387e62a7",
-        "uz": "ae7a18e838ec851d3afd089deed8010d572d24c308bd233d7048fbc3387e62a7"
+        "en": "992098e6f67575db7bbad176a63e33c885f103e1ca168172167ce32826160ea0",
+        "uz": "992098e6f67575db7bbad176a63e33c885f103e1ca168172167ce32826160ea0"
       },
-      "ru_sha256": "ae7a18e838ec851d3afd089deed8010d572d24c308bd233d7048fbc3387e62a7"
+      "ru_sha256": "992098e6f67575db7bbad176a63e33c885f103e1ca168172167ce32826160ea0"
     },
     "extras/dashboard.md": {
       "locales": {
@@ -122,31 +122,31 @@
     },
     "extras/emergency-card.md": {
       "locales": {
-        "en": "869bfa7fb5017eabd3f97b5480b584c0925ad4c1de2b6aa158ffd60e6bf12b8a",
-        "uz": "869bfa7fb5017eabd3f97b5480b584c0925ad4c1de2b6aa158ffd60e6bf12b8a"
+        "en": "265abce0321afbb9bc7c8cf647a21cfc3cea03a27265440aae6c32adddbf3201",
+        "uz": "265abce0321afbb9bc7c8cf647a21cfc3cea03a27265440aae6c32adddbf3201"
       },
-      "ru_sha256": "869bfa7fb5017eabd3f97b5480b584c0925ad4c1de2b6aa158ffd60e6bf12b8a"
+      "ru_sha256": "265abce0321afbb9bc7c8cf647a21cfc3cea03a27265440aae6c32adddbf3201"
     },
     "extras/faq.md": {
       "locales": {
-        "en": "b026380c55b5529b89bb1c258fa9bf771006df58701a922d98b32a82edb66f9c",
-        "uz": "b026380c55b5529b89bb1c258fa9bf771006df58701a922d98b32a82edb66f9c"
+        "en": "f032d18d82bc7dfeccd437f262bd6b016875c840d17c8b70feee897f7c76e805",
+        "uz": "f032d18d82bc7dfeccd437f262bd6b016875c840d17c8b70feee897f7c76e805"
       },
-      "ru_sha256": "b026380c55b5529b89bb1c258fa9bf771006df58701a922d98b32a82edb66f9c"
+      "ru_sha256": "f032d18d82bc7dfeccd437f262bd6b016875c840d17c8b70feee897f7c76e805"
     },
     "extras/first-100-days.md": {
       "locales": {
-        "en": "5c37ff26d34c196ad4549e26eb4edf7a9cac24d96ed71470fc97bb4b3d8f0523",
-        "uz": "5c37ff26d34c196ad4549e26eb4edf7a9cac24d96ed71470fc97bb4b3d8f0523"
+        "en": "827aa383860b27ea5daf9e9d412bc965ec02667ae40c46e4d9b3563f22e7a52f",
+        "uz": "827aa383860b27ea5daf9e9d412bc965ec02667ae40c46e4d9b3563f22e7a52f"
       },
-      "ru_sha256": "5c37ff26d34c196ad4549e26eb4edf7a9cac24d96ed71470fc97bb4b3d8f0523"
+      "ru_sha256": "827aa383860b27ea5daf9e9d412bc965ec02667ae40c46e4d9b3563f22e7a52f"
     },
     "extras/glossary.md": {
       "locales": {
-        "en": "60e8bd798c2f66bebb0035b9a0323f2a6b62fcbe6a95fedf5348e70e9a6e2c12",
-        "uz": "60e8bd798c2f66bebb0035b9a0323f2a6b62fcbe6a95fedf5348e70e9a6e2c12"
+        "en": "bdb701574b822b7be39dbd749f04f75949782c54c9a956e42b91a0aedc4b618e",
+        "uz": "bdb701574b822b7be39dbd749f04f75949782c54c9a956e42b91a0aedc4b618e"
       },
-      "ru_sha256": "60e8bd798c2f66bebb0035b9a0323f2a6b62fcbe6a95fedf5348e70e9a6e2c12"
+      "ru_sha256": "bdb701574b822b7be39dbd749f04f75949782c54c9a956e42b91a0aedc4b618e"
     },
     "extras/market-data-sources.md": {
       "locales": {
@@ -157,24 +157,24 @@
     },
     "extras/mind-map.md": {
       "locales": {
-        "en": "e5b0f47138f8a45dea6923b8d40434929b01a6b0e9656ae373e0b47ebccd4a08",
-        "uz": "e5b0f47138f8a45dea6923b8d40434929b01a6b0e9656ae373e0b47ebccd4a08"
+        "en": "ea101367bf704a4c20b27104f745a32b915b52315451a35e0f1f044abf4e3c21",
+        "uz": "ea101367bf704a4c20b27104f745a32b915b52315451a35e0f1f044abf4e3c21"
       },
-      "ru_sha256": "e5b0f47138f8a45dea6923b8d40434929b01a6b0e9656ae373e0b47ebccd4a08"
+      "ru_sha256": "ea101367bf704a4c20b27104f745a32b915b52315451a35e0f1f044abf4e3c21"
     },
     "extras/pre-trade-check.md": {
       "locales": {
-        "en": "793a60806ceb08f86daad4f059c1bb23938eccb9aa00ea342af8130623c50b9d",
-        "uz": "793a60806ceb08f86daad4f059c1bb23938eccb9aa00ea342af8130623c50b9d"
+        "en": "674a6141c5aa9dc35192908e31c4c31fd6577cf06b51a3f1e959f7827a3b0bfe",
+        "uz": "674a6141c5aa9dc35192908e31c4c31fd6577cf06b51a3f1e959f7827a3b0bfe"
       },
-      "ru_sha256": "793a60806ceb08f86daad4f059c1bb23938eccb9aa00ea342af8130623c50b9d"
+      "ru_sha256": "674a6141c5aa9dc35192908e31c4c31fd6577cf06b51a3f1e959f7827a3b0bfe"
     },
     "extras/progress.md": {
       "locales": {
-        "en": "b02ed457033e556bec2ffed38dec3920eef13645415ed9ddaa59ca0e38445c1d",
-        "uz": "b02ed457033e556bec2ffed38dec3920eef13645415ed9ddaa59ca0e38445c1d"
+        "en": "9967caa25db2a4565b15a383515e8b8e0dada1258f137c7516453b14260e716d",
+        "uz": "9967caa25db2a4565b15a383515e8b8e0dada1258f137c7516453b14260e716d"
       },
-      "ru_sha256": "b02ed457033e556bec2ffed38dec3920eef13645415ed9ddaa59ca0e38445c1d"
+      "ru_sha256": "9967caa25db2a4565b15a383515e8b8e0dada1258f137c7516453b14260e716d"
     },
     "extras/psychology.md": {
       "locales": {
@@ -185,17 +185,17 @@
     },
     "extras/responsible-trading.md": {
       "locales": {
-        "en": "b34337672b5a1d224518176e6fbd058445e5d68fd740cc9183bfda6809662dd3",
-        "uz": "b34337672b5a1d224518176e6fbd058445e5d68fd740cc9183bfda6809662dd3"
+        "en": "1e1eb27118e01647edaf8e65e7dea1eac12c29ccdc538984f6d2ddc5158be798",
+        "uz": "1e1eb27118e01647edaf8e65e7dea1eac12c29ccdc538984f6d2ddc5158be798"
       },
-      "ru_sha256": "b34337672b5a1d224518176e6fbd058445e5d68fd740cc9183bfda6809662dd3"
+      "ru_sha256": "1e1eb27118e01647edaf8e65e7dea1eac12c29ccdc538984f6d2ddc5158be798"
     },
     "extras/trading-plan-template.md": {
       "locales": {
-        "en": "122e8be32aa8da02cee7cd433c07ccafd2e5af10504dc2a9e16c7671a119406e",
-        "uz": "122e8be32aa8da02cee7cd433c07ccafd2e5af10504dc2a9e16c7671a119406e"
+        "en": "e6fd319f1dd8e8ec8c83a3366f56f4c1c497e9761af66ac9ed194cd110a976d0",
+        "uz": "e6fd319f1dd8e8ec8c83a3366f56f4c1c497e9761af66ac9ed194cd110a976d0"
       },
-      "ru_sha256": "122e8be32aa8da02cee7cd433c07ccafd2e5af10504dc2a9e16c7671a119406e"
+      "ru_sha256": "e6fd319f1dd8e8ec8c83a3366f56f4c1c497e9761af66ac9ed194cd110a976d0"
     },
     "extras/video-script-1-full.md": {
       "locales": {
@@ -206,10 +206,10 @@
     },
     "extras/video-script-4-full.md": {
       "locales": {
-        "en": "3f6f54ffb14d7048805ca66185a60318afe91093dd21884a4ea78dfda014e089",
-        "uz": "3f6f54ffb14d7048805ca66185a60318afe91093dd21884a4ea78dfda014e089"
+        "en": "e806152b8e0b242ad177d286e6d89c609c97b53856880a41480ce1e5f0b8b798",
+        "uz": "e806152b8e0b242ad177d286e6d89c609c97b53856880a41480ce1e5f0b8b798"
       },
-      "ru_sha256": "3f6f54ffb14d7048805ca66185a60318afe91093dd21884a4ea78dfda014e089"
+      "ru_sha256": "e806152b8e0b242ad177d286e6d89c609c97b53856880a41480ce1e5f0b8b798"
     },
     "extras/video-scripts.md": {
       "locales": {
@@ -227,17 +227,17 @@
     },
     "forex-guide.md": {
       "locales": {
-        "en": "0387115e190837a0aaa9a533721b35b203ce0eb403a30e6e4982af050a1f1fbb",
-        "uz": "0387115e190837a0aaa9a533721b35b203ce0eb403a30e6e4982af050a1f1fbb"
+        "en": "624c8cec0a87c61efb67b794f9384660a3b9d6c0eac451cf066018432fae0782",
+        "uz": "624c8cec0a87c61efb67b794f9384660a3b9d6c0eac451cf066018432fae0782"
       },
-      "ru_sha256": "0387115e190837a0aaa9a533721b35b203ce0eb403a30e6e4982af050a1f1fbb"
+      "ru_sha256": "624c8cec0a87c61efb67b794f9384660a3b9d6c0eac451cf066018432fae0782"
     },
     "growth/crypto-trading-guide.md": {
       "locales": {
-        "en": "bb2df7b6d2c868aaec649f3ccdbe5506c82732d0bd1bc11cab79aff03c0846de",
-        "uz": "bb2df7b6d2c868aaec649f3ccdbe5506c82732d0bd1bc11cab79aff03c0846de"
+        "en": "9d931653f7a2b587f05f5fd8d23f9dad85c905bdbb3ee11aa11f12a2797cbd8a",
+        "uz": "9d931653f7a2b587f05f5fd8d23f9dad85c905bdbb3ee11aa11f12a2797cbd8a"
       },
-      "ru_sha256": "bb2df7b6d2c868aaec649f3ccdbe5506c82732d0bd1bc11cab79aff03c0846de"
+      "ru_sha256": "9d931653f7a2b587f05f5fd8d23f9dad85c905bdbb3ee11aa11f12a2797cbd8a"
     },
     "growth/order-flow-volume-profile.md": {
       "locales": {
@@ -248,10 +248,10 @@
     },
     "growth/stocks-basics.md": {
       "locales": {
-        "en": "7c3d7de162932ef191324ccd2874a9998f9196597dfbbe509515e9924e9ea6fc",
-        "uz": "7c3d7de162932ef191324ccd2874a9998f9196597dfbbe509515e9924e9ea6fc"
+        "en": "3b20f19e6e1fd2787ea520c5626b20cd6b06e518b084462639889b2be33401c8",
+        "uz": "3b20f19e6e1fd2787ea520c5626b20cd6b06e518b084462639889b2be33401c8"
       },
-      "ru_sha256": "7c3d7de162932ef191324ccd2874a9998f9196597dfbbe509515e9924e9ea6fc"
+      "ru_sha256": "3b20f19e6e1fd2787ea520c5626b20cd6b06e518b084462639889b2be33401c8"
     },
     "index.md": {
       "locales": {
@@ -269,17 +269,17 @@
     },
     "journal/demo-vs-real-comparison.md": {
       "locales": {
-        "en": "59423655f533393b539f9b5df2497bfea9ff0d9430b2f8fd6226143632bf3c11",
-        "uz": "59423655f533393b539f9b5df2497bfea9ff0d9430b2f8fd6226143632bf3c11"
+        "en": "371ed569ecc8bec408d809ea1567ce7891c8b0eecb286e4362177c2103405303",
+        "uz": "371ed569ecc8bec408d809ea1567ce7891c8b0eecb286e4362177c2103405303"
       },
-      "ru_sha256": "59423655f533393b539f9b5df2497bfea9ff0d9430b2f8fd6226143632bf3c11"
+      "ru_sha256": "371ed569ecc8bec408d809ea1567ce7891c8b0eecb286e4362177c2103405303"
     },
     "journal/journal-extended.md": {
       "locales": {
-        "en": "8f812fd19c7cd62328de1718beb7454578900b4cc3a906f7fd97b7887f059801",
-        "uz": "8f812fd19c7cd62328de1718beb7454578900b4cc3a906f7fd97b7887f059801"
+        "en": "817383c33ffd48c22a5f7fe63950ee648309c5731a39826b6390d76371cd2190",
+        "uz": "817383c33ffd48c22a5f7fe63950ee648309c5731a39826b6390d76371cd2190"
       },
-      "ru_sha256": "8f812fd19c7cd62328de1718beb7454578900b4cc3a906f7fd97b7887f059801"
+      "ru_sha256": "817383c33ffd48c22a5f7fe63950ee648309c5731a39826b6390d76371cd2190"
     },
     "journal/mistakes-log.md": {
       "locales": {
@@ -290,24 +290,24 @@
     },
     "journal/trading-journal-template.md": {
       "locales": {
-        "en": "faee281f9a4ecea74aa68482dde1b4db9f26e5c2781b77cd0ec70ff33d946e81",
-        "uz": "faee281f9a4ecea74aa68482dde1b4db9f26e5c2781b77cd0ec70ff33d946e81"
+        "en": "0250c5cd2935fa183a4a4b89deb19de0919e04a665b9b9047c31274d7ae6a5fd",
+        "uz": "0250c5cd2935fa183a4a4b89deb19de0919e04a665b9b9047c31274d7ae6a5fd"
       },
-      "ru_sha256": "faee281f9a4ecea74aa68482dde1b4db9f26e5c2781b77cd0ec70ff33d946e81"
+      "ru_sha256": "0250c5cd2935fa183a4a4b89deb19de0919e04a665b9b9047c31274d7ae6a5fd"
     },
     "journal/web-journal.md": {
       "locales": {
-        "en": "4eb563110eb88d90d354627958bc440012c89c8f1b100d42f16497ecff336e88",
-        "uz": "4eb563110eb88d90d354627958bc440012c89c8f1b100d42f16497ecff336e88"
+        "en": "bd293c806361701b228609583f5aa0b6b274ad524967053c2b4bc27bc7a163c6",
+        "uz": "bd293c806361701b228609583f5aa0b6b274ad524967053c2b4bc27bc7a163c6"
       },
-      "ru_sha256": "4eb563110eb88d90d354627958bc440012c89c8f1b100d42f16497ecff336e88"
+      "ru_sha256": "bd293c806361701b228609583f5aa0b6b274ad524967053c2b4bc27bc7a163c6"
     },
     "journal/weekly-report-template.md": {
       "locales": {
-        "en": "61cc6991c5f28734d70d2314d47d5949f863f005eccee81fdb2725e8aa18cb07",
-        "uz": "61cc6991c5f28734d70d2314d47d5949f863f005eccee81fdb2725e8aa18cb07"
+        "en": "97de45d1a699e48f894364c92446b4b802403f05ca79cce238d67f8a7a243f65",
+        "uz": "97de45d1a699e48f894364c92446b4b802403f05ca79cce238d67f8a7a243f65"
       },
-      "ru_sha256": "61cc6991c5f28734d70d2314d47d5949f863f005eccee81fdb2725e8aa18cb07"
+      "ru_sha256": "97de45d1a699e48f894364c92446b4b802403f05ca79cce238d67f8a7a243f65"
     },
     "offline.md": {
       "locales": {
@@ -339,10 +339,10 @@
     },
     "practice/gold-trading.md": {
       "locales": {
-        "en": "a215925e5aebc672d23e82d2f571d236b775e0a671ac96226b4024e16a7cee98",
-        "uz": "a215925e5aebc672d23e82d2f571d236b775e0a671ac96226b4024e16a7cee98"
+        "en": "8b40075230af457446cc737211277e83515143664f8feface3c64065096d76ba",
+        "uz": "8b40075230af457446cc737211277e83515143664f8feface3c64065096d76ba"
       },
-      "ru_sha256": "a215925e5aebc672d23e82d2f571d236b775e0a671ac96226b4024e16a7cee98"
+      "ru_sha256": "8b40075230af457446cc737211277e83515143664f8feface3c64065096d76ba"
     },
     "practice/lot-discipline.md": {
       "locales": {
@@ -353,52 +353,52 @@
     },
     "practice/market-structure.md": {
       "locales": {
-        "en": "3d2cad8ea1dc7b9b473da21987327e211e0fc6c1f025d0d00544ac39d2adde9a",
-        "uz": "3d2cad8ea1dc7b9b473da21987327e211e0fc6c1f025d0d00544ac39d2adde9a"
+        "en": "71b1af82fc6df3a173776a46903e0d3980a6b48fab3b1247ea7bd33c2c9fb014",
+        "uz": "71b1af82fc6df3a173776a46903e0d3980a6b48fab3b1247ea7bd33c2c9fb014"
       },
-      "ru_sha256": "3d2cad8ea1dc7b9b473da21987327e211e0fc6c1f025d0d00544ac39d2adde9a"
+      "ru_sha256": "71b1af82fc6df3a173776a46903e0d3980a6b48fab3b1247ea7bd33c2c9fb014"
     },
     "practice/news-trading-protocol.md": {
       "locales": {
-        "en": "8923e02534087f5ed8feebec7f50e67e08dee0ce964ed2562b167d2fd9380a4e",
-        "uz": "8923e02534087f5ed8feebec7f50e67e08dee0ce964ed2562b167d2fd9380a4e"
+        "en": "171ae30b29c8d1da11df08b20fcbe578ef9beabd53dfe1c9570636f5a8991e18",
+        "uz": "171ae30b29c8d1da11df08b20fcbe578ef9beabd53dfe1c9570636f5a8991e18"
       },
-      "ru_sha256": "8923e02534087f5ed8feebec7f50e67e08dee0ce964ed2562b167d2fd9380a4e"
+      "ru_sha256": "171ae30b29c8d1da11df08b20fcbe578ef9beabd53dfe1c9570636f5a8991e18"
     },
     "practice/scaling-in.md": {
       "locales": {
-        "en": "a81de3749a4ec8e6d98f9031de9f31fd975622eddb09ab93217da6a4f79f1843",
-        "uz": "a81de3749a4ec8e6d98f9031de9f31fd975622eddb09ab93217da6a4f79f1843"
+        "en": "94de9c7861fc3673d34cf16f9f44aa44bd86e3702b50f3f59c9b0708ba0069fe",
+        "uz": "94de9c7861fc3673d34cf16f9f44aa44bd86e3702b50f3f59c9b0708ba0069fe"
       },
-      "ru_sha256": "a81de3749a4ec8e6d98f9031de9f31fd975622eddb09ab93217da6a4f79f1843"
+      "ru_sha256": "94de9c7861fc3673d34cf16f9f44aa44bd86e3702b50f3f59c9b0708ba0069fe"
     },
     "practice/trading-sessions.md": {
       "locales": {
-        "en": "c6a9b3c681b7f0955577cb062f9614d668a3986493426c77c678cf356c1ca608",
-        "uz": "c6a9b3c681b7f0955577cb062f9614d668a3986493426c77c678cf356c1ca608"
+        "en": "d00d8b81791951636fffafb6a4dcab592898d0072ad077f0b6caae383f60b8fa",
+        "uz": "d00d8b81791951636fffafb6a4dcab592898d0072ad077f0b6caae383f60b8fa"
       },
-      "ru_sha256": "c6a9b3c681b7f0955577cb062f9614d668a3986493426c77c678cf356c1ca608"
+      "ru_sha256": "d00d8b81791951636fffafb6a4dcab592898d0072ad077f0b6caae383f60b8fa"
     },
     "privacy.md": {
       "locales": {
-        "en": "72a443f6b31eb24ab096f1639ba25cc3772fef6b531a985a7d0495f5ed2a6463",
-        "uz": "72a443f6b31eb24ab096f1639ba25cc3772fef6b531a985a7d0495f5ed2a6463"
+        "en": "bf19b5fe233b7713f8014116c79f9a906c8d1b24f4188935726264fe86e3511b",
+        "uz": "bf19b5fe233b7713f8014116c79f9a906c8d1b24f4188935726264fe86e3511b"
       },
-      "ru_sha256": "72a443f6b31eb24ab096f1639ba25cc3772fef6b531a985a7d0495f5ed2a6463"
+      "ru_sha256": "bf19b5fe233b7713f8014116c79f9a906c8d1b24f4188935726264fe86e3511b"
     },
     "roadmap.md": {
       "locales": {
-        "en": "46d0195a1d488f21d71b1402dc9bd9699f5405fa0af7f083df9138b7571bc220",
-        "uz": "46d0195a1d488f21d71b1402dc9bd9699f5405fa0af7f083df9138b7571bc220"
+        "en": "1e090d6ac0ef5c3c1165c0cbb894a7548acac9088421910757a6f160bd1acdca",
+        "uz": "1e090d6ac0ef5c3c1165c0cbb894a7548acac9088421910757a6f160bd1acdca"
       },
-      "ru_sha256": "46d0195a1d488f21d71b1402dc9bd9699f5405fa0af7f083df9138b7571bc220"
+      "ru_sha256": "1e090d6ac0ef5c3c1165c0cbb894a7548acac9088421910757a6f160bd1acdca"
     },
     "tools/README.md": {
       "locales": {
-        "en": "56bdce3accb666668ca7a414a028abab23434fe04d5c747077f5bcdc8da89e07",
-        "uz": "56bdce3accb666668ca7a414a028abab23434fe04d5c747077f5bcdc8da89e07"
+        "en": "699f92039362ccd86429be5f2a6a81bb25a2b6cda3eb737455e348082db6a532",
+        "uz": "699f92039362ccd86429be5f2a6a81bb25a2b6cda3eb737455e348082db6a532"
       },
-      "ru_sha256": "56bdce3accb666668ca7a414a028abab23434fe04d5c747077f5bcdc8da89e07"
+      "ru_sha256": "699f92039362ccd86429be5f2a6a81bb25a2b6cda3eb737455e348082db6a532"
     },
     "tools/broker-check.md": {
       "locales": {
@@ -409,10 +409,10 @@
     },
     "tools/compound-calculator.md": {
       "locales": {
-        "en": "addac39f8629266c529ff8a64b523876481bf3c35cc1ca97bf48db1f6c713498",
-        "uz": "addac39f8629266c529ff8a64b523876481bf3c35cc1ca97bf48db1f6c713498"
+        "en": "e007e0aa8d862b02ebc4d742dcdf1b159ddea058b5bb7f4b5bc2d4df260907e7",
+        "uz": "e007e0aa8d862b02ebc4d742dcdf1b159ddea058b5bb7f4b5bc2d4df260907e7"
       },
-      "ru_sha256": "addac39f8629266c529ff8a64b523876481bf3c35cc1ca97bf48db1f6c713498"
+      "ru_sha256": "e007e0aa8d862b02ebc4d742dcdf1b159ddea058b5bb7f4b5bc2d4df260907e7"
     },
     "tools/cost-calculator.md": {
       "locales": {
@@ -437,31 +437,31 @@
     },
     "tools/drawdown-recovery.md": {
       "locales": {
-        "en": "22633c3fd3f22eb996125a4fc3764b6eeae961b16b2282fea58269ac31f4e422",
-        "uz": "22633c3fd3f22eb996125a4fc3764b6eeae961b16b2282fea58269ac31f4e422"
+        "en": "ed63ce9849132cf7d26c8256fac5706d62a243133a6b429aac4aafe8df8bfdc8",
+        "uz": "ed63ce9849132cf7d26c8256fac5706d62a243133a6b429aac4aafe8df8bfdc8"
       },
-      "ru_sha256": "22633c3fd3f22eb996125a4fc3764b6eeae961b16b2282fea58269ac31f4e422"
+      "ru_sha256": "ed63ce9849132cf7d26c8256fac5706d62a243133a6b429aac4aafe8df8bfdc8"
     },
     "tools/exam.md": {
       "locales": {
-        "en": "7eddd0efa6cb5f7a4ea2c392ced3ab27ebf950390f60d0c20daaf7d0a4592044",
-        "uz": "7eddd0efa6cb5f7a4ea2c392ced3ab27ebf950390f60d0c20daaf7d0a4592044"
+        "en": "31086cb9141cc0c1faa559fe184a06d66e79218918032a277ea78a88d8a525ed",
+        "uz": "31086cb9141cc0c1faa559fe184a06d66e79218918032a277ea78a88d8a525ed"
       },
-      "ru_sha256": "7eddd0efa6cb5f7a4ea2c392ced3ab27ebf950390f60d0c20daaf7d0a4592044"
+      "ru_sha256": "31086cb9141cc0c1faa559fe184a06d66e79218918032a277ea78a88d8a525ed"
     },
     "tools/flashcards.md": {
       "locales": {
-        "en": "db51269fb936070996616f39feac243df899644a3f5d5366be85de12733db963",
-        "uz": "db51269fb936070996616f39feac243df899644a3f5d5366be85de12733db963"
+        "en": "097a39bbb617dc229f76b8f53e4be14bc2f6143f00cb00a210b3a1b3296c0fe3",
+        "uz": "097a39bbb617dc229f76b8f53e4be14bc2f6143f00cb00a210b3a1b3296c0fe3"
       },
-      "ru_sha256": "db51269fb936070996616f39feac243df899644a3f5d5366be85de12733db963"
+      "ru_sha256": "097a39bbb617dc229f76b8f53e4be14bc2f6143f00cb00a210b3a1b3296c0fe3"
     },
     "tools/living-capital.md": {
       "locales": {
-        "en": "cde8e56e6d6c8d87fd9db8e9be5b8f2a3b38c75a12099045f6564d26f304ae1d",
-        "uz": "cde8e56e6d6c8d87fd9db8e9be5b8f2a3b38c75a12099045f6564d26f304ae1d"
+        "en": "7f70b35a051cbe07b8c9d34dd1c10939ca92899ef1fb30ce7cfd6c031817e8d7",
+        "uz": "7f70b35a051cbe07b8c9d34dd1c10939ca92899ef1fb30ce7cfd6c031817e8d7"
       },
-      "ru_sha256": "cde8e56e6d6c8d87fd9db8e9be5b8f2a3b38c75a12099045f6564d26f304ae1d"
+      "ru_sha256": "7f70b35a051cbe07b8c9d34dd1c10939ca92899ef1fb30ce7cfd6c031817e8d7"
     },
     "tools/margin-calculator.md": {
       "locales": {
@@ -493,10 +493,10 @@
     },
     "tools/news-simulator.md": {
       "locales": {
-        "en": "f81efac750498560cf07d62f64f4dbb179b6c8ccc2f737bf8901674cc6f74c9f",
-        "uz": "f81efac750498560cf07d62f64f4dbb179b6c8ccc2f737bf8901674cc6f74c9f"
+        "en": "bd898a67c344b1456594af3fddb3625729b00a075c6b19249efe0223abca6822",
+        "uz": "bd898a67c344b1456594af3fddb3625729b00a075c6b19249efe0223abca6822"
       },
-      "ru_sha256": "f81efac750498560cf07d62f64f4dbb179b6c8ccc2f737bf8901674cc6f74c9f"
+      "ru_sha256": "bd898a67c344b1456594af3fddb3625729b00a075c6b19249efe0223abca6822"
     },
     "tools/overfitting.md": {
       "locales": {
@@ -521,10 +521,10 @@
     },
     "tools/position-calculator.md": {
       "locales": {
-        "en": "ee7670775df329438099ec699f9f2f7381bdc2c050d64f8d715cd2f4c1680098",
-        "uz": "ee7670775df329438099ec699f9f2f7381bdc2c050d64f8d715cd2f4c1680098"
+        "en": "b7fde77593325b58b20b5138684233bc6b42536f36716235e2004b4be0716120",
+        "uz": "b7fde77593325b58b20b5138684233bc6b42536f36716235e2004b4be0716120"
       },
-      "ru_sha256": "ee7670775df329438099ec699f9f2f7381bdc2c050d64f8d715cd2f4c1680098"
+      "ru_sha256": "b7fde77593325b58b20b5138684233bc6b42536f36716235e2004b4be0716120"
     },
     "tools/position-management.md": {
       "locales": {
@@ -535,10 +535,10 @@
     },
     "tools/quiz.md": {
       "locales": {
-        "en": "cf0b5ed68fcf5f7cd9b2f8cba2bcf19a0d09395fff92412c3f96985edf0a945b",
-        "uz": "cf0b5ed68fcf5f7cd9b2f8cba2bcf19a0d09395fff92412c3f96985edf0a945b"
+        "en": "6961e2cfd9afdae3233129149b376b6c19a6884c51c9f6e1a9a2f5f29e332be1",
+        "uz": "6961e2cfd9afdae3233129149b376b6c19a6884c51c9f6e1a9a2f5f29e332be1"
       },
-      "ru_sha256": "cf0b5ed68fcf5f7cd9b2f8cba2bcf19a0d09395fff92412c3f96985edf0a945b"
+      "ru_sha256": "6961e2cfd9afdae3233129149b376b6c19a6884c51c9f6e1a9a2f5f29e332be1"
     },
     "tools/replay-trainer.md": {
       "locales": {
@@ -549,17 +549,17 @@
     },
     "tools/risk-exposure-calculator.md": {
       "locales": {
-        "en": "0fc049addbf10906af3af944c2c4b2b2708c929b6d7ecc331b89fb2a7600bfd6",
-        "uz": "0fc049addbf10906af3af944c2c4b2b2708c929b6d7ecc331b89fb2a7600bfd6"
+        "en": "1660913d1beb357263acf6f556f98e3e6ac0f8035427c8713107144372b815d7",
+        "uz": "1660913d1beb357263acf6f556f98e3e6ac0f8035427c8713107144372b815d7"
       },
-      "ru_sha256": "0fc049addbf10906af3af944c2c4b2b2708c929b6d7ecc331b89fb2a7600bfd6"
+      "ru_sha256": "1660913d1beb357263acf6f556f98e3e6ac0f8035427c8713107144372b815d7"
     },
     "tools/risk-of-ruin.md": {
       "locales": {
-        "en": "d095f9f14f2eeaea26c4c70c712b639981fb00f38cbff5f4a15e77a614d99dd3",
-        "uz": "d095f9f14f2eeaea26c4c70c712b639981fb00f38cbff5f4a15e77a614d99dd3"
+        "en": "24f3fbad2bf8df6b3964934b750de0fac3d0ae2bcef0cf1d446ca48a7a5748bb",
+        "uz": "24f3fbad2bf8df6b3964934b750de0fac3d0ae2bcef0cf1d446ca48a7a5748bb"
       },
-      "ru_sha256": "d095f9f14f2eeaea26c4c70c712b639981fb00f38cbff5f4a15e77a614d99dd3"
+      "ru_sha256": "24f3fbad2bf8df6b3964934b750de0fac3d0ae2bcef0cf1d446ca48a7a5748bb"
     },
     "tools/risk-profile.md": {
       "locales": {
@@ -605,24 +605,24 @@
     },
     "tools/winrate-rr-calculator.md": {
       "locales": {
-        "en": "c3ffc455680fc874a3909eb224755a397bc2c4ca8a5939154882b21581c0bb70",
-        "uz": "c3ffc455680fc874a3909eb224755a397bc2c4ca8a5939154882b21581c0bb70"
+        "en": "90e363ad5f9d2d52d5073ef0bb2149394bfc4e34bdc7a93257ef0cba56734055",
+        "uz": "90e363ad5f9d2d52d5073ef0bb2149394bfc4e34bdc7a93257ef0cba56734055"
       },
-      "ru_sha256": "c3ffc455680fc874a3909eb224755a397bc2c4ca8a5939154882b21581c0bb70"
+      "ru_sha256": "90e363ad5f9d2d52d5073ef0bb2149394bfc4e34bdc7a93257ef0cba56734055"
     },
     "uz/brokers-uz.md": {
       "locales": {
-        "en": "e72b689be2a4b0394c4bc54cd33193d95a34d60cd8cbc76cdaadf8bb1589e59f",
-        "uz": "e72b689be2a4b0394c4bc54cd33193d95a34d60cd8cbc76cdaadf8bb1589e59f"
+        "en": "88b4feb8f130914077f7cb236e3d3a73aeb348d124cab49e0bdd6372dd47917a",
+        "uz": "88b4feb8f130914077f7cb236e3d3a73aeb348d124cab49e0bdd6372dd47917a"
       },
-      "ru_sha256": "e72b689be2a4b0394c4bc54cd33193d95a34d60cd8cbc76cdaadf8bb1589e59f"
+      "ru_sha256": "88b4feb8f130914077f7cb236e3d3a73aeb348d124cab49e0bdd6372dd47917a"
     },
     "uz/communities.md": {
       "locales": {
-        "en": "1a766ff440da4cd9539503db67ad086f3ae366c8f1657ac238107a5b615e956c",
-        "uz": "1a766ff440da4cd9539503db67ad086f3ae366c8f1657ac238107a5b615e956c"
+        "en": "0c6dc07a5102f624f6bb7722a5cc5075602251181e2aad9bd917b1f5bd2b976f",
+        "uz": "0c6dc07a5102f624f6bb7722a5cc5075602251181e2aad9bd917b1f5bd2b976f"
       },
-      "ru_sha256": "1a766ff440da4cd9539503db67ad086f3ae366c8f1657ac238107a5b615e956c"
+      "ru_sha256": "0c6dc07a5102f624f6bb7722a5cc5075602251181e2aad9bd917b1f5bd2b976f"
     },
     "uz/forex-nima.md": {
       "locales": {
@@ -633,10 +633,10 @@
     },
     "uz/law-faq.md": {
       "locales": {
-        "en": "a8300d98e2ccbb91312ae73472a2b188134401431fbe754a61b0f042f9a7e5b3",
-        "uz": "a8300d98e2ccbb91312ae73472a2b188134401431fbe754a61b0f042f9a7e5b3"
+        "en": "249cf35bfc953cabdd673b90306064db335b5f50e9ea15687891b28c0259c1a0",
+        "uz": "249cf35bfc953cabdd673b90306064db335b5f50e9ea15687891b28c0259c1a0"
       },
-      "ru_sha256": "a8300d98e2ccbb91312ae73472a2b188134401431fbe754a61b0f042f9a7e5b3"
+      "ru_sha256": "249cf35bfc953cabdd673b90306064db335b5f50e9ea15687891b28c0259c1a0"
     },
     "uz/scam-protection.md": {
       "locales": {
@@ -661,17 +661,17 @@
     },
     "uz/trading-vs-deposit.md": {
       "locales": {
-        "en": "03e3c366a4466c390251ae262f00eb830c575d596bf6142e733c4f250ff3b70b",
-        "uz": "03e3c366a4466c390251ae262f00eb830c575d596bf6142e733c4f250ff3b70b"
+        "en": "50df8df4a8ea43ffc5e896f0b39a8e34abc4768181aa7a6cf7fcd8ef929aab0e",
+        "uz": "50df8df4a8ea43ffc5e896f0b39a8e34abc4768181aa7a6cf7fcd8ef929aab0e"
       },
-      "ru_sha256": "03e3c366a4466c390251ae262f00eb830c575d596bf6142e733c4f250ff3b70b"
+      "ru_sha256": "50df8df4a8ea43ffc5e896f0b39a8e34abc4768181aa7a6cf7fcd8ef929aab0e"
     },
     "uz/withdrawal-guide.md": {
       "locales": {
-        "en": "942d9a680e131d3f56e8f28f80d62725939030837065fae3a6fc7b4861f0b855",
-        "uz": "942d9a680e131d3f56e8f28f80d62725939030837065fae3a6fc7b4861f0b855"
+        "en": "73cd2eefb32544ae91851903e3bd89453d4ca78f80776c03aee41119c7fd5d91",
+        "uz": "73cd2eefb32544ae91851903e3bd89453d4ca78f80776c03aee41119c7fd5d91"
       },
-      "ru_sha256": "942d9a680e131d3f56e8f28f80d62725939030837065fae3a6fc7b4861f0b855"
+      "ru_sha256": "73cd2eefb32544ae91851903e3bd89453d4ca78f80776c03aee41119c7fd5d91"
     },
     "КАК-ПОЛЬЗОВАТЬСЯ.md": {
       "locales": {

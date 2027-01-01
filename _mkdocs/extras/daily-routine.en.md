@@ -34,7 +34,7 @@
    ```bash
    .venv/bin/python tools/news_scraper.py --day today --high-only
    ```
-   Note: when are red-impact news today → do not trade 2 hours before and after
+   Note: when are red-impact news today → do not open trades 30 minutes before and 30 minutes after
 
 2. **Big picture** (5 min)
    - D1 EUR/USD — what is the current trend?
@@ -74,8 +74,8 @@
 ☐ Candlestick pattern present
 ☐ RSI not at an extreme
 ☐ Stop placed at a technical level
-☐ R:R ≥ 1:2
-☐ No red news within 2 hours
+☐ R:R ≥ 1:1.5 (target 1:2)
+☐ No red news within 30 minutes before or after
 ☐ I am calm
 ```
 

@@ -54,7 +54,7 @@ What I saw on the chart:
 
 RSI(14) at the time of entry was **[value]** — neither overbought nor oversold. This matches my **filter: RSI between 40 and 65**.
 
-I checked the **Forex Factory calendar** — there were **no red-impact news events in the next 2 hours**. Day of the week — **[not Friday evening]**.
+I checked the **Forex Factory calendar** — there were **no red-impact news events within 30 minutes before or after entry**. Day of the week — **[not Friday evening]**.
 
 I ran through the checklist — **all 10 points confirmed**.
 
@@ -68,7 +68,7 @@ Parameters:
 
 **Stop in pips:** [N]
 **Target in pips:** [2×N]
-**R:R:** 1 to 2 — this is the **minimum** I allow myself.
+**R:R:** 1 to 2 — this is my **target**. I do not allow myself anything below 1 to 1.5.
 
 I calculated position size using **position_calculator.py**:
 - Deposit: **[N dollars]**

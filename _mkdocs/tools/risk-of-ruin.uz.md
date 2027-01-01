@@ -378,15 +378,26 @@
       var riskPct = (risk * 100).toFixed(1);
       var verdictClass, verdictTitle, verdictBody;
 
-      if (probLoss >= 50) {
+      /* Матожидание в R: меньше нуля — стратегия теряет деньги при любом риске */
+      var ev = wr * rr - (1 - wr);
+
+      if (Math.abs(ev) < 0.005) {
         verdictClass = 'bad';
-        verdictTitle = 'XAVFLI: strategiya daromaddan ko\'proq yo\'qotadi';
+        verdictTitle = 'Strategiya nolga teng: ustunlik yo\'q';
+        verdictBody  = 'Matematik kutilma har savdoga taxminan 0R, bu hali spred va komissiyasiz. Ular bilan o\'rtacha natija zarar bo\'ladi. O\'z statistikangizda tekshirilgan boshqa Win Rate yoki RR kerak.';
+      } else if (ev < 0) {
+        verdictClass = 'bad';
+        verdictTitle = 'Strategiya zararli: o\'rtacha har bir savdoda yo\'qotasiz';
+        verdictBody  = 'Matematik kutilma har savdoga ' + ev.toFixed(2) + 'R. Qancha ko\'p savdo qilsangiz, zarar shuncha katta bo\'ladi, kichik risk uni faqat cho\'zadi. O\'z statistikangizda tekshirilgan boshqa Win Rate yoki RR kerak.';
+      } else if (probLoss >= 50) {
+        verdictClass = 'bad';
+        verdictTitle = 'XAVFLI: senariylarning yarmidan ko\'pi zarar bilan tugaydi';
         verdictBody  = 'Savdo boshiga ' + riskPct + '% xavf va sizning parametrlaringiz bilan '
           + f1(probLoss) + '% treyderlar ' + nT + ' savdoda zarar bilan tugaydi. '
           + 'Bu omadsizlik emas — bu matematika. '
           + (probHalf > 10 ? 'Depozitning yarmini yo\'qotish ehtimoli: ' + f1(probHalf) + '%. ' : '')
           + 'Real pul bilan savdo qilishdan oldin muammoni hal qiling: '
-          + 'RR ni oshiring, Win Rate ni ko\'taring yoki savdo boshiga xavfni kamaytiring.';
+          + 'savdo boshiga xavfni kamaytiring yoki strategiyani ko\'proq savdoda sinang.';
       } else if (probLoss >= 30) {
         verdictClass = 'warn';
         verdictTitle = 'OGOHLANTIRISH: har uchinchi senariy — zarar';

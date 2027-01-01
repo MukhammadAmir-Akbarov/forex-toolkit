@@ -52,7 +52,7 @@
 | Time of day | |
 | Trading session | London / NY / Asia |
 | Day of week | |
-| News within next 2 h | yes / no |
+| Red news 30 min before/after entry | yes / no |
 | Spread normal | yes / no |
 
 ### ✅ Checklist completed
@@ -60,9 +60,9 @@
 - [ ] H1: signal on setup
 - [ ] Indicators confirm
 - [ ] Stop technically justified
-- [ ] R:R ≥ 1:2
+- [ ] R:R ≥ 1:1.5 (target 1:2)
 - [ ] Position size follows the rules
-- [ ] No high-impact news
+- [ ] No high-impact news within 30 minutes before or after entry
 - [ ] Not on tilt
 
 **ALL boxes checked?** Yes / No → if no, **why did you open it anyway?**

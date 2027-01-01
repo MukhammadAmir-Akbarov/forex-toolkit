@@ -33,7 +33,7 @@ widgets: [news-sim]
     "situation": "Pozitsiyalaringiz yo'q. Ortda olti oylik demo, savdo rejangizda esa yangiliklarda kirish qoidasi bor. Raqam prognozdan ancha yaxshi, EUR/USD 10 soniyada 60 pips tushdi — hoziroq sotgingiz keladi.",
     "options": [
       {"text": "Narx uchib turganda darhol bozor narxida sotish", "verdict": "bad", "why": "Bu soniyalarda spred eng katta, market-order esa 5–30 pips slippage bilan bajariladi. Siz vahimaning aynan tubida sotasiz."},
-      {"text": "5–15 daqiqa kutib, qaytish o'tib ketishi va spred torayishini kutish, so'ng o'z tizimingiz bo'yicha limit-order bilan kirish", "verdict": "best", "why": "Protokoldagi «Chang cho'kishini kut» strategiyasi: yo'nalish allaqachon ko'rinadi, narx va spred esa to'g'ri bo'ladi."},
+      {"text": "30 daqiqa kutib, qaytish o'tib ketishi va spred torayishini kutish, so'ng o'z tizimingiz bo'yicha limit-order bilan kirish", "verdict": "best", "why": "Protokoldagi «Chang cho'kishini kut» strategiyasi: yo'nalish allaqachon ko'rinadi, narx va spred esa to'g'ri bo'ladi."},
       {"text": "Bu relizni o'tkazib yuborib, shunchaki kuzatish", "verdict": "ok", "why": "Xavfsiz va foydali. Lekin sizda yangiliklarda kirish qoidasi bor, protokol bo'yicha qaytishdan keyin kirish ham joiz."},
       {"text": "Ikki baravar lot ochish: harakat-ku kafolatlangan", "verdict": "bad", "why": "Kafolat yo'q: 1–5 daqiqadan keyin narx ko'pincha birinchi harakatning 30–50% iga qaytadi. Shunday qaytishda ikki baravar lot — ikki baravar zarar."}
     ],
@@ -111,7 +111,7 @@ tushadi — ularni takrorlang.
 1. **Qizil yangilik oldidan pozitsiya yopiladi** yoki hech bo'lmasa
    breakevenga o'tkaziladi — va relizda stop slippage bilan bajarilishi
    mumkinligini unutmang.
-2. **Reliz lahzasida hech narsa qilinmaydi.** Kirish — 5–15 daqiqadan keyin,
+2. **Reliz lahzasida hech narsa qilinmaydi.** Kirish — kamida 30 daqiqadan keyin,
    qaytishda, limit-order bilan, o'z tizimingiz qoidalari bo'yicha.
 3. **Markaziy bank va'dalari, so'rovnomalar va mish-mishlar — kafolat emas.**
    Hajm faqat stop ishga tushishiga emas, narx bo'shlig'iga ham bardosh

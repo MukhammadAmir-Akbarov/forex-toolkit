@@ -198,7 +198,7 @@
 <div class="pretrade-widget">
 
 <div id="pt-item-0" class="pretrade-item" onclick="ptToggle(0)">
-  <input type="checkbox" id="pt-cb-0" onclick="event.stopPropagation(); ptToggle(0)">
+  <input type="checkbox" id="pt-cb-0" onclick="event.stopPropagation(); ptSync(0)">
   <div class="pretrade-item-text">
     <div class="pretrade-item-title">🛑 Стоп-лосс выставлен</div>
     <div class="pretrade-item-hint">Уровень SL определён до входа и выставлен в терминале — не «в голове»</div>
@@ -206,7 +206,7 @@
 </div>
 
 <div id="pt-item-1" class="pretrade-item" onclick="ptToggle(1)">
-  <input type="checkbox" id="pt-cb-1" onclick="event.stopPropagation(); ptToggle(1)">
+  <input type="checkbox" id="pt-cb-1" onclick="event.stopPropagation(); ptSync(1)">
   <div class="pretrade-item-text">
     <div class="pretrade-item-title">💰 Риск ≤ 1% от депозита</div>
     <div class="pretrade-item-hint">Размер лота рассчитан так, что потеря по этой сделке не превысит 1% счёта</div>
@@ -214,7 +214,7 @@
 </div>
 
 <div id="pt-item-2" class="pretrade-item" onclick="ptToggle(2)">
-  <input type="checkbox" id="pt-cb-2" onclick="event.stopPropagation(); ptToggle(2)">
+  <input type="checkbox" id="pt-cb-2" onclick="event.stopPropagation(); ptSync(2)">
   <div class="pretrade-item-text">
     <div class="pretrade-item-title">🧮 Размер позиции посчитан калькулятором</div>
     <div class="pretrade-item-hint">Лот взят из калькулятора — не «на глаз» и не «как обычно»</div>
@@ -222,7 +222,7 @@
 </div>
 
 <div id="pt-item-3" class="pretrade-item" onclick="ptToggle(3)">
-  <input type="checkbox" id="pt-cb-3" onclick="event.stopPropagation(); ptToggle(3)">
+  <input type="checkbox" id="pt-cb-3" onclick="event.stopPropagation(); ptSync(3)">
   <div class="pretrade-item-text">
     <div class="pretrade-item-title">😤 Это не отыгрыш (revenge trade)</div>
     <div class="pretrade-item-hint">Я не вхожу потому что только что получил стоп и хочу «вернуть деньги»</div>
@@ -230,15 +230,15 @@
 </div>
 
 <div id="pt-item-4" class="pretrade-item" onclick="ptToggle(4)">
-  <input type="checkbox" id="pt-cb-4" onclick="event.stopPropagation(); ptToggle(4)">
+  <input type="checkbox" id="pt-cb-4" onclick="event.stopPropagation(); ptSync(4)">
   <div class="pretrade-item-text">
     <div class="pretrade-item-title">📅 Проверен экономический календарь</div>
-    <div class="pretrade-item-hint">В ближайшие 30 минут нет важных новостей (NFP, решение по ставке, CPI и т.д.)</div>
+    <div class="pretrade-item-hint">В ближайшие 30 минут нет важных новостей, и после последней прошло 30 минут (NFP, решение по ставке, CPI и т.д.)</div>
   </div>
 </div>
 
 <div id="pt-item-5" class="pretrade-item" onclick="ptToggle(5)">
-  <input type="checkbox" id="pt-cb-5" onclick="event.stopPropagation(); ptToggle(5)">
+  <input type="checkbox" id="pt-cb-5" onclick="event.stopPropagation(); ptSync(5)">
   <div class="pretrade-item-text">
     <div class="pretrade-item-title">📋 Сетап соответствует торговому плану</div>
     <div class="pretrade-item-hint">Этот вход описан в моём трейдинг-плане. Я не торгую «новую идею» с ходу</div>
@@ -246,15 +246,15 @@
 </div>
 
 <div id="pt-item-6" class="pretrade-item" onclick="ptToggle(6)">
-  <input type="checkbox" id="pt-cb-6" onclick="event.stopPropagation(); ptToggle(6)">
+  <input type="checkbox" id="pt-cb-6" onclick="event.stopPropagation(); ptSync(6)">
   <div class="pretrade-item-text">
     <div class="pretrade-item-title">📐 RR ≥ 1.5 (потенциальная прибыль в 1.5× и более от риска)</div>
-    <div class="pretrade-item-hint">Расстояние до TP как минимум в 1.5 раза больше расстояния до SL</div>
+    <div class="pretrade-item-hint">Расстояние до TP как минимум в 1.5 раза больше расстояния до SL, цель — в 2 раза</div>
   </div>
 </div>
 
 <div id="pt-item-7" class="pretrade-item" onclick="ptToggle(7)">
-  <input type="checkbox" id="pt-cb-7" onclick="event.stopPropagation(); ptToggle(7)">
+  <input type="checkbox" id="pt-cb-7" onclick="event.stopPropagation(); ptSync(7)">
   <div class="pretrade-item-text">
     <div class="pretrade-item-title">🔢 Дневной лимит сделок не превышен</div>
     <div class="pretrade-item-hint">Сегодня я ещё не достиг своего максимума сделок за день (обычно 2–3 максимум)</div>
@@ -299,20 +299,26 @@
   var KEY_GREEN = 'ftk-pretrade-greenattempts';
 
   function getCount(key) {
-    return parseInt(localStorage.getItem(key) || '0', 10);
+    try { return parseInt(localStorage.getItem(key) || '0', 10) || 0; } catch (e) { return 0; }
   }
 
   function incCount(key) {
-    localStorage.setItem(key, getCount(key) + 1);
+    // Без try запрет хранилища оставлял человека без вердикта.
+    try { localStorage.setItem(key, getCount(key) + 1); } catch (e) {}
+  }
+
+  function ptSync(idx) {
+    var cb = document.getElementById('pt-cb-' + idx);
+    document.getElementById('pt-item-' + idx).classList.toggle('checked', cb.checked);
   }
 
   function ptToggle(idx) {
     var cb = document.getElementById('pt-cb-' + idx);
-    var item = document.getElementById('pt-item-' + idx);
     cb.checked = !cb.checked;
-    item.classList.toggle('checked', cb.checked);
+    ptSync(idx);
   }
 
+  window.ptSync = ptSync;
   window.ptToggle = ptToggle;
 
   window.ptCheck = function () {
@@ -422,7 +428,7 @@
 
 ### 5. Экономический календарь
 
-NFP, решение ФРС, CPI — это «ядерные» новости. В момент выхода спред расширяется, стопы проскальзывают. Новичкам — **не торговать за 15–30 минут до и после** крупных новостей.
+NFP, решение ФРС, CPI — это «ядерные» новости. В момент выхода спред расширяется, стопы проскальзывают. Поэтому **не открывай новую сделку за 30 минут до и 30 минут после** крупных новостей.
 
 !!! tip "Где смотреть"
     [Investing.com/economic-calendar](https://www.investing.com/economic-calendar/) или [ForexFactory.com](https://www.forexfactory.com/calendar) — бесплатно, фильтруй события «High Impact».
@@ -472,7 +478,7 @@ NFP, решение ФРС, CPI — это «ядерные» новости. В
 ☐  Риск ≤ 1% депозита
 ☐  Лот посчитан калькулятором
 ☐  Это НЕ отыгрыш
-☐  Новости проверены (≥ 30 мин до события)
+☐  Новости проверены (≥ 30 мин до и после события)
 ☐  Сетап есть в торговом плане
 ☐  RR ≥ 1.5
 ☐  Дневной лимит сделок не превышен

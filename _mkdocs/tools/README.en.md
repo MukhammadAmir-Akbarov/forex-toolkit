@@ -68,7 +68,7 @@ Minimum 0.01 lots. If the calculation yields less (small deposit + large stop), 
 ### Warnings
 
 - ⚠️ If actual risk > planned risk (due to rounding) — it will suggest reducing the position manually.
-- ⚠️ If actual risk > 2% of deposit — a warning that this is a lot for a beginner.
+- ⚠️ If actual risk > 1% of deposit — a warning that this is above the beginner rule.
 
 ---
 

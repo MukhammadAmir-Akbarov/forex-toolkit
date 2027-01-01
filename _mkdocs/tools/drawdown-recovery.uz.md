@@ -60,7 +60,7 @@ Misol: 20% tushish → 80% qoldi → qoldiqdan `20 / 80 × 100 = +25%` foyda ker
 ## 🎯 Bundan qanday xulosa chiqadi
 
 1. **Chuqurlikka tushmaslik — undan chiqishdan arzon.** −10% tushish deyarli simmetrik qoplanadi (+11.1%), −50% esa jasorat talab qiladi (+100%).
-2. **Savdo boshiga 1–2% risk — chuqur tushishdan himoya.** Ketma-ket 10 ta stop 1% riskda depozitning −10% ini beradi (tiklanadi). 10% riskda esa −65% (tiklanish uchun +186% kerak).
+2. **Savdo boshiga ko'pi bilan 1% risk — chuqur tushishdan himoya.** Ketma-ket 10 ta stop 1% riskda depozitning −10% ini beradi (tiklanadi). 10% riskda esa −65% (tiklanish uchun +186% kerak).
 3. **Tushishdan keyin risk kamaytiriladi, oshirilmaydi.** Kattalashtirilgan lot bilan «qoplash» −20% ni −50% ga aylantirishning eng ishonchli usuli.
 
 ---
@@ -69,7 +69,7 @@ Misol: 20% tushish → 80% qoldi → qoldiqdan `20 / 80 × 100 = +25%` foyda ker
 
 - [Vayron bo'lish xavfi (Monte-Karlo)](risk-of-ruin.md) — tushishlar stsenariylar bo'yicha qanday taqsimlanadi
 - [WinRate × RR kalkulyatori](winrate-rr-calculator.md) — strategiyangizning matematik kutilmasi
-- [Pozitsiya kalkulyatori](position-calculator.md) — riskni 1–2% chegarasida ushlab turish
+- [Pozitsiya kalkulyatori](position-calculator.md) — riskni 1% chegarasida ushlab turish
 - [LOT intizomi](../practice/lot-discipline.md) — nega lot hajmi hammani hal qiladi
 - [Treyding psixologiyasi](../extras/psychology.md) — nega qoplab olishga shoshilgisi keladi
 

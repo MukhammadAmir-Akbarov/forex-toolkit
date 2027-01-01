@@ -158,7 +158,7 @@
 
 **Oversold** — RSI < 30. The mirror situation.
 
-**Pip** — the standard unit of price change. Usually the 4th decimal place.
+**Pip** — the standard unit of price change. Usually the 4th decimal place (0.0001), for yen pairs the 2nd (0.01).
 
 **Engulfing** — a candlestick pattern where the body of the second candle completely covers the body of the first.
 
@@ -172,7 +172,9 @@
 
 **Profit** — gain; the positive result of a trade.
 
-**Pipette (Point)** — 1/10 of a pip (the 5th decimal place).
+**Pipette** — 1/10 of a pip: the 5th decimal place, for yen pairs the 3rd.
+
+**Point** — in this handbook, the same as a pip. Careful: in MT5 the word point means a pipette, 10 times smaller: 100 points = 10 pips.
 
 ## R
 

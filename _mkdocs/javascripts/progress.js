@@ -101,6 +101,9 @@
       totalPaths[p] = true;
       a.classList.toggle("fx-done", done.has(p));
     });
+    // Самый короткий путь в меню — главная. Кнопки на ней нет, и с ней счётчик
+    // навсегда останавливался на «96 из 97».
+    delete totalPaths[Object.keys(totalPaths).sort(function (a, b) { return a.length - b.length; })[0]];
     var total = Object.keys(totalPaths).length;
     var current = location.pathname;
     var n = 0;

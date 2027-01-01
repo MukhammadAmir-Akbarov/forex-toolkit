@@ -12,17 +12,21 @@ widgets: [sessions, chapter-quiz]
 
 ## Four Sessions
 
-| Session | Hours (UTC) | Tashkent (UTC+5) | Character |
-|---|---|---|---|
-| 🇦🇺 Sydney | 22:00–07:00 | 03:00–12:00 | Quiet, opens the week |
-| 🇯🇵 Tokyo (Asia) | 00:00–09:00 | 05:00–14:00 | JPY, AUD; moderate |
-| 🇬🇧 London (Europe) | 08:00–17:00 | 13:00–22:00 | Highest volume, tight spreads |
-| 🇺🇸 New York (US) | 13:00–22:00 | 18:00–03:00 | High volatility, US news |
+| Session | Winter, UTC | Winter, Tashkent | Summer, UTC | Summer, Tashkent | Character |
+|---|---|---|---|---|---|
+| 🇦🇺 Sydney | 21:00–06:00 | 02:00–11:00 | 22:00–07:00 | 03:00–12:00 | Quiet, opens the week |
+| 🇯🇵 Tokyo (Asia) | 00:00–09:00 | 05:00–14:00 | 00:00–09:00 | 05:00–14:00 | JPY, AUD; moderate |
+| 🇬🇧 London (Europe) | 08:00–17:00 | 13:00–22:00 | 07:00–16:00 | 12:00–21:00 | Highest volume, tight spreads |
+| 🇺🇸 New York (US) | 13:00–22:00 | 18:00–03:00 | 12:00–21:00 | 17:00–02:00 | High volatility, US news |
 
 !!! warning "Daylight Saving Time (DST)"
-    London and New York **shift by one hour** when switching to summer/winter time
-    (Uzbekistan does not observe DST). So the hours above are a guide ±1 hour. The widget
-    below calculates based on real UTC and your local timezone automatically.
+    Tashkent is UTC+5 all year round. London and New York change their clocks, so in summer
+    both sessions start **one hour earlier** in Tashkent time. Tokyo does not change its clocks.
+    In Sydney summer and winter are reversed, so it shifts the other way.
+
+    The clocks do not change on the same day: New York switches on the second Sunday of March
+    and the first Sunday of November, London on the last Sunday of March and October. Between
+    those dates New York is on its summer schedule while London is on the winter one.
 
 ---
 
@@ -57,9 +61,11 @@ widgets: [sessions, chapter-quiz]
 
 The strongest moves happen when **two sessions are open simultaneously**:
 
-- **London + New York** (13:00–17:00 UTC / 18:00–22:00 Tashkent) — **the main window**.
+- **London + New York** — **the main window**: 13:00–17:00 UTC = 18:00–22:00 Tashkent in winter,
+  12:00–16:00 UTC = 17:00–21:00 Tashkent in summer.
   Maximum volume, tightest spreads, best liquidity for EUR/USD, GBP/USD.
-- **Tokyo + London** (08:00–09:00 UTC) — a short window that energises the European open.
+- **Tokyo + London** — a short window that energises the European open: 08:00–09:00 UTC =
+  13:00–14:00 Tashkent in winter, 07:00–09:00 UTC = 12:00–14:00 Tashkent in summer.
 
 If you have limited time, trade the **London/New York overlap**. The majority of daily
 volatility on major pairs falls within that window.
@@ -77,7 +83,7 @@ volatility on major pairs falls within that window.
 1. **Asia is quiet for EUR/GBP majors.** You can sit out the flat and avoid false breakouts.
 2. **Do not trade at Friday's close or Monday's open** — spreads are wider, gaps occur.
 3. **US news releases during the New York session** — check the
-   [calendar](../docs/technical-analysis.md) and do not enter right before a release.
+   [calendar](news-trading-protocol.md#2-economic-calendar--how-to-read-it) and do not open trades within 30 minutes before or 30 minutes after a release.
 4. **Tight spreads = lower costs.** London/New York is cheaper to enter than quiet
    Asia. Calculate the difference with the [cost calculator](../tools/cost-calculator.md).
 
@@ -96,7 +102,7 @@ volatility on major pairs falls within that window.
     "q": "Which session overlap is the main window by volume and volatility?",
     "options": [
       "Tokyo + Sydney",
-      "London + New York (13:00–17:00 UTC)",
+      "London + New York (winter 13:00–17:00 UTC, summer 12:00–16:00)",
       "Sydney + Tokyo",
       "New York + Sydney"
     ],
@@ -112,7 +118,7 @@ volatility on major pairs falls within that window.
       "Public holidays"
     ],
     "answer": 2,
-    "explain": "Because of DST the sessions shift an hour relative to Tashkent; the page widget computes against real UTC automatically."
+    "explain": "Because of DST the sessions shift an hour relative to Tashkent: London opens at 13:00 in winter and at 12:00 in summer."
   },
   {
     "q": "What characterises the Asian session?",

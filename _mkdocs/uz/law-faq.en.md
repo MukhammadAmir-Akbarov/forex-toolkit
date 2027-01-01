@@ -72,8 +72,9 @@ _Verified 2026-11-01 · sources: [cbu.uz](https://cbu.uz), [napp.uz](https://nap
   clarifications, citizens' operations through P2P are illegal and carry
   liability (including criminal liability for illegal circulation of crypto
   assets).
-- Income received **through licensed providers** is, according to NAPP
-  clarifications, exempt from tax.
+- **Operations with crypto assets** are not taxed until 1 January 2029
+  ([PP-3832, item 2](https://lex.uz/docs/3806048)). Forex profit withdrawn through crypto is not such
+  an operation: you declare it. In doubt, ask the tax office, [1198](tel:1198).
 
 👉 Step-by-step (legal channels) — in the [Money Withdrawal Guide](withdrawal-guide.md).
 

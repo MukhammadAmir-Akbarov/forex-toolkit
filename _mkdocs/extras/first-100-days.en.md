@@ -210,7 +210,7 @@
 - Trading Plan filled in and signed
 
 **What to do:**
-- ✅ Open a **cent account** or mini deposit of **$100–300**
+- ✅ Open a **cent account** with a **$100–300** deposit
 - ✅ First live month — **half risk** (0.25%)
 - ✅ EUR/USD only, H1 only
 - ✅ Maximum 1–2 trades per day

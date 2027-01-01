@@ -60,12 +60,12 @@ widgets: [exam]
     "q": "Yangi boshlovchi uchun bitta savdodagi maksimal risk qancha bo'lishi oqilona?",
     "options": [
       "Depozitning 5–10% — aks holda hisob juda sekin o'sadi",
-      "Depozitning 1–2%",
+      "Depozitning 0.5–1%",
       "Signalga qanchalik ishonganingga bog'liq",
       "Oldingi zararni qoplaydigan darajada"
     ],
     "answer": 1,
-    "explain": "Bitta savdoga 1–2%. 1% riskda ketma-ket 10 ta zarar ham hisobning atigi ~10% ini oladi va hisob seriyadan omon qoladi. «Ishonchga qarab» — bu risk-menejment emas: ishonchni o'lchab bo'lmaydi va u aynan eng yomon savdolar oldidan kuchayadi."
+    "explain": "Bitta savdoga 1% dan ko'p emas, yangi boshlovchiga 0.5% yaxshiroq. 1% riskda ketma-ket 10 ta zarar ham hisobning atigi ~10% ini oladi va hisob seriyadan omon qoladi. «Ishonchga qarab» — bu risk-menejment emas: ishonchni o'lchab bo'lmaydi va u aynan eng yomon savdolar oldidan kuchayadi."
   },
   {
     "q": "Depozit $1000, risk 2%, EUR/USD bo'yicha stop 50 punkt. Hajm qancha?",

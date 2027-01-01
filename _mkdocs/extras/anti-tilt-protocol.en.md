@@ -213,8 +213,8 @@ If Level 4 isn't helping:
 - **Support Telegram groups** (exist for gambling problems — trading is similar)
 
 ### Contacts in Uzbekistan
-- Psychological support hotline: **1187** (free)
-- Anti-Drug Foundation (also helps with gambling): 71-202-15-15
+- Call centre of the Republican Mental Health Centre: [+998 55 515-45-65](tel:+998555154565), 24/7
+- If you have thoughts of harming yourself: [103](tel:103) or [112](tel:112). Checked in January 2027
 
 ---
 

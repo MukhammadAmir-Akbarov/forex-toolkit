@@ -18,7 +18,10 @@ widgets: [chapter-quiz]
     **Telegram ichidagi hamyon**, shuningdek **Asterium** birjasi va litsenziyalangan
     kripto-do'konlar. **UzNEX (Kobea) 2026-yil 25-mayda litsenziyadan mahrum bo'ldi** —
     reyestr o'zgarib turadi, dolzarb ro'yxatni [napp.uz](https://napp.uz) saytidan tekshiring.
-    NAPP tushuntirishlariga ko'ra, litsenziyalangan provayderlar orqali olingan daromad soliqdan ozod.
+    Kriptoaktivlar bilan operatsiyalardan 2029-yil 1-yanvargacha soliq olinmaydi
+    ([PQ-3832, 2-band](https://lex.uz/docs/3806053), 2027-yil yanvarda tekshirildi).
+    **Bu forex foydasini soliqdan ozod qilmaydi**: uni kriptoda emas, brokerda topgansiz.
+    USDT orqali yechish buni o'zgartirmaydi — foydani deklaratsiya qilish kerak.
 
     Kripto bilan shug'ullanishni xohlamasangiz — quyidagi bank kanallaridan foydalaning
     (SWIFT / Visa-Mastercard / Wise): ular qonuniy va hisobot berish uchun qulayroq.
@@ -225,7 +228,7 @@ widgets: [chapter-quiz]
   document.addEventListener('DOMContentLoaded', function() {
     // Журнал знает прибыль за год и присылает её сюда: показанная там сумма
     // не равна тому, что придёт на карту, а раньше это была только сноска.
-    var fromJournal = new URLSearchParams(window.location.search).get('amount');
+    var fromJournal = new URLSearchParams(window.location.hash.slice(1)).get('amount');
     var asNumber = parseFloat(fromJournal);
     if (isFinite(asNumber) && asNumber > 0) {
       document.getElementById('wd-amount').value = Math.min(asNumber, 100000).toFixed(0);
@@ -242,7 +245,7 @@ widgets: [chapter-quiz]
 
 ## Asosiy qoida
 
-**Hech qachon hammasini bir o'tkazmada yechib olmang.** 2-3 qismga bo'ling, avval kichik miqdorda sinab ko'ring.
+**Bitta summada yeching va hujjatlarni tayyor saqlang.** Yechishni qismlarga bo'lmang: mayda o'tkazmalar seriyasi nazoratni aylanib o'tishga urinishga o'xshaydi. Broker umuman to'lashini oldindan tekshiring — hisobni to'ldirgandan so'ng darhol $20-30 lik bitta sinov yechish bilan.
 
 ---
 
@@ -301,12 +304,12 @@ $1 000 yechib olish misoli:
 
 ### Afzalliklari
 - Tez
-- Litsenziyalangan provayder orqali olingan daromad NAPP tushuntirishlariga ko'ra soliqdan ozod
 - Past komissiyalar
 
 ### Kamchiliklari
 - Birjada verifikatsiya talab etiladi (pasport + selfie)
 - Faqat litsenziyalangan provayderlar orqali mumkin — oddiy P2P-sotuvchilardan foydalanib bo'lmaydi
+- Forex foydasi solig'i yo'qolmaydi: imtiyoz faqat kriptoaktivlar bilan operatsiyalarga tegishli
 
 ---
 
@@ -399,8 +402,12 @@ Hisoblash uchun [tax-calculator.py](https://github.com/MukhammadAmir-Akbarov/for
 Asosiy:
 - **Yillik sof daromad** (foyda − zarar) deklaratsiya qilinadi
 - Jismoniy shaxslardan daromad solig'i 12% (2026 holatida)
-- Deklaratsiya keyingi yilning 1 aprelgacha topshiriladi
-- Har bir bitimdan emas, balki **yil yakunida** to'lanadi
+- Deklaratsiya keyingi yilning 1 aprelgacha topshiriladi, soliq 1 iyungacha to'lanadi
+- Soliq har bir bitimdan emas, balki **yil bo'yicha jami foydadan** to'lanadi
+- Yechish usuli hech narsani o'zgartirmaydi: karta, SWIFT yoki USDT — forex foydasi bir xil deklaratsiya qilinadi
+- [PQ-3832](https://lex.uz/docs/3806053) imtiyozi faqat kriptoaktivlarning o'zi bilan operatsiyalar uchun. USDT da yechilgan forex foydasi haqida alohida tushuntirish topmadik: shubha bo'lsa, soliq idorasidan so'rang — [1198](tel:1198)
+
+Manba: [Soliq kodeksi](https://lex.uz/docs/4674902), 381, 393, 397, 398-moddalar (2027-yil yanvarda tekshirildi).
 
 ---
 
@@ -419,7 +426,7 @@ Asosiy:
 |---|---|
 | soliq.uz | Soliq qo'mitasining rasmiy sayti |
 | Soliq to'lovchining shaxsiy kabineti | my.soliq.uz |
-| Soliq kontakt-markazi | 1198 |
+| Soliq kontakt-markazi | [1198](tel:1198) |
 
 ---
 
@@ -452,15 +459,15 @@ Asosiy:
     "explain": "Bank kanallari (SWIFT, kartalar, Wise) qonuniy va hisobot bo'yicha osonroq — kripto bilan ishlamaydiganlarga gid aynan ularni tavsiya qiladi."
   },
   {
-    "q": "Litsenziyali kripto-provayderlar orqali yechilgan daromad solig'i qanday?",
+    "q": "Forexda foyda qildingiz va uni litsenziyali provayder orqali USDT da yechdingiz. Soliq-chi?",
     "options": [
-      "Har doim 12% JShDS",
-      "NAPP tushuntirishlariga ko'ra bunday daromad soliqdan ozod",
-      "50% soliq",
-      "Hech qanday shartda soliq yo'q"
+      "Soliq yo'q: kripto soliqdan ozod",
+      "Forex foydasi deklaratsiya qilinadi: 12% JShDS",
+      "Faqat bank so'rasa to'lanadi",
+      "50% soliq"
     ],
     "answer": 1,
-    "explain": "NAPP tushuntirishlariga ko'ra litsenziyali provayderlar orqali daromad soliqdan ozod; reestr o'zgaradi — napp.uzni tekshiring."
+    "explain": "Imtiyoz kriptoaktivlar bilan operatsiyalarga tegishli, foyda esa brokerda olingan. Yechish usuli uni deklaratsiya qilish majburiyatini o'zgartirmaydi."
   }
 ]
 </script>

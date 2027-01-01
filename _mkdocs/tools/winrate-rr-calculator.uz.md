@@ -115,7 +115,7 @@ Xavf 1% da 100 savdo:
 ## 🎯 Asosiy xulosalar
 
 1. **Win Rate asosiy emas** — asosiy WR + RR juftligi
-2. **RR 1:2 yoki yuqori** — yangi boshlovchi uchun oltin standart
+2. **RR kamida 1:1.5, maqsad 1:2 va yuqori** — yangi boshlovchi uchun oltin standart
 3. **TP ni hech qachon yaqinlashtirmang** «narx sekinlashdi deb»
 4. **SL ni hech qachon uzoqlashtirmang** «bir oz yetmaydi deb»
 5. **EV ni hisoblang** boshidan, «u yoqda ko'rarsan» emas

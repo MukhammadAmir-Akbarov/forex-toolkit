@@ -75,7 +75,8 @@ mindmap
         Technical
         Always set
       Risk Reward
-        Minimum 1 to 2
+        Minimum 1 to 1.5
+        Target 1 to 2
       Drawdown
         Maximum 15%
         Ruin mathematics

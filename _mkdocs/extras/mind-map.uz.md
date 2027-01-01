@@ -76,7 +76,8 @@ mindmap
         Texnik
         Always set
       Risk Reward
-        Minimum 1 ga 2
+        Minimum 1 ga 1.5
+        Maqsad 1 ga 2
       Drawdown
         Maksimum 15%
         Bankrotlik matematikasi

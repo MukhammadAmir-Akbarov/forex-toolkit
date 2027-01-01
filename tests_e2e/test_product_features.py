@@ -159,6 +159,46 @@ def test_aggregate_risk_matches_python(pw_page, site_url):
     assert "EURUSD" in page.locator("#rx-result").inner_text()
 
 
+def test_aggregate_risk_unknown_pair_and_bad_input(pw_page, site_url):
+    page = pw_page
+    page.goto(f"{site_url}/tools/risk-exposure-calculator/")
+    second = page.locator(".fx-position-row").nth(1)
+    second.locator(".rx-pair").select_option("USDJPY")
+    assert float(second.locator(".rx-pip").input_value()) < 10
+    second.locator(".rx-pair").select_option("XAUUSD")
+    page.click("#rx-calc")
+    values = page.locator("#rx-result .fx-metrics strong").all_inner_texts()
+    assert _number(values[1].split("/")[0]) == pytest.approx(20)
+    assert "Нет данных о связи" in page.inner_text("#rx-result")
+
+    second.locator(".rx-stop").fill("0")
+    page.click("#rx-calc")
+    assert "больше нуля" in page.inner_text("#rx-result")
+
+
+@pytest.mark.parametrize("prefix", ["", "en/", "uz/"])
+def test_ruin_verdict_never_calls_a_losing_strategy_profitable(
+    pw_page, site_url, prefix
+):
+    """Мало сделок и большой RR прятали отрицательное матожидание."""
+    page = pw_page
+    page.goto(f"{site_url}/{prefix}tools/risk-of-ruin/")
+    for selector, value in (
+        ("#mc-wr", "9"),
+        ("#mc-rr", "10"),
+        ("#mc-risk", "1"),
+        ("#mc-trades", "20"),
+    ):
+        page.fill(selector, value)
+    page.evaluate("runMC()")
+    page.wait_for_function(
+        "document.getElementById('mc-verdict').innerText.includes('-0.01')"
+    )
+    verdict = page.locator("#mc-verdict")
+    assert "bad" in verdict.get_attribute("class")
+    assert "EV > 0" not in verdict.inner_text()
+
+
 def test_calculator_event_has_no_payload_and_is_deduplicated(pw_page, site_url):
     page = pw_page
     page.add_init_script(

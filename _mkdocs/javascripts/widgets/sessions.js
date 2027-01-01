@@ -1,8 +1,8 @@
 /*
  * Виджет торговых сессий + живые часы — общий для всех локалей.
- * Сессии заданы в UTC; статус «открыта/закрыта» считается по реальному UTC-времени,
- * а часы показываются в выбранном пользователем поясе через Intl (DST учитывается
- * автоматически). Денег не считает — e2e не требуется; локаль из <html lang>.
+ * Сессии заданы в местном времени биржи, переводит их Intl, поэтому летнее время
+ * учитывается само; часы показываются в выбранном пользователем поясе.
+ * Локаль из <html lang>.
  */
 (function () {
   if (!document.getElementById("ts-widget")) return;
@@ -41,23 +41,33 @@
     },
   });
 
-  // UTC-окна сессий (ориентир, ±1 ч из-за DST Лондона/Нью-Йорка).
+  // Часы работы — местные для каждой биржи.
   var SESSIONS = [
-    { name: T.sydney, open: 22, close: 7 },
-    { name: T.tokyo, open: 0, close: 9 },
-    { name: T.london, open: 8, close: 17 },
-    { name: T.newyork, open: 13, close: 22 },
+    { name: T.sydney, tz: "Australia/Sydney", open: 8, close: 17 },
+    { name: T.tokyo, tz: "Asia/Tokyo", open: 9, close: 18 },
+    { name: T.london, tz: "Europe/London", open: 8, close: 17 },
+    { name: T.newyork, tz: "America/New_York", open: 8, close: 17 },
   ];
 
-  function isOpen(open, close, h) {
-    return open < close ? h >= open && h < close : h >= open || h < close;
+  // День недели и час (с долями) в заданном поясе.
+  function local(tz, now) {
+    var p = {};
+    new Intl.DateTimeFormat("en-US", {
+      timeZone: tz, weekday: "short", hour: "numeric", minute: "numeric", hourCycle: "h23",
+    }).formatToParts(now).forEach(function (x) { p[x.type] = x.value; });
+    return { day: p.weekday, h: +p.hour + p.minute / 60 };
+  }
+
+  // Пояс браузера, если он есть в списке; иначе остаётся Ташкент из разметки.
+  var select = document.getElementById("ts-tz");
+  var mine = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  if (Array.prototype.some.call(select.options, function (o) { return o.value === mine; })) {
+    select.value = mine;
   }
 
   function tick() {
-    var tz = document.getElementById("ts-tz").value;
+    var tz = select.value;
     var now = new Date();
-    var utcH = now.getUTCHours() + now.getUTCMinutes() / 60;
-    var day = now.getUTCDay(); // 0=вс, 6=сб
 
     // Часы в выбранном поясе.
     try {
@@ -73,18 +83,22 @@
       document.getElementById("ts-clock").textContent = now.toUTCString();
     }
 
-    // Выходные: forex закрыт с пт 22:00 UTC до вс 22:00 UTC.
+    // Выходные: forex закрыт с пятницы 17:00 до воскресенья 17:00 по Нью-Йорку.
+    var ny = local("America/New_York", now);
     var weekend =
-      day === 6 || (day === 0 && utcH < 22) || (day === 5 && utcH >= 22);
+      ny.day === "Sat" || (ny.day === "Sun" && ny.h < 17) || (ny.day === "Fri" && ny.h >= 17);
+    var opened = SESSIONS.map(function (s) {
+      var at = local(s.tz, now);
+      return !weekend && at.day !== "Sat" && at.h >= s.open && at.h < s.close;
+    });
 
     var grid = document.getElementById("ts-sessions");
-    grid.innerHTML = SESSIONS.map(function (s) {
-      var open = !weekend && isOpen(s.open, s.close, utcH);
+    grid.innerHTML = SESSIONS.map(function (s, i) {
       return (
         '<div class="pc-result-row"><span>' +
         s.name +
         "</span><span>" +
-        (open ? T.open : T.closed) +
+        (opened[i] ? T.open : T.closed) +
         "</span></div>"
       );
     }).join("");
@@ -92,14 +106,14 @@
     var warnings = document.getElementById("ts-warnings");
     if (weekend) {
       warnings.innerHTML = '<div class="pc-warn pc-info">' + T.weekend + "</div>";
-    } else if (isOpen(8, 17, utcH) && isOpen(13, 22, utcH)) {
+    } else if (opened[2] && opened[3]) {
       warnings.innerHTML = '<div class="pc-warn" style="background:rgba(34,197,94,0.1);border-left-color:#22c55e;">' + T.overlap + "</div>";
     } else {
       warnings.innerHTML = "";
     }
   }
 
-  document.getElementById("ts-tz").addEventListener("change", tick);
+  select.addEventListener("change", tick);
   tick();
   setInterval(tick, 1000);
 })();

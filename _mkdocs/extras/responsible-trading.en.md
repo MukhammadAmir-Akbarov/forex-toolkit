@@ -68,7 +68,8 @@ Be honest. **Three or more "yes" answers — it is time to stop.**
 
     - **Psychologist / therapist** — approach it as any behavioural addiction
       (the mechanism is the same as problem gambling).
-    - **Helplines and crisis lines** — check current contacts for your city or local clinic.
+    - **Helplines** — verified numbers are in the [emergency card](emergency-card.md).
+      If you have thoughts of harming yourself, call [103](tel:103) or [112](tel:112) right away.
     - **People close to you** — family support statistically increases the chance of recovery.
 
     Addiction is treatable. The sooner you acknowledge the problem, the easier it is.

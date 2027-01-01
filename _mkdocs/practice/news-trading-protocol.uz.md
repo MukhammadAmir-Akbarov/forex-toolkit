@@ -5,14 +5,15 @@ widgets: [chapter-quiz]
 # 📡 Yangiliklar asosida savdo — xavfsiz kirish protokoli
 
 !!! abstract "Nima uchun bu muhim"
-    Yangiliklar — **pozitsion treyder uchun eng xavfli lahza** va **impuls trejderi uchun
+    Yangiliklar — **pozitsion treyder uchun eng xavfli lahza** va **impuls treyderi uchun
     eng yaxshi lahza**. Zarar va foyda o'rtasidagi farq — bu **protokol**: NIMA savdo qilish,
     QANDAY savdo qilish va QACHON umuman savdo qilmaslikni bilish.
 
 !!! danger "Xavf haqida ogohlantirish"
     Yangiliklar asosida savdo **ekstremal o'zgaruvchanlik**, spredning kengayishi, slippage
-    va boʻshliqlar bilan bog'liq. Yangi boshlovchilarga 3+ oy demo hisob tajribasi to'planmaguncha
-    yirik relizlardan 30 daqiqa oldin/keyin savdo qilmaslik **tavsiya etiladi**.
+    va geplar bilan bog'liq. Yirik relizdan (NFP, stavka, CPI) **30 daqiqa oldin va 30 daqiqa
+    keyin yangi savdo ochmang**. Allaqachon ochiq savdoni oldindan yoping yoki kamaytiring, stopni
+    esa uzoqlashtirmang. 3+ oy demo hisob tajribasi bo'lmaguncha yangiliklarda umuman savdo qilmang.
 
 ---
 
@@ -56,7 +57,7 @@ Asosiy manbalar (bepul, tarix va prognozlar bilan):
 - **Investing.com** — mamlakat bo'yicha filtrlar bilan
 - **Dailyfx.com** — tahlil bilan
 
-### Forex Factory rang maʼnolari:
+### Forex Factory rang ma'nolari:
 
 | Rang | Muhimlik | Nima qilish kerak |
 |---|---|---|
@@ -64,7 +65,7 @@ Asosiy manbalar (bepul, tarix va prognozlar bilan):
 | 🟠 To'q sariq | O'rta — 10–50 pip harakat | Ehtiyot bo'ling, hajmni kamaytiring |
 | 🟡 Sariq | Past — 10 pipdan kam | Odatda e'tiborsiz qoldirish mumkin |
 
-### Kalendarndagi uch raqam:
+### Kalendardagi uch raqam:
 
 ```
 Voqea: Non-Farm Payrolls (NFP)
@@ -105,6 +106,10 @@ Haqiqiy: 220K  ← reliz paytida paydo bo'ladi
 - Iste'molchilar ishonchi (USD)
 - Ishsizlik nafaqasi arizalari (USD, haftalik)
 
+### 3-daraja (🟡 — e'tiborsiz qoldirish mumkin)
+
+- Building Permits, Factory Orders va AQShning boshqa «ikkinchi darajali» ma'lumotlari
+
 ---
 
 ## 4. Xavfsiz yangiliklar savdo strategiyalari
@@ -112,8 +117,8 @@ Haqiqiy: 220K  ← reliz paytida paydo bo'ladi
 ### A-strategiya: «Chang cho'kishini kut» (yangi boshlovchilar uchun tavsiya etiladi)
 
 ```
-1. Yangilik 13:30 UTC da chiqdi
-2. 5–15 daqiqa kutyapsiz (spred normallanadi, shovqin tinadi)
+1. Yangilik chiqdi (masalan, 13:30 UTC = Toshkentda 18:30)
+2. 30 daqiqa kutasiz (spred normallanadi, shovqin tinadi)
 3. Impuls YO'NALISHINI ko'rib chiqasiz
 4. Impuls yo'nalishida pullback da kirasiz (Limit order)
 5. SL — birinchi 5 daqiqaning qarama-qarshi ekstremumi orqasida
@@ -134,16 +139,25 @@ Afzalligi: kam slippage xavfi, prognozni emas faktni savdo qilasiz.
     Agar ikkala order ham ishga tushsa (birinchi bir tomonga, keyin qaytish) — zarar × 2.
     Har bir order uchun **SL o'rnating**. Keng spredli juftliklarda ishlatmang.
 
+    Bu sxema «30 daqiqa oldin va 30 daqiqa keyin» qoidasini buzadi: savdo aynan yangilik
+    lahzasida ochiladi. Yangi boshlovchiga to'g'ri kelmaydi — u bu yerda tushunish uchun,
+    takrorlash uchun emas.
+
+### C-strategiya: Markaziy bank siklida pozitsion savdo (ilg'or daraja)
+
+Agar Fed bir necha oydan beri stavkani oshirayotgan bo'lsa → USD ning yuqoriga trendi barqaror.
+Har bir majlisda savdo qilish shart emas — stavkalar **trendi yo'nalishida** savdo qilish kifoya.
+
 ---
 
 ## 5. NFP taktikasi
 
-NFP — AQShning eng muhim oylik hisoboti. **Har oyning birinchi juma kuni 13:30 UTC da** e'lon qilinadi.
+NFP — AQShning eng muhim oylik hisoboti. **Har oyning birinchi juma kuni** e'lon qilinadi: qishda 13:30 UTC = Toshkentda 18:30, yozda 12:30 UTC = Toshkentda 17:30.
 
 ### NFP atrofida EUR/USD xulq-atvori:
 
 ```
-30 daqiqa oldin: yon harakat, kam hajm, spred kengay boshlaydi
+30 daqiqa oldin: yon harakat, kam hajm, spred kengaya boshlaydi
 Reliz paytida: 1–3 soniyada 50–200 pip harakat
 1–5 daqiqadan keyin: dastlabki harakatning 30–50% ga teskari qaytish (shakeout)
 15–30 daqiqadan keyin: kun yo'nalishi shakllanadi
@@ -151,21 +165,36 @@ Reliz paytida: 1–3 soniyada 50–200 pip harakat
 
 ### NFP protokoli:
 
-1. **13:00 UTC** — ochiq pozitsiyalarni tekshiring. Bor bo'lsa — yoping yoki qattiq SL qo'ying.
-2. **13:25 UTC** — yangi pozitsiya ochmaslik. Spred allaqachon kengaymoqda.
-3. **13:30 UTC** — HECH NARSA QILMAYSIZ. Ma'lumotlarga qarang.
-4. **13:32–13:35 UTC** — «birinchi shakeout» ni (teskari tomonga soxta harakat) kutasiz.
-5. **13:35–13:45 UTC** — **ikkinchi** harakat yo'nalishida pullback da Limit order bilan kirasiz.
+Quyidagi soatlar qishki. Yozda hammasi bir soat oldin.
+
+NFP juma kuni chiqadi, chek-list bo'yicha esa yangi boshlovchi juma kuni Toshkent vaqti bilan 18:00 dan keyin savdo ochmaydi. Shuning uchun yangi boshlovchi bu yerda faqat kuzatadi. 5-qadam — demoda 3 oydan ko'proq savdo qilgan va bu istisnoni savdo rejasiga oldindan yozib qo'yganlar uchun.
+
+1. **13:00 UTC gacha (Toshkentda 18:00)** — ochiq pozitsiyalarni tekshiring. Bor bo'lsa — yoping yoki kamaytiring. Stopni uzoqlashtirmang.
+2. **13:00–13:30 UTC (Toshkentda 18:00–18:30)** — yangi pozitsiya ochmaslik. Spred allaqachon kengaymoqda.
+3. **13:30 UTC (Toshkentda 18:30)** — HECH NARSA QILMAYSIZ. Ma'lumotlarga qarang.
+4. **13:30–14:00 UTC (Toshkentda 18:30–19:00)** — kutasiz: «birinchi shakeout» (teskari tomonga soxta harakat) o'tadi va ikkinchi harakat boshlanadi.
+5. **14:00 UTC dan keyin (Toshkentda 19:00)** — **ikkinchi** harakat yo'nalishida pullback da Limit order bilan kirasiz.
 6. **SL** — relizdan keyin dastlabki 10 daqiqaning pasti/yuqorisidan nariroqda.
-7. **TP** — SLning 1,5–2 barobari (min RR 1:1,5).
+7. **TP** — SLning 1,5–2 barobari (min RR 1:1,5, maqsad 1:2).
+
+!!! success "Muvaffaqiyatli NFP namunasi"
+    ```
+    NFP: haqiqiy 250K, prognoz 180K (USD uchun kuchli ijobiy)
+    EUR/USD 10 soniyada 1.0850 dan 1.0790 ga tushadi
+    1.0810 gacha qaytish (yuqoriga shakeout)
+    1.0808 da Sell Limit bilan kiramiz
+    SL = 1.0845 (shakeout maksimumidan yuqori), TP = 1.0752
+    Xavf 37 pip, maqsad 56 pip (RR ≈ 1:1.5)
+    ```
 
 ---
 
 ## 6. FOMC (Fed majlisi) taktikasi
 
-FOMC — **yiliga 8 marta**, odatda chorshanba. Qaror 18:00 UTC da, matbuot anjumani 18:30 UTC da.
+FOMC — **yiliga 8 marta**, odatda chorshanba. Qaror qishda 19:00 UTC = Toshkentda 00:00 da (allaqachon payshanba),
+yozda 18:00 UTC = Toshkentda 23:00 da chiqadi. Matbuot anjumani — qarordan 30 daqiqa keyin.
 
-### Uch reaktsiya stsenariyasi:
+### Uch reaktsiya stsenariysi:
 
 | Stsenariy | Nima bo'ldi | USD reaktsiyasi |
 |---|---|---|
@@ -173,8 +202,16 @@ FOMC — **yiliga 8 marta**, odatda chorshanba. Qaror 18:00 UTC da, matbuot anju
 | **Dovish kutilmagan natija** | Stavka tushirildi yoki kelajakdagi tushirish ishoralari | USD zaiflashadi |
 | **Kutilgandek** | Stavka va ritorika prognoz bo'yicha | USD neytral yoki «yangilikda sot» |
 
+### Matbuot anjumanining o'ziga xosligi:
+
+Birinchi reaktsiya (darhol) — **stavka qarorining o'ziga**.
+Ikkinchi reaktsiya (30 daqiqadan keyin va undan so'ng) — **Fed raisining so'zlariga**.
+
+Ba'zan ular **turli tomonga** ketadi: stavkani o'zgartirmadilar (neytral), lekin rais «tushirishga
+tayyormiz» dedi → USD tushadi.
+
 !!! tip "FOMC ni qanday savdo qilish"
-    18:00 UTC da savdo qilish shart emas. Eng yaxshi vaqt — matbuot anjumanidan **20–30 daqiqa keyin**,
+    Qaror lahzasida savdo qilish shart emas. Eng yaxshi vaqt — matbuot anjumanidan **30 daqiqa keyin yoki undan kechroq**,
     bozor ma'lumotni hazm qilgach. Spred normallanadi, yo'nalish ko'rinadi.
 
 ---
@@ -192,7 +229,7 @@ Keyin narx 1.0760 ga tushdi — lekin siz allaqachon pozitsiyasiz
 
 ### Yangiliklar uchun SL qoidalari:
 
-1. Yangilikdan oldin **SLni kamida 1,5 barobarga oshiring**
+1. Yangilikdan oldin **ochiq savdoning stopini uzoqlashtirmang** — pozitsiyani yoping yoki kamaytiring. Relizdan keyin kirsangiz, SLni boshidanoq odatdagidan 1,5 barobar keng qo'ying va puldagi xavf oshmasligi uchun lotni kamaytiring
 2. **SLni hech qachon to'g'ridan-to'g'ri darajaga qo'ymang** — faqat undan nari (+3–5 pip bufer)
 3. **OCO** — ikkala tomonni qo'ysangiz, ikkovi ham SL ga ega bo'lishi kerak
 4. **«Yaxshi» bajarilishni kutmang** — keng spredda haqiqatni qabul qiling
@@ -202,16 +239,16 @@ Keyin narx 1.0760 ga tushdi — lekin siz allaqachon pozitsiyasiz
 ## 8. Kirishdan oldingi tekshiruv ro'yxati
 
 - [ ] Keyingi 4 soat uchun iqtisodiy kalendarni tekshirdimmi?
-- [ ] Ochiq pozitsiyalarni yopdim yoki stoplarni uzoqroqqa ko'chirdimmi?
+- [ ] Ochiq pozitsiyalarni yopdimmi yoki kamaytirdimmi? (Stopni uzoqlashtirmayman)
 - [ ] Prognozni va qaysi raqam «yaxshi» yoki «yomon» ekanligini bilamanmi?
-- [ ] Relizdan keyin kirish oldidan 5–15 daqiqa kutayapmanmi?
+- [ ] Relizdan keyin kirish oldidan 30 daqiqa kutyapmanmi?
 - [ ] SLim kengaygan spredni hisobga oladimi (oddiy spredning +30–50%)?
 - [ ] Pozitsiya hajmim kamaytirilganmi (bitimga hisobning maksimal 0,5%)?
 - [ ] Narx boshqa tomonga ketsa «B rejam» bormi?
 
 !!! quote "Tajribali treyderning qoidasi"
-    *«Har bir yangilikni savdo qilish shart emas. Eng yaxshi savdo — o'tkazib yuborgan savdoyingiz,
-    hisobingizni quritgan savdoyingiz emas.»*
+    *«Har bir yangilikni savdo qilish shart emas. Eng yaxshi savdo — o'tkazib yuborgan savdongiz,
+    hisobingizni quritgan savdongiz emas.»*
 
 !!! tip "O'zingizni sinang"
     Protokolni oltita real vaziyatda sinab ko'ring — CPI va NFP dan 2015-yilgi
@@ -245,7 +282,7 @@ Keyin narx 1.0760 ga tushdi — lekin siz allaqachon pozitsiyasiz
       "Umuman yo'qoladi"
     ],
     "answer": 1,
-    "explain": "Likvidnost yo'qoladi, brokerlar orderlarni stakandan olib tashlaydi — spred sakraydi, market-orderlar slipaj bilan bajariladi."
+    "explain": "Likvidlik yo'qoladi, brokerlar orderlarni kitobdan olib tashlaydi — spred sakraydi, market-orderlar slippage bilan bajariladi."
   },
   {
     "q": "Katta yangiliklarda savdo qilish bo'yicha yangi boshlovchiga tavsiya:",
@@ -253,10 +290,10 @@ Keyin narx 1.0760 ga tushdi — lekin siz allaqachon pozitsiyasiz
       "Maksimal lot bilan savdo — harakat kafolatlangan",
       "NFPda faqat SELL",
       "Narx tezkor bo'lganda reliz soniyasida kirish",
-      "3+ oylik demo tajriba bo'lmaguncha ±30 daqiqa savdo qilmaslik"
+      "Relizdan 30 daqiqa oldin va 30 daqiqa keyin savdo ochmaslik"
     ],
     "answer": 3,
-    "explain": "Yangiliklar — ekstremal volatillik, geplar va slipaj. Avval demo va kuzatuv, jang emas."
+    "explain": "Yangiliklar — ekstremal volatillik, geplar va slippage. Avval demo va kuzatuv, jang emas."
   }
 ]
 </script>

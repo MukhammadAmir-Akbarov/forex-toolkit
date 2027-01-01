@@ -6,11 +6,11 @@
 
 ### 1. Qaysi summadan boshlash kerak?
 
-Avval **demo** — u yerda summa virtual. Realga **$100–$300** bilan o'ting, undan ko'p emas. Bu yo'qotilsa afsuslanmaydigan summa. Agar 100 dollar siz uchun «ko'p» bo'lsa — hali realga o'tish erta.
+Avval **demo** — u yerda summa virtual. Realga sent hisobida **$100–$300** bilan o'ting, undan ko'p emas. Bu yo'qotilsa afsuslanmaydigan summa. Agar 100 dollar siz uchun «ko'p» bo'lsa — hali realga o'tish erta.
 
 ### 2. Oyiga qancha pul ishlash mumkin?
 
-Tajribali, intizomli treyderlar uchun realistik ko'rsatkich — **oyiga 3–10%**. Bu allaqachon ta'sirchan natija. «Oyiga 50%» kabi va'dalar — bu firibgarlik.
+Chakana hisoblarning ko'pi pul yo'qotadi: ESMA ma'lumotiga ko'ra **74–89%**. Barqaror savdo qiladigan ozchilik uchun **oyiga 1–3%** — allaqachon kuchli natija, va uni hech kim kafolatlamaydi. «Oyiga 50%» kabi va'dalar — bu firibgarlik.
 
 Yangi boshlovchi uchun birinchi yilning realistik maqsadi — **zararsizga chiqish**, minimal yo'qotish bilan.
 
@@ -168,7 +168,7 @@ Ikkita qonuniy yo'l bor:
 3. Bir strategiya bo'yicha demoda 30 ta savdo
 4. Jurnal orqali xatolarni tahlil qiling
 5. Yana 30 ta savdo
-6. 3 oy plus dan keyin → $100–300 bilan realga o'ting
+6. 3 oy plus dan keyin → $100–300 bilan sent hisobiga o'ting
 
 ### 29. Foydali bo'lishga qancha vaqt kerak?
 

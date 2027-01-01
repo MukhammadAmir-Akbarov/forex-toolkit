@@ -5,7 +5,7 @@ widgets: [_pip-math, position]
 # 📐 Pozitsiya hajmi kalkulyatori
 
 !!! abstract "Nima uchun bu kerak"
-    Pozitsiya hajmi — bozorda **tirik qolish-qolmasligingizning** asosiy omili. Agar har savdoda depozitning 0.5% xavf ostiga qo'ysangiz, ketma-ket 10 marta yo'qotsangiz ham faqat 5% yo'qotasiz. Agar 5% xavf ostiga qo'ysangiz, xuddi shu 10 yo'qotish **hisobni nolga tushiradi**.
+    Pozitsiya hajmi — bozorda **tirik qolish-qolmasligingizning** asosiy omili. Agar har savdoda depozitning 0.5% xavf ostiga qo'ysangiz, ketma-ket 10 marta yo'qotsangiz ham faqat 5% yo'qotasiz. Agar 5% xavf ostiga qo'ysangiz, xuddi shu 10 yo'qotish **hisobning 40 foizini olib ketadi** va uni qaytarish uchun +67% ishlash kerak.
 
     Bu kalkulyator siz xohlagan miqdorda **aniq** xavf ostiga qo'yishingizni kafolatlaydi — improvizatsiya va his-tuyg'ularsiz.
 
@@ -149,7 +149,7 @@ Yumalash          ←  pastga 0.01 gacha (broker minimumi) — real xavf
   <label>
     Savdoga xavf (%)
     <input type="number" id="pc-risk" value="0.5" min="0.01" max="10" step="any" autocomplete="off">
-    <span class="pc-meta">Yangi boshlovchi: 0.5%. Tajribali: 2% gacha.</span>
+    <span class="pc-meta">Yangi boshlovchiga 0.5% tavsiya etiladi, ko'pi bilan 1%.</span>
   </label>
   <label>
     Stop-loss (pips)

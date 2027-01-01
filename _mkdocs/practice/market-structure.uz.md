@@ -54,7 +54,7 @@ Ular **har daqiqa savdo qilmaydi**, lekin ularning qarorlari butun bozorni harak
 !!! warning "Markaziy bank gaplashganda — bozor eshitadi"
     Agar FRS kutilmagan stavka o'zgarishini e'lon qilsa — **1 soniya ichida** oltin narxi 300+ pip sakrashi mumkin. **Hech qanday stop-loss slippagesiz ishga tushishga ulgurmaydi.**
 
-    Aynan shuning uchun FOMC/ECB majlislaridan **30 daqiqa oldin va keyin** pozitsiyalarni **yoping** yoki xedj qiling.
+    Aynan shuning uchun FOMC/ECB majlislaridan **30 daqiqa oldin va 30 daqiqa keyin yangi savdo ochmang**, allaqachon ochiqlarini esa **oldindan yoping** yoki xedj qiling.
 
 ---
 
@@ -107,12 +107,12 @@ LP lar **bir nechta bankdan** kotirovkalarni agregatsiya qilib, brokerga **mavju
 ### A-Book broker (ECN / STP)
 
 ```
-Sizning savdoyingiz → Broker → LP → Interbank
+Sizning savdongiz → Broker → LP → Interbank
                 ↓
          Brokerning daromadi = SPRED + komissiya
 ```
 
-- Broker sizning savdoyingizni **keyinga uzatadi**
+- Broker sizning savdongizni **keyinga uzatadi**
 - Sizning yutqazishingizdan manfaatdor emas
 - Shaffofroq, lekin **qimmatroq** (komissiyalar)
 - Misollar: IC Markets, Pepperstone, ICM Capital
@@ -120,7 +120,7 @@ Sizning savdoyingiz → Broker → LP → Interbank
 ### B-Book broker (Market Maker)
 
 ```
-Sizning savdoyingiz → Broker uni ichida USHLAB QOLADI
+Sizning savdongiz → Broker uni ichida USHLAB QOLADI
               (LP ga uzatmaydi)
                 ↓
          Siz yutqazsangiz — broker TOPADI
@@ -190,8 +190,8 @@ Stopni 1.0800 (yumaloq raqam) ga yoki oxirgi low ning aynan ostiga qo'ymang.
 
 ### 2. **Past likvidlik** vaqtida savdo qilmang
 
-- **Yakshanba kechqurun UTC** — bozor endi ochildi
-- **23:00-02:00 UTC** — NY va Tokyo sessiyalari o'rtasida
+- **Yakshanba kechqurun UTC** (Toshkentda dushanbaga o'tar kechasi) — bozor endi ochildi
+- **22:00–00:00 UTC** (Toshkentda 03:00–05:00; yozda 21:00 UTC = 02:00 dan) — NY va Tokyo sessiyalari o'rtasida
 - **AQSh bayrami kunlari** — spred kengaygan, harakatlar xaotik
 
 ### 3. **B-Book brokerlar** bilan ehtiyot bo'ling
@@ -227,7 +227,7 @@ Batafsil: [Order Flow / Volume Profile](../growth/order-flow-volume-profile.md)
     "q": "Narx sizga qanday zanjir orqali yetib keladi?",
     "options": [
       "Siz → broker → interbank",
-      "Markaziy banklar → interbank → likvidnost yetkazuvchilar → broker → siz",
+      "Markaziy banklar → interbank → likvidlik yetkazuvchilar → broker → siz",
       "Broker → markaziy bank → siz",
       "Siz → markaziy bankga to'g'ridan-to'g'ri"
     ],
@@ -238,15 +238,15 @@ Batafsil: [Order Flow / Volume Profile](../growth/order-flow-volume-profile.md)
     "q": "Nega FOMC/ECB yig'ilishlaridan 30 daqiqa oldin/keyin pozitsiyalarni yopgan ma'qul?",
     "options": [
       "Brokerlar serverlarni o'chiradi",
-      "Narx bir soniyada yuzlab pips sakrashi mumkin — stop slipaj bilan bajariladi",
+      "Narx bir soniyada yuzlab pips sakrashi mumkin — stop slippage bilan bajariladi",
       "Bu vaqtda savdo qonun bilan taqiqlangan",
       "Spredlar yo'qoladi"
     ],
     "answer": 1,
-    "explain": "MBning kutilmagan qarorida narx bir zumda sakraydi; stop-loss bajariladi, lekin yomonroq narxda — slipaj muqarrar."
+    "explain": "MBning kutilmagan qarorida narx bir zumda sakraydi; stop-loss bajariladi, lekin yomonroq narxda — slippage muqarrar."
   },
   {
-    "q": "Slipaj (proskalzivaniye) nima?",
+    "q": "Slippage (narx siljishi) nima?",
     "options": [
       "Orderning so'ralgandan yomonroq narxda bajarilishi",
       "Brokerning orderni bekor qilishi",
@@ -254,7 +254,7 @@ Batafsil: [Order Flow / Volume Profile](../growth/order-flow-volume-profile.md)
       "Pozitsiyaning ikki marta ochilishi"
     ],
     "answer": 0,
-    "explain": "Yangilik paytida likvidnost yo'qoladi va market-order kutilganidan 5–30 pips yomonroq narxda bajariladi."
+    "explain": "Yangilik paytida likvidlik yo'qoladi va market-order kutilganidan 5–30 pips yomonroq narxda bajariladi."
   }
 ]
 </script>

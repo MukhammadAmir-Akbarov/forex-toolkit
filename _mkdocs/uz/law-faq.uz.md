@@ -72,8 +72,9 @@ _Tekshirildi 2026-11-01 · manbalar: [cbu.uz](https://cbu.uz), [napp.uz](https:/
   ko'ra fuqarolarning P2P orqali operatsiyalari noqonuniy va javobgarlikka
   tortiladi (kriptoaktivlarning noqonuniy muomalasi uchun jinoiy javobgarlik ham
   kiritilgan).
-- **Litsenziyalangan provayderlar orqali** olingan daromad NAPP
-  tushuntirishlariga ko'ra soliqdan ozod etilgan.
+- **Kriptoaktivlar bilan operatsiyalar** 2029-yil 1-yanvargacha soliqqa tortilmaydi
+  ([PQ-3832, 2-band](https://lex.uz/docs/3806053)). Kripto orqali yechilgan forex foydasi bunday
+  operatsiya emas: u deklaratsiya qilinadi. Shubha bo'lsa, soliq idorasidan so'rang: [1198](tel:1198).
 
 👉 Bosqichma-bosqich (qonuniy kanallar) — [Pul yechib olish bo'yicha qo'llanma](withdrawal-guide.md)da.
 
