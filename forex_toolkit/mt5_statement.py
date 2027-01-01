@@ -46,6 +46,7 @@ JOURNAL_HEADERS = [
     "what_went_well",
     "mistakes",
     "lesson",
+    "account",
 ]
 
 _ALIASES = {
@@ -368,13 +369,48 @@ def parse_mt5_html(source: str | Path) -> ImportResult:
     return _match_deals(_extract_deals(html))
 
 
+def _merge_existing(rows: list[dict[str, str]], path: Path) -> list[dict[str, str]]:
+    """Повторный импорт в тот же файл дополняет его, а не стирает.
+
+    Правила, эмоции, риск и выводы читатель вписывает руками — отчёт о них не
+    знает. Та же сделка узнаётся по номеру и паре.
+    """
+    if not path.is_file():
+        return rows
+    with path.open(encoding="utf-8-sig", newline="") as file:
+        # Excel с русской локалью сохраняет CSV через «;».
+        header = file.readline()
+        file.seek(0)
+        delimiter = ";" if header.count(";") > header.count(",") else ","
+        old = list(csv.DictReader(file, delimiter=delimiter))
+    if old and "id" not in old[0]:
+        raise MT5StatementError(
+            f"{path} не похож на журнал сделок: укажи другой файл в --out"
+        )
+    by_key = {(row.get("id"), row.get("pair")): row for row in old}
+    merged = []
+    for row in rows:
+        before = by_key.get((row.get("id"), row.get("pair")), {})
+        kept = {
+            key: before[key]
+            for key in JOURNAL_HEADERS
+            if before.get(key) and (not row.get(key) or key == "lesson")
+        }
+        merged.append({**row, **kept})
+    fresh = {(row.get("id"), row.get("pair")) for row in rows}
+    return [
+        row for row in old if (row.get("id"), row.get("pair")) not in fresh
+    ] + merged
+
+
 def write_journal_csv(rows: Iterable[dict[str, str]], output: str | Path) -> Path:
-    """Write journal-compatible rows to UTF-8 CSV."""
+    """Write journal-compatible rows to UTF-8 CSV, keeping the reader's own notes."""
     path = Path(output)
     path.parent.mkdir(parents=True, exist_ok=True)
+    merged = _merge_existing(list(rows), path)
     with path.open("w", newline="", encoding="utf-8") as file:
         writer = csv.DictWriter(file, fieldnames=JOURNAL_HEADERS)
         writer.writeheader()
-        for row in rows:
+        for row in merged:
             writer.writerow({header: row.get(header, "") for header in JOURNAL_HEADERS})
     return path

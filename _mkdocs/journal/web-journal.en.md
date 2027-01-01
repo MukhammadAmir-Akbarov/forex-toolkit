@@ -1,5 +1,5 @@
 ---
-widgets: [journal]
+widgets: [account-compare, journal, journal-money, journal-report, journal-entry]
 ---
 
 # 📊 Web Trading Journal
@@ -9,13 +9,16 @@ widgets: [journal]
     P&L, total R, maximum drawdown, and discipline. Filter trades by date, pair,
     direction, and rule compliance.
 
-    Plans from the Pre-trade screen appear here automatically. Move them through
+    Plans from the Pre-trade Desk appear here automatically. Move them through
     **Plan → Open → Closed**, complete the post-trade review, and send the
     resulting statistics to a personal Monte Carlo model.
 
+    No file? Log a closed trade by hand: the form is right below the upload.
+    For trades from MT5, mark whether you followed your rules and how you felt.
+
     Before importing, the journal previews data quality: valid and problematic
-    rows, duplicates, unknown columns, and the first 10 records. The weekly
-    report includes USD/UZS/R results, discipline, and one next action.
+    rows, duplicates, unknown columns, and the first 10 records. The weekly or
+    monthly report includes USD/UZS/R results, discipline, and one next action.
 
 !!! tip "Privacy"
     The file is processed **only in your browser**. It is not uploaded and is
@@ -49,6 +52,7 @@ forex-journal import-mt5 report.html --out journal/mt5-trades.csv
     <p class="journal-privacy">🔒 Data stays on this device.</p>
   </div>
   <div class="journal-error" id="journal-error" role="alert"></div>
+  <div id="journal-entry"></div>
 
   <div class="journal-dashboard" id="journal-dashboard">
     <div class="journal-filters">
@@ -65,7 +69,13 @@ forex-journal import-mt5 report.html --out journal/mt5-trades.csv
           <option value="">All</option><option value="yes">Yes</option><option value="no">No</option>
         </select>
       </label>
+      <label>Account
+        <select id="journal-account">
+          <option value="">All</option><option value="demo">Demo</option><option value="real">Live</option><option value="none">Not set</option>
+        </select>
+      </label>
     </div>
+    <section id="journal-marks"></section>
 
     <div class="journal-metrics">
       <div class="journal-card"><div class="journal-card-label">Trades</div><div class="journal-card-value" id="journal-m-trades">0</div></div>
@@ -100,6 +110,7 @@ forex-journal import-mt5 report.html --out journal/mt5-trades.csv
         <div class="journal-rule-card" id="journal-rules-no"></div>
       </div>
     </div>
+    <div id="account-compare"></div>
     <div class="journal-breakdowns">
       <div class="journal-breakdown"><h3>By pair</h3><div class="journal-table-scroll"><table class="journal-table compact"><thead><tr><th>Group</th><th>Trades</th><th>WR</th><th>P&L</th><th>R</th></tr></thead><tbody id="journal-by-pair"></tbody></table></div></div>
       <div class="journal-breakdown"><h3>By setup</h3><div class="journal-table-scroll"><table class="journal-table compact"><thead><tr><th>Group</th><th>Trades</th><th>WR</th><th>P&L</th><th>R</th></tr></thead><tbody id="journal-by-setup"></tbody></table></div></div>
@@ -137,6 +148,97 @@ id,date,time,pair,direction,setup,risk_usd,result_usd,result_r,outcome,followed_
 - **Rules followed** is the share of `yes` among trades where the field is present.
 
 Collect at least **30 trades using one strategy** before drawing firm conclusions.
+
+## Log a trade by hand
+
+If you trade from your phone or have no report at hand, open "Log a trade by
+hand" below the file upload. Four fields are enough: pair, direction, date and
+result. Enter the result in dollars, in R, or both.
+
+- **Only R.** The trade counts towards the average R, but not towards the P&L or
+  the annual total: the journal does not make up money.
+- **Only dollars.** The other way round: the trade is in the P&L but not in the
+  average R, because the risk is unknown.
+- **Made a mistake.** Delete the entry in the list below the form and enter it again.
+
+!!! warning "Do not count one trade twice"
+    If you later upload an MT5 report with the same trades, delete your manual
+    entries for them. The journal does not merge them for you.
+
+## Mark rules and emotions
+
+MT5 does not know whether you followed your plan or how you felt. After an import
+these fields are empty, and without them neither discipline nor expensive habits
+can be calculated. The "Mark rules and emotions" block shows trades one at a time,
+newest first. Mark the rules and the emotion, and the next trade opens. Tap the
+same button again to remove the mark.
+
+Marks are saved at once, and a repeated MT5 report does not erase them: new trades
+are added, and earlier ones are recognised by their number. CSV works differently:
+it replaces the previous import of the same account. If marked trades would be
+lost, the journal asks first.
+
+!!! tip "Mark trades the same day"
+    A week later you will remember the result of the trade, but hardly what you
+    felt at the entry.
+
+## Demo and live account in one journal
+
+When importing, choose which account the file is from. You can also set the account
+later, including for all the trades shown at once. A file from one account does not
+overwrite the trades of the other. In your own CSV the account comes from the
+`account` column with the value `demo` or `real`.
+
+The "Account" filter shows the accounts separately, and the "Demo and live account
+side by side" table compares them. Old trades with no account set stay in the
+journal but are left out of the comparison: the journal will not guess for you.
+Trades marked as demo are not part of the annual total for the tax return.
+
+An MT5 report has no risk per trade, so the average R of such trades is unknown:
+the table shows a dash. If you need R, keep a CSV with a `risk_usd` column.
+
+What to do if live results are worse is covered in
+[Demo vs Real](demo-vs-real-comparison.md).
+
+## Weekly and monthly report
+
+The report opens on the latest week. The "Month" button switches it to months, and
+you can pick an earlier period in the list. The journal filters apply here too, so
+you can look at a month for the live account only.
+
+- **Losses in a row, maximum** is the longest losing streak of the period.
+  A breakeven trade does not interrupt it.
+- **By the rules** is the share of on-plan trades among those you marked.
+- **Change** is the difference from the previous period in R.
+
+The monthly report has a curve: the cumulative result at the end of each month. One
+month proves almost nothing, so look at the direction over several months. If the
+risk is not known for every trade, the curve is drawn in dollars.
+
+## How much your stop rules would have saved
+
+This block replays your history as if you had stopped after several losses in a row
+or at a daily limit in R. It skips the trades opened after the stop until the end of
+the day and shows both sides: how much loss that would have saved and how much
+profit it would have cut.
+
+How it counts:
+
+- a losing streak carries over to the next day: two losses yesterday and one today
+  make three in a row. Once the stop has fired, the streak starts again the next day;
+- a trade opened before the stop is not cancelled by the rule;
+- if an entry has no time, trades of the same day go in the order they were logged;
+- if the risk is unknown, as in an MT5 report, the daily limit in R cannot see the
+  trade. Only the count of losses in a row works for it.
+
+!!! warning "This is not a forecast"
+    The past does not promise the future. If the rule would have cut a profit, that
+    is not yet a reason to drop it: it is there so that one bad day does not eat the
+    account. Do not fit the number to your history: the rule that suited past trades
+    best often does worse on new ones.
+
+The limits are filled in from the [Pre-trade Desk](../tools/trade-desk.md). If you
+have not set them, the block uses 3 losses in a row and 2R a day.
 
 ## Strategy lab and training
 

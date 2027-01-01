@@ -17,18 +17,23 @@ FOMO» — и никогда не отвечает на вопрос, котор
 рядом всегда стоит число сделок, а привычки с одной-двумя сделками
 отбрасываются. То же и с нормой: сравнивать с одной-двумя сделками «без
 привычки» нельзя, одна удача раздула бы цену в разы.
+
+Здесь же — сравнение демо и реального счёта: те же записи журнала, другой
+разрез. Браузер повторяет его в ``account-compare.js``. И отчёт за месяц: его
+повторяет ``metrics()`` в ``journal.js``.
 """
 
 from __future__ import annotations
 
 import math
 from dataclasses import dataclass
+from typing import Any
 
 # Меньше этого числа сделок — с привычкой или без неё — обсуждать нечего: одна
 # крайняя сделка сделает любую привычку «самой дорогой».
 MIN_TRADES = 3
 
-# Эмоции, которые журнал считает тревожными (совпадает со списком в journal.js).
+# Эмоции, которые журнал считает тревожными (совпадает со списком в journal-money.js).
 TENSE_EMOTIONS = ("anxious", "frustrated", "fomo", "angry")
 
 
@@ -188,3 +193,75 @@ def months_in(trades: list[dict]) -> list[str]:
 
 def trades_of_month(trades: list[dict], month: str) -> list[dict]:
     return [t for t in trades if month_of(t.get("date")) == month]
+
+
+# Меньше стольких сделок в столбце — первые наблюдения, а не вывод. Тот же порог
+# журнал просит для любой стратегии.
+MIN_COMPARE_TRADES = 30
+
+
+def _account_column(trades: list[dict]) -> dict[str, Any]:
+    wins = sum(t.get("outcome") == "win" for t in trades)
+    decisive = wins + sum(t.get("outcome") == "loss" for t in trades)
+    r_values = [float(t["r"]) for t in trades if t.get("rValid") is not False]
+    known = [t["rules"] for t in trades if t.get("rules")]
+    return {
+        "trades": len(trades),
+        "decisive": decisive,
+        "win_rate": wins / decisive * 100 if decisive else None,
+        "avg_r": sum(r_values) / len(r_values) if r_values else None,
+        "r_trades": len(r_values),
+        "rules_share": known.count("yes") / len(known) * 100 if known else None,
+        "rules_trades": len(known),
+    }
+
+
+def compare_accounts(trades: list[dict]) -> dict[str, Any]:
+    """Демо и реальный счёт рядом; записи — как в веб-журнале.
+
+    Безубыток не входит в процент прибыльных, сделка без известного риска — в
+    средний R, сделка без отметки — в долю «по правилам». Сделка без счёта не
+    попадает ни в один столбец: угадывать счёт нельзя.
+
+    ``noise`` — на сколько пунктов процент прибыльных у двух столбцов может
+    разойтись чисто случайно (95%, худший случай — доля 50%).
+    """
+    closed = [t for t in trades if t.get("outcome") != "open"]
+    demo = _account_column([t for t in closed if t.get("account") == "demo"])
+    real = _account_column([t for t in closed if t.get("account") == "real"])
+    n_demo, n_real = demo["decisive"], real["decisive"]
+    noise = (
+        min(100.0, 98 * math.sqrt(1 / n_demo + 1 / n_real))
+        if n_demo and n_real
+        else None
+    )
+    return {
+        "demo": demo,
+        "real": real,
+        "unassigned": len(closed) - demo["trades"] - real["trades"],
+        "noise": noise,
+        "small": min(demo["trades"], real["trades"]) < MIN_COMPARE_TRADES,
+    }
+
+
+def worst_losing_streak(trades: list[dict]) -> int:
+    """Самая длинная серия убытков. Безубыток её не прерывает, как в RiskGuardian."""
+    longest = current = 0
+    for trade in trades:
+        if trade.get("outcome") == "loss":
+            current += 1
+            longest = max(longest, current)
+        elif trade.get("outcome") == "win":
+            current = 0
+    return longest
+
+
+def month_report(trades: list[dict], month: str) -> dict[str, Any]:
+    """Месяц журнала: сделки по порядку, итог в R и в деньгах, худшая серия."""
+    closed = [t for t in trades_of_month(trades, month) if t.get("outcome") != "open"]
+    return {
+        **_account_column(closed),
+        "total_r": sum(t["r"] for t in closed if t.get("rValid") is not False),
+        "pnl": sum(_amount(t.get("pnl")) or 0.0 for t in closed),
+        "worst_streak": worst_losing_streak(closed),
+    }

@@ -1,3 +1,7 @@
+---
+widgets: [account-compare]
+---
+
 # Demo vs Real — Comparative Analysis
 
 > When switching from a demo to a live account, results often get WORSE. This file helps you understand **why** that happens in your specific case.
@@ -17,9 +21,20 @@ The goal of comparison: **find what SPECIFICALLY breaks for you** during the tra
 
 ## Metrics to Compare
 
-Keep two journals in parallel: one for demo, one for live. Compare them every 2 weeks.
+You do not need two journals. Keep one [web journal](web-journal.md) and set the account on every trade: demo or live. Look in here every 2 weeks.
+
+### Your numbers from the journal
+
+<div id="account-compare"></div>
+
+The numbers come from the journal in this browser and are not sent anywhere. Trades with no account set are not included.
+
+!!! warning "Few trades are not a conclusion"
+    Even with 30 trades in each column, the share of winners can differ by about 25 points by pure chance. So look at the "By the rules" row first: it is about your decisions, not about luck.
 
 ### Table Template
+
+Work out the other metrics yourself:
 
 ```markdown
 ## Comparison for the period YYYY-MM-DD — YYYY-MM-DD

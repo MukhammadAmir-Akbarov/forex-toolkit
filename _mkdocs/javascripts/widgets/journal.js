@@ -35,40 +35,12 @@
       saved: "Журнал сохранён на этом устройстве.",
       restored: "Восстановлен последний журнал",
       cleared: "Сохранённый журнал удалён.",
-      habitsTitle: "💸 Три самые дорогие привычки за месяц",
-      habitsMonth: "Месяц:",
-      habitsNote: "Считается по всем сделкам журнала за выбранный месяц. Стоимость — это разница со своей же нормой: как ты торгуешь без этой привычки. Связь наблюдаемая, а не доказанная: на маленькой выборке разница может быть просто шумом, поэтому рядом стоит число сделок.",
-      habitsNone: function (n) {
-        return n < 6
-          ? "За этот месяц " + n + " сделок — слишком мало, чтобы говорить о привычках."
-          : "Дорогих привычек не видно: либо ни одна группа от 3 сделок не хуже остальных, либо сравнивать не с чем — остальных сделок меньше трёх.";
-      },
-      habitDetail: function (n, withAvg, withoutAvg) {
-        return n + " сделок · в среднем " + withAvg + " против " + withoutAvg + " без этого";
-      },
-      habitNames: {
-        broke_rules: "Вход не по плану",
-        traded_tense: "Вход на эмоции (тревога, злость, FOMO)"
-      },
-      habitFields: { pair: "Пара", setup: "Сетап" },
-      habitGroup: function (field, name) { return field + ": " + name; },
-      withdrawHint: "Эта прибыль ещё не на карте: комиссия за вывод и конвертация её уменьшат.",
-      withdrawLink: function (year) { return "Посчитать вывод " + year + " года"; },
-      taxTitle: "🧾 Годовой итог для декларации",
-      taxIntro: "Декларируется чистый годовой результат — прибыли минус убытки за календарный год, а не каждая сделка отдельно. Срок подачи — до 1 апреля следующего года.",
-      taxYear: "Год", taxTrades: "Сделок", taxProfit: "Прибыли",
-      taxLoss: "Убытки", taxNet: "Чистый результат", taxDue: "НДФЛ 12%",
-      taxOpen: "Открыть в калькуляторе",
-      taxSkipped: function (n) {
-        return "Записей без суммы: " + n + ". Они не вошли в итог — проверь их в таблице ниже.";
-      },
-      taxNote: "Считается по всем сделкам журнала, фильтры выше не учитываются. Комиссии и свопы уже вычтены при закрытии сделки. Стоимость вывода денег сюда не входит. Это оценка, а не налоговая консультация — сверяйся с soliq.uz.",
       confirmClear: function (n) {
         return (
           "Удалить импортированные сделки (" + n + ")?\n\n" +
           "Журнал хранится только в этом браузере — восстановить его можно " +
           "будет только из своего backup.\n\n" +
-          "Планы из «Перед сделкой» останутся."
+          "Планы из «Перед сделкой» и ручные записи останутся."
         );
       },
       noFile: "Файл ещё не выбран",
@@ -104,19 +76,15 @@
       qualityFix: "Вернуться и исправить файл", qualityIssues: "Проблемы", qualityNone: "Нет",
       issueDate: "неверная дата", issuePair: "не указан инструмент", issueResult: "нет результата",
       issueDuplicate: "дубликат", issueRisk: "нет risk_usd или result_r",
-      weeklyTitle: "Автоматический недельный отчёт", weeklyEmpty: "Для недельного отчёта пока нет сделок.",
-      weeklyPeriod: "Период", weeklyPrevious: "Предыдущая неделя", weeklyChange: "Изменение",
-      weeklyBest: "Лучшая стратегия", weeklyWorst: "Слабейшая стратегия",
-      weeklyRuleCost: "Цена нарушений", weeklyEmotion: "Слабая эмоция", weeklyFocus: "Задача на неделю",
-      weeklyExport: "Скачать Markdown", weeklyPrint: "Распечатать",
-      focusWeeklyRules: "Следующую неделю брать только сделки, прошедшие чек-лист.",
-      focusWeeklyRisk: "Снизить риск и остановиться при достижении дневного лимита.",
-      focusWeeklyEmotion: "После сильной эмоции делать паузу минимум 15 минут.",
-      focusWeeklyKeep: "Не менять правила и собрать ещё 5 сделок по тому же процессу.",
       trainingTitle: "Персональная очередь Replay", trainingEmpty: "Новых упражнений из журнала пока нет.",
       trainingOpen: "Открыть Replay", trainingStop: "10 постановок стопа до входа",
       trainingFomo: "10 осознанных пропусков без FOMO", trainingRules: "10 решений строго по процессу",
       trainingStructure: "10 упражнений по слабой структуре рынка",
+      emotions: { calm: "спокойно", anxious: "тревога", frustrated: "раздражение", fomo: "FOMO (страх упустить)", angry: "злость" },
+      account: "Счёт", accounts: { demo: "Демо", real: "Реальный" },
+      accountFile: "С какого счёта эти сделки?",
+      kept: function (n) { return "Прежних сделок осталось в журнале: " + n + "."; },
+      confirmReplace: function (n) { return "Файл заменит прежний импорт этого счёта. Пропадут сделки с твоими отметками или из отчёта MT5, которых в файле нет: " + n + ". Продолжить?"; },
     },
     en: {
       fileReady: function (name, count) { return name + ": " + count + " rows loaded"; },
@@ -143,46 +111,18 @@
       saved: "Journal saved on this device.",
       restored: "Restored the latest journal",
       cleared: "Saved journal removed.",
-      habitsTitle: "💸 The three most expensive habits this month",
-      habitsMonth: "Month:",
-      habitsNote: "Calculated over every journal trade in the chosen month. The cost is the gap against your own norm — how you trade without the habit. The link is observed, not proven: on a small sample the gap can be noise, which is why the trade count sits next to it.",
-      habitsNone: function (n) {
-        return n < 6
-          ? "Only " + n + " trades this month — too few to talk about habits."
-          : "No expensive habits found: either no group of 3+ trades did worse than the rest, or there is nothing to compare with — fewer than three other trades.";
-      },
-      habitDetail: function (n, withAvg, withoutAvg) {
-        return n + " trades · " + withAvg + " on average against " + withoutAvg + " without it";
-      },
-      habitNames: {
-        broke_rules: "Entering off-plan",
-        traded_tense: "Entering while tense (anxious, angry, FOMO)"
-      },
-      habitFields: { pair: "Pair", setup: "Setup" },
-      habitGroup: function (field, name) { return field + ": " + name; },
-      withdrawHint: "This profit is not on your card yet: the withdrawal fee and conversion will cut it.",
-      withdrawLink: function (year) { return "Work out the " + year + " withdrawal"; },
-      taxTitle: "🧾 Annual total for the tax return",
-      taxIntro: "What gets declared is the net annual result — profits minus losses over the calendar year, not each trade separately. The deadline is 1 April of the following year.",
-      taxYear: "Year", taxTrades: "Trades", taxProfit: "Profits",
-      taxLoss: "Losses", taxNet: "Net result", taxDue: "Tax at 12%",
-      taxOpen: "Open in calculator",
-      taxSkipped: function (n) {
-        return "Entries with no amount: " + n + ". They are excluded from the total — check them in the table below.";
-      },
-      taxNote: "Calculated over every trade in the journal; the filters above are ignored. Commission and swap are already deducted when the trade is closed. Withdrawal costs are not included. This is an estimate, not tax advice — check soliq.uz.",
       confirmClear: function (n) {
         return (
           "Delete the imported trades (" + n + ")?\n\n" +
           "The journal is stored in this browser only — the only way back is " +
           "your own backup.\n\n" +
-          "Plans from Trade Desk will stay."
+          "Plans from Trade Desk and manual entries will stay."
         );
       },
       noFile: "No file selected",
       exportReady: "Summary exported.",
       plansTitle: "Plans and open trades",
-      plansEmpty: "No plans yet. Create the first one on the Pre-trade screen.",
+      plansEmpty: "No plans yet. Create the first one on the Pre-trade Desk.",
       statusPlan: "Plan", statusOpen: "Open", statusClosed: "Closed",
       openTrade: "Mark as open", closeTrade: "Close trade", cancel: "Cancel",
       originalReason: "Original reason", resultUsd: "Result before commission, USD",
@@ -212,19 +152,15 @@
       qualityFix: "Go back and fix the file", qualityIssues: "Issues", qualityNone: "None",
       issueDate: "invalid date", issuePair: "missing instrument", issueResult: "missing result",
       issueDuplicate: "duplicate", issueRisk: "missing risk_usd or result_r",
-      weeklyTitle: "Automatic weekly report", weeklyEmpty: "There are no trades for a weekly report yet.",
-      weeklyPeriod: "Period", weeklyPrevious: "Previous week", weeklyChange: "Change",
-      weeklyBest: "Best strategy", weeklyWorst: "Weakest strategy",
-      weeklyRuleCost: "Rule violation cost", weeklyEmotion: "Weak emotion", weeklyFocus: "Weekly focus",
-      weeklyExport: "Download Markdown", weeklyPrint: "Print",
-      focusWeeklyRules: "Take only trades that pass the checklist next week.",
-      focusWeeklyRisk: "Reduce risk and stop when the daily limit is reached.",
-      focusWeeklyEmotion: "Pause for at least 15 minutes after a strong emotion.",
-      focusWeeklyKeep: "Keep the rules unchanged and collect 5 more trades with the same process.",
       trainingTitle: "Personal Replay queue", trainingEmpty: "No new journal-based exercises yet.",
       trainingOpen: "Open Replay", trainingStop: "10 stop placements before entry",
       trainingFomo: "10 intentional skips without FOMO", trainingRules: "10 decisions strictly by process",
       trainingStructure: "10 exercises on the weak market structure",
+      emotions: { calm: "calm", anxious: "anxious", frustrated: "frustrated", fomo: "FOMO (fear of missing out)", angry: "angry" },
+      account: "Account", accounts: { demo: "Demo", real: "Live" },
+      accountFile: "Which account are these trades from?",
+      kept: function (n) { return "Earlier trades kept in the journal: " + n + "."; },
+      confirmReplace: function (n) { return "The file will replace the previous import of this account. Trades with your marks or from an MT5 report that are not in the file will be lost: " + n + ". Continue?"; },
     },
     uz: {
       fileReady: function (name, count) { return name + ": " + count + " qator yuklandi"; },
@@ -251,46 +187,18 @@
       saved: "Jurnal shu qurilmada saqlandi.",
       restored: "Oxirgi jurnal tiklandi",
       cleared: "Saqlangan jurnal o'chirildi.",
-      habitsTitle: "💸 Oyning eng qimmat uchta odati",
-      habitsMonth: "Oy:",
-      habitsNote: "Tanlangan oydagi barcha jurnal savdolari bo'yicha hisoblanadi. Narx — bu o'z me'yoringizdan farq: bu odatsiz qanday savdo qilasiz. Bog'liqlik kuzatilgan, isbotlangan emas: kichik tanlanmada farq shunchaki shovqin bo'lishi mumkin, shuning uchun yonida savdolar soni turadi.",
-      habitsNone: function (n) {
-        return n < 6
-          ? "Bu oyda " + n + " ta savdo — odatlar haqida gapirish uchun juda kam."
-          : "Qimmat odatlar topilmadi: yo 3 va undan ko'p savdoli guruhlarning hech biri qolganlaridan yomon emas, yo solishtirish uchun savdo yetarli emas — qolgan savdolar uchtadan kam.";
-      },
-      habitDetail: function (n, withAvg, withoutAvg) {
-        return n + " ta savdo · o'rtacha " + withAvg + ", busiz esa " + withoutAvg;
-      },
-      habitNames: {
-        broke_rules: "Rejadan tashqari kirish",
-        traded_tense: "Hissiyot bilan kirish (xavotir, jahl, FOMO)"
-      },
-      habitFields: { pair: "Juftlik", setup: "Setap" },
-      habitGroup: function (field, name) { return field + ": " + name; },
-      withdrawHint: "Bu foyda hali kartada emas: yechish komissiyasi va konvertatsiya uni kamaytiradi.",
-      withdrawLink: function (year) { return year + " yil yechishini hisoblash"; },
-      taxTitle: "🧾 Deklaratsiya uchun yillik yakun",
-      taxIntro: "Deklaratsiya qilinadigan narsa — sof yillik natija, ya'ni taqvim yili davomidagi foyda minus zarar, har bir savdo alohida emas. Topshirish muddati — keyingi yilning 1-apreligacha.",
-      taxYear: "Yil", taxTrades: "Savdolar", taxProfit: "Foyda",
-      taxLoss: "Zarar", taxNet: "Sof natija", taxDue: "JShDS 12%",
-      taxOpen: "Kalkulyatorda ochish",
-      taxSkipped: function (n) {
-        return "Summasi yo'q yozuvlar: " + n + ". Ular yakunga kirmadi — quyidagi jadvalda tekshiring.";
-      },
-      taxNote: "Jurnaldagi barcha savdolar bo'yicha hisoblanadi, yuqoridagi filtrlar hisobga olinmaydi. Komissiya va svop savdo yopilganda allaqachon ayirilgan. Pul yechish xarajati bunga kirmaydi. Bu baho, soliq maslahati emas — soliq.uz bilan solishtiring.",
       confirmClear: function (n) {
         return (
           "Import qilingan savdolar (" + n + ") o'chirilsinmi?\n\n" +
           "Jurnal faqat shu brauzerda saqlanadi — uni tiklashning yagona yo'li " +
           "o'z backup faylingiz.\n\n" +
-          "«Savdo oldidan» rejalari saqlanib qoladi."
+          "«Savdodan oldingi ekran» rejalari va qo'lda yozilganlar saqlanib qoladi."
         );
       },
       noFile: "Fayl tanlanmagan",
       exportReady: "Hisobot eksport qilindi.",
       plansTitle: "Rejalar va ochiq savdolar",
-      plansEmpty: "Hozircha reja yo'q. Birinchi rejani «Savdodan oldin» ekranida yarating.",
+      plansEmpty: "Hozircha reja yo'q. Birinchi rejani «Savdodan oldingi ekran»da yarating.",
       statusPlan: "Reja", statusOpen: "Ochiq", statusClosed: "Yopiq",
       openTrade: "Ochiq deb belgilash", closeTrade: "Savdoni yopish", cancel: "Bekor qilish",
       originalReason: "Dastlabki sabab", resultUsd: "Komissiyadan oldingi natija, USD",
@@ -320,19 +228,15 @@
       qualityFix: "Faylni tuzatishga qaytish", qualityIssues: "Muammolar", qualityNone: "Yo'q",
       issueDate: "sana noto'g'ri", issuePair: "instrument yo'q", issueResult: "natija yo'q",
       issueDuplicate: "dublikat", issueRisk: "risk_usd yoki result_r yo'q",
-      weeklyTitle: "Avtomatik haftalik hisobot", weeklyEmpty: "Haftalik hisobot uchun hozircha savdo yo'q.",
-      weeklyPeriod: "Davr", weeklyPrevious: "Oldingi hafta", weeklyChange: "O'zgarish",
-      weeklyBest: "Eng yaxshi strategiya", weeklyWorst: "Eng zaif strategiya",
-      weeklyRuleCost: "Qoida buzilishi narxi", weeklyEmotion: "Zaif hissiyot", weeklyFocus: "Hafta vazifasi",
-      weeklyExport: "Markdown yuklash", weeklyPrint: "Chop etish",
-      focusWeeklyRules: "Keyingi hafta faqat checklistdan o'tgan savdolarni olish.",
-      focusWeeklyRisk: "Riskni kamaytirish va kunlik limitga yetganda to'xtash.",
-      focusWeeklyEmotion: "Kuchli hissiyotdan keyin kamida 15 daqiqa tanaffus qilish.",
-      focusWeeklyKeep: "Qoidalarni o'zgartirmasdan shu jarayonda yana 5 savdo yig'ish.",
       trainingTitle: "Shaxsiy Replay navbati", trainingEmpty: "Jurnaldan yangi mashq hozircha yo'q.",
       trainingOpen: "Replayni ochish", trainingStop: "Kirishdan oldin 10 marta stop qo'yish",
       trainingFomo: "FOMOsiz 10 ta ongli o'tkazish", trainingRules: "Jarayon bo'yicha 10 ta qaror",
       trainingStructure: "Zaif bozor tuzilmasi bo'yicha 10 mashq",
+      emotions: { calm: "xotirjam", anxious: "xavotir", frustrated: "asabiylik", fomo: "FOMO (boy berish qo'rquvi)", angry: "jahl" },
+      account: "Hisob", accounts: { demo: "Demo", real: "Real" },
+      accountFile: "Bu savdolar qaysi hisobdan?",
+      kept: function (n) { return "Jurnalda qolgan avvalgi savdolar: " + n + "."; },
+      confirmReplace: function (n) { return "Fayl shu hisobning avvalgi importini almashtiradi. Siz belgilagan yoki MT5 hisobotidan olingan, lekin bu faylda yo'q savdolar o'chadi: " + n + " ta. Davom etasizmi?"; },
     },
   });
 
@@ -342,7 +246,6 @@
   var RISK_HISTORY_KEY = "forex_journal_risk_history_v1";
   var state = { rows: [], importedRows: [], sourceText: "", sourceName: "" };
   var pendingImport = null;
-  var weeklyMarkdown = "";
   var fileInput = document.getElementById("journal-file");
   var drop = document.getElementById("journal-drop");
   var demoButton = document.getElementById("journal-demo");
@@ -350,7 +253,7 @@
   var dashboard = document.getElementById("journal-dashboard");
   var fileName = document.getElementById("journal-file-name");
   var status = document.getElementById("journal-status");
-  var filters = ["journal-from", "journal-to", "journal-pair", "journal-direction", "journal-rules"];
+  var filters = ["journal-from", "journal-to", "journal-pair", "journal-direction", "journal-rules", "journal-account"];
 
   var plansPanel = document.createElement("section");
   plansPanel.id = "journal-plans";
@@ -369,192 +272,12 @@
   qualityPanel.hidden = true;
   error.parentNode.insertBefore(qualityPanel, dashboard);
 
-  var weeklyPanel = document.createElement("section");
-  weeklyPanel.id = "journal-weekly-report";
-  weeklyPanel.className = "journal-weekly-report";
   var insightsPanel = document.querySelector(".journal-insights");
-  insightsPanel.parentNode.insertBefore(weeklyPanel, insightsPanel.nextSibling);
-
   var trainingPanel = document.createElement("section");
   trainingPanel.id = "journal-training-queue";
   trainingPanel.className = "journal-training-queue";
-  weeklyPanel.parentNode.insertBefore(trainingPanel, weeklyPanel.nextSibling);
+  insightsPanel.parentNode.insertBefore(trainingPanel, insightsPanel.nextSibling);
 
-  var taxPanel = document.createElement("section");
-  taxPanel.id = "journal-tax-summary";
-  taxPanel.className = "journal-tax-summary";
-  trainingPanel.parentNode.insertBefore(taxPanel, trainingPanel.nextSibling);
-
-  var habitsPanel = document.createElement("section");
-  habitsPanel.id = "journal-habits";
-  habitsPanel.className = "journal-tax-summary journal-habits";
-  taxPanel.parentNode.insertBefore(habitsPanel, taxPanel);
-  var selectedMonth = null;
-
-  // ── Годовой итог для декларации ────────────────────────────────────────
-  // Зеркало forex_toolkit/tax_summary.py: это число человек перепишет в
-  // декларацию, поэтому браузер и Python не имеют права разойтись. Сверку
-  // держит тест в tests_e2e. Ставка НДФЛ — там же, менять в обоих местах.
-  var TAX_RATE = 0.12;
-
-  function taxYearOf(value) {
-    var text = String(value == null ? "" : value).trim();
-    if (text.length < 4 || !/^\d{4}$/.test(text.slice(0, 4))) return null;
-    var year = parseInt(text.slice(0, 4), 10);
-    return year >= 1990 && year <= 2999 ? year : null;
-  }
-
-  // Доход получен в год закрытия: сделка с декабря на январь — это новый год.
-  function taxYear(row) {
-    return taxYearOf(row.close_time) || taxYearOf(row.date);
-  }
-
-  function taxAmountOf(value) {
-    var amount = typeof value === "number" ? value : parseFloat(value);
-    return isFinite(amount) ? amount : null;
-  }
-
-  function summarizeTaxYear(rows, year, rate) {
-    var profit = 0, loss = 0, counted = 0, skipped = 0;
-    rows.forEach(function (row) {
-      if (taxYear(row) !== year) return;
-      var amount = taxAmountOf(row.pnl);
-      if (amount === null) { skipped++; return; }
-      counted++;
-      if (amount > 0) profit += amount; else loss += -amount;
-    });
-    var net = profit - loss;
-    // Убыточный год не даёт отрицательного налога и не переносится вперёд.
-    var taxable = Math.max(0, net);
-    return {
-      year: year, trades: counted, profit: profit, loss: loss,
-      net: net, taxable: taxable, tax: taxable * rate, skipped: skipped
-    };
-  }
-
-  function summarizeTaxYears(rows, rate) {
-    var seen = {};
-    rows.forEach(function (row) {
-      var year = taxYear(row);
-      if (year !== null) seen[year] = true;
-    });
-    return Object.keys(seen)
-      .map(Number)
-      .sort(function (a, b) { return b - a; })
-      .map(function (year) { return summarizeTaxYear(rows, year, rate); });
-  }
-
-  window.__fxTaxSummary = function (rows) {
-    return summarizeTaxYears(rows || [], TAX_RATE);
-  };
-
-  // ── Три самые дорогие привычки за месяц ────────────────────────────────
-  // Зеркало forex_toolkit/habits.py. Журнал знал дисциплину и эмоцию по
-  // отдельности, но никогда не отвечал, во что привычка обошлась в деньгах —
-  // а именно доллары меняют поведение, а не проценты.
-  var HABIT_MIN_TRADES = 3;
-  var TENSE = ["anxious", "frustrated", "fomo", "angry"];
-
-  function habitAmount(value) {
-    var amount = typeof value === "number" ? value : parseFloat(value);
-    return isFinite(amount) ? amount : null;
-  }
-
-  function habitCost(rows, matches) {
-    var withHabit = [], without = [];
-    rows.forEach(function (row) {
-      var amount = habitAmount(row.pnl);
-      if (amount === null) return;
-      (matches(row) ? withHabit : without).push(amount);
-    });
-    // Норма из одной-двух сделок раздула бы цену привычки в разы.
-    if (withHabit.length < HABIT_MIN_TRADES || without.length < HABIT_MIN_TRADES) return null;
-    var sum = function (list) {
-      return list.reduce(function (a, b) { return a + b; }, 0);
-    };
-    var avgWith = sum(withHabit) / withHabit.length;
-    var avgWithout = sum(without) / without.length;
-    return {
-      key: "", trades: withHabit.length, total: sum(withHabit),
-      avg_with: avgWith, avg_without: avgWithout,
-      cost: (avgWith - avgWithout) * withHabit.length
-    };
-  }
-
-  function worstGroup(rows, field) {
-    var groups = {};
-    rows.forEach(function (row) {
-      var amount = habitAmount(row.pnl);
-      var name = String(row[field] || "").trim();
-      if (amount === null || !name) return;
-      (groups[name] = groups[name] || []).push(amount);
-    });
-    var names = Object.keys(groups);
-    var sum = function (list) {
-      return list.reduce(function (a, b) { return a + b; }, 0);
-    };
-    // Худшая — по цене относительно остальных сделок, а не по сумме группы.
-    var worst = null;
-    names.forEach(function (name) {
-      var inside = groups[name];
-      var outside = [];
-      names.forEach(function (n) { if (n !== name) outside = outside.concat(groups[n]); });
-      if (inside.length < HABIT_MIN_TRADES || outside.length < HABIT_MIN_TRADES) return;
-      var avgWith = sum(inside) / inside.length;
-      var avgWithout = sum(outside) / outside.length;
-      var cost = (avgWith - avgWithout) * inside.length;
-      if (cost < (worst ? worst.cost : 0)) {
-        worst = {
-          key: field + ":" + name, trades: inside.length, total: sum(inside),
-          avg_with: avgWith, avg_without: avgWithout, cost: cost
-        };
-      }
-    });
-    return worst;
-  }
-
-  function expensiveHabits(rows, limit) {
-    var found = [];
-    [
-      ["broke_rules", function (row) { return String(row.rules || "").toLowerCase() === "no"; }],
-      ["traded_tense", function (row) { return TENSE.indexOf(String(row.emotion || "").toLowerCase()) >= 0; }]
-    ].forEach(function (entry) {
-      var measured = habitCost(rows, entry[1]);
-      if (measured && measured.cost < 0) {
-        measured.key = entry[0];
-        found.push(measured);
-      }
-    });
-    ["pair", "setup"].forEach(function (field) {
-      var worst = worstGroup(rows, field);
-      if (worst) found.push(worst);
-    });
-    found.sort(function (a, b) { return a.cost - b.cost; });
-    return found.slice(0, limit || 3);
-  }
-
-  function monthOf(value) {
-    var text = String(value == null ? "" : value).trim();
-    if (text.length < 7 || text.charAt(4) !== "-") return null;
-    var year = text.slice(0, 4), month = text.slice(5, 7);
-    if (!/^\d{4}$/.test(year) || !/^\d{2}$/.test(month)) return null;
-    var n = parseInt(month, 10);
-    return n >= 1 && n <= 12 ? year + "-" + month : null;
-  }
-
-  function monthsIn(rows) {
-    var seen = {};
-    rows.forEach(function (row) {
-      var m = monthOf(row.date);
-      if (m) seen[m] = true;
-    });
-    return Object.keys(seen).sort().reverse();
-  }
-
-  window.__fxHabits = function (rows, limit) {
-    return expensiveHabits(rows || [], limit);
-  };
-  window.__fxMonths = function (rows) { return monthsIn(rows || []); };
   window.__fxOutcome = normalizeOutcome;
 
   function detectDelimiter(line) {
@@ -777,6 +500,13 @@
     return "";
   }
 
+  // Пусто = счёт неизвестен. Угадывать нельзя: сделка попала бы не в тот столбец.
+  function normalizeAccount(value) {
+    var v = String(value || "").trim().toLowerCase();
+    if (["demo", "демо"].indexOf(v) >= 0) return "demo";
+    return ["real", "live", "реал", "реальный"].indexOf(v) >= 0 ? "real" : "";
+  }
+
   function normalize(rows) {
     return rows.map(function (row, index) {
       var rawPnl = first(row, ["result_usd", "pnl", "profit", "profit_usd"]);
@@ -817,6 +547,7 @@
         sourceIndex: index + 1,
         outcome: normalizeOutcome(first(row, ["outcome", "result"]), parsedPnl === null ? parsedR : parsedPnl),
         rules: normalizeRules(first(row, ["followed_rules", "rules"])),
+        account: normalizeAccount(row.account),
       };
     }).filter(function (row) {
       return row.date || row.pair || row.pnl || row.outcome;
@@ -828,7 +559,7 @@
     "direction", "dir", "type", "setup", "strategy", "emotions", "emotion", "mood",
     "result_usd", "pnl", "profit", "profit_usd", "risk_usd", "risk", "result_r",
     "r_result", "pnl_r", "outcome", "result", "followed_rules", "rules", "entry_price",
-    "lot_size", "close_price", "close_time", "lesson"
+    "lot_size", "close_price", "close_time", "lesson", "account"
   ];
 
   function qualityReport(raw, rows) {
@@ -851,6 +582,65 @@
       missingRisk: rows.filter(function (row) { return !row.rValid; }).length,
       unknown: unknown
     };
+  }
+
+  // По этому ключу узнаём ту же сделку в новом файле. В MT5 это номер закрывшей
+  // сделки. Номер строки CSV не годится: он меняется, когда сделку дописали сверху.
+  function tradeKey(row) {
+    if (row.source === "mt5") return row.id + "|" + row.pair;
+    return [row.date, row.time, row.pair, row.direction,
+      (Number(row.pnl) || Number(row.r) || 0).toFixed(2)].join("|");
+  }
+
+  // Старый журнал + новый файл. Отметки читателя переезжают на ту же сделку.
+  // Отчёт MT5 дополняет прежние отчёты, CSV заменяет прежний импорт того же
+  // счёта; сделки другого счёта остаются всегда.
+  function mergeImport(old, rows, account) {
+    var before = {}, fresh = {}, replaced = {};
+    var mt5 = rows.some(function (row) { return row.source === "mt5"; });
+    old.forEach(function (row) {
+      var key = tradeKey(row);
+      if (!before[key] || row.marked) before[key] = row;
+    });
+    rows = rows.map(function (row) {
+      var key = tradeKey(row), same = before[key] || {};
+      fresh[key] = true;
+      var own = row.account || account || "";
+      replaced[own] = true;
+      row = Object.assign({}, row, { account: own || same.account || "" });
+      return same.marked
+        ? Object.assign(row, { marked: true, rules: same.rules || row.rules, emotion: same.emotion || row.emotion }) : row;
+    });
+    var kept = [], lost = 0;
+    old.forEach(function (row) {
+      if (fresh[tradeKey(row)]) return;
+      if (!replaced[row.account || ""] || (mt5 && row.source === "mt5")) kept.push(row);
+      else if (row.marked || row.source === "mt5") lost++;
+    });
+    return { rows: kept.concat(rows), kept: kept.length, lost: lost };
+  }
+
+  window.__fxMergeImport = mergeImport;
+
+  function parseSource(text, kind) {
+    return normalize(kind === "mt5" ? parseMT5HTML(text) : parseCSV(text));
+  }
+
+  // Сохранённые строки; у записей до января 2027 нет счёта и источника.
+  function adoptRows(saved) {
+    var kind = saved.kind || (/^\s*</.test(String(saved.text)) ? "mt5" : "csv");
+    return (Array.isArray(saved.rows) ? saved.rows : parseSource(saved.text, kind)).map(function (row) {
+      return Object.assign({}, row, {
+        account: normalizeAccount(row.account), source: row.source === "mt5" || row.source === "csv" ? row.source : kind
+      });
+    });
+  }
+
+  function readSaved() {
+    try {
+      var saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+      return saved && saved.text ? saved : null;
+    } catch (e) { return null; }
   }
 
   function issueLabels(row) {
@@ -883,27 +673,40 @@
       localStorage.setItem(PLANS_KEY, JSON.stringify(plans));
       error.style.display = "none";
       return true;
-    } catch (e) {
-      error.textContent = T.full;
-      error.style.display = "block";
-      error.scrollIntoView({ block: "center" }); // форма ниже, на телефоне ошибку не видно
-      return false;
-    }
+    } catch (e) { return storageFull(); }
+  }
+
+  function storageFull() {
+    error.textContent = T.full;
+    error.style.display = "block";
+    error.scrollIntoView({ block: "center" }); // форма ниже, на телефоне ошибку не видно
+    return false;
+  }
+
+  // «YYYY-MM-DD HH:MM» по часам читателя; пусто, если даты нет или она битая.
+  function localMoment(value) {
+    var date = value ? new Date(value) : null;
+    return date && !isNaN(date.getTime()) ? isoDate(date) + " " + date.toTimeString().slice(0, 5) : "";
   }
 
   function planRows(plans) {
     return plans.filter(function (plan) { return plan.status === "closed"; }).map(function (plan, index) {
-      var gross = number(plan.result_usd);
-      var commission = Math.abs(number(plan.commission_usd));
-      var pnl = gross - commission;
+      // Ручную запись можно сделать и без суммы, только с R: тогда pnl = null,
+      // и налоговый итог честно скажет, что суммы нет.
+      var gross = optionalNumber(plan.result_usd);
+      var pnl = gross === null ? null : gross - Math.abs(number(plan.commission_usd));
       var risk = number(plan.risk_usd);
+      var r = optionalNumber(plan.result_r);
+      if (r === null && risk > 0 && pnl !== null) r = pnl / risk;
+      var result = pnl === null ? r : pnl;
       var closed = plan.closed_at ? new Date(plan.closed_at) : null;
       return {
         id: plan.id,
         date: plan.date || (closed && !isNaN(closed.getTime()) ? isoDate(closed) : ""),
         time: closed ? closed.toTimeString().slice(0, 5) : "",
-        close_time: closed && !isNaN(closed.getTime()) ? isoDate(closed) : "",
-        timestamp: closed && !isNaN(closed.getTime()) ? closed.getTime() : index,
+        opened: localMoment(plan.opened_at),
+        close_time: localMoment(plan.closed_at),
+        timestamp: closed && !isNaN(closed.getTime()) ? closed.getTime() : Date.parse(plan.date + "T00:00") || index,
         pair: String(plan.pair || "").toUpperCase().replace("/", ""),
         direction: String(plan.direction || "").toLowerCase(),
         setup: plan.setup || "",
@@ -912,17 +715,22 @@
         weekday: closed && !isNaN(closed.getTime()) ? (closed.getDay() + 6) % 7 : null,
         pnl: pnl,
         risk: risk,
-        r: risk > 0 ? pnl / risk : 0,
-        rValid: risk > 0,
-        outcome: pnl > 0 ? "win" : pnl < 0 ? "loss" : "be",
+        r: r === null ? 0 : r,
+        rValid: r !== null,
+        outcome: result > 0 ? "win" : result < 0 ? "loss" : "be",
         rules: plan.followed_rules === false ? "no" : plan.followed_rules === true ? "yes" : "",
         plannedReason: plan.planned_reason || "",
         reviewFocus: plan.review_focus || "",
+        note: plan.review_lesson || "",
+        account: normalizeAccount(plan.account),
+        source: plan.source === "manual" ? "manual" : "plan",
         strategyId: plan.strategy && plan.strategy.id || "",
         strategyVersion: plan.strategy && plan.strategy.version || null
       };
     });
   }
+
+  window.__fxPlanRows = planRows;
 
   function syncRows(plans) {
     plans = plans || readPlans();
@@ -930,8 +738,14 @@
     var lifecycleIds = {};
     lifecycle.forEach(function (row) { lifecycleIds[row.id] = true; });
     state.rows = state.importedRows.filter(function (row) { return !lifecycleIds[row.id]; })
-      .concat(lifecycle)
+      // Новые записи лежат первыми; у сделок одного дня без времени порядок — как записывали.
+      .concat(lifecycle.reverse())
       .sort(function (a, b) { return a.timestamp - b.timestamp; });
+  }
+
+  function emotionLabel(value) {
+    var key = String(value || "").trim();
+    return T.emotions[key.toLowerCase()] || key || T.unknown;
   }
 
   function statusLabel(value) {
@@ -945,13 +759,20 @@
     return T.focusProcess;
   }
 
+  function choices(labels, empty) {
+    return (empty ? '<option value="">' + T.unknown + '</option>' : "") + Object.keys(labels).map(function (key) {
+      return '<option value="' + key + '">' + labels[key] + '</option>';
+    }).join("");
+  }
+
   function closeForm(plan) {
     return [
       '<form class="journal-review" data-plan-id="' + escapeHtml(plan.id) + '" hidden>',
       '<div class="journal-review-grid">',
       '<label><span>' + T.resultUsd + '</span><input name="result" type="number" step="0.01" required></label>',
       '<label><span>' + T.commission + '</span><input name="commission" type="number" min="0" step="0.01" value="0"></label>',
-      '<label><span>' + T.emotion + '</span><select name="emotion"><option value="calm">calm</option><option value="anxious">anxious</option><option value="frustrated">frustrated</option><option value="fomo">FOMO</option></select></label>',
+      '<label><span>' + T.emotion + '</span><select name="emotion">' + choices(T.emotions) + '</select></label>',
+      '<label><span>' + T.account + '</span><select name="account">' + choices(T.accounts, true) + '</select></label>',
       '<label><span>' + T.rulesKept + '</span><select name="rules"><option value="yes">' + T.yes + '</option><option value="no">' + T.no + '</option></select></label>',
       '<label><span>' + T.stopMoved + '</span><select name="stop"><option value="no">' + T.answerNo + '</option><option value="yes">' + T.answerYes + '</option></select></label>',
       '<label class="journal-review-wide"><span>' + T.lesson + '</span><textarea name="lesson" rows="2"></textarea></label>',
@@ -962,10 +783,12 @@
   }
 
   function renderPlans() {
-    var plans = readPlans();
+    var all = readPlans();
+    // Ручные записи — не планы: их список живёт под формой (journal-entry.js).
+    var plans = all.filter(function (plan) { return plan.source !== "manual"; });
     if (!plans.length) {
       plansPanel.innerHTML = '<h3>' + T.plansTitle + '</h3><p class="journal-plans-empty">' + T.plansEmpty + '</p>';
-      return plans;
+      return all;
     }
     plansPanel.innerHTML = '<h3>' + T.plansTitle + '</h3><div class="journal-plan-list">' + plans.filter(function (plan, index) {
       return index < 30 || plan.status !== "closed";
@@ -978,7 +801,7 @@
       }
       var focus = plan.review_focus ? '<p class="journal-plan-focus"><strong>' + T.nextFocus + ':</strong> ' + escapeHtml(plan.review_focus) + '</p>' : "";
       var closedSummary = plan.status === "closed"
-        ? '<p><strong>' + T.pnl + ':</strong> ' + F.money(number(plan.result_usd) - Math.abs(number(plan.commission_usd))) + ' · ' + escapeHtml(plan.emotion || T.unknown) + '</p>'
+        ? '<p><strong>' + T.pnl + ':</strong> ' + F.money(number(plan.result_usd) - Math.abs(number(plan.commission_usd))) + ' · ' + escapeHtml(emotionLabel(plan.emotion)) + '</p>'
         : "";
       return [
         '<article class="journal-plan-card" data-status="' + escapeHtml(plan.status) + '">',
@@ -991,7 +814,7 @@
         '</article>'
       ].join("");
     }).join("") + '</div>';
-    return plans;
+    return all;
   }
 
   function refreshFromPlans() {
@@ -1003,6 +826,7 @@
       render();
     } else {
       dashboard.style.display = "none";
+      if (window.FXJournalEntry) window.FXJournalEntry();
     }
   }
 
@@ -1027,13 +851,15 @@
     var pair = document.getElementById("journal-pair").value;
     var direction = document.getElementById("journal-direction").value;
     var rules = document.getElementById("journal-rules").value;
+    var account = document.getElementById("journal-account").value;
     return state.rows.filter(function (row) {
       return row.outcome !== "open" &&
         (!from || row.date >= from) &&
         (!to || row.date <= to) &&
         (!pair || row.pair === pair) &&
         (!direction || row.direction === direction) &&
-        (!rules || row.rules === rules);
+        (!rules || row.rules === rules) &&
+        (!account || (row.account || "none") === account);
     });
   }
 
@@ -1045,11 +871,14 @@
     var grossLoss = losses.reduce(function (s, r) { return s + Math.abs(Math.min(0, r.pnl)); }, 0);
     var pnl = rows.reduce(function (s, r) { return s + r.pnl; }, 0);
     var totalR = rows.reduce(function (s, r) { return s + r.r; }, 0);
-    var equity = 0, peak = 0, maxDrawdown = 0;
+    var equity = 0, peak = 0, maxDrawdown = 0, streak = 0, worstStreak = 0;
     rows.forEach(function (r) {
       equity += r.pnl;
       peak = Math.max(peak, equity);
       maxDrawdown = Math.max(maxDrawdown, peak - equity);
+      // Безубыток серию не прерывает, как в RiskGuardian (bot/backtest.py).
+      if (r.outcome === "loss") worstStreak = Math.max(worstStreak, ++streak);
+      else if (r.outcome === "win") streak = 0;
     });
     var knownRules = rows.filter(function (r) { return r.rules; });
     var followed = knownRules.filter(function (r) { return r.rules === "yes"; });
@@ -1060,10 +889,13 @@
       pnl: pnl,
       totalR: totalR,
       maxDrawdown: maxDrawdown,
+      worstStreak: worstStreak,
       // null = ни в одной сделке не отмечено, соблюдались ли правила (импорт из MT5)
       discipline: knownRules.length ? followed.length / knownRules.length * 100 : null,
     };
   }
+
+  window.__fxMetrics = metrics;
 
   function disciplineText(m) {
     return m.discipline === null ? "—" : F.pct(m.discipline, 1);
@@ -1125,7 +957,7 @@
       var tr = document.createElement("tr");
       [row.date, row.time, row.pair.replace(/^(.{3})(.{3})$/, "$1/$2"),
         row.direction, row.setup || "—", row.outcome,
-        F.money(row.pnl), row.r.toFixed(2) + "R"].forEach(function (value, index) {
+        row.pnl === null ? "" : F.money(row.pnl), row.r.toFixed(2) + "R"].forEach(function (value, index) {
         var td = document.createElement("td");
         td.textContent = value || "—";
         if (index === 6 || index === 7) {
@@ -1263,94 +1095,6 @@
     return year + "-" + month + "-" + day;
   }
 
-  function weekRange(anchor) {
-    var endAnchor = new Date(anchor + "T12:00:00");
-    var start = new Date(endAnchor);
-    start.setDate(start.getDate() - ((start.getDay() + 6) % 7));
-    var end = new Date(start);
-    end.setDate(end.getDate() + 6);
-    var previousStart = new Date(start);
-    previousStart.setDate(previousStart.getDate() - 7);
-    var previousEnd = new Date(start);
-    previousEnd.setDate(previousEnd.getDate() - 1);
-    return {
-      start: isoDate(start), end: isoDate(end),
-      previousStart: isoDate(previousStart), previousEnd: isoDate(previousEnd)
-    };
-  }
-
-  function groupExtreme(rows, key, best) {
-    var groups = groupRows(rows, key).filter(function (group) { return group.label !== T.unknown; });
-    if (!groups.length) return null;
-    groups.sort(function (a, b) { return a.metrics.totalR - b.metrics.totalR; });
-    return best ? groups[groups.length - 1] : groups[0];
-  }
-
-  function weeklyFocus(rows, m) {
-    if (m.discipline !== null && m.discipline < 95) return T.focusWeeklyRules;
-    var emotional = rows.filter(function (row) {
-      return ["anxious", "frustrated", "fomo", "angry"].indexOf(String(row.emotion).toLowerCase()) >= 0;
-    });
-    if (emotional.length && metrics(emotional).totalR < 0) return T.focusWeeklyEmotion;
-    if (m.totalR < 0) return T.focusWeeklyRisk;
-    return T.focusWeeklyKeep;
-  }
-
-  function renderWeeklyReport(rows) {
-    var dated = rows.filter(function (row) { return validDate(row.date); });
-    if (!dated.length) {
-      weeklyPanel.innerHTML = '<h3>' + T.weeklyTitle + '</h3><p>' + T.weeklyEmpty + '</p>';
-      weeklyMarkdown = "";
-      return;
-    }
-    var latest = dated.reduce(function (value, row) { return row.date > value ? row.date : value; }, dated[0].date);
-    var range = weekRange(latest);
-    var current = dated.filter(function (row) { return row.date >= range.start && row.date <= range.end; });
-    var previous = dated.filter(function (row) { return row.date >= range.previousStart && row.date <= range.previousEnd; });
-    var currentM = metrics(current);
-    var previousM = metrics(previous);
-    var best = groupExtreme(current.filter(function (row) { return row.rValid !== false; }), "setup", true);
-    var worst = groupExtreme(current.filter(function (row) { return row.rValid !== false; }), "setup", false);
-    var violations = current.filter(function (row) { return row.rules === "no" && row.rValid !== false; });
-    var emotion = groupExtreme(current.filter(function (row) { return row.rValid !== false; }), "emotion", false);
-    var settings = {};
-    try { settings = JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}"); } catch (e) {}
-    var rate = Number(settings.tradeDesk && settings.tradeDesk.usdUzs) || 12500;
-    var change = currentM.totalR - previousM.totalR;
-    var focus = weeklyFocus(current, currentM);
-    function groupText(group) {
-      return group ? group.label + " (" + group.metrics.totalR.toFixed(2) + "R)" : "-";
-    }
-    weeklyPanel.innerHTML = '<h3>' + T.weeklyTitle + '</h3>' +
-      '<p><strong>' + T.weeklyPeriod + ':</strong> ' + range.start + ' — ' + range.end + '</p>' +
-      '<div class="journal-weekly__metrics">' +
-      qualityStat(T.trades, currentM.trades) +
-      qualityStat(T.pnl, F.money(currentM.pnl) + " / " + Math.round(currentM.pnl * rate).toLocaleString(F.numLocale) + " UZS") +
-      qualityStat(T.rTotal, currentM.totalR.toFixed(2) + "R") +
-      qualityStat(T.discipline, disciplineText(currentM)) +
-      qualityStat(T.weeklyPrevious, previousM.totalR.toFixed(2) + "R") +
-      qualityStat(T.weeklyChange, (change > 0 ? "+" : "") + change.toFixed(2) + "R") + '</div>' +
-      '<div class="journal-weekly__findings"><p><strong>' + T.weeklyBest + ':</strong> ' + escapeHtml(groupText(best)) + '</p>' +
-      '<p><strong>' + T.weeklyWorst + ':</strong> ' + escapeHtml(groupText(worst)) + '</p>' +
-      '<p><strong>' + T.weeklyRuleCost + ':</strong> ' + metrics(violations).totalR.toFixed(2) + 'R</p>' +
-      '<p><strong>' + T.weeklyEmotion + ':</strong> ' + escapeHtml(groupText(emotion)) + '</p>' +
-      '<p class="journal-weekly__focus"><strong>' + T.weeklyFocus + ':</strong> ' + escapeHtml(focus) + '</p></div>' +
-      '<div class="journal-actions"><button class="journal-button secondary" type="button" data-weekly="markdown">' + T.weeklyExport + '</button>' +
-      '<button class="journal-button secondary" type="button" data-weekly="print">' + T.weeklyPrint + '</button></div>';
-    weeklyMarkdown = [
-      "# " + T.weeklyTitle, "", "- " + T.weeklyPeriod + ": " + range.start + " - " + range.end,
-      "- " + T.trades + ": " + currentM.trades,
-      "- P&L: " + currentM.pnl.toFixed(2) + " USD / " + Math.round(currentM.pnl * rate) + " UZS",
-      "- " + T.rTotal + ": " + currentM.totalR.toFixed(2) + "R",
-      "- " + T.discipline + ": " + disciplineText(currentM),
-      "- " + T.weeklyPrevious + ": " + previousM.totalR.toFixed(2) + "R",
-      "- " + T.weeklyBest + ": " + groupText(best),
-      "- " + T.weeklyWorst + ": " + groupText(worst),
-      "- " + T.weeklyRuleCost + ": " + metrics(violations).totalR.toFixed(2) + "R",
-      "", "## " + T.weeklyFocus, "", focus, ""
-    ].join("\n");
-  }
-
   function trainingLabel(task) {
     if (task.type === "stop") return T.trainingStop;
     if (task.type === "fomo") return T.trainingFomo;
@@ -1454,6 +1198,7 @@
         trades: all.trades, winRate: all.winRate, pnl: all.pnl, totalR: all.totalR,
         avgR: all.trades ? all.totalR / all.trades : 0,
         maxDrawdown: all.maxDrawdown, discipline: all.discipline,
+        accounts: window.__fxCompareAccounts && window.__fxCompareAccounts(state.rows),
         updated: new Date().toISOString().slice(0, 10)
       }));
       localStorage.setItem(RISK_HISTORY_KEY, JSON.stringify(state.rows.filter(function (row) {
@@ -1467,137 +1212,16 @@
     renderBreakdown("journal-by-pair", groupRows(rows, "pair"));
     renderBreakdown("journal-by-setup", groupRows(rows, "setup"));
     renderBreakdown("journal-by-direction", groupRows(rows, "direction"));
-    renderBreakdown("journal-by-emotion", groupRows(rows, "emotion"));
+    renderBreakdown("journal-by-emotion", groupRows(rows.map(function (row) {
+      return Object.assign({}, row, { emotion: emotionLabel(row.emotion) });
+    }), "emotion"));
     renderInsights(rows);
-    renderWeeklyReport(rows);
     renderTrainingQueue();
-    renderTaxSummary(rows);
-    renderMonthlyHabits();
     renderTable(rows);
-  }
-
-  function habitLabel(key) {
-    if (T.habitNames[key]) return T.habitNames[key];
-    var parts = key.split(":");
-    return parts.length === 2 ? T.habitGroup(T.habitFields[parts[0]] || parts[0], parts[1]) : key;
-  }
-
-  function renderMonthlyHabits() {
-    // По всем сделкам журнала: месяц выбирается здесь, а не фильтром страницы.
-    var months = monthsIn(state.rows);
-    if (!months.length) {
-      habitsPanel.innerHTML = "";
-      habitsPanel.hidden = true;
-      return;
-    }
-    habitsPanel.hidden = false;
-    if (months.indexOf(selectedMonth) < 0) selectedMonth = months[0];
-
-    var options = months.map(function (month) {
-      return '<option value="' + escapeHtml(month) + '"' +
-        (month === selectedMonth ? " selected" : "") + ">" + escapeHtml(month) + "</option>";
-    }).join("");
-
-    var inMonth = state.rows.filter(function (row) { return monthOf(row.date) === selectedMonth; });
-    var habits = expensiveHabits(inMonth, 3);
-
-    var body;
-    if (!habits.length) {
-      body = "<p>" + escapeHtml(T.habitsNone(inMonth.length)) + "</p>";
-    } else {
-      body = '<ol class="journal-habits__list">' + habits.map(function (habit) {
-        return "<li><strong>" + escapeHtml(habitLabel(habit.key)) + "</strong>" +
-          '<span class="journal-habits__cost">' + F.money(habit.cost, 2) + "</span>" +
-          "<br><small>" + escapeHtml(T.habitDetail(
-            habit.trades, F.money(habit.avg_with, 2), F.money(habit.avg_without, 2)
-          )) + "</small></li>";
-      }).join("") + "</ol>";
-    }
-
-    habitsPanel.innerHTML =
-      "<h3>" + escapeHtml(T.habitsTitle) + "</h3>" +
-      '<label class="journal-habits__pick">' + escapeHtml(T.habitsMonth) +
-      ' <select id="journal-habits-month">' + options + "</select></label>" +
-      body +
-      '<p class="journal-tax-note">' + escapeHtml(T.habitsNote) + "</p>";
-
-    document.getElementById("journal-habits-month").addEventListener("change", function (event) {
-      selectedMonth = event.target.value;
-      renderMonthlyHabits();
-    });
-  }
-
-  function renderTaxSummary(rows) {
-    // Считаем по ВСЕМ сделкам, а не по отфильтрованным: декларация не знает
-    // про фильтр по паре и датам, который человек поставил для анализа.
-    var years = summarizeTaxYears(state.rows, TAX_RATE);
-    if (!years.length) {
-      taxPanel.innerHTML = "";
-      taxPanel.hidden = true;
-      return;
-    }
-    taxPanel.hidden = false;
-
-    var money = function (value) { return F.money(value, 2); };
-    var rowsHtml = years.map(function (year) {
-      return '<tr><th scope="row">' + year.year + "</th>" +
-        "<td>" + year.trades + "</td>" +
-        "<td>" + money(year.profit) + "</td>" +
-        "<td>" + money(year.loss) + "</td>" +
-        '<td class="' + (year.net >= 0 ? "is-plus" : "is-minus") + '">' + money(year.net) + "</td>" +
-        "<td>" + money(year.tax) + "</td>" +
-        '<td><button type="button" class="journal-button secondary journal-tax-open"' +
-        ' data-year="' + year.year + '">' + escapeHtml(T.taxOpen) + "</button></td></tr>";
-    }).join("");
-
-    var skipped = years.reduce(function (sum, y) { return sum + y.skipped; }, 0);
-    taxPanel.innerHTML =
-      "<h3>" + escapeHtml(T.taxTitle) + "</h3>" +
-      "<p>" + escapeHtml(T.taxIntro) + "</p>" +
-      '<div class="journal-tax-scroll"><table class="journal-tax-table"><thead><tr>' +
-      "<th>" + escapeHtml(T.taxYear) + "</th><th>" + escapeHtml(T.taxTrades) + "</th>" +
-      "<th>" + escapeHtml(T.taxProfit) + "</th><th>" + escapeHtml(T.taxLoss) + "</th>" +
-      "<th>" + escapeHtml(T.taxNet) + "</th><th>" + escapeHtml(T.taxDue) + "</th><th></th>" +
-      "</tr></thead><tbody>" + rowsHtml + "</tbody></table></div>" +
-      (skipped ? "<p><strong>" + escapeHtml(T.taxSkipped(skipped)) + "</strong></p>" : "") +
-      withdrawalHint(years) +
-      '<p class="journal-tax-note">' + escapeHtml(T.taxNote) + "</p>";
-
-    taxPanel.querySelectorAll(".journal-tax-open").forEach(function (button) {
-      button.addEventListener("click", function () {
-        openTaxCalculator(parseInt(button.getAttribute("data-year"), 10));
-      });
-    });
-  }
-
-  // Журнал показывает прибыль, которой нет на карте: комиссия за вывод и
-  // конвертация её уменьшают. Модель комиссий живёт в гиде по выводу — сюда её
-  // не копируем, чтобы не завести две версии, а передаём сумму туда.
-  function withdrawalHint(years) {
-    var best = years.filter(function (year) { return year.net > 0; })[0];
-    if (!best) return "";
-    return "<p>" + escapeHtml(T.withdrawHint) +
-      // После «#», а не «?»: параметры адреса видит счётчик посещений, а это прибыль читателя.
-      ' <a class="journal-tax-link" href="../../uz/withdrawal-guide/#amount=' +
-      Math.round(best.net) + '">' + escapeHtml(T.withdrawLink(best.year)) + "</a></p>";
-  }
-
-  function openTaxCalculator(year) {
-    var summary = summarizeTaxYear(state.rows, year, TAX_RATE);
-    try {
-      var settings = JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}");
-      settings.tax = {
-        source: "journal",
-        year: summary.year,
-        profit: summary.profit,
-        loss: summary.loss,
-        trades: summary.trades,
-        updatedAt: new Date().toISOString()
-      };
-      localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
-    } catch (e) {}
-    if (window.fxTrack) window.fxTrack("journal_tax_summary_opened", { once: false });
-    window.location.href = "../../uz/tax-calculator/?journal=1";
+    if (window.FXAccountCompare) window.FXAccountCompare(rows);
+    if (window.FXJournalReport) window.FXJournalReport();
+    if (window.FXJournalMoney) window.FXJournalMoney();
+    if (window.FXJournalEntry) window.FXJournalEntry();
   }
 
   function saveSource(text, name, kind, acceptedRows) {
@@ -1610,9 +1234,8 @@
         rows: acceptedRows
       }));
       status.textContent = T.saved;
-    } catch (e) {
-      status.textContent = T.full;
-    }
+      return true;
+    } catch (e) { return storageFull(); }
   }
 
   function activateRows(rows, text, name, persist, kind) {
@@ -1622,6 +1245,7 @@
     syncRows(renderPlans());
     state.sourceText = String(text || "");
     state.sourceName = name;
+    state.kind = kind;
     error.style.display = "none";
     qualityPanel.hidden = true;
     dashboard.style.display = "block";
@@ -1634,18 +1258,25 @@
     }
   }
 
-  function loadText(text, name, persist, kind, acceptedRows) {
+  // Открывает сохранённый журнал: при загрузке страницы и при выходе из демо.
+  function restore() {
+    var saved = readSaved();
+    state = { rows: [], importedRows: [], sourceText: "", sourceName: "" };
+    fileName.textContent = T.noFile;
+    if (!saved) { refreshFromPlans(); return; }
     try {
-      var isMT5 = kind === "mt5" || /^\s*(?:<!doctype\s+html|<html|<table)/i.test(String(text));
-      var rows = Array.isArray(acceptedRows)
-        ? acceptedRows
-        : normalize(isMT5 ? parseMT5HTML(text) : parseCSV(text));
-      activateRows(rows, text, name, persist, isMT5 ? "mt5" : "csv");
+      activateRows(adoptRows(saved), saved.text, saved.name || T.restoredName, false, saved.kind);
+      status.textContent = T.restored + ": " + (saved.name || T.restoredName);
     } catch (e) {
-      dashboard.style.display = "none";
+      state.importedRows = [];
+      refreshFromPlans();
       error.textContent = T.invalid;
       error.style.display = "block";
     }
+  }
+
+  function savedRows() {
+    try { return adoptRows(readSaved()); } catch (e) { return []; }
   }
 
   function qualityStat(label, result) {
@@ -1672,11 +1303,19 @@
       '<p><strong>' + T.qualityUnknown + ':</strong> ' + escapeHtml(unknown) + '</p>' +
       '<h4>' + T.qualityPreview + '</h4><div class="journal-table-scroll"><table class="journal-table compact">' +
       '<thead><tr><th>#</th><th>Date</th><th>Pair</th><th>P&L</th><th>R</th><th>' + T.qualityIssues + '</th></tr></thead>' +
-      '<tbody>' + preview + '</tbody></table></div><div class="journal-actions">' +
+      '<tbody>' + preview + '</tbody></table></div>' +
+      '<p><label>' + T.accountFile + ' <select name="account">' + choices(T.accounts, true) + '</select></label></p>' +
+      '<div class="journal-actions">' +
       '<button class="journal-button" type="button" data-quality="valid">' + T.qualityImportValid + '</button>' +
       '<button class="journal-button secondary" type="button" data-quality="all">' + T.qualityImportAll + '</button>' +
       '<button class="journal-button secondary" type="button" data-quality="fix">' + T.qualityFix + '</button>' +
       '</div>';
+    // Этот файл уже загружали — счёт известен.
+    var known = {};
+    savedRows().forEach(function (row) { known[tradeKey(row)] = row.account; });
+    qualityPanel.querySelector("select").value = pendingImport.rows.map(function (row) {
+      return known[tradeKey(row)];
+    }).filter(Boolean)[0] || "";
     qualityPanel.hidden = false;
     dashboard.style.display = "none";
     qualityPanel.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -1687,6 +1326,7 @@
     try {
       var raw = isMT5 ? parseMT5HTML(text) : parseCSV(text);
       var rows = normalize(raw);
+      rows.forEach(function (row) { row.source = isMT5 ? "mt5" : "csv"; });
       var report = qualityReport(raw, rows);
       // Ни одной пригодной строки — это чужой формат, а не грязные данные.
       // Экран качества со сплошными ошибками тут только запутывает.
@@ -1712,8 +1352,11 @@
       rows = rows.filter(function (row) { return !row.qualityIssues.length && !row.duplicate; });
     }
     var data = pendingImport;
+    var merged = mergeImport(savedRows(), rows, qualityPanel.querySelector("select").value);
+    if (merged.lost && !window.confirm(T.confirmReplace(merged.lost))) return;
     pendingImport = null;
-    activateRows(rows, data.text, data.name, true, data.kind);
+    activateRows(merged.rows, data.text, data.name, true, data.kind);
+    fileName.textContent = T.fileReady(data.name, rows.length) + (merged.kept ? ". " + T.kept(merged.kept) : "");
     if (window.fxTrack) window.fxTrack("journal_quality_imported", { once: false });
   }
 
@@ -1743,6 +1386,68 @@
       if (writePlans(plans)) refreshFromPlans();
     }
   }
+
+  // ── Ручные записи и отметки: форма и карточка живут в journal-entry.js ──
+  function rowRef(row) {
+    return row.source === "plan" || row.source === "manual" ? "plan|" + row.id : tradeKey(row);
+  }
+
+  // patch: {rules: "yes"|"no"|"", emotion: "...", account: "demo"|"real"|""}, любые поля.
+  function markTrades(refs, patch) {
+    var wanted = {}, plans = readPlans(), plansChanged = false, rowsChanged = false;
+    refs.forEach(function (ref) { wanted[ref] = true; });
+    plans.forEach(function (plan) {
+      if (!wanted["plan|" + plan.id]) return;
+      plansChanged = true;
+      if (patch.rules != null) plan.followed_rules = patch.rules ? patch.rules === "yes" : null;
+      if (patch.emotion != null) plan.emotion = patch.emotion;
+      if (patch.account != null) plan.account = patch.account;
+      plan.updated_at = new Date().toISOString();
+    });
+    var rows = state.importedRows.map(function (row) {
+      if (!wanted[tradeKey(row)]) return row;
+      rowsChanged = true;
+      return Object.assign({}, row, patch, { marked: true });
+    });
+    if (plansChanged && !writePlans(plans)) return false;
+    if (rowsChanged) {
+      if (!state.demo && !saveSource(state.sourceText, state.sourceName, state.kind, rows)) return false;
+      state.importedRows = rows;
+    }
+    if (plansChanged) refreshFromPlans(); else { syncRows(plans); render(); }
+    return true;
+  }
+
+  function addManual(plan) {
+    if (!writePlans([plan].concat(readPlans()))) return false;
+    if (state.demo) restore(); else refreshFromPlans();
+    return true;
+  }
+
+  function removeManual(id) {
+    if (!writePlans(readPlans().filter(function (plan) {
+      return plan.id !== id || plan.source !== "manual";
+    }))) return;
+    forgetSummary();
+    refreshFromPlans();
+  }
+
+  // Сделок может не остаться вовсе, тогда render() итог не перепишет.
+  function forgetSummary() {
+    try {
+      localStorage.removeItem("forex_journal_summary");
+      localStorage.removeItem(RISK_HISTORY_KEY);
+    } catch (e) {}
+  }
+
+  window.FXJournal = {
+    rows: filteredRows, all: function () { return state.rows; }, plans: readPlans, ref: rowRef,
+    mark: markTrades, add: addManual, remove: removeManual,
+    choices: choices, emotions: T.emotions, accounts: T.accounts,
+    // Для отчётов (journal-report.js).
+    metrics: metrics, groups: groupRows, unknown: T.unknown, emotionLabel: emotionLabel,
+    validDate: validDate, isoDate: isoDate, stat: qualityStat, download: download
+  };
 
   plansPanel.addEventListener("click", function (event) {
     var button = event.target.closest("button[data-action]");
@@ -1777,6 +1482,7 @@
       plan.result_usd = result;
       plan.commission_usd = Math.abs(Number(form.elements.commission.value) || 0);
       plan.emotion = form.elements.emotion.value;
+      plan.account = form.elements.account.value;
       plan.followed_rules = form.elements.rules.value === "yes";
       plan.moved_stop = form.elements.stop.value === "yes";
       plan.review_lesson = form.elements.lesson.value.trim();
@@ -1848,43 +1554,24 @@
     // Журнал лежит только в localStorage — после удаления восстановить его
     // нечем, кроме собственного backup. Сброс в кабинете подтверждение
     // спрашивает, здесь один клик стирал всё молча.
+    // Из демо — назад к своему журналу: стирать его никто не просил.
+    if (state.demo) { restore(); return; }
     var saved = state.importedRows.length;
     if (saved && !window.confirm(T.confirmClear(saved))) return;
     try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
-    state = { rows: [], importedRows: [], sourceText: "", sourceName: "" };
-    refreshFromPlans();
+    forgetSummary();
+    restore();
     fileInput.value = "";
-    fileName.textContent = T.noFile;
     status.textContent = T.cleared;
   });
   document.getElementById("journal-export-csv").addEventListener("click", exportCsv);
   document.getElementById("journal-export-html").addEventListener("click", exportHtml);
   monteCarloButton.addEventListener("click", openPersonalMonteCarlo);
-  weeklyPanel.addEventListener("click", function (event) {
-    var button = event.target.closest("button[data-weekly]");
-    if (!button) return;
-    if (button.dataset.weekly === "markdown" && weeklyMarkdown) {
-      download("forex-weekly-report.md", weeklyMarkdown, "text/markdown;charset=utf-8");
-      if (window.fxTrack) window.fxTrack("weekly_report_exported", { once: false });
-    } else if (button.dataset.weekly === "print") {
-      document.body.classList.add("journal-print-weekly");
-      window.print();
-      window.setTimeout(function () { document.body.classList.remove("journal-print-weekly"); }, 500);
-    }
-  });
   filters.forEach(function (id) {
     document.getElementById(id).addEventListener("change", render);
   });
   window.addEventListener("resize", function () {
     if (dashboard.style.display !== "none") drawChart(filteredRows());
   });
-  try {
-    var saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-    if (saved && saved.text) {
-      loadText(saved.text, saved.name || T.restoredName, false, saved.kind, saved.rows);
-      status.textContent = T.restored + ": " + (saved.name || T.restoredName);
-    } else {
-      refreshFromPlans();
-    }
-  } catch (e) { refreshFromPlans(); }
+  restore();
 })();
