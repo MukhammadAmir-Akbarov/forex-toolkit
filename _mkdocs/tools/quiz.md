@@ -101,7 +101,7 @@ const QUIZ = [
     q: "Перед важной новостью (NFP, заседание ФРС) спред расширяется и цена скачет. Новичку лучше…",
     options: ["Войти заранее в сторону ожидаемого движения", "Воздержаться от входа", "Поставить стоп шире, чтобы не выбило", "Войти сразу после выхода цифр"],
     correct: 1,
-    explain: "В моменты выхода новостей резкие движения и проскальзывание выбивают стопы по худшей цене. Новичку безопаснее не торговать за несколько минут до и после важных новостей."
+    explain: "В моменты выхода новостей резкие движения и проскальзывание выбивают стопы по худшей цене. Новичку безопаснее не открывать сделки за 30 минут до и 30 минут после важных новостей."
   },
   {
     q: "Как выбрать брокера?",
@@ -158,8 +158,12 @@ function shuffle(list) {
   return a;
 }
 
+function readBest() {
+  try { return parseInt(localStorage.getItem("forex_quiz_best"), 10) || 0; } catch (e) { return 0; }
+}
+
 function showBest() {
-  const best = localStorage.getItem("forex_quiz_best");
+  const best = readBest();
   const el = document.getElementById("quiz-best");
   el.textContent = best ? `🏆 Твой лучший результат: ${best}%` : "Ещё не проходил — попробуй!";
 }
@@ -231,9 +235,9 @@ function quizNext() {
 
 function quizFinish() {
   const pct = Math.round((qScore / QUIZ.length) * 100);
-  const prevBest = parseInt(localStorage.getItem("forex_quiz_best") || "0", 10);
+  const prevBest = readBest();
   const isRecord = pct > prevBest;
-  if (isRecord) localStorage.setItem("forex_quiz_best", String(pct));
+  if (isRecord) { try { localStorage.setItem("forex_quiz_best", String(pct)); } catch (e) {} }
 
   let verdict, cls;
   if (pct >= 85) { verdict = "🟢 Отличная база. Ты понимаешь главное — управление риском и дисциплину."; cls = "calc-ok"; }

@@ -25,7 +25,7 @@ O'zbekistonda **maxsus forex-regulyator yo'q**. Mahalliy banklar to'g'ridan-to'g
 | **CBCS** | Kyurasao | 🔴 Past (tezkor ro'yxatdan o'tish) |
 | **SVG FSA** | Sent-Vinsent | ⛔ Haqiqiy regulyatsiya hisoblanmaydi |
 
-**Qoida**: regulyator qanchalik qattiq bo'lsa, undan «pul olish» shunchalik qiyin, lekin skamlarga tushish ehtimoli ham shuncha kam.
+**Qoida**: regulyator qanchalik qattiq bo'lsa, hisob ochishda tekshiruv shuncha ko'p va leverage shuncha past — lekin skamga tushish ehtimoli ham shuncha kam.
 
 ## Taniqli brokerlar (verifikatsiya talab etiladi)
 
@@ -51,13 +51,13 @@ O'zbekistonda **maxsus forex-regulyator yo'q**. Mahalliy banklar to'g'ridan-to'g
 
 Qisqacha:
 - **Visa/Mastercard**: ikki tomonlama ishlaydi, komissiya 1-3%
-- **USDT (Tether)**: eng arzon va tez — lekin so'mga faqat NAPP litsenziyalangan provayderlar orqali almashtiring ([pul yechish qo'llanmasi](withdrawal-guide.md)ga qarang), P2P noqonuniy
+- **USDT (Tether)**: tez, lekin har doim ham eng arzon emas; so'mga faqat NAPP litsenziyalangan provayderlar orqali almashtiring ([pul yechish qo'llanmasi](withdrawal-guide.md)ga qarang), P2P noqonuniy
 - **Wise / Payeer**: vositachi, limitlar bor
 - **SWIFT-o'tkazma**: faqat katta summalar uchun ($5000+)
 
 ### Soliqqa tortish
 
-O'zbekistonda forex daromadi rasman **12% JSHIT** bilan soliqqa tortiladi. Amalda soliq organlari kamdan-kam tekshiradi, lekin **bu sizning majburiyatingiz** — deklaratsiya qiling. Hisoblash uchun `uz/tax-calculator.py`ga qarang.
+O'zbekistonda forex daromadidan **12% daromad solig'i (JShDS)** olinadi. Uni deklaratsiya qilish — **sizning majburiyatingiz**, soliq idorasi hech narsa so'ramagan bo'lsa ham: deklaratsiya keyingi yilning 1-apreligacha, to'lov 1-iyunigacha ([Soliq kodeksi](https://lex.uz/docs/4674902), 381, 393, 397, 398-moddalar). Summani hisoblash: [soliq kalkulyatori](tax-calculator.md).
 
 ### Mamlakatga munosabat
 
@@ -69,6 +69,7 @@ Yaxshi broker UZ-rezidentlarni **cheklamasligi kerak**. Ro'yxatdan o'tish uchun 
 - [ ] ECN-hisobda EUR/USD spreadi: ≤ 1 pip (komissiasiz: ≤ 1.5)
 - [ ] Minimal depozit: ≤ $100
 - [ ] Mikro-lotlar mavjud (0.01)
+- [ ] Sent hisobi bor (agar $100–300 kiritsangiz)
 - [ ] Rus yoki ingliz tilida qo'llab-quvvatlash (mashina tarjimasi emas)
 - [ ] Pul yechib olish ≤ 5 ish kuni
 - [ ] Mustaqil platformalarda 3.5 dan yuqori reyting (kamida 100 sharh)

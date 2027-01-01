@@ -59,12 +59,12 @@ widgets: [exam]
     "q": "What is a sensible maximum risk per trade for a beginner?",
     "options": [
       "5–10% of the account — otherwise it grows too slowly",
-      "1–2% of the account",
+      "0.5–1% of the account",
       "It depends on how confident you are in the signal",
       "Enough for the profit to cover the previous loss"
     ],
     "answer": 1,
-    "explain": "1–2% per trade. At 1%, even ten losses in a row take about 10% of the account and it survives the streak. \"By confidence\" is not risk management: confidence cannot be measured and peaks right before the worst trades."
+    "explain": "No more than 1% per trade, and 0.5% is better for a beginner. At 1%, even ten losses in a row take about 10% of the account and it survives the streak. \"By confidence\" is not risk management: confidence cannot be measured and peaks right before the worst trades."
   },
   {
     "q": "$1000 account, 2% risk, 50-pip stop on EUR/USD. What position size?",

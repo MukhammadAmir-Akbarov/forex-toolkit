@@ -46,7 +46,7 @@ Kalkulyator ko'rsatadigan asosiy narsa shu. Daromad chiziqli ta'sir qilmaydi:
 | Oylik daromad | $500 qo'lga olish uchun kapital |
 |---|---|
 | 3% (optimistik) | ≈ $18 900 |
-| 1.5% (real) | ≈ $37 900 |
+| 1.5% (allaqachon kuchli natija) | ≈ $37 900 |
 | 1% (zerikarli, lekin halol) | ≈ $56 800 |
 
 «Oyiga 3%» va «oyiga 1%» orasidagi farq kichik eshitiladi. Kapitalda esa bu

@@ -41,7 +41,7 @@ Siz valyutani jismonan «sotib olmaysiz». Siz **valyuta juftliklari** bilan sav
 - **Long (sotib olish)** — juftlik narxi o'sadi deb taxmin qilasiz
 - **Short (sotish)** — juftlik narxi tushadi deb taxmin qilasiz
 
-Misol: agar evro dollarga nisbatan kuchayadi deb hisoblasangiz — EUR/USD bo'yicha long ochasiz. Evro zaiflaşadi deb o'ylasangiz — short.
+Misol: agar evro dollarga nisbatan kuchayadi deb hisoblasangiz — EUR/USD bo'yicha long ochasiz. Evro zaiflashadi deb o'ylasangiz — short.
 
 ### Halol statistika — JUDA diqqat bilan o'qing
 
@@ -95,7 +95,8 @@ Agar maqsadingiz **kapital to'plash** bo'lsa, diversifikatsiya qilingan ETF va u
 
 - **Pips (pip)** — narx o'zgarishining standart birligi. Ko'pgina juftliklar uchun bu verguldan keyin 4-chi raqam. EUR/USD 1.0850 dan 1.0851 ga o'zgardi = +1 pips.
 - JPY juftliklari uchun pips — 2-chi raqam: USD/JPY 150.25 → 150.26 = +1 pips.
-- **Nuqta (point / pipette)** — 1 pipsning 1/10 i (5-chi raqam). Zamonaviy brokerlar narxlarni 5 raqam bilan ko'rsatadi.
+- **Nuqta (punkt)** — pips bilan bir xil. Bu darslikda «20 punkt» va «20 pips» — bitta narsa.
+- **Pipetka (pipette)** — 1 pipsning 1/10 i (5-chi raqam, JPY juftliklarida 3-chi). Zamonaviy brokerlar narxlarni 5 raqam bilan ko'rsatadi. Ehtiyot bo'ling: MT5 da `point` so'zi aynan pipetkani bildiradi, ya'ni MT5 dagi 100 `point` = 10 pips.
 
 ### Lot — pozitsiya hajmi
 
@@ -206,13 +207,13 @@ Regulator brokerga qoidalarga rioya qilishni majbur qiladi: mijozlarning alohida
 - **NFA / CFTC** (AQSh)
 - **FINMA** (Shveytsariya)
 
-**Zaif / offşor regulatorlar** (o'z xavf-xataringizda): SVG, Vanuatu, Belize, Seyshel orollari — deyarli hech qanday himoya bermaydi. Ko'pgina brokerlar MDH dan mijozlarga katta richag taklif qilish uchun maxsus offşor bo'linma ro'yxatdan o'tkazadi. Shuni bilingki, u yerda huquqiy himoya deyarli yo'q.
+**Zaif / ofshor regulatorlar** (o'z xavf-xataringizda): SVG, Vanuatu, Belize, Seyshel orollari — deyarli hech qanday himoya bermaydi. Ko'pgina brokerlar MDH dan mijozlarga katta richag taklif qilish uchun maxsus ofshor bo'linma ro'yxatdan o'tkazadi. Shuni bilingki, u yerda huquqiy himoya deyarli yo'q.
 
 ### Tanlashda nimaga e'tibor berish
 
 1. **Litsenziya** — regulator saytida tekshiring (FCA: register.fca.org.uk; CySEC: cysec.gov.cy)
-2. **Hisob turi** — Standard / ECN / Pro. Yangi boshlovchiga ECN kerak emas, Standard yoki Cent bilan boshlang.
-3. **Minimal depozit** — cent-hisob uchun $10–$100, standard uchun $100–$500
+2. **Hisob turi** — Cent / Standard / ECN / Pro. Yangi boshlovchiga ECN kerak emas. $100–300 bilan faqat sent hisobi (Cent) oching, Standard — $500 dan.
+3. **Minimal depozit** — sent hisobi uchun $10–$100; Standard uchun broker ko'pincha $100 so'raydi, lekin 1% xavfga sig'ish uchun $500 dan kerak
 4. **Spredlar** — EUR/USD likvid soatlarda 0.5 dan 2 pipsgacha bo'lishi kerak
 5. **Ijro** — Market Execution Instant dan afzal
 6. **To'ldirish/yechish** — qulay usullar bo'lishi kerak (karta, USDT, bank)
@@ -241,7 +242,7 @@ MDH bilan ishlaydigan jiddiy litsenziyalangan brokerlar misoli sifatida o'rganis
 - Katta bonus (depozitga 50–100%) og'ir o'ynash shartlari bilan bersa
 - Sharhlarda mablag' yechishda muammolari bo'lsa
 - 2–3 yildan kam mavjud bo'lsa
-- Faqat offşorda ro'yxatdan o'tgan bo'lsa, jiddiy litsenziyasiz
+- Faqat ofshorda ro'yxatdan o'tgan bo'lsa, jiddiy litsenziyasiz
 
 ---
 
@@ -291,7 +292,7 @@ Quyidagilarsiz haqiqiy pul yo'q:
 - ✅ Platformadan xatosiz barqaror foydalanishni o'rganmaguningizcha
 - ✅ Strategiyani kamida 50–100 savdoda sinovdan o'tkazmaguningizcha
 - ✅ Har doim SL/TP qo'yishni o'rganmaguningizcha
-- ✅ O'zingizning psixologiyangizni tushunmaguningizcha (zararlı seriyalarga qanday munosabat bildirasiz)
+- ✅ O'zingizning psixologiyangizni tushunmaguningizcha (zararli seriyalarga qanday munosabat bildirasiz)
 - ✅ 3 oy davomida barqaror musbat egri chiziqqa erishmaguningizcha
 
 ### Savdo jurnali (Trading Journal)
@@ -310,7 +311,7 @@ Haftaning oxirida — sharh: qaysi savdolar rejaga ko'ra bo'ldi? Qaysilari hissi
 - ✅ Kirish/chiqish qoidalari aniq yozilgan
 - ✅ Savdo jurnali yuritiladi
 - ✅ Risk menejment tushunchasi hech qachon buzilmagan
-- ⚠️ Va **realga minimal depozit** — $100–$300, bundan ko'p emas. Realda psixologiya o'zgaradi: demoda foyda bo'lgan bo'lsa ham, haqiqiy pulda dastlabki haftalar — yangi bosqich.
+- ⚠️ Va **realga minimal depozit** — $100–$300 sent hisobida, bundan ko'p emas: oddiy hisobda 30 pips stopli 0.01 lot — bunday depozitning 1–3% i. Realda psixologiya o'zgaradi: demoda foyda bo'lgan bo'lsa ham, haqiqiy pulda dastlabki haftalar — yangi bosqich.
 
 ---
 
@@ -343,9 +344,9 @@ Hajm = $10 / (30 × $10) = 0.033 lot
 
 0.03 ga yaxlitlaysiz — bu sizning pozitsiyangiz.
 
-### 2-qoida: xavf/foyda nisbati (R:R) ≥ 1:2
+### 2-qoida: xavf/foyda nisbati (R:R) — kamida 1:1.5, maqsad 1:2
 
-Har $1 xavf uchun — kamida $2 potensial foyda maqsad.
+Har $1 xavf uchun — $2 va undan ko'p potensial foyda maqsad. $1.5 dan kam chiqsa — savdo ochmang.
 
 Bu nima uchun muhim: savdolarning 50% da to'g'ri bo'lsangiz ham, R:R = 1:2 da foyda ko'rasiz.
 
@@ -360,7 +361,7 @@ Bu nima uchun muhim: savdolarning 50% da to'g'ri bo'lsangiz ham, R:R = 1:2 da fo
 
 ### 3-qoida: kun va hafta bo'yicha zarar cheklovi
 
-- **Ketma-ket 3 ta zararlı savdo** → kun uchun to'xtaysiz
+- **Ketma-ket 3 ta zararli savdo** → kun uchun to'xtaysiz
 - **Kunda depozitning −3%** → terminalni o'chirasiz
 - **Haftada −6%** → keyingi haftaga qadar tanaffus
 
@@ -463,17 +464,17 @@ Boshlash uchun — **H1/H4 da texnik tahlil + qizil yangiliklar paytida savdodan
 1. H4 taymlfreymi — narx EMA200 dan yuqori (ko'tariluvchi trend)
 2. H1 da — narx EMA50 ga qaytdi va buqalik sham hosil qiladi (bolg'a, yutish)
 3. H1 da RSI(14) > 40 va ortiqcha sotib olinmagan
-4. Yaqin 2 soatda muhim qizil yangiliklar yo'q
+4. Kirishdan 30 daqiqa oldin va keyin muhim qizil yangiliklar yo'q
 
 ### Kirish shartlari (Short)
 1. H4 da narx EMA200 dan past (tushuvchi trend)
 2. H1 da — narx EMA50 ga yuqoriga qaytdi, ayiqlik sham hosil qiladi
 3. RSI(14) < 60
-4. Yaqin 2 soatda muhim qizil yangiliklar yo'q
+4. Kirishdan 30 daqiqa oldin va keyin muhim qizil yangiliklar yo'q
 
 ### Savdoni boshqarish
 - **Stop Loss:** oxirgi swing-maksimumdan narida (short uchun) / minimumdan (long uchun) + 5–10 pips
-- **Take Profit:** kamida **stopgacha bo'lgan masofaning 2 barobari** (R:R = 1:2)
+- **Take Profit:** **stopgacha bo'lgan masofaning 2 barobari** (R:R = 1:2)
 - **Pozitsiya hajmi:** 7-bo'limdagi formula bo'yicha — depozitning 0.5–1% xavfi
 - **Ish taymlfreymi:** kirish uchun H1, trend uchun H4. **M1/M5 ga tushmang** — u yerda shovqin va stress.
 
@@ -484,9 +485,9 @@ Boshlash uchun — **H1/H4 da texnik tahlil + qizil yangiliklar paytida savdodan
 ☐ H1 da signal bor (EMA50 ga qaytish + sham)?
 ☐ RSI ekstremlarda emas?
 ☐ Stop-loss hisoblanganmi?
-☐ Take-profit ≥ 2× stop?
+☐ Take-profit ≥ 1.5× stop (maqsad 2×)?
 ☐ Pozitsiya hajmi 0.5–1% xavfiga to'g'ri keladimi?
-☐ Yaqin 2 soatda qizil yangiliklar yo'qmi?
+☐ Kirishdan 30 daqiqa oldin va keyin qizil yangiliklar yo'qmi?
 ☐ Men tinchman, «o'ynab olishni» istamayman?
 ```
 
@@ -499,7 +500,7 @@ Boshlash uchun — **H1/H4 da texnik tahlil + qizil yangiliklar paytida savdodan
 | Xato | Nima bo'ladi | Qanday oldini olish |
 |---|---|---|
 | **Stop-losssiz savdo qilish** | Bitta keskin impuls depozitni nolga tushiradi | SL har doim, savdo ochish paytida |
-| **Zararlı pozitsiyani o'rtalashtirish** | «Qo'shaman, o'rtacha narx yaxshiroq bo'ladi» — odatda slib ga olib keladi | O'zingizga taqiqlang. Zarar = yoping, qo'shmang |
+| **Zararli pozitsiyani o'rtalashtirish** | «Qo'shaman, o'rtacha narx yaxshiroq bo'ladi» — odatda hisobni yo'qotishga olib keladi | O'zingizga taqiqlang. Zarar = yoping, qo'shmang |
 | **Juda yuqori richag** | Sizga qarshi kichik harakat = margin-call | Richag ≤ 1:30, haqiqatda 1:3–1:10 |
 | **Hissiyotda savdo** | Zarar ko'rgach o'ynab olmoqchi → yana zarar | «3 zarar → kun uchun to'xtash» qoidasi |
 | **Juda erta realga o'tish** | Demo ≠ real. Realda qo'rquv va ochko'zlik boshqacha | Kamida 3 oy demoda musbat savdo |
@@ -536,7 +537,7 @@ Boshlash uchun — **H1/H4 da texnik tahlil + qizil yangiliklar paytida savdodan
 ### Moliyaviy gigiena
 - Shaxsiy va savdo pullarini aralashtirib yubormang
 - **Faqat treyding uchun alohida karta/hamyon** oching
-- To'ldirish va yechish hisobini P&L dan alohida yuritng
+- To'ldirish va yechish hisobini P&L dan alohida yuriting
 
 ---
 
@@ -568,8 +569,8 @@ Boshlash uchun — **H1/H4 da texnik tahlil + qizil yangiliklar paytida savdodan
 - ☐ Zarar yoki beqarorlik? — takomillashtirishga qaytish
 
 ### 5-oy: mikro-depozit bilan realga o'tish
-- ☐ Depozit **$100–$300** (bundan ko'p emas)
-- ☐ Mikro-lotlar (0.01) yoki cent-hisob (bu yerda 0.01 lot = $1 000 emas, $10 real)
+- ☐ Depozit **$100–$300** sent hisobida (bundan ko'p emas)
+- ☐ Lot — kalkulyator bo'yicha. Sent hisobida 0.01 lot odatda $1 000 emas, haqiqiy $10 ga teng
 - ☐ Savdoga 0.5% xavf
 - ☐ Xuddi shu strategiya, xuddi shu jurnal
 - ☐ Bu $100–300 ni yo'qotishga tayyor bo'lish
@@ -618,7 +619,7 @@ Boshlash uchun — **H1/H4 da texnik tahlil + qizil yangiliklar paytida savdodan
 
 Shu yerga o'qib yetgan bo'lsangiz — haqiqiy hisob ochishga shoshilayotgan yangi boshlovchilarning 90% dan oldindansiz. Ammo yodda tuting:
 
-> **Forex odamlarni tez boyitmaydi. Forex intizomli odamlarni asta-sekin biroz boyitadi, intizom-sizlarni esa tez ancha kambag'allaştiradi.**
+> **Forex odamlarni tez boyitmaydi. Forex intizomli odamlarni asta-sekin biroz boyitadi, intizomsizlarni esa tez ancha kambag'allashtiradi.**
 
 ### Depozitni saqlaydigan olti qoida
 
@@ -626,12 +627,12 @@ Shu yerga o'qib yetgan bo'lsangiz — haqiqiy hisob ochishga shoshilayotgan yang
 2. **Kamida 3 oy demo.** Istisnosiz.
 3. **Har doim stop-loss qo'ying.** Savdo ochish paytida darhol.
 4. **Savdoga xavf ≤ 1%.** 0.5% afzalroq.
-5. **Savdo jurnalini yuritng.** Har birini, o'tkazib yubormay.
+5. **Savdo jurnalini yuriting.** Har birini, o'tkazib yubormay.
 6. **Oson pulning va'dalariga ishonmang.** Na brokerlardan, na blogerlardan, na «ustozlardan».
 
 ### Bu hujjat — moliyaviy maslahat emas
 
-Men sun'iy intellekt-yordamchisiman, litsenziyalangan moliyaviy maslahatchi emasman. Bu yerda yozilganlarning barchasi — umumiy o'quv ma'lumotlari. Savdo, broker tanlash, xavf miqdori bo'yicha qarorlarni **faqat siz o'zingiz va o'z mas'uliyatingiz ostida** qabul qilasiz. Haqiqiy pul bilan savdo boshlashdan oldin mustaqil moliyaviy maslahatchi va soliq mutaxassisi bilan maslahatlashing.
+Bu — o'quv materiali, litsenziyalangan moliyaviy maslahatchining maslahati emas. Bu yerda yozilganlarning barchasi — umumiy o'quv ma'lumotlari. Savdo, broker tanlash, xavf miqdori bo'yicha qarorlarni **faqat siz o'zingiz va o'z mas'uliyatingiz ostida** qabul qilasiz. Haqiqiy pul bilan savdo boshlashdan oldin mustaqil moliyaviy maslahatchi va soliq mutaxassisi bilan maslahatlashing.
 
 ---
 

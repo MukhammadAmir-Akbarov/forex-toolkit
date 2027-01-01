@@ -7,7 +7,7 @@ widgets: [chapter-quiz]
 !!! abstract "Real treyderning amaliyotidan (2 yil, ~8000 signal)"
     Bu bob darsliklardan olingan nazariya emas. Bu — tajribali treyderning 2 yil kunlik oltin savdosi va statistika yuritish davomida chiqargan **eng muhim kuzatuvi**:
 
-    > **«Pip, SL, TP — bularning hammasi ikkinchi darajali. Asosiy e'tibor LOTga qaratilishi kerak. Seni yaratadiganı ham, sindiradigan ham — aynan LOT, kirish nuqtasi emas.»**
+    > **«Pip, SL, TP — bularning hammasi ikkinchi darajali. Asosiy e'tibor LOTga qaratilishi kerak. Seni yaratadigani ham, sindiradigan ham — aynan LOT, kirish nuqtasi emas.»**
 
 ---
 
@@ -21,7 +21,7 @@ Minglab obunachilik kanaldan real statistika:
 10% — nolda / endigina boshlaganlar
 ```
 
-68% ning sababi **har doim bir xil**: ular **maydalab** sent-sentlab foyda to'plashadI, keyin esa **bir katta lotli savdo** bir oylik natijani nolga tushiradi.
+68% ning sababi **har doim bir xil**: ular **maydalab** sent-sentlab foyda to'plashadi, keyin esa **bir katta lotli savdo** bir oylik natijani nolga tushiradi.
 
 !!! danger "Amaliyotdan misol"
     Depozit $100. Treyder oltinda (XAUUSD) **0.1 lot** pozitsiya ochadi.

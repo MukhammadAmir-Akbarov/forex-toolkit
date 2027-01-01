@@ -147,11 +147,11 @@ Spred = 0,3 pip (yoki 0,1 lot uchun $0,30)
 
 | Vaqt / Voqea | EUR/USD spredi |
 |---|---|
-| London+NY qoplaması (15:00–17:00 UTC) | 0,1–0,5 pip |
+| London+NY kesishishi (qishda 13:00–17:00 UTC = Toshkentda 18:00–22:00, yozda bir soat oldin) | 0,1–0,5 pip |
 | Osiyo sessiyasi | 0,5–1,5 pip |
 | 🔴 yangilikdan 5 daqiqa oldin/keyin | 3–50+ pip |
 | Juma kechasi / dam olish kunlari | 2–5 pip |
-| Hafta boshlanishi (Yakshanba 22:00 UTC) | 5–15 pip |
+| Hafta boshlanishi (yakshanba 22:00 UTC = Toshkentda dushanba 03:00, yozda bir soat oldin) | 5–15 pip |
 
 ### Spredning haqiqiy narxi
 
@@ -169,8 +169,8 @@ harakat qilishi kerak.
 
 ## 5. Svop — pozitsiyani kechasi ushlab turishning narxi
 
-**Svop (Rollover)** — **pozitsiyani yarim kechadan o'tkazib saqlash (22:00 UTC) uchun** to'lov
-yoki hisoblash.
+**Svop (Rollover)** — **pozitsiyani server yarim kechasidan o'tkazib saqlash uchun** to'lov
+yoki hisoblash. Bu Nyu-York vaqti bilan 17:00: qishda 22:00 UTC = Toshkentda 03:00, yozda 21:00 UTC = Toshkentda 02:00.
 
 Mantiq: siz bir valyutani ushlamoqdasiz va boshkasini «qarzga oldingiz». Bu ikki valyutaning
 foiz stavkalari farqi — mana svop.
@@ -188,7 +188,7 @@ Svop = ijobiy (hisoblanadi)
 
 ### Chorshanba kuni uch baravar svop
 
-Forex T+2 da hisob-kitob qiladi. Chorshanba kuni 22:00 dan o'tkazib saqlangan pozitsiya
+Forex T+2 da hisob-kitob qiladi. Chorshanba kuni 22:00 UTC dan (yozda 21:00) o'tkazib saqlangan pozitsiya
 uch kunlik svop ko'taradi (chorshanba + shanba + yakshanba). Skalperlar uchun muhim.
 
 !!! warning "Ekzotik juftliklarda svop"

@@ -104,7 +104,7 @@
 - Depozit cho'kishi _____ % (6% tavsiya etiladi)
 
 **Minimal R:R:**
-- _____ (1:2 tavsiya etiladi)
+- _____ (1:1.5 tavsiya etiladi, maqsad 1:2)
 
 ---
 
@@ -118,9 +118,9 @@ Savdoni **FAQAT HAMMASI bajarilganda** ochaman:
 ☐  Kerakli tomonga shamdon patterni bor
 ☐  RSI(14) ekstremal zonada emas (long uchun 40-65, short uchun 35-60)
 ☐  Stop texnik jihatdan asoslangan (sving ortida + bufer)
-☐  R:R ≥ 1:2
+☐  R:R ≥ 1:1.5 (maqsad 1:2)
 ☐  Pozitsiya hajmi kalkulyator orqali hisoblangan
-☐  Keyingi 2 soatda qizil yangiliklar yo'q
+☐  Kirishdan 30 daqiqa oldin va keyin qizil yangiliklar yo'q
 ☐  Men tinchman va «qaytarib olishga» urinmayapman
 ☐  Bugun hali 3 ta zarar bo'lmagan
 ```
@@ -138,7 +138,7 @@ Savdoni **FAQAT HAMMASI bajarilganda** ochaman:
 - ❌ Zararli pozitsiyani o'rtalashtirish — taqiqlangan
 
 **Force-major hisoblanadigan holatlar:**
-- Dam olish kunlari / bayramlarga ko'chirish (jumagacha 22:00 ga yopish)
+- Dam olish kunlari / bayramlarga ko'chirish (juma kuni Toshkent vaqti bilan 22:00 gacha yopish)
 - Sizga qarshi kuchli yangilik impulsi (harakat 60-70% o'tishidan oldin)
 - Brokerdagi texnik muammolar
 
@@ -204,9 +204,9 @@ Savdoni **FAQAT HAMMASI bajarilganda** ochaman:
 - [ ] Jurnal har bir savdoda yuritilgan
 
 **Birinchi real hisobning parametrlari:**
-- Depozit: $ _______ (300$ dan ko'p emas)
+- Depozit: $ _______ (sent hisobi $100–300 yoki oddiy hisob $500 dan)
 - Broker: ________________________
-- Hisob turi: ____________________ (Cent / Standard / Pro)
+- Hisob turi: ____________________ ($100–300 da Cent, $500 dan Standard)
 - Leveraj: 1:____ (1:30 dan ko'p emas)
 
 **Realdagi birinchi 30 savdo:**

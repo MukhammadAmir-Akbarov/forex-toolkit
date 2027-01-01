@@ -158,7 +158,7 @@
 
 **Oversold (Ortiqcha sotilgan)** — RSI < 30. Aksincha holat.
 
-**Pip** — narx o'zgarishining standart birligi. Odatda verguldan keyin 4-raqam.
+**Pip** — narx o'zgarishining standart birligi. Odatda verguldan keyin 4-raqam (0.0001), iyena juftliklarida 2-raqam (0.01). Bu darslikda «punkt» ham aynan shu.
 
 **Engulfing (Yutuvchi)** — shamli patterni: ikkinchi shamning tanasi birinchisini to'liq qoplaydi.
 
@@ -172,13 +172,15 @@
 
 **Profit** — daromad.
 
-**Pipette (Point)** — pipning 1/10 qismi (verguldan keyin 5-raqam).
+**Pipette (Point)** — pipning 1/10 qismi: verguldan keyin 5-raqam, iyena juftliklarida 3-raqam. MT5 da `point` so'zi aynan shuni bildiradi: 100 `point` = 10 pip.
+
+**Punkt** — pip bilan bir xil: 0.0001, iyena juftliklarida 0.01. Ehtiyot bo'ling: MT5 dagi `point` — punkt emas, undan 10 barobar kichik pipetka.
 
 ## R
 
 **Reversal (Reversal)** — trend yo'nalishining o'zgarishi.
 
-**Retest** — tasdiqlash uchun yarılgan darajaga narxning qaytishi.
+**Retest** — tasdiqlash uchun yorilgan darajaga narxning qaytishi.
 
 **Risk/Reward (R:R)** — savdodagi risk va daromad nisbati. R:R 1:2 = $1 risk uchun $2 daromad mo'ljallanadi.
 

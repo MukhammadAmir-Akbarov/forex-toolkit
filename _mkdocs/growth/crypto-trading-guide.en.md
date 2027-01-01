@@ -170,8 +170,8 @@ Small amounts (< $500) — leave on the exchange for trading.
 
 ## Taxes in UZ for Crypto
 
-As of 2026 in Uzbekistan:
-- Income received **through NAPP-licensed providers** is tax-exempt, according to NAPP
+As of January 2027 in Uzbekistan:
+- **Operations with crypto assets** through NAPP-licensed providers are not taxed until 1 January 2029 ([PP-3832](https://lex.uz/docs/3806048))
 - Going around licensed providers is not a tax question, it is **a breach of the law**
 - Forex profit is a separate matter: you declare it (12% income tax), see [laws and taxes](../uz/law-faq.md)
 - ⚠️ Regulation is changing — check the current rules at soliq.uz and napp.uz

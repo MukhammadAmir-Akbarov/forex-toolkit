@@ -34,7 +34,7 @@
    ```bash
    .venv/bin/python tools/news_scraper.py --day today --high-only
    ```
-   Yozib olish: bugun qizil yangiliklar qachon → ulardan 2 soat oldin va keyin savdo qilmaslik
+   Yozib olish: bugun qizil yangiliklar qachon → ulardan 30 daqiqa oldin va 30 daqiqa keyin savdo ochmaslik
 
 2. **Global manzara** (5 daqiqa)
    - D1 EUR/USD — qaysi trendda?
@@ -74,8 +74,8 @@
 ☐ Sham paterni
 ☐ RSI ekstremal holatda emas
 ☐ Stop texnik jihatdan asoslangan
-☐ R:R ≥ 1:2
-☐ 2 soat ichida qizil yangilik yo'q
+☐ R:R ≥ 1:1.5 (maqsad 1:2)
+☐ 30 daqiqa oldin va keyin qizil yangilik yo'q
 ☐ Tinchman
 ```
 
@@ -228,7 +228,7 @@ Har 3 oyda:
 - Jiddiy stressdan keyin birinchi soatda savdo qilish (janjal, yomon xabar)
 - Dam olish kunlari terminalni «shunchaki ko'rish uchun» ochish
 - Telegram dagi boshqalarning savdolarini kuzatish
-- O'z natijangizni boshqaning natijasi bilan taqqoslash (YouTube «guruları» bilan)
+- O'z natijangizni boshqaning natijasi bilan taqqoslash (YouTube «gurulari» bilan)
 
 ---
 

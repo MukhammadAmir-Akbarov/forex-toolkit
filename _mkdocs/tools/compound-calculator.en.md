@@ -8,7 +8,7 @@ widgets: [compound]
     **Compound interest is the main force in long-term account growth.** Small but **consistent** percentages over time produce more than occasional big wins followed by drawdowns. This calculator shows what to realistically expect.
 
 !!! danger "Reality check"
-    **Not guru hype.** A consistent 5% per month is **extremely** rare in forex. Most professionals are happy with 1-3% per month. Use this calculator as a **promise checker** — if someone says "I'll double your account in a year," check what that means in monthly %.
+    **Not guru hype.** A consistent 5% per month is **extremely** rare in forex. Most retail accounts lose money (74–89% according to ESMA), and for the few who are consistent, 1–3% per month is already a strong result that nobody guarantees. Use this calculator as a **promise checker** — if someone says "I'll double your account in a year," check what that means in monthly %.
 
 ## Formula
 
@@ -30,7 +30,7 @@ where r = monthly %, n = number of months
   <label>
     Monthly return (%)
     <input type="number" id="cc-roi" value="3" min="-50" max="100" step="0.1" autocomplete="off">
-    <span class="pc-meta">Realistic: 1-3% for beginners, 3-5% for experienced.</span>
+    <span class="pc-meta">1–3% a month is already a strong result. Most beginners lose money in their first year.</span>
   </label>
   <label>
     Period (months)

@@ -8,7 +8,7 @@ widgets: [compound]
     **Murakkab foiz — uzoq muddatli depozit o'sishining asosiy kuchi.** Kichik, **barqaror** foizlar uzoq masofada bir martalik yirik yutish va yo'qotishlardan ko'proq foyda beradi. Bu kalkulyator nima kutish mumkinligini realistik ko'rsatadi.
 
 !!! danger "Haqiqat"
-    **Bu guru reklamasi emas.** Forexda oyiga barqaror 5% — bu **istisno** holat. Ko'pchilik proflar oyiga 1-3% dan mamnun. Bu kalkulyatordan «guru» va'dalarini **tekshirish uchun** foydalaning — agar kimdir «depozitingizni bir yilda ikki baravar qilaman» desa, bu oylik foizda nimani anglatishini ko'ring.
+    **Bu guru reklamasi emas.** Forexda oyiga barqaror 5% — bu **istisno** holat. Chakana hisoblarning ko'pi pul yo'qotadi (ESMA bo'yicha 74–89%), barqaror ozchilik uchun esa oyiga 1–3% — allaqachon kuchli natija, va uni hech kim kafolatlamaydi. Bu kalkulyatordan «guru» va'dalarini **tekshirish uchun** foydalaning — agar kimdir «depozitingizni bir yilda ikki baravar qilaman» desa, bu oylik foizda nimani anglatishini ko'ring.
 
 ## Formula
 
@@ -30,7 +30,7 @@ bu yerda r — oylik %, n — oylar soni
   <label>
     Oylik daromadlilik (%)
     <input type="number" id="cc-roi" value="3" min="-50" max="100" step="0.1" autocomplete="off">
-    <span class="pc-meta">Realistik: yangi boshlovchi uchun 1-3%, tajribali uchun 3-5%.</span>
+    <span class="pc-meta">Oyiga 1–3% — allaqachon kuchli natija. Ko'pchilik yangi boshlovchilar birinchi yilda zararda bo'ladi.</span>
   </label>
   <label>
     Muddat (oylar)

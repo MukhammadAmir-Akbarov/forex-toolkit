@@ -107,7 +107,7 @@ Aprel:    $200 ga $600 narxida → 0.33 aksiya
 May:      $200 ga $620 narxida → 0.32 aksiya
 ...
 
-10 yil ichida → $24 000 kiritasiz, hisobda ≈ $36 500 bo'ladi (8%/yil o'sishda)
+10 yil ichida → $24 000 kiritasiz, hisobda ≈ $36 000 bo'ladi (8%/yil o'sishda)
 ```
 
 **Asosiy qoida:**
@@ -123,12 +123,14 @@ Agar 25 yoshida S&P 500 ga oyiga $200 qo'yishni boshlasangiz:
 | Yil | Qo'yilgan summa | Kapital (8%/yil da) |
 |---|---|---|
 | 5 | $12 000 | $14 600 |
-| 10 | $24 000 | $36 500 |
-| 20 | $48 000 | $117 600 |
-| 30 | $72 000 | $283 100 |
-| **40** | **$96 000** | **$622 000** |
+| 10 | $24 000 | $36 000 |
+| 20 | $48 000 | $113 800 |
+| 30 | $72 000 | $281 700 |
+| **40** | **$96 000** | **$644 200** |
 
-**Oyiga $200 → 40 yilda $622 000.** Bu murakkab foizning kuchi.
+**Oyiga $200 → 40 yilda $644 200.** Bu murakkab foizning kuchi.
+
+> ⚠️ Bu yiliga bir tekis 8% bo'yicha hisob, va'da emas. Bozor notekis o'sadi: 2008-yilda S&P 500 taxminan 37% yo'qotgan. O'tmishdagi daromad kelajakdagisini kafolatlamaydi.
 
 Forex, ayniqsa zararlarni hisobga olgan holda, kamdan-kam barqaror natija beradi.
 
@@ -183,7 +185,7 @@ Agar siz:
 
 > **«Keng ETF ni sotib oling va 30 yil davomida ushlab turing. Terminalingizni oyiga bir martadan ko'p ochmang.»**
 
-Bu **zerikarli**, lekin **95% odamlar uchun ishlaydi**. Forex — bu **kasb**. ETF — bu **vosita**.
+Bu **zerikarli**, lekin uzoq muddatda bunday yondashuv tarixan ko'pchilik faol treyderlardan o'zib ketgan. O'sishga kafolat yo'q. Forex — bu **kasb**. ETF — bu **vosita**.
 
 ---
 
@@ -195,7 +197,7 @@ Bu **zerikarli**, lekin **95% odamlar uchun ishlaydi**. Forex — bu **kasb**. E
 2. **Pulning 15%** → Erkin hayot uchun / yostiq
 3. **Pulning 5%** → Forex / kripto (agar faol savdo qilishni xohlasangiz) — bu **yo'qotilsa afsuslanmaydigan pul**
 
-Shunday qilib siz **kafolatli** uzoq muddatda o'syapsiz. Va faol treydindan ham qoniqish olasiz.
+Shunda pulning asosiy qismi keng bozorga qo'yiladi, faol treydingga esa faqat yo'qotilsa afsuslanmaydigan qismi ketadi. **O'sishni hech kim kafolatlamaydi**: yomon yillarda ETF lar ham tushadi.
 
 ---
 
@@ -236,7 +238,7 @@ Shunday qilib siz **kafolatli** uzoq muddatda o'syapsiz. Va faol treydindan ham 
       "80% ETF, 15% yostiq, 5% — «qorxmaysiz» degan aktiv treydingga"
     ],
     "answer": 3,
-    "explain": "Kafolatlangan uzoq muddatli o'sish va aktiv savdo istagi uchun xavfsiz chiqish."
+    "explain": "Asosiy qism keng bozorda, aktiv savdo xavfi esa 5% bilan cheklangan. Lekin o'sishni hech kim kafolatlamaydi."
   }
 ]
 </script>

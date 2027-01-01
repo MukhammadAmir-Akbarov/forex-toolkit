@@ -25,7 +25,7 @@ Uzbekistan has **no dedicated forex regulator**. Local banks do not provide fore
 | **CBCS** | Curaçao | 🔴 Low (fast registration) |
 | **SVG FSA** | Saint Vincent | ⛔ Not considered real regulation |
 
-**Rule:** the stricter the regulator, the harder it is to "get your money back" from them, but the lower the chance of falling victim to a scam.
+**Rule:** the stricter the regulator, the more checks you go through when opening an account and the lower the leverage — but the lower the chance of falling victim to a scam.
 
 ## Well-Known Brokers (verification required)
 
@@ -51,13 +51,13 @@ See [Withdrawal Guide](withdrawal-guide.md) (detailed).
 
 In brief:
 - **Visa/Mastercard**: works both ways, fee 1–3%
-- **USDT (Tether)**: cheapest and fastest — but exchange to soums only via NAPP-licensed providers (see the [withdrawal guide](withdrawal-guide.md)); P2P is illegal
+- **USDT (Tether)**: fast, but not always the cheapest; exchange to soums only via NAPP-licensed providers (see the [withdrawal guide](withdrawal-guide.md)); P2P is illegal
 - **Wise / Payeer**: intermediary, limits apply
 - **SWIFT transfer**: only for large amounts ($5,000+)
 
 ### Taxation
 
-In Uzbekistan, forex profits are formally subject to **12% personal income tax**. In practice, the tax authority rarely checks, but **it is your obligation** to declare. See `uz/tax-calculator.py` for the calculation.
+In Uzbekistan, forex profits are subject to **12% personal income tax**. Declaring them is **your obligation**, even if the tax authority never asked: file by 1 April and pay by 1 June of the following year ([Tax Code](https://lex.uz/docs/4674893), Art. 381, 393, 397, 398). Work out the amount: [tax calculator](tax-calculator.md).
 
 ### Country Restrictions
 
@@ -69,6 +69,7 @@ A good broker **should not restrict** UZ residents. If registration requires a V
 - [ ] EUR/USD spread on an ECN account: ≤ 1 pip (commission-free: ≤ 1.5)
 - [ ] Minimum deposit: ≤ $100
 - [ ] Micro-lots available (0.01)
+- [ ] A cent account is available (if you deposit $100–300)
 - [ ] Support in Russian or English (not machine translation)
 - [ ] Withdrawal processed within ≤ 5 business days
 - [ ] Rating > 3.5 on independent platforms (minimum 100 reviews)

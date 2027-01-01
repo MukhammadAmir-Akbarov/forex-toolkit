@@ -33,12 +33,13 @@ Bu kazino, savdo emas.
 BUY 0.01 @ 1.0850   ← ochildi, depozitning 1% xavfi
 Narx YUQORIGA 1.0875 ga boradi (+25 pip foyda)
 SL avval BU ga ko'chiriladi ("Seyf" ga qarang)
-Endi xavf = 0
+Endi asosiy pozitsiya xavfi ≈ 0 (gep va sirpanish qoladi)
 BUY 0.01 @ 1.0875   ← 1-qo'shimcha HH parbozida
+Ikkalasining SL darhol 1.0865 ga: asosiy +15, qo'shimcha −10 → g'oya zararda emas
 
 Narx 1.0900 ga yetadi
 Ikkalasining SL qo'shimcha kirish nuqtasidan yuqoriga siljitiladi
-BUY 0.01 @ 1.0900   ← 2-qo'shimcha kirish
+BUY 0.005 @ 1.0900  ← 2-qo'shimcha kirish
 
 Trend to'xtaganda — to'liq yopiladi.
 ```
@@ -56,6 +57,8 @@ Avval:
 2. Harakat tasdiqlangach kuting (yangi HH / LL)
 3. Shundagina — qo'shimcha kirish
 
+**Butun g'oya bo'yicha xavf — asosiy pozitsiya va barcha qo'shimchalar birga — depozitning 1% idan oshmasin.** Asosiy pozitsiyaning BU da turishi qo'shimcha xavfini yo'q qilmaydi: uning o'z stopi va o'z ehtimoliy zarari bor.
+
 ### 2-qoida: Qo'shimcha kirish loti = birinchi pozitsiya loti (yoki undan kam)
 
 ```
@@ -66,26 +69,28 @@ Asosiy: 0.01
 
 **Qo'shimcha kirishda lotni hech qachon oshirmang!** «Ishonchim komil, 0.05 qo'yaman» = katta xato.
 
+Broker 0.005 lot bermasa (minimal lot odatda 0.01) — yuqoriga yaxlitlamang, ikkinchi qo'shimchani o'tkazib yuboring.
+
 ### 3-qoida: Faqat daraja parbozida qo'shimcha kirish
 
 «His-tuyg'u bilan» emas, **struktura bo'yicha**:
 - BUY uchun: oldingi HH (Higher High) parbozi
 - SELL uchun: oldingi LL (Lower Low) parbozi
 
-### 4-qoida: 2-3 ta qo'shimcha kirishdan ko'p emas
+### 4-qoida: 2 ta qo'shimcha kirishdan ko'p emas
 
 ```
 Asosiy pozitsiya → 1-qo'shimcha → 2-qo'shimcha → TO'XTASH
 ```
 
-Agar bir to'lqinda 4-5 ta qo'shimcha kirish qilsangiz — bu **kibr va ochko'zlik**, strategiya emas.
+Agar bir to'lqinda 3 ta va undan ko'p qo'shimcha kirish qilsangiz — bu **kibr va ochko'zlik**, strategiya emas.
 
 ### 5-qoida: Oxirgi qo'shimcha kirishda SL oldingi ostiga tortiladi
 
 ```
 Asosiy @ 1.0850 → SL 1.0850 (BU)
-1-qo'shimcha @ 1.0875 → ikkalasining SL 1.0865 (asosiyda 15 pip himoya)
-2-qo'shimcha @ 1.0900 → barchasining SL 1.0885 (foyda himoyasi 25 pip)
+1-qo'shimcha @ 1.0875 → ikkalasining SL 1.0865 (asosiy +15 pip, 1-qo'shimcha −10)
+2-qo'shimcha @ 1.0900 → barchasining SL 1.0885 (asosiy +35, 1-qo'shimcha +10, 2-qo'shimcha −15)
 ```
 
 ---
@@ -94,18 +99,18 @@ Asosiy @ 1.0850 → SL 1.0850 (BU)
 
 ### ✅ Qo'shimcha kirishning MANTIQLI bo'lgan holatlari:
 
-- Kuchli trend kuni (masalan, FOMC dan keyin)
+- Kuchli trend kuni (FOMC dan keyin — faqat bozor tinchlanib, spred odatdagi holatga qaytganda)
 - Tasdiqlangan kalit daraja parbozi
 - Swing da (H4+) konsolidatsiyadan keyin
 - Asosiy pozitsiya allaqachon BU da
-- Bozorda yuqori volatillik (oltin, EUR/USD yangilik vaqtida)
 
 ### ❌ Qo'shimcha kirishning MANTIQSIZ bo'lgan holatlari:
 
 - Flatsda, yonbosh bozorda
 - Juma kechqurunida (pozitsiya yaqinda yopiladi)
 - Asosiy pozitsiya hali BU da bo'lmasa
-- Qizil yangilikdan 1-2 soat oldin
+- Qizil yangilikdan 30 daqiqa oldin va keyin
+- **Yangilik vaqtida** (oltin, EUR/USD): spred kengayadi, stop yomonroq narxda ishlashi mumkin — xavf rejadagidan katta chiqadi
 - Eyforiyadasiz va «hamma narsani tushunaman» deb o'ylasangiz
 
 ---
@@ -127,20 +132,23 @@ Asosiy 0.01 @ 1.0850 → +100 pip = $10
 1-qo'shimcha (0.01) @ 1.0875 → +75 pip = $7.50
 2-qo'shimcha (0.005) @ 1.0900 → +50 pip = $2.50
 
-Jami: $20 xuddi shu xavfda (chunki asosiy BU da)
+Jami: $20
 ```
 
-**To'g'ri himoya bilan qo'shimcha kirish daromadni ikkilantiradi.**
+Bu misolda foyda ikki baravar ko'p — **lekin faqat narx 100 pipning hammasini bosib o'tgani uchun.** Agar 1-qo'shimchadan keyin narx burilib, 1.0865 dagi umumiy stopni ursa, $0.50 qoladi (asosiy +$1.50, qo'shimcha −$1.00), qo'shimchasiz esa $1.50 bo'lardi.
 
 ### Noto'g'ri qo'shimcha kirish (o'rtalashtirish) bilan:
 
 ```
-Asosiy 0.01 @ 1.0850 → -30 pip = -$3
-"O'rtalashtiraman" 0.02 @ 1.0820 → -30 pip = -$6
-"Yana o'rtalashtiraman" 0.04 @ 1.0790 → -30 pip = -$12
-Narx yana -50 ga boradi → barchasi bo'yicha STOP = -$50+
+Asosiy 0.01 @ 1.0850
+"O'rtalashtiraman" 0.02 @ 1.0820 → zarar allaqachon $3
+"Yana o'rtalashtiraman" 0.04 @ 1.0790 → zarar allaqachon $12
+Narx yana -80 ga, 1.0710 gacha boradi → barchasi bo'yicha STOP:
+  asosiy   -140 pip = -$14
+  ikkinchi -110 pip = -$22
+  uchinchi  -80 pip = -$32
 
-JAMI: bitta savdoda -$71, holbuki xavf $3 bo'lishi kerak edi.
+JAMI: bitta savdoda -$68, holbuki xavf $3 bo'lishi kerak edi.
 ```
 
 ---
@@ -172,8 +180,8 @@ Bu boshda tartibsizlik yaratadi. Xedj istasangiz — pozitsiyani yoping va teska
 
 | Usul | Bu nima | Xavfsizmi? |
 |---|---|---|
-| **Qo'shimcha kirish (to'g'ri)** | Himoyalangan asos bilan foydaga qo'shish | ✅ Ha |
-| **Pyramiding** | Treyder adabiyotida qo'shimcha kirish bilan bir xil | ✅ Ha |
+| **Qo'shimcha kirish (to'g'ri)** | Himoyalangan asos bilan foydaga qo'shish | ⚠️ Faqat butun g'oya bo'yicha xavf ≤ 1% bo'lsa |
+| **Pyramiding** | Treyder adabiyotida qo'shimcha kirish bilan bir xil | ⚠️ Xuddi shu shart |
 | **Martingale** | Zarardan keyin lotni ikkilantirish | ❌ Depozitning kafolatlangan o'limi |
 | **O'rtalashtirish** | Zarariga qo'shish | ❌ Depozitlarni yo'q qiladi |
 | **Hedge-grid** | Ikki tomonga ham orderlar to'ri | ⚠️ Yangi boshlovchi uchun juda xavfli |
@@ -190,9 +198,9 @@ Har bir qo'shimcha kirishdan oldin:
 - [ ] Qo'shimcha kirish loti ≤ asosiy lot
 - [ ] Bu daraja parbozida qo'shimcha kirish (HH / LL), «his bilan» emas
 - [ ] Men 3+ qo'shimcha kirishda emasman (maksimum 2)
-- [ ] Qizil yangilikkacha 1 soatdan ko'proq vaqt bor
+- [ ] Qizil yangilikkacha 30 daqiqadan ko'p vaqt bor va oxirgisidan keyin 30 daqiqadan ko'p o'tgan
 - [ ] Qo'shimcha kirishdan keyin darhol ikki pozitsiyaning ham SL ni tortaman
-- [ ] Umumiy xavf hali ham depozitning 2-3% chegarasida
+- [ ] Butun g'oya bo'yicha xavf (asosiy + barcha qo'shimchalar) depozitning 1% idan oshmaydi
 
 ---
 

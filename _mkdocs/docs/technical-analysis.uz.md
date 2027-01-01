@@ -463,11 +463,11 @@ Har bir savdodan oldin bu ro'yxatni bajaring:
 
 ─── BAJARISH ───
 ☐ Stop hisoblab qo'yildimi (swing / daraja orqasida)?
-☐ Teyk hisoblandimi, R:R ≥ 1:2?
+☐ Teyk hisoblandimi, R:R ≥ 1:1.5 (maqsad 1:2)?
 ☐ Pozitsiya hajmi = 0.5–1% xavf?
 
 ─── YANGILIKLAR FILTRI ───
-☐ Keyingi 2 soatda qizil yangiliklar yo'qmi?
+☐ Kirishdan 30 daqiqa oldin va keyin qizil yangiliklar yo'qmi?
 ☐ Juma kechqurun emasmi (bozor yopiladi)?
 
 ─── PSIXOLOGIYA ───

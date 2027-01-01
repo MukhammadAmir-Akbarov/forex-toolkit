@@ -213,8 +213,8 @@ Agar 4-daraja yordam bermasa:
 - **Qo'llab-quvvatlash Telegram-kanallari** (qimor muammolari uchun ham bor — treyding o'xshash)
 
 ### O'zbekistondagi aloqa ma'lumotlari
-- Psixologik yordam liniyasi: **1187** (bepul)
-- Anti-Drug Foundation (qimor bilan ham yordam beradi): 71-202-15-15
+- Respublika ruhiy salomatlik markazi qoshidagi koll-markaz: [+998 55 515-45-65](tel:+998555154565), kecha-yu kunduz
+- O'zingizga zarar yetkazish haqida o'ylasangiz: [103](tel:103) yoki [112](tel:112). 2027-yil yanvarda tekshirilgan
 
 ---
 

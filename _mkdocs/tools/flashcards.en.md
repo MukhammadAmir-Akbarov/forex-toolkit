@@ -357,7 +357,7 @@
     {front:"Triangle",back:"Ascending = usually breaks up. Descending = usually breaks down. Symmetrical = unpredictable.",tags:["technical","patterns"]},
     {front:"Flag",back:"Trend-continuation pattern: strong impulse move + short consolidation.",tags:["technical","patterns"]},
     {front:"Fibonacci",back:"Retracement levels: 23.6%, 38.2%, 50%, 61.8%, 78.6%. Used as entry zones on a pullback.",tags:["technical","levels"]},
-    {front:"Risk Reward (R:R)",back:"Ratio of risk to potential profit. R:R 1:2 = targeting $2 profit for every $1 risked. Minimum for beginners: 1:2.",tags:["risk","basic"]},
+    {front:"Risk Reward (R:R)",back:"Ratio of risk to potential profit. R:R 1:2 = targeting $2 profit for every $1 risked. Minimum for beginners: 1:1.5, target: 1:2.",tags:["risk","basic"]},
     {front:"Win Rate",back:"Percentage of profitable trades. With R:R 1:2, ≥40% is good.",tags:["risk","metrics"]},
     {front:"Profit Factor",back:"Total profits / Total losses. ≥1.5 is good.",tags:["risk","metrics"]},
     {front:"Expectancy",back:"Expected result per trade: (WR × Avg Win) − (LR × Avg Loss). Must be > 0.",tags:["risk","metrics"]},

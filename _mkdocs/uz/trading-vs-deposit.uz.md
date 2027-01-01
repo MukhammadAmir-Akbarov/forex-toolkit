@@ -64,8 +64,8 @@ oching va oyiga `10%` kiriting — u «haqiqiy emas» va yillik ekvivalentni ko'
 
 ## Realistik treyding aslida nima beradi
 
-- Tajribali va intizomli treyder uchun oriyentir: **yiliga 20–40%** — va bu
-  ham drawdownlar, yomon oylar bilan birga va hech qanday kafolatsiz.
+- Barqaror savdo qiladigan ozchilik uchun **yiliga 20–40%** (oyiga 1.5–3%) —
+  allaqachon kuchli natija: drawdownlar, yomon oylar bilan va hech qanday kafolatsiz.
 - Birinchi yildagi yangi boshlovchi: **ko'pincha minusda**. ESMA ma'lumotlariga
   ko'ra, **chakana treyderlarning 74–89% pul yo'qotadi**.
 - Hatto 50% vinreyt va 1:1 xavf/foyda nisbati bilan yaxshi strategiya ham

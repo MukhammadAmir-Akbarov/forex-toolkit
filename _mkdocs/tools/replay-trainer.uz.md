@@ -51,7 +51,7 @@ widgets: [replay]
 
 !!! info "Klaviatura va qulaylik"
     Buy uchun **B**, Sell uchun **S**, o'tkazib yuborish uchun **Space** ni
-    bosing; darajalarni tanlash va siljitish uchun strelkalardan foydalaning.
+    bosing; darajalarni tanlash va siljitish uchun yo'nalish tugmalaridan foydalaning.
     Grafik ostida matnli tavsif va so'nggi shamlar jadvali mavjud. Ko'rinadigan
     kontur fokus grafikda ekanini bildiradi.
 

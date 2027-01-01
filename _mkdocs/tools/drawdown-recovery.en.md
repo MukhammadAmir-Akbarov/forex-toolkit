@@ -60,7 +60,7 @@ Example: a 20% drawdown → 80% remains → you need `20 / 80 × 100 = +25%` gai
 ## 🎯 What This Means
 
 1. **It is cheaper to avoid the hole than to climb out of it.** A −10% drawdown recovers almost symmetrically (+11.1%), while −50% demands a feat (+100%).
-2. **Risking 1–2% per trade is protection against deep drawdowns.** A streak of 10 consecutive stops at 1% risk is −10% of the account (recoverable). At 10% risk it is −65% (you need +186% to recover).
+2. **Risking no more than 1% per trade is protection against deep drawdowns.** A streak of 10 consecutive stops at 1% risk is −10% of the account (recoverable). At 10% risk it is −65% (you need +186% to recover).
 3. **After a drawdown, reduce risk — never raise it.** "Revenge trading" with a bigger lot is the most reliable way to turn −20% into −50%.
 
 ---
@@ -69,7 +69,7 @@ Example: a 20% drawdown → 80% remains → you need `20 / 80 × 100 = +25%` gai
 
 - [Risk of Ruin (Monte Carlo)](risk-of-ruin.md) — how drawdowns are distributed across scenarios
 - [WinRate × RR calculator](winrate-rr-calculator.md) — the expected value of your strategy
-- [Position calculator](position-calculator.md) — how to keep risk within 1–2%
+- [Position calculator](position-calculator.md) — how to keep risk within 1%
 - [LOT discipline](../practice/lot-discipline.md) — why lot size decides everything
 - [Trading psychology](../extras/psychology.md) — why the urge to win it back is so strong
 

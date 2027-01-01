@@ -346,7 +346,7 @@ widgets: [roadmap-diag]
       </div>
       <p class="fx-rm__goal">Analyse results, keep a trading journal, fix mistakes iteratively.</p>
       <div class="fx-rm__tags">
-        <span class="fx-rm__tag">Winrate > 50% · RR ≥ 1.5</span>
+        <span class="fx-rm__tag">Expectancy above 0 · RR ≥ 1.5</span>
         <a href="../journal/web-journal/" class="fx-rm__tag">Journal →</a>
         <a href="../tools/winrate-rr-calculator/" class="fx-rm__tag">WinRate × RR →</a>
       </div>
@@ -358,7 +358,7 @@ widgets: [roadmap-diag]
     <div class="fx-rm__badge" style="color:#ef4444;border-color:#ef4444;">?</div>
     <div class="fx-rm__card fx-rm__card--decision">
       <div class="fx-rm__header">
-        <div class="fx-rm__title">Level 5: Ready for real?</div>
+        <div class="fx-rm__title">Check: ready for real?</div>
       </div>
       <p class="fx-rm__goal">Take the final exam. If the score is below the bar — go back to level 4.</p>
       <div class="fx-rm__tags">
@@ -378,9 +378,9 @@ widgets: [roadmap-diag]
     <div class="fx-rm__card fx-rm__card--accent">
       <div class="fx-rm__header">
         <div class="fx-rm__title">Level 5: Real account</div>
-        <span class="fx-rm__time">$100–300</span>
+        <span class="fx-rm__time">cent or $500+</span>
       </div>
-      <p class="fx-rm__goal">Open a real account with a minimal deposit. 0.5% risk per trade, no exceptions.</p>
+      <p class="fx-rm__goal">Open a cent account, or a standard one from $500. 0.5% risk per trade, 1% at most. With less money, stay on demo.</p>
       <div class="fx-rm__tags">
         <span class="fx-rm__tag">0.5% risk · Micro lots</span>
         <a href="../extras/brokers-comparison/" class="fx-rm__tag">Brokers →</a>
@@ -425,17 +425,17 @@ widgets: [roadmap-diag]
 | 1. Read "How to use the project" | [Home](index.md) → [How to use](КАК-ПОЛЬЗОВАТЬСЯ.md) | 30 min |
 | 2. Understand structure: handbook, tools, strategies | [README](https://github.com/MukhammadAmir-Akbarov/forex-toolkit/blob/main/README.md) | 15 min |
 | 3. Take the 30-question readiness test | [Readiness test](tools/risk-profile.md) — right in the browser | 20 min |
-| 4. Install Python + dependencies | See [instructions](КАК-ПОЛЬЗОВАТЬСЯ.md) | 30 min |
+| 4. Install Python (optional: the site works without it) | See [instructions](КАК-ПОЛЬЗОВАТЬСЯ.md) | 30 min |
 
 ### ✅ Checkpoint
 
 - [ ] I know what **pip**, **lot**, **spread**, **leverage** mean
 - [ ] I understand that **74-89% lose money** in forex
 - [ ] The readiness test shows **> 50%**
-- [ ] **Python is installed**, `pytest` passes
+- [ ] If I installed Python: it **works**, `pytest` passes
 
 !!! danger "If test < 50%"
-    You should learn about **ETF / index investing** instead, not forex. See [Stocks basics](growth/stocks-basics.md). This isn't judgment — it's math.
+    It is too early for forex. First come an emergency fund and a [bank deposit](uz/trading-vs-deposit.md), then **ETF / index investing**: see [Stocks basics](growth/stocks-basics.md). This isn't judgment — it's math.
 
 ---
 
@@ -454,7 +454,7 @@ widgets: [roadmap-diag]
 | 2. Technical analysis with charts | [docs/technical-analysis.md](docs/technical-analysis.md) | ~3 hours |
 | 3. Glossary — note unfamiliar terms | [extras/glossary.md](extras/glossary.md) | as you read |
 | 4. FAQ — knock out big questions | [extras/faq.md](extras/faq.md) | 1 hour |
-| 5. Open a **demo account** at any regulated broker | See [Broker comparison](extras/brokers-comparison.md) | 30 min |
+| 5. Open a **demo account** at any regulated broker | See [Broker comparison](extras/brokers-comparison.md) and [Brokers for UZ](uz/brokers-uz.md) | 30 min |
 | 6. Get familiar with MT5 / TradingView interface | YouTube + practice | 2-3 hours |
 
 ### ✅ Checkpoint
@@ -479,7 +479,7 @@ widgets: [roadmap-diag]
 | Step | Where | Time |
 |---|---|---|
 | 1. Full **psychology** section | [extras/psychology.md](extras/psychology.md) | ~2 hours |
-| 2. **Anti-Tilt protocol** | [extras/anti-tilt-protocol.md](extras/anti-tilt-protocol.md) | 30 min |
+| 2. **Anti-Tilt protocol** — what to do when you lose control | [extras/anti-tilt-protocol.md](extras/anti-tilt-protocol.md) | 30 min |
 | 3. Fill in your **personal trading plan** | [extras/trading-plan-template.md](extras/trading-plan-template.md) | 1 hour |
 | 4. Master the **position calculator** | [Calculator](tools/position-calculator.md) | 15 min |
 | 5. **Daily routine** for a trader | [extras/daily-routine.md](extras/daily-routine.md) | 30 min |
@@ -498,7 +498,7 @@ widgets: [roadmap-diag]
 ## Level 3: First strategy
 
 !!! info "Goal"
-    Master **one strategy thoroughly**, make 30+ demo trades, **keep a journal**.
+    Master **one strategy thoroughly**, make 50+ demo trades, **keep a journal**.
 
 ⏱️ **Time**: 1-2 months. **Don't rush.**
 
@@ -511,12 +511,12 @@ widgets: [roadmap-diag]
 | 3. Download **real data** for EUR/USD | `python advanced/data_downloader.py --symbol EURUSD --years 2` | 10 min |
 | 4. Backtest with **realistic spread** | `python bot/backtest.py --csv data/EURUSD_1h.csv --spread-pips 2 --max-consecutive-losses 3` | 30 min |
 | 5. **Open the trading journal** | `python tools/journal_cli.py --help` | 5 min |
-| 6. **30+ demo trades** on the EMA50 strategy | Broker terminal | 1-2 months |
+| 6. **50+ demo trades** on the EMA50 strategy | Broker terminal | 1-2 months |
 | 7. **Every trade** in the journal with entry reason and emotions | `journal_cli.py add` | 5 min/trade |
 
 ### ✅ Checkpoint
 
-- [ ] My journal has **30+ entries** with entry descriptions
+- [ ] My journal has **50+ entries** with entry descriptions
 - [ ] I can run `journal_dashboard.py` and **read my own stats**
 - [ ] Win rate and Profit Factor are **stable** on demo
 - [ ] I **didn't break** my Trading Plan in the last 10 trades
@@ -563,11 +563,30 @@ widgets: [roadmap-diag]
 | Step | Where | Time |
 |---|---|---|
 | 1. Read **Demo vs Real** | [journal/demo-vs-real-comparison.md](journal/demo-vs-real-comparison.md) | 30 min |
-| 2. **Open a real account** for $100-300 | Same broker as your demo | 1-2 days (KYC) |
-| 3. Use **micro lots only** (0.01) | Terminal | — |
-| 4. **0.5% risk per trade** — no exceptions | Position calculator | every trade |
+| 2. **Open a real account**: a cent one for $100-300 or a standard one from $500 | Same broker as your demo | 1-2 days (KYC) |
+| 3. On a standard account, **micro lots only** (0.01) | Terminal | — |
+| 4. **0.5% risk per trade**, 1% at most — no exceptions | Position calculator | every trade |
 | 5. **First real trade** logged separately | `journal_cli.py add` | — |
 | 6. **30 real trades** with journal | 1-2 months | 5 min/trade |
+
+!!! warning "Why not $100–300 on a standard account"
+    The smallest trade on a standard account is 0.01 lot. On EUR/USD that is $0.10 per pip. This is the widest stop that fits the risk:
+
+    | Deposit | 1% risk | Stop at 0.01 lot | 0.5% risk | Stop at 0.01 lot |
+    |---|---|---|---|---|
+    | $100 | $1 | 10 pips | $0.50 | 5 pips |
+    | $300 | $3 | 30 pips | $1.50 | 15 pips |
+    | $500 | $5 | 50 pips | $2.50 | 25 pips |
+    | $1000 | $10 | 100 pips | $5 | 50 pips |
+
+    A usual stop is 30–50 pips, which is $3–5 per trade. With a $100 deposit that is 3–5%: the 1% rule is broken before you even enter. With $300 it is 1–1.7%: only the shortest of these stops fits the rule. Squeezing the stop to 5–15 pips does not help: an ordinary price swing will hit it.
+
+    Two options keep the rule:
+
+    - **A cent account.** Its lot is usually 100 times smaller, so 0.5% risk fits even with $100. The balance goes into the calculator in cents. The exact lot size is in the broker's terms.
+    - **Demo until you have $500 or more.** With $500, a 50-pip stop is exactly 1%. Keeping 0.5% with the same stop takes $1000.
+
+    This is a calculation, not advice on how much to deposit.
 
 !!! danger "Main rule for real money"
     **Don't trade money you need** for living, rent, or food.
@@ -577,7 +596,7 @@ widgets: [roadmap-diag]
 ### ✅ Checkpoint
 
 - [ ] I have **30+ real trades** in the journal
-- [ ] I **never exceeded 0.5% risk** on any trade
+- [ ] I **never exceeded 1% risk** on a trade and usually kept to 0.5%
 - [ ] Balance has **not dropped more than 15%**
 - [ ] I can **endure drawdowns** without emotional decisions
 

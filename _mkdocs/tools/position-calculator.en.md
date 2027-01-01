@@ -5,7 +5,7 @@ widgets: [_pip-math, position]
 # 📐 Position Size Calculator
 
 !!! abstract "Why this matters"
-    Position size is **the single biggest factor** in whether you survive in the market. If you risk 0.5% of your account per trade, you can lose 10 trades in a row and only lose 5%. If you risk 5%, that same 10-loss streak **wipes you out**.
+    Position size is **the single biggest factor** in whether you survive in the market. If you risk 0.5% of your account per trade, you can lose 10 trades in a row and only lose 5%. If you risk 5%, that same 10-loss streak **takes 40% of the account**, and you need +67% to get back.
 
     This calculator guarantees you risk **exactly** what you planned — no improvisation, no emotion.
 
@@ -149,7 +149,7 @@ Round            ←  down to 0.01 (broker minimum) so actual risk never
   <label>
     Risk per trade (%)
     <input type="number" id="pc-risk" value="0.5" min="0.01" max="10" step="any" autocomplete="off">
-    <span class="pc-meta">Beginner: 0.5%. Experienced: up to 2%.</span>
+    <span class="pc-meta">Beginner: 0.5%. Ceiling: 1%.</span>
   </label>
   <label>
     Stop-loss (pips)

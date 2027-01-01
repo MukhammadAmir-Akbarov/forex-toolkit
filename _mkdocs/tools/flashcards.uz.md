@@ -357,7 +357,7 @@
     {front:"Triangle",back:"Uchburchak. Ko'tariluvchi = ko'pincha yuqoriga yorilib chiqadi. Tushuvchi = ko'pincha pastga. Simmetrik = oldindan aytib bo'lmaydi.",tags:["technical","patterns"]},
     {front:"Flag",back:"Bayroq. Trend davomi patterni: kuchli impuls + qisqa konsolidatsiya.",tags:["technical","patterns"]},
     {front:"Fibonacci",back:"Orqaga chekinish darajalari: 23.6%, 38.2%, 50%, 61.8%, 78.6%. Orqaga chekinishda kirish zonalari sifatida ishlatiladi.",tags:["technical","levels"]},
-    {front:"Risk Reward (R:R)",back:"Xavf va foyda nisbati. R:R 1:2 = $1 xavf uchun $2 foydaga mo'ljallash. Yangi boshlovchi uchun minimum: 1:2.",tags:["risk","basic"]},
+    {front:"Risk Reward (R:R)",back:"Xavf va foyda nisbati. R:R 1:2 = $1 xavf uchun $2 foydaga mo'ljallash. Yangi boshlovchi uchun minimum: 1:1.5, maqsad: 1:2.",tags:["risk","basic"]},
     {front:"Win Rate",back:"Foydali savdolar ulushi. R:R 1:2 da ≥ 40% yaxshi.",tags:["risk","metrics"]},
     {front:"Profit Factor",back:"Jami foydalar / Jami zararlar. ≥ 1.5 yaxshi.",tags:["risk","metrics"]},
     {front:"Expectancy",back:"Bir savdoning kutilgan natijasi: (WR × O'rtacha foyda) − (LR × O'rtacha zarar). > 0 bo'lishi kerak.",tags:["risk","metrics"]},

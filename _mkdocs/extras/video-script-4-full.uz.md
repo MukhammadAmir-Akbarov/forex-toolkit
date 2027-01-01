@@ -54,7 +54,7 @@ Grafikda nima ko'rdim:
 
 Kirish paytida RSI(14) **[qiymat]** edi — na haddan tashqari sotib olingan, na haddan tashqari sotilgan holat. Bu mening **filtrimga mos: RSI 40 dan 65 gacha**.
 
-**Forex Factory kalendarini** tekshirdim — keyingi 2 soatda **qizil yangiliklar yo'q edi**. Hafta kuni — **[juma kechqurun emas]**.
+**Forex Factory kalendarini** tekshirdim — kirishdan 30 daqiqa oldin va keyin **qizil yangiliklar yo'q edi**. Hafta kuni — **[juma kechqurun emas]**.
 
 Tekshiruv ro'yxatidan o'tdim — **barcha 10 ta band bajarildi**.
 
@@ -68,7 +68,7 @@ Parametrlar:
 
 **Stopdagi piplar:** [N]
 **Maqsaddagi piplar:** [2×N]
-**R:R:** 1 ga 2 — bu men o'zimga ruxsat beradigan **minimum**.
+**R:R:** 1 ga 2 — bu mening **maqsadim**. 1 ga 1.5 dan pastiga o'zimga ruxsat bermayman.
 
 Pozitsiya hajmini **position_calculator.py** orqali hisobladim:
 - Depozit: **[N dollar]**

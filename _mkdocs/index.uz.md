@@ -11,7 +11,7 @@ widgets: [onboarding]
   <p class="fx-hero__eyebrow">O'quv loyihasi · Bepul · MIT litsenziya</p>
   <p class="fx-hero__subtitle">Forexni noldan o'rganish uchun to'liq kurs — nazariya, Python-asboblar,<br>savdo strategiyalari va amaliyot bir joyda.</p>
   <div class="fx-hero__cta">
-    <a href="../forex-guide/" class="md-button md-button--primary">O'qishni boshlash →</a>
+    <a href="forex-guide/" class="md-button md-button--primary">O'qishni boshlash →</a>
     <a href="https://github.com/MukhammadAmir-Akbarov/forex-toolkit" class="md-button" target="_blank" rel="noopener">GitHub ↗</a>
   </div>
   <div class="fx-hero__stats">
@@ -31,19 +31,19 @@ widgets: [onboarding]
     <div class="fx-feature-card__icon">📚</div>
     <div class="fx-feature-card__title">Nazariya</div>
     <p>25+ qo'llanma: «forex nima»dan boshlab texnik tahlil, savdo psixologiyasi va risk-menejmentgacha.</p>
-    <a href="../forex-guide/">Darslikni o'qish →</a>
+    <a href="forex-guide/">Darslikni o'qish →</a>
   </div>
   <div class="fx-feature-card">
     <div class="fx-feature-card__icon">🛠️</div>
     <div class="fx-feature-card__title">Asboblar</div>
     <p>30+ Python-asbob: lot va marja kalkulyatorlari, 8 ta juftlik uchun bektester, Monte Carlo va pattern-skaner.</p>
-    <a href="../tools/position-calculator/">Asboblarni ochish →</a>
+    <a href="tools/position-calculator/">Asboblarni ochish →</a>
   </div>
   <div class="fx-feature-card">
     <div class="fx-feature-card__icon">🎯</div>
     <div class="fx-feature-card__title">Amaliyot</div>
     <p>Unit-testli 6 ta strategiya, tarix bo'yicha mashq uchun Replay Trainer, yakuniy imtihon va savdo jurnali.</p>
-    <a href="../practice/trading-sessions/">Amaliyotni boshlash →</a>
+    <a href="practice/trading-sessions/">Amaliyotni boshlash →</a>
   </div>
 </div>
 
@@ -55,7 +55,7 @@ widgets: [onboarding]
     <div class="fx-path__icon">📖</div>
     <div class="fx-path__title">O'qi</div>
     <p>Nazariyani o'rgan — valyuta bozori asoslaridan strategiya va risk-menejmentgacha.</p>
-    <a href="../forex-guide/">Darslikni ochish →</a>
+    <a href="forex-guide/">Darslikni ochish →</a>
   </div>
   <div class="fx-path__arrow">›</div>
   <div class="fx-path__step">
@@ -63,7 +63,7 @@ widgets: [onboarding]
     <div class="fx-path__icon">🔢</div>
     <div class="fx-path__title">Hisobla</div>
     <p>Lot hajmi, marja va risk/foyda nisbatini hisoblash uchun kalkulyatorlardan foydalaning.</p>
-    <a href="../tools/position-calculator/">Kalkulyatorni ochish →</a>
+    <a href="tools/position-calculator/">Kalkulyatorni ochish →</a>
   </div>
   <div class="fx-path__arrow">›</div>
   <div class="fx-path__step">
@@ -71,7 +71,7 @@ widgets: [onboarding]
     <div class="fx-path__icon">🎮</div>
     <div class="fx-path__title">Mashq qil</div>
     <p>Replay Trainer yordamida tarixiy ma'lumotlarda haqiqiy pul xavfisiz ko'nikmalaringizni sinab ko'ring.</p>
-    <a href="../tools/replay-trainer/">Trenajoni ochish →</a>
+    <a href="tools/replay-trainer/">Trenajyorni ochish →</a>
   </div>
   <div class="fx-path__arrow">›</div>
   <div class="fx-path__step">
@@ -79,7 +79,7 @@ widgets: [onboarding]
     <div class="fx-path__icon">📓</div>
     <div class="fx-path__title">Yozib bor</div>
     <p>Savdo kundaligini yuring — natijalarni tahlil qiling va strategiyangizni doimiy takomillashtiring.</p>
-    <a href="../journal/web-journal/">Jurnalni ochish →</a>
+    <a href="journal/web-journal/">Jurnalni ochish →</a>
   </div>
 </div>
 
@@ -91,17 +91,17 @@ widgets: [onboarding]
 
     ---
 
-    Chop etish va oflayn o'qish uchun to'liq darslik PDF formatida.
+    Chop etish va oflayn o'qish uchun to'liq darslik PDF formatida, hozircha rus tilida.
 
-    [📥 PDF yuklab olish](https://github.com/MukhammadAmir-Akbarov/forex-toolkit/releases/latest/download/forex-handbook.pdf){ .md-button .md-button--primary }
+    [📥 PDF yuklab olish (rus tilida)](https://github.com/MukhammadAmir-Akbarov/forex-toolkit/releases/latest/download/forex-handbook.pdf){ .md-button .md-button--primary }
 
 -   📄 **Word-versiyasi** (962 KB)
 
     ---
 
-    O'sha darslikning tahrirlanadigan `.docx` formatidagi versiyasi.
+    O'sha darslikning tahrirlanadigan `.docx` formatidagi versiyasi, faqat rus tilida.
 
-    [📥 DOCX yuklab olish](https://github.com/MukhammadAmir-Akbarov/forex-toolkit/releases/latest/download/forex-guide-rus.docx){ .md-button }
+    [📥 DOCX yuklab olish (rus tilida)](https://github.com/MukhammadAmir-Akbarov/forex-toolkit/releases/latest/download/forex-guide-rus.docx){ .md-button }
 
 -   🛠️ **Manba kodi**
 
@@ -120,9 +120,8 @@ widgets: [onboarding]
     bo'lmagan pulingiz bilan savdo qilmang.
 
 !!! info "🌐 Til haqida"
-    Loyihaning asosiy tili — rus tili. Qolgan bo'limlar avtomatik ravishda
-    rus tiliga qaytariladi. Tarjimaga yordam berishni xohlaysizmi?
-    [GitHub'da PR oching](https://github.com/MukhammadAmir-Akbarov/forex-toolkit/pulls).
+    Barcha sahifalar o'zbek tilida bor. Tarjimada xato ko'rdingizmi?
+    [GitHub'da yozib qoldiring](https://github.com/MukhammadAmir-Akbarov/forex-toolkit/issues).
 
 ## 📜 Mas'uliyatdan ozod qilish
 

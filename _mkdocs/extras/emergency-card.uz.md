@@ -26,7 +26,7 @@
 
 ### Birinchi harakat: MT5 NI YOPISH
 ```
-1. Ochiq orderlarni saqlash (agar bo'lsa)
+1. Ochiq savdolarda SL turganini tekshirish (uni surmaslik)
 2. Terminalni yopish
 3. Bu kartani ochish
 ```
@@ -69,12 +69,18 @@
 
 ### O'zbekiston:
 
-```
-📞 Psixologik yordam liniyasi:          1187 (bepul, 24/7)
-📞 Anti-Drug Foundation (qaramliklar):  71-202-15-15
-📞 Tez yordam:                          103
-📞 Politsiya:                           102
-```
+- 📞 Favqulodda xizmatlarning yagona raqami: [112](tel:112)
+- 📞 Tez yordam: [103](tel:103)
+- 📞 Politsiya: [102](tel:102)
+- 📞 Sog'liqni saqlash vazirligi ishonch telefoni: [1003](tel:1003) — kecha-yu kunduz
+- 📞 Respublika ruhiy salomatlik markazi qoshidagi koll-markaz: [+998 55 515-45-65](tel:+998555154565) — kecha-yu kunduz, anonim
+
+> **O'zingga zarar yetkazish haqida o'ylar paydo bo'lsa — darhol 103 yoki 112 ga qo'ng'iroq qil va yolg'iz qolma.**
+
+Koll-markaz giyohvandlikka qaramlikda yordam berish uchun ochilgan, u yerda tibbiy va psixologik maslahat beriladi.
+O'yinga qaramlik bo'yicha alohida liniya topmadik — qayerga murojaat qilishni o'sha yerdan so'ra.
+
+_2027-yil yanvarda tekshirildi: [112](https://gov.uz/en/advice/502/document/3256), [103](https://gov.uz/uz/advice/63/document/1090), [102](https://gov.uz/ru/iiv), [1003](https://gov.uz/ru/ssv/pages/contacts). Koll-markaz raqami — [O'zA](https://uza.uz/posts/746307) xabariga ko'ra (2025-yil avgust), ish tartibi — [Sog'liqni saqlash vazirligi](https://gov.uz/uz/ssv/news/view/173769) (2026-yil avgust)._
 
 ### Xorijiy onlayn resurslar:
 
@@ -139,7 +145,7 @@ Hisobni to'liq yopadigan minimal depozit: $_______
 
 > Men inqirozning quyidagi belgilaridan birortasi bo'lganda ushbu kartadan foydalanishga majburiyat olaman:
 > - Ketma-ket 3+ zarar
-> - Kunda > 10% cho'kish
+> - Kunlik zarar limitimdan (3%) oshdi
 > - Savdo uchun qarz olish haqida fikrlar
 > - «Hoziroq qaytarib olish» istagi
 > - Men savdo qilishim **kerak** degan his
@@ -160,7 +166,7 @@ Inqiroz daqiqasida takrorlang:
 
 > **«Bu zarar — mingta nuqtadan bittasi. Intizom bitta savdodan muhimroq.»**
 
-> **«Pul qaytadi. Salomatlik, munosabatlar va ruhiyat — har doim ham emas.»**
+> **«Pul — bu faqat pul. Salomatlik, munosabatlar va ruhiyat undan qimmatroq.»**
 
 ---
 

@@ -198,7 +198,7 @@
 <div class="pretrade-widget">
 
 <div id="pt-item-0" class="pretrade-item" onclick="ptToggle(0)">
-  <input type="checkbox" id="pt-cb-0" onclick="event.stopPropagation(); ptToggle(0)">
+  <input type="checkbox" id="pt-cb-0" onclick="event.stopPropagation(); ptSync(0)">
   <div class="pretrade-item-text">
     <div class="pretrade-item-title">🛑 Stop-loss o'rnatilgan</div>
     <div class="pretrade-item-hint">SL darajasi kirishdan oldin aniqlanib, terminald o'rnatilgan — «xayolda» emas</div>
@@ -206,7 +206,7 @@
 </div>
 
 <div id="pt-item-1" class="pretrade-item" onclick="ptToggle(1)">
-  <input type="checkbox" id="pt-cb-1" onclick="event.stopPropagation(); ptToggle(1)">
+  <input type="checkbox" id="pt-cb-1" onclick="event.stopPropagation(); ptSync(1)">
   <div class="pretrade-item-text">
     <div class="pretrade-item-title">💰 Xavf ≤ depozitning 1%</div>
     <div class="pretrade-item-hint">Lot hajmi shunday hisoblanganki, bu savdodagi zarar hisobning 1% ini oshirmaydi</div>
@@ -214,7 +214,7 @@
 </div>
 
 <div id="pt-item-2" class="pretrade-item" onclick="ptToggle(2)">
-  <input type="checkbox" id="pt-cb-2" onclick="event.stopPropagation(); ptToggle(2)">
+  <input type="checkbox" id="pt-cb-2" onclick="event.stopPropagation(); ptSync(2)">
   <div class="pretrade-item-text">
     <div class="pretrade-item-title">🧮 Pozitsiya hajmi kalkulyator bilan hisoblangan</div>
     <div class="pretrade-item-hint">Lot kalkulyatordan olingan — «ko'z bilan» yoki «odatdagidek» emas</div>
@@ -222,7 +222,7 @@
 </div>
 
 <div id="pt-item-3" class="pretrade-item" onclick="ptToggle(3)">
-  <input type="checkbox" id="pt-cb-3" onclick="event.stopPropagation(); ptToggle(3)">
+  <input type="checkbox" id="pt-cb-3" onclick="event.stopPropagation(); ptSync(3)">
   <div class="pretrade-item-text">
     <div class="pretrade-item-title">😤 Bu qaytarib olish savdosi (revenge trade) emas</div>
     <div class="pretrade-item-hint">Men hozirgina stop oldim va «pulni qaytarib olmoqchiman» degan sababdan kirmayman</div>
@@ -230,15 +230,15 @@
 </div>
 
 <div id="pt-item-4" class="pretrade-item" onclick="ptToggle(4)">
-  <input type="checkbox" id="pt-cb-4" onclick="event.stopPropagation(); ptToggle(4)">
+  <input type="checkbox" id="pt-cb-4" onclick="event.stopPropagation(); ptSync(4)">
   <div class="pretrade-item-text">
     <div class="pretrade-item-title">📅 Iqtisodiy kalendar tekshirilgan</div>
-    <div class="pretrade-item-hint">Yaqin 30 daqiqada muhim yangiliklar yo'q (NFP, foiz stavkasi qarori, CPI va h.k.)</div>
+    <div class="pretrade-item-hint">Yaqin 30 daqiqada muhim yangiliklar yo'q va oxirgisidan keyin 30 daqiqa o'tgan (NFP, foiz stavkasi qarori, CPI va h.k.)</div>
   </div>
 </div>
 
 <div id="pt-item-5" class="pretrade-item" onclick="ptToggle(5)">
-  <input type="checkbox" id="pt-cb-5" onclick="event.stopPropagation(); ptToggle(5)">
+  <input type="checkbox" id="pt-cb-5" onclick="event.stopPropagation(); ptSync(5)">
   <div class="pretrade-item-text">
     <div class="pretrade-item-title">📋 Setu savdo rejasiga mos keladi</div>
     <div class="pretrade-item-hint">Bu kirish mening treyding-rejamda tasvirlangan. Men «yangi g'oya»ni shoshilinch savdoga solmayman</div>
@@ -246,15 +246,15 @@
 </div>
 
 <div id="pt-item-6" class="pretrade-item" onclick="ptToggle(6)">
-  <input type="checkbox" id="pt-cb-6" onclick="event.stopPropagation(); ptToggle(6)">
+  <input type="checkbox" id="pt-cb-6" onclick="event.stopPropagation(); ptSync(6)">
   <div class="pretrade-item-text">
     <div class="pretrade-item-title">📐 RR ≥ 1.5 (potensial foyda xavfdan 1.5× va undan ko'p)</div>
-    <div class="pretrade-item-hint">TP gacha masofa SL gacha masofadan kamida 1.5 marta uzun</div>
+    <div class="pretrade-item-hint">TP gacha masofa SL gacha masofadan kamida 1.5 marta uzun, maqsad — 2 marta</div>
   </div>
 </div>
 
 <div id="pt-item-7" class="pretrade-item" onclick="ptToggle(7)">
-  <input type="checkbox" id="pt-cb-7" onclick="event.stopPropagation(); ptToggle(7)">
+  <input type="checkbox" id="pt-cb-7" onclick="event.stopPropagation(); ptSync(7)">
   <div class="pretrade-item-text">
     <div class="pretrade-item-title">🔢 Kunlik savdolar limiti oshirilmagan</div>
     <div class="pretrade-item-hint">Bugun kunlik maksimal savdolar soniga hali yetganim yo'q (odatda kuniga 2–3 ta maksimum)</div>
@@ -299,20 +299,26 @@
   var KEY_GREEN = 'ftk-pretrade-greenattempts';
 
   function getCount(key) {
-    return parseInt(localStorage.getItem(key) || '0', 10);
+    try { return parseInt(localStorage.getItem(key) || '0', 10) || 0; } catch (e) { return 0; }
   }
 
   function incCount(key) {
-    localStorage.setItem(key, getCount(key) + 1);
+    // Без try запрет хранилища оставлял человека без вердикта.
+    try { localStorage.setItem(key, getCount(key) + 1); } catch (e) {}
+  }
+
+  function ptSync(idx) {
+    var cb = document.getElementById('pt-cb-' + idx);
+    document.getElementById('pt-item-' + idx).classList.toggle('checked', cb.checked);
   }
 
   function ptToggle(idx) {
     var cb = document.getElementById('pt-cb-' + idx);
-    var item = document.getElementById('pt-item-' + idx);
     cb.checked = !cb.checked;
-    item.classList.toggle('checked', cb.checked);
+    ptSync(idx);
   }
 
+  window.ptSync = ptSync;
   window.ptToggle = ptToggle;
 
   window.ptCheck = function () {
@@ -422,7 +428,7 @@ Stop oldingiz — «pulni hoziroq qaytarib olish» istagi paydo bo'ldimi? Bu **r
 
 ### 5. Iqtisodiy kalendar
 
-NFP, FRS qarori, CPI — bu «yadroviy» yangiliklar. Chiqish paytida spred kengayadi, stoplar sirpanadi. Yangi boshlovchilarga — yirik yangiliklar chiqishidan **15–30 daqiqa oldin va keyin savdo qilmang**.
+NFP, FRS qarori, CPI — bu «yadroviy» yangiliklar. Chiqish paytida spred kengayadi, stoplar sirpanadi. Shuning uchun yirik yangiliklardan **30 daqiqa oldin va 30 daqiqa keyin yangi savdo ochmang**.
 
 !!! tip "Qayerda ko'rish mumkin"
     [Investing.com/economic-calendar](https://www.investing.com/economic-calendar/) yoki [ForexFactory.com](https://www.forexfactory.com/calendar) — bepul, «High Impact» hodisalarini filtrlang.
@@ -472,7 +478,7 @@ SAVDO OLDIDAN TEKSHIRUV RO'YXATI — qisqacha
 ☐  Xavf ≤ depozitning 1%
 ☐  Lot kalkulyator bilan hisoblangan
 ☐  Bu qaytarib olish EMAS
-☐  Yangiliklar tekshirilgan (hodisagacha ≥ 30 daqiqa)
+☐  Yangiliklar tekshirilgan (hodisadan ≥ 30 daqiqa oldin va keyin)
 ☐  Setu savdo rejasida mavjud
 ☐  RR ≥ 1.5
 ☐  Kunlik savdolar limiti oshirilmagan

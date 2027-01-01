@@ -62,7 +62,7 @@ A dangerous idea also turns up in traders' practice:
 | Reaction to news (NFP, CPI, FOMC) | moderate | **very strong** |
 | Geopolitical impact | weak | **strong** (wars, crises) |
 | Correlation with DXY (USD index) | **inverse**, very tight | **inverse**, weaker |
-| Active hours (UTC) | 8:00-17:00 | **13:00-22:00** (London+NY) |
+| Active hours (UTC, winter; one hour earlier in summer) | 08:00–17:00 (London) | **13:00–22:00** (New York) |
 | Correlation with equities | low | **inverse** during crises |
 | Seasonality | weak | **strong** (stronger in winter/spring) |
 
@@ -81,7 +81,7 @@ From the channel's 2024 statistics:
 
 ```mermaid
 gantt
-    title XAUUSD activity throughout the day (UTC)
+    title XAUUSD activity throughout the day (UTC, winter)
     dateFormat HH:mm
     axisFormat %H:%M
 
@@ -93,17 +93,17 @@ gantt
     After NY close :22:00, 24:00
 ```
 
-**Peak activity:** 13:00-17:00 UTC (when both London and New York are trading simultaneously).
+**Peak activity:** when both London and New York are trading simultaneously — 13:00–17:00 UTC = 18:00–22:00 Tashkent in winter, 12:00–16:00 UTC = 17:00–21:00 Tashkent in summer.
 
 ### By news event (what moves gold)
 
 | Event | Impact | When |
 |---|---|---|
-| **NFP** (Non-Farm Payrolls) | 🔴 Enormous | 1st Friday of the month, 12:30 UTC |
-| **CPI** (US inflation) | 🔴 Enormous | ~10th–15th, 12:30 UTC |
-| **FOMC** (Fed meeting) | 🔴 Enormous | 8 times a year, 18:00 UTC |
-| **Powell speech** | 🔴 Enormous | as scheduled |
-| **GDP** (US GDP) | 🟠 Strong | quarterly, 12:30 UTC |
+| **NFP** (Non-Farm Payrolls) | 🔴 Enormous | 1st Friday of the month, winter 13:30 UTC (18:30 Tashkent), summer 12:30 UTC (17:30) |
+| **CPI** (US inflation) | 🔴 Enormous | ~10th–15th, winter 13:30 UTC (18:30 Tashkent), summer 12:30 UTC (17:30) |
+| **FOMC** (Fed meeting) | 🔴 Enormous | 8 times a year, winter 19:00 UTC (00:00 Tashkent), summer 18:00 UTC (23:00) |
+| **Fed Chair speech** | 🔴 Enormous | as scheduled |
+| **GDP** (US GDP) | 🟠 Strong | quarterly, winter 13:30 UTC (18:30 Tashkent), summer 12:30 UTC (17:30) |
 | **PPI** (US PPI) | 🟡 Moderate | ~12th–15th |
 | **Core PCE** | 🟡 Moderate | ~25th–30th |
 | **ADP** (employment) | 🟢 Weak | the day before NFP |
@@ -201,15 +201,15 @@ More detail: [Data and signal sources](../extras/market-data-sources.md)
     "explain": "No 'feel for the instrument' cancels the math: risk ≤ 1% of the deposit, position size is calculated from the stop-loss."
   },
   {
-    "q": "During which hours (UTC) is gold most active?",
+    "q": "During which hours (UTC, winter) is gold most active?",
     "options": [
       "00:00–06:00",
-      "13:00–22:00 — the London/New York overlap",
+      "13:00–17:00 — the London/New York overlap",
       "22:00–07:00",
       "The same around the clock"
     ],
     "answer": 1,
-    "explain": "Gold's main moves happen in London and especially during the New York overlap."
+    "explain": "Gold's main moves happen in London and especially during the New York overlap (one hour earlier in summer: 12:00–16:00 UTC)."
   }
 ]
 </script>

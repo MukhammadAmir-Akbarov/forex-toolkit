@@ -12,18 +12,21 @@ widgets: [sessions, chapter-quiz]
 
 ## To'rtta sessiya
 
-| Sessiya | Soatlar (UTC) | Toshkent (UTC+5) | Xarakter |
-|---|---|---|---|
-| 🇦🇺 Sidney | 22:00–07:00 | 03:00–12:00 | Tinch, haftani ochadi |
-| 🇯🇵 Tokio (Osiyo) | 00:00–09:00 | 05:00–14:00 | JPY, AUD; o'rtacha |
-| 🇬🇧 London (Evropa) | 08:00–17:00 | 13:00–22:00 | Eng yuqori hajm, tor spredlar |
-| 🇺🇸 Nyu-York (AQSh) | 13:00–22:00 | 18:00–03:00 | Yuqori o'zgaruvchanlik, AQSh yangiliklari |
+| Sessiya | Qish, UTC | Qish, Toshkent | Yoz, UTC | Yoz, Toshkent | Xarakter |
+|---|---|---|---|---|---|
+| 🇦🇺 Sidney | 21:00–06:00 | 02:00–11:00 | 22:00–07:00 | 03:00–12:00 | Tinch, haftani ochadi |
+| 🇯🇵 Tokio (Osiyo) | 00:00–09:00 | 05:00–14:00 | 00:00–09:00 | 05:00–14:00 | JPY, AUD; o'rtacha |
+| 🇬🇧 London (Evropa) | 08:00–17:00 | 13:00–22:00 | 07:00–16:00 | 12:00–21:00 | Eng yuqori hajm, tor spredlar |
+| 🇺🇸 Nyu-York (AQSh) | 13:00–22:00 | 18:00–03:00 | 12:00–21:00 | 17:00–02:00 | Yuqori o'zgaruvchanlik, AQSh yangiliklari |
 
 !!! warning "Yozgi vaqt (DST)"
-    London va Nyu-York yozgi/qishgi vaqtga o'tishda **bir soatga siljiydi**
-    (O'zbekistonda bunday o'tish yo'q). Shuning uchun yuqoridagi soatlar ±1 soat taxminiy
-    ko'rsatkich. Quyidagi vidjet haqiqiy UTC va sizning vaqt mintaqangizga qarab
-    avtomatik hisoblab beradi.
+    Toshkent — yil bo'yi UTC+5. London va Nyu-York soatlarini o'zgartiradi, shuning uchun
+    yozda ikkala sessiya ham Toshkent vaqti bilan **bir soat oldin** boshlanadi. Tokio
+    soatini o'zgartirmaydi. Sidneyda yoz va qish teskari, shuning uchun u boshqa tomonga siljiydi.
+
+    Soatlar turli kunlarda o'zgartiriladi: Nyu-York — martning ikkinchi yakshanbasi va noyabrning
+    birinchi yakshanbasida, London — mart va oktabrning oxirgi yakshanbasida. Shu sanalar
+    orasida Nyu-York yozgi jadvalda, London esa qishkisida ishlaydi.
 
 ---
 
@@ -58,9 +61,11 @@ widgets: [sessions, chapter-quiz]
 
 Eng kuchli harakatlar **ikki sessiya bir vaqtda ochiq** bo'lganda yuz beradi:
 
-- **London + Nyu-York** (13:00–17:00 UTC / 18:00–22:00 Toshkent) — **asosiy deraza**.
+- **London + Nyu-York** — **asosiy oyna**: qishda 13:00–17:00 UTC = Toshkentda 18:00–22:00,
+  yozda 12:00–16:00 UTC = Toshkentda 17:00–21:00.
   Maksimal hajm, eng tor spredlar, EUR/USD, GBP/USD bo'yicha eng yaxshi likvidlik.
-- **Tokio + London** (08:00–09:00 UTC) — qisqa deraza, Evropa ochilishini jonlantiradi.
+- **Tokio + London** — qisqa oyna, Evropa ochilishini jonlantiradi: qishda 08:00–09:00 UTC =
+  Toshkentda 13:00–14:00, yozda 07:00–09:00 UTC = Toshkentda 12:00–14:00.
 
 Vaqtingiz cheklangan bo'lsa — **London/Nyu-York kesishishida** savdo qiling. Major
 juftliklar bo'yicha kunlik o'zgaruvchanlikning asosiy qismi aynan shu vaqtga to'g'ri keladi.
@@ -75,12 +80,12 @@ juftliklar bo'yicha kunlik o'zgaruvchanlikning asosiy qismi aynan shu vaqtga to'
 
 ## Amaliy xulosalar
 
-1. **Osiyo sessiyasi EUR/GBP major juftliklari uchun tinch.** Flätni va soxta yorilishlarni
+1. **Osiyo sessiyasi EUR/GBP major juftliklari uchun tinch.** Flatni va soxta yorilishlarni
    o'tkazib yuborishingiz mumkin.
-2. **Juma yopilishida va Dushanba ochilishida savdo qilmang** — spredlar kengroq, gaplar
+2. **Juma yopilishida va Dushanba ochilishida savdo qilmang** — spredlar kengroq, geplar
    bo'ladi.
-3. **AQSh yangiliklari Nyu-York sessiyasida chiqadi** — [kalendarni](../docs/technical-analysis.md)
-   tekshiring va relizdan oldin pozitsiyaga kirmang.
+3. **AQSh yangiliklari Nyu-York sessiyasida chiqadi** — [kalendarni](news-trading-protocol.md#2-iqtisodiy-kalendar--oqish-usuli)
+   tekshiring va relizdan 30 daqiqa oldin va 30 daqiqa keyin savdo ochmang.
 4. **Tor spred = kam xarajat.** London/Nyu-York ga kirish tinch Osiyo sessiyasiga qaraganda
    arzonroq. Farqni [xarajat kalkulyatorida](../tools/cost-calculator.md) hisoblang.
 
@@ -99,12 +104,12 @@ juftliklar bo'yicha kunlik o'zgaruvchanlikning asosiy qismi aynan shu vaqtga to'
     "q": "Qaysi sessiya kesishmasi hajm va volatillik bo'yicha asosiy oyna?",
     "options": [
       "Tokio + Sidney",
-      "London + Nyu-York (13:00–17:00 UTC)",
+      "London + Nyu-York (qishda 13:00–17:00 UTC, yozda 12:00–16:00)",
       "Sidney + Tokio",
       "Nyu-York + Sidney"
     ],
     "answer": 1,
-    "explain": "London/Nyu-York kesishmasi — maksimal hajm, tor spredlar va EUR/USD, GBP/USD bo'yicha eng yaxshi likvidnost."
+    "explain": "London/Nyu-York kesishmasi — maksimal hajm, tor spredlar va EUR/USD, GBP/USD bo'yicha eng yaxshi likvidlik."
   },
   {
     "q": "Nega London va Nyu-York soatlari ±1 soatga «suzadi»?",
@@ -115,7 +120,7 @@ juftliklar bo'yicha kunlik o'zgaruvchanlikning asosiy qismi aynan shu vaqtga to'
       "Bayram kunlari"
     ],
     "answer": 2,
-    "explain": "DST tufayli sessiyalar Toshkentga nisbatan bir soatga siljiydi; sahifadagi vidjet real UTC bo'yicha avtomatik hisoblaydi."
+    "explain": "DST tufayli sessiyalar Toshkentga nisbatan bir soatga siljiydi: London qishda 13:00 da, yozda 12:00 da ochiladi."
   },
   {
     "q": "Osiyo sessiyasi uchun nima xos?",

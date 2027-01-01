@@ -11,8 +11,9 @@ widgets: [chapter-quiz]
 
 !!! danger "Risk warning"
     News trading involves **extreme volatility**, spread widening, slippage, and gaps.
-    Beginners are advised **NOT to trade** within 30 minutes before/after major releases
-    until accumulating 3+ months of demo account experience.
+    **Do not open a new trade within 30 minutes before and 30 minutes after** a major release
+    (NFP, rate decision, CPI). Close or reduce an already open one in advance, and do not move
+    its stop further away. Until you have 3+ months of demo experience, do not trade news at all.
 
 ---
 
@@ -117,8 +118,8 @@ Actual:    220K  ← real value (appears at release time)
 ### Strategy A: "Wait for the dust to settle" (recommended for beginners)
 
 ```
-1. News released at 13:30 UTC
-2. Wait 5–15 minutes (spread normalizes, noise settles)
+1. News released (for example at 13:30 UTC = 18:30 Tashkent)
+2. Wait 30 minutes (spread normalizes, noise settles)
 3. Look at the DIRECTION of the impulse
 4. Enter in the direction of the impulse on a pullback (Limit order)
 5. SL — behind the opposite extreme of the first 5 minutes
@@ -139,6 +140,9 @@ Advantage: less slippage risk, trading the fact rather than the forecast.
     If both orders trigger (first one direction, then reversal) — loss × 2.
     **Always set SL** for each order. Don't use on pairs with wide spreads.
 
+    This setup breaks the "30 minutes before and 30 minutes after" rule: the trade opens at the
+    very moment of the news. It is not for beginners — it is here to understand, not to copy.
+
 ### Strategy C: Positional trading on the central bank cycle (advanced)
 
 If the Fed has been raising rates for several months → upward USD trend is sustained.
@@ -148,7 +152,7 @@ No need to trade every meeting — just trade **in the direction of the rate tre
 
 ## 5. NFP (Non-Farm Payrolls) Tactics
 
-NFP is the most important monthly US report. Released **first Friday of each month at 13:30 UTC**.
+NFP is the most important monthly US report. Released on the **first Friday of each month**: 13:30 UTC = 18:30 Tashkent in winter, 12:30 UTC = 17:30 Tashkent in summer.
 
 ### EUR/USD behavior around NFP:
 
@@ -161,13 +165,17 @@ At release: 50–200 pip move in 1–3 seconds
 
 ### NFP Protocol:
 
-1. **13:00 UTC** — check open positions. If any — close or set tight SL.
-2. **13:25 UTC** — don't open new positions. Spread already widening.
-3. **13:30 UTC** — DO NOTHING. Watch the data.
-4. **13:32–13:35 UTC** — wait for the "first shakeout" (false move in opposite direction).
-5. **13:35–13:45 UTC** — enter in the direction of the **second** move with Limit order on pullback.
+The times below are for winter. In summer everything is one hour earlier.
+
+NFP comes out on a Friday, and by the checklist a beginner opens no trades on Friday after 18:00 Tashkent time. So a beginner only watches here. Step 5 is for those who have more than 3 months on demo and have written this exception into their trading plan in advance.
+
+1. **Before 13:00 UTC (18:00 Tashkent)** — check open positions. If any — close or reduce them. Do not move the stop further away.
+2. **13:00–13:30 UTC (18:00–18:30 Tashkent)** — don't open new positions. Spread already widening.
+3. **13:30 UTC (18:30 Tashkent)** — DO NOTHING. Watch the data.
+4. **13:30–14:00 UTC (18:30–19:00 Tashkent)** — wait: the "first shakeout" (false move in opposite direction) passes and the second move begins.
+5. **After 14:00 UTC (19:00 Tashkent)** — enter in the direction of the **second** move with Limit order on pullback.
 6. **SL** — below/above the low/high of the first 10 minutes post-release.
-7. **TP** — 1.5–2× the SL (min RR 1:1.5).
+7. **TP** — 1.5–2× the SL (min RR 1:1.5, target 1:2).
 
 !!! success "Successful NFP example"
     ```
@@ -183,7 +191,8 @@ At release: 50–200 pip move in 1–3 seconds
 
 ## 6. FOMC (Fed Meeting) Tactics
 
-FOMC — **8 times per year**, usually Wednesday. Decision at 18:00 UTC, press conference at 18:30 UTC.
+FOMC — **8 times per year**, usually Wednesday. The decision comes at 19:00 UTC = 00:00 Tashkent (already Thursday) in winter
+and at 18:00 UTC = 23:00 Tashkent in summer. The press conference starts 30 minutes after the decision.
 
 ### Three reaction scenarios:
 
@@ -195,14 +204,14 @@ FOMC — **8 times per year**, usually Wednesday. Decision at 18:00 UTC, press c
 
 ### Press conference nuance:
 
-First reaction (18:00 UTC) — to the **rate decision itself**.
-Second reaction (18:30 UTC+) — to **the Chair's words** (Powell).
+First reaction (immediate) — to the **rate decision itself**.
+Second reaction (30 minutes later and beyond) — to **the Fed Chair's words**.
 
-Sometimes they go in **opposite directions**: rate held (neutral), but Powell said "ready to cut"
+Sometimes they go in **opposite directions**: rate held (neutral), but the Chair said "ready to cut"
 → USD falls.
 
 !!! tip "How to trade FOMC"
-    No need to trade at 18:00. Best time — **20–30 minutes after the press conference**,
+    No need to trade at the moment of the decision. Best time — **30 minutes after the press conference or later**,
     when the market has processed the information. Spread normalized, direction visible.
 
 ---
@@ -220,7 +229,7 @@ Then price fell to 1.0760 — but you're already out
 
 ### SL rules for news:
 
-1. **Increase SL** before news by at least 1.5× normal
+1. **Do not move the stop of an open trade further away** before news — close or reduce the position. If you enter after the release, set the SL 1.5× wider than normal from the start and cut the lot so the risk in money does not grow
 2. **Never place SL exactly on a level** — always behind it (+3–5 pip buffer)
 3. **OCO (One Cancels Other)** — if placing both sides, both need SL
 4. **Don't expect "good" fills** — with wide spread, accept reality
@@ -230,9 +239,9 @@ Then price fell to 1.0760 — but you're already out
 ## 8. Pre-Entry Checklist
 
 - [ ] Have I checked the economic calendar for the next 4 hours?
-- [ ] Have I closed open positions or moved stops further away?
+- [ ] Have I closed or reduced open positions? (I do not move the stop further away)
 - [ ] Do I know the forecast and what "good" and "bad" numbers look like?
-- [ ] Am I waiting 5–15 minutes after the release before entering?
+- [ ] Am I waiting 30 minutes after the release before entering?
 - [ ] Does my SL account for wider spread (+30–50% of normal)?
 - [ ] Is position size reduced (max 0.5% of account per trade)?
 - [ ] Do I have a plan "B" if price goes the other way?
@@ -281,7 +290,7 @@ Then price fell to 1.0760 — but you're already out
       "Trade the maximum lot — the move is guaranteed",
       "SELL only on NFP",
       "Enter the very second of the release while price is fast",
-      "Don't trade ±30 minutes around it until you have 3+ months of demo experience"
+      "Don't open trades within 30 minutes before and 30 minutes after the release"
     ],
     "answer": 3,
     "explain": "News means extreme volatility, gaps and slippage. First comes demo and observation, not battle."

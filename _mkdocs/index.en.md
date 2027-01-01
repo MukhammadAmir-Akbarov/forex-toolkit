@@ -11,7 +11,7 @@ widgets: [onboarding]
   <p class="fx-hero__eyebrow">Educational project · Free · MIT License</p>
   <p class="fx-hero__subtitle">A complete forex course from scratch — theory, Python tools,<br>trading strategies and practice in one place.</p>
   <div class="fx-hero__cta">
-    <a href="../forex-guide/" class="md-button md-button--primary">Start Learning →</a>
+    <a href="forex-guide/" class="md-button md-button--primary">Start Learning →</a>
     <a href="https://github.com/MukhammadAmir-Akbarov/forex-toolkit" class="md-button" target="_blank" rel="noopener">GitHub ↗</a>
   </div>
   <div class="fx-hero__stats">
@@ -31,19 +31,19 @@ widgets: [onboarding]
     <div class="fx-feature-card__icon">📚</div>
     <div class="fx-feature-card__title">Theory</div>
     <p>25+ guides: from "what is forex" to advanced technical analysis, trading psychology and risk management.</p>
-    <a href="../forex-guide/">Read the handbook →</a>
+    <a href="forex-guide/">Read the handbook →</a>
   </div>
   <div class="fx-feature-card">
     <div class="fx-feature-card__icon">🛠️</div>
     <div class="fx-feature-card__title">Tools</div>
     <p>30+ Python tools: position and margin calculators, backtester on 8 pairs, Monte Carlo simulator and pattern scanner.</p>
-    <a href="../tools/position-calculator/">Open tools →</a>
+    <a href="tools/position-calculator/">Open tools →</a>
   </div>
   <div class="fx-feature-card">
     <div class="fx-feature-card__icon">🎯</div>
     <div class="fx-feature-card__title">Practice</div>
     <p>6 strategies with unit tests, Replay Trainer for historical practice, a final exam and a trade journal with analytics.</p>
-    <a href="../practice/trading-sessions/">Start practicing →</a>
+    <a href="practice/trading-sessions/">Start practicing →</a>
   </div>
 </div>
 
@@ -55,7 +55,7 @@ widgets: [onboarding]
     <div class="fx-path__icon">📖</div>
     <div class="fx-path__title">Read</div>
     <p>Study the theory — from currency market basics to strategies and risk management.</p>
-    <a href="../forex-guide/">Open handbook →</a>
+    <a href="forex-guide/">Open handbook →</a>
   </div>
   <div class="fx-path__arrow">›</div>
   <div class="fx-path__step">
@@ -63,7 +63,7 @@ widgets: [onboarding]
     <div class="fx-path__icon">🔢</div>
     <div class="fx-path__title">Calculate</div>
     <p>Use calculators to size lots, compute margin and evaluate your risk-to-reward ratio.</p>
-    <a href="../tools/position-calculator/">Open calculator →</a>
+    <a href="tools/position-calculator/">Open calculator →</a>
   </div>
   <div class="fx-path__arrow">›</div>
   <div class="fx-path__step">
@@ -71,7 +71,7 @@ widgets: [onboarding]
     <div class="fx-path__icon">🎮</div>
     <div class="fx-path__title">Practice</div>
     <p>Test your skills on historical data with Replay Trainer — no real money at risk.</p>
-    <a href="../tools/replay-trainer/">Open trainer →</a>
+    <a href="tools/replay-trainer/">Open trainer →</a>
   </div>
   <div class="fx-path__arrow">›</div>
   <div class="fx-path__step">
@@ -79,7 +79,7 @@ widgets: [onboarding]
     <div class="fx-path__icon">📓</div>
     <div class="fx-path__title">Journal</div>
     <p>Keep a trade journal — analyse results and steadily improve your strategy over time.</p>
-    <a href="../journal/web-journal/">Open journal →</a>
+    <a href="journal/web-journal/">Open journal →</a>
   </div>
 </div>
 
@@ -93,15 +93,15 @@ widgets: [onboarding]
 
     The complete handbook in PDF for printing and offline reading.
 
-    [📥 Download PDF](https://github.com/MukhammadAmir-Akbarov/forex-toolkit/releases/latest/download/forex-handbook.pdf){ .md-button .md-button--primary }
+    [📥 Download PDF](https://github.com/MukhammadAmir-Akbarov/forex-toolkit/releases/latest/download/forex-handbook-en.pdf){ .md-button .md-button--primary }
 
 -   📄 **Word version** (962 KB)
 
     ---
 
-    The same handbook in editable `.docx` format.
+    The handbook in editable `.docx` format, in Russian only.
 
-    [📥 Download DOCX](https://github.com/MukhammadAmir-Akbarov/forex-toolkit/releases/latest/download/forex-guide-rus.docx){ .md-button }
+    [📥 Download DOCX (Russian)](https://github.com/MukhammadAmir-Akbarov/forex-toolkit/releases/latest/download/forex-guide-rus.docx){ .md-button }
 
 -   🛠️ **Source code**
 

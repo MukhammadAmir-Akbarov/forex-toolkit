@@ -68,7 +68,7 @@ Minimum 0.01 lot. Agar hisoblash undan kichik natija bersa (kichik depozit + kat
 ### Ogohlantirishlar
 
 - ⚠️ Agar real xavf rejalanganidan katta bo'lsa (yaxlitlash tufayli) — pozitsiyani qo'lda kamaytirish taklif qilinadi.
-- ⚠️ Agar real xavf depozitning 2% dan oshsa — yangi boshlovchilar uchun bu ko'p ekanligiga doir ogohlantirish chiqadi.
+- ⚠️ Agar real xavf depozitning 1% idan oshsa — bu yangi boshlovchi qoidasidan yuqori ekani haqida ogohlantirish chiqadi.
 
 ---
 

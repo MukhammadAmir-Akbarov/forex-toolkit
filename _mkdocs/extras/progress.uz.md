@@ -613,7 +613,7 @@ document.addEventListener('DOMContentLoaded', ftkRender);
     Haftada bir marta marafondan ko'ra kuniga bir kun o'qish yaxshiroq. Strik — muntazamlik haqida, hajm haqida emas.
 
 !!! info "Ma'lumotlar brauzerda saqlanadi"
-    Brauzer keshini tozalasangiz yoki boshqa brauzerga o'tsangiz — taraqqiyot ko'chib o'tmaydi. Qo'lda saqlash shart emas: har o'zgarishda avtomatik sodir bo'ladi.
+    Har bir belgi o'zi saqlanadi. Lekin brauzer ma'lumotlarini tozalasangiz yoki boshqa brauzerga o'tsangiz, taraqqiyot o'zi ko'chib o'tmaydi. Oldindan [kabinetda](dashboard.md) zaxira nusxani yuklab oling va yangi brauzerda uni tiklang: bu belgilar nusxada bor.
 
 ---
 

@@ -33,7 +33,7 @@ widgets: [news-sim]
     "situation": "You have no open positions. You have six months of demo behind you, and your trading plan has a rule for entering on news. The number is much better than forecast, EUR/USD fell 60 pips in 10 seconds — you want to sell right now.",
     "options": [
       {"text": "Sell at market immediately while it is falling", "verdict": "bad", "why": "In these seconds the spread is at its widest, and a market order will be filled with 5–30 pips of slippage. You are selling at the very bottom of the panic."},
-      {"text": "Wait 5–15 minutes for the pullback to pass and the spread to narrow, then enter with a limit order according to your system", "verdict": "best", "why": "The «Wait for the dust to settle» strategy from the protocol: the direction is already visible, and the price and spread become fair."},
+      {"text": "Wait 30 minutes for the pullback to pass and the spread to narrow, then enter with a limit order according to your system", "verdict": "best", "why": "The «Wait for the dust to settle» strategy from the protocol: the direction is already visible, and the price and spread become fair."},
       {"text": "Skip this release and just watch", "verdict": "ok", "why": "Safe and useful. But you do have a rule for entering on news, and entering after the pullback according to the protocol is also acceptable."},
       {"text": "Open a double lot: the move is guaranteed, after all", "verdict": "bad", "why": "There are no guarantees: within 1–5 minutes price often pulls back 30–50% of the first move. A double lot on such a pullback means a double loss."}
     ],
@@ -109,7 +109,7 @@ real news: demo and observation first. Dangerous moves automatically go into the
 
 1. **Before red-flag news, close the position** or at least move it to
    breakeven — and remember that a stop at the release can be filled with slippage.
-2. **At the moment of the release, do nothing.** Enter 5–15 minutes later, on the
+2. **At the moment of the release, do nothing.** Enter no sooner than 30 minutes later, on the
    pullback, with a limit order, following your system's rules.
 3. **Central bank promises, polls and rumours are not a guarantee.** Size is
    calculated to survive a price gap, not only the stop being triggered.

@@ -130,7 +130,7 @@ Key words in CB rhetoric:
 ### Event entry structure
 
 ```
-Friday, June 7, 13:30 UTC
+Friday, June 7, 12:30 UTC (17:30 Tashkent)
 🔴 USD  Non-Farm Employment Change
          Previous: 175K
          Forecast:  185K
@@ -180,7 +180,7 @@ Rate cut → currency less attractive → rate falls
 
 ### Non-Farm Payrolls (NFP)
 
-Released **first Friday of each month, 13:30 UTC**.
+Released on the **first Friday of each month**: 13:30 UTC = 18:30 Tashkent in winter, 12:30 UTC = 17:30 Tashkent in summer.
 Shows **how many jobs were created** in the month (excluding agriculture).
 
 ```
@@ -315,7 +315,7 @@ Technicals say: EUR/USD at key resistance, RSI overbought
       "On the last trading day of the month"
     ],
     "answer": 0,
-    "explain": "NFP is released on the first Friday of the month at 13:30 UTC. It shows how many jobs the US economy created that month."
+    "explain": "NFP is released on the first Friday of the month: 13:30 UTC (18:30 Tashkent) in winter, 12:30 UTC (17:30) in summer. It shows how many jobs the US economy created that month."
   },
   {
     "q": "Markets are in Risk OFF mode (fear, flight from risk). What usually strengthens?",

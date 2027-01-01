@@ -146,11 +146,11 @@ Spread = 0.3 pip (or $0.30 per 0.1 lot)
 
 | Time / Event | EUR/USD Spread |
 |---|---|
-| London+NY overlap (15:00–17:00 UTC) | 0.1–0.5 pip |
+| London+NY overlap (winter 13:00–17:00 UTC = 18:00–22:00 Tashkent, one hour earlier in summer) | 0.1–0.5 pip |
 | Asian session | 0.5–1.5 pip |
 | 5 min before/after 🔴 news | 3–50+ pip |
 | Friday evening / weekends | 2–5 pip |
-| Week opening (Sunday 22:00 UTC) | 5–15 pip |
+| Week opening (Sunday 22:00 UTC = Monday 03:00 Tashkent, one hour earlier in summer) | 5–15 pip |
 
 ### Real cost of spread
 
@@ -167,7 +167,8 @@ This is the **breakeven cost on every trade** — price must move at least the s
 
 ## 5. Swap — The Cost of Holding a Position Overnight
 
-**Swap (Rollover)** — payment or credit for **holding a position past midnight (22:00 UTC)**.
+**Swap (Rollover)** — payment or credit for **holding a position past server midnight**.
+That is 17:00 New York: 22:00 UTC = 03:00 Tashkent in winter, 21:00 UTC = 02:00 Tashkent in summer.
 
 Logic: you hold one currency and "borrowed" another. The difference in interest rates is the swap.
 
@@ -184,7 +185,7 @@ Swap = positive (you receive)
 
 ### Triple swap on Wednesday
 
-Forex settles on T+2 (two business days). A position held through Wednesday 22:00 carries
+Forex settles on T+2 (two business days). A position held through Wednesday 22:00 UTC (21:00 in summer) carries
 three days of swap (Wed + Sat + Sun). Important for scalpers.
 
 !!! warning "Swap on exotic pairs"

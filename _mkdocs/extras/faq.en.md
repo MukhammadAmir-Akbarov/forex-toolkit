@@ -6,11 +6,11 @@
 
 ### 1. How much money do I need to start?
 
-First, **demo** — the money there is virtual. Move to real with **$100–$300**, no more. This is an amount you can afford to lose. If $100 feels like "a lot" to you — it's too early to go live.
+First, **demo** — the money there is virtual. Move to real with **$100–$300** on a cent account, no more. This is an amount you can afford to lose. If $100 feels like "a lot" to you — it's too early to go live.
 
 ### 2. How much can I earn per month?
 
-Realistically for an experienced, disciplined trader — **3–10% per month**. That is already an impressive result. Any promises of "50% per month" are a scam.
+Most retail accounts lose money: **74–89%** according to ESMA. For the few who trade consistently, **1–3% per month** is already a strong result, and nobody guarantees it. Any promises of "50% per month" are a scam.
 
 For a beginner, a realistic goal for the first year is to **break even**, losing as little as possible.
 
@@ -168,7 +168,7 @@ There are two legal routes:
 3. Trade 30 demo trades using one strategy
 4. Analyze mistakes using a journal
 5. Trade another 30 trades
-6. After 3 months of consistent profit → go live with $100–$300
+6. After 3 months of consistent profit → go live on a cent account with $100–$300
 
 ### 29. How long does it take to become profitable?
 

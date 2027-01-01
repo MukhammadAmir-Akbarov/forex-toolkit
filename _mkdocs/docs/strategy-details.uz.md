@@ -64,7 +64,9 @@ Har qanday strategiya — bu **6 ta aniq qoidalar** to'plami:
 Nomi: "EMA50 Pullback by Trend"
 Turi: Trend-following
 Bozorlar: EUR/USD, GBP/USD (faqat majorlar, past spred)
-Savdo vaqti: London + Amerika sessiyasi (12:00–22:00 UTC+3)
+Savdo vaqti: London + Amerika sessiyasi
+             qishda 08:00–22:00 UTC = Toshkentda 13:00–03:00
+             yozda 07:00–21:00 UTC = Toshkentda 12:00–02:00
              Osiyo sessiyasidan qoching (past likvidlik), juma kechqurunidan qoching
 
 Taymfreymlar:
@@ -78,11 +80,13 @@ Indikatorlar:
 
 Risk-menejment:
   - Savdoga xavf: depozitning 0.5% (yangi boshlovchi) yoki 1% (tajriba ≥ 6 oy)
-  - R:R kamida 1:2
+  - R:R kamida 1:1.5, maqsad 1:2
   - Bir vaqtda maksimal 2 ta ochiq savdo
   - Kunda maksimal 3 ta zarar → kun uchun to'xtatish
   - Haftada maksimal 6% drawdown → dushanbagacha pauza
 ```
+
+> **Kod nimani tekshiradi.** Bektester (`bot/strategy.py`) kun vaqtiga, hafta kuniga va yangiliklarga qaramaydi: u har bir shamda signal qidiradi. Soatlarni, jumani va taqvimni o'zingiz tekshirasiz.
 
 ---
 
@@ -112,8 +116,8 @@ EMA50 yonida **kamida bittasi** buqali patternlar kerak:
   - 65 dan ko'p — allaqachon qizib ketgan, stop juda katta bo'ladi
 
 ### Qadam 5. Yangiliklar filtri
-- ☐ Keyingi 2 soatda EUR yoki USD bo'yicha **qizil** yangiliklar yo'q
-- ☐ Bu UTC+3 da 18:00 dan keyin juma emas
+- ☐ Kirishdan 30 daqiqa oldin va keyin EUR yoki USD bo'yicha **qizil** yangiliklar yo'q
+- ☐ Bu Toshkent vaqti bilan 18:00 dan (13:00 UTC) keyingi juma emas
 
 ### Agar BARCHA 5 qadam ☑ — long ochamiz.
 
@@ -140,7 +144,7 @@ Long ning ko'zgu aksi:
 - ☐ RSI(14) **35–60** zonasida
 
 ### Qadam 5. Yangiliklar filtri
-- ☐ Keyingi 2 soatda qizil yangiliklar yo'q
+- ☐ Kirishdan 30 daqiqa oldin va keyin qizil yangiliklar yo'q
 
 ---
 
@@ -178,7 +182,7 @@ TP = kirish − 2 × Stop Distance  (short uchun)
 ### Savdoda vaqt
 
 - Agar savdo **6 soat** davomida hech qaysi tomonga siljiymasa → qo'lda yoping. Impuls so'ndi.
-- Pozitsiyani dam olish kunlariga qoldirmang (juma UTC+3 22:00 gacha yoping) — dushanba gapi stopni urib ketishi mumkin.
+- Pozitsiyani dam olish kunlariga qoldirmang (juma kuni Toshkent vaqti bilan 22:00 gacha = 17:00 UTC yoping) — dushanba gepi stopni urib ketishi mumkin.
 
 ---
 
@@ -304,12 +308,12 @@ Yaxshi bektest dan keyin:
 - Stoplar spayklar bilan urib chiqariladi
 - Spredlar 3–5 marta kengayadi
 
-**Yechim:** qizil yangiliklar oldidan va keyin 2 soat ichida savdo ochmang. Foyda allaqachon olingan bo'lsa, NFP oldidan ochiq pozitsiyalarni yoping.
+**Yechim:** qizil yangiliklardan 30 daqiqa oldin va 30 daqiqa keyin yangi savdo ochmang. Allaqachon ochiq pozitsiyani NFP oldidan yoping yoki kamaytiring, stopni uzoqlashtirmang.
 
 ### Past likvidlik
-- H4 da EUR/USD da Osiyo sessiyasi (22:00–08:00 UTC+3)
+- EUR/USD da London ochilguncha Osiyo sessiyasi (qishda 00:00–08:00 UTC = Toshkentda 05:00–13:00, yozda 00:00–07:00 UTC = Toshkentda 05:00–12:00)
 - Juma kechqurun
-- Bayramlar (Rojdestvo, Yangi yil, Harvest kunlari)
+- Bayramlar (Rojdestvo, Yangi yil, Shukronalik kuni)
 
 **Yechim:** faqat London-Amerika oynasida savdo qiling.
 

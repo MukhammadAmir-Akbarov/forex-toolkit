@@ -460,11 +460,11 @@ Before every trade, run through this list:
 
 ─── EXECUTION ───
 ☐ Stop calculated and placed (behind swing / behind level)?
-☐ Take-profit calculated, R:R ≥ 1:2?
+☐ Take-profit calculated, R:R ≥ 1:1.5 (target 1:2)?
 ☐ Position size = 0.5–1% risk?
 
 ─── NEWS FILTER ───
-☐ No high-impact news in the next 2 hours?
+☐ No high-impact news within 30 minutes before or after entry?
 ☐ Not Friday evening (market is about to close)?
 
 ─── PSYCHOLOGY ───

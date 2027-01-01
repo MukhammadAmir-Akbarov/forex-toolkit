@@ -102,7 +102,7 @@ const QUIZ = [
     q: "Muhim yangilik (NFP, FED yig'ilishi) oldidan spred kengayadi va narx keskin harakat qiladi. Yangi boshlovchiga yaxshisi…",
     options: ["Kutilayotgan harakat tomoniga oldindan kirish", "Kirishdan saqlanish", "Stopni kengroq qo'yish, uchib ketmasligi uchun", "Raqamlar chiqishi bilan darhol kirish"],
     correct: 1,
-    explain: "Yangilik chiqish paytida keskin harakatlar va siljishlar stoplarni eng yomon narxda urib chiqaradi. Muhim yangiliklar oldidan va keyin bir necha daqiqa savdo qilmaslik yangi boshlovchi uchun xavfsizroq."
+    explain: "Yangilik chiqish paytida keskin harakatlar va siljishlar stoplarni eng yomon narxda urib chiqaradi. Muhim yangiliklardan 30 daqiqa oldin va 30 daqiqa keyin savdo ochmaslik yangi boshlovchi uchun xavfsizroq."
   },
   {
     q: "Brokerni qanday tanlash kerak?",
@@ -159,8 +159,12 @@ function shuffle(list) {
   return a;
 }
 
+function readBest() {
+  try { return parseInt(localStorage.getItem("forex_quiz_best"), 10) || 0; } catch (e) { return 0; }
+}
+
 function showBest() {
-  const best = localStorage.getItem("forex_quiz_best");
+  const best = readBest();
   const el = document.getElementById("quiz-best");
   el.textContent = best ? `🏆 Sizning eng yaxshi natijangiz: ${best}%` : "Hali topshirmagansiz — sinab ko'ring!";
 }
@@ -232,9 +236,9 @@ function quizNext() {
 
 function quizFinish() {
   const pct = Math.round((qScore / QUIZ.length) * 100);
-  const prevBest = parseInt(localStorage.getItem("forex_quiz_best") || "0", 10);
+  const prevBest = readBest();
   const isRecord = pct > prevBest;
-  if (isRecord) localStorage.setItem("forex_quiz_best", String(pct));
+  if (isRecord) { try { localStorage.setItem("forex_quiz_best", String(pct)); } catch (e) {} }
 
   let verdict, cls;
   if (pct >= 85) { verdict = "🟢 Ajoyib baza. Siz asosiyni tushunasiz — risk-menejment va intizom."; cls = "calc-ok"; }

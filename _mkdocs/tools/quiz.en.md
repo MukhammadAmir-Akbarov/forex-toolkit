@@ -102,7 +102,7 @@ const QUIZ = [
     q: "Before a major news release (NFP, Fed meeting) the spread widens and price spikes. A beginner should…",
     options: ["Enter early in the expected direction", "Avoid entering", "Set a wider stop so it does not get hit", "Enter right after the numbers are released"],
     correct: 1,
-    explain: "During news releases sharp moves and slippage knock out stops at the worst price. It is safer for beginners not to trade a few minutes before and after major news events."
+    explain: "During news releases sharp moves and slippage knock out stops at the worst price. It is safer for beginners not to open trades within 30 minutes before and 30 minutes after major news events."
   },
   {
     q: "How do you choose a broker?",
@@ -159,8 +159,12 @@ function shuffle(list) {
   return a;
 }
 
+function readBest() {
+  try { return parseInt(localStorage.getItem("forex_quiz_best"), 10) || 0; } catch (e) { return 0; }
+}
+
 function showBest() {
-  const best = localStorage.getItem("forex_quiz_best");
+  const best = readBest();
   const el = document.getElementById("quiz-best");
   el.textContent = best ? `🏆 Your best score: ${best}%` : "Not attempted yet — give it a try!";
 }
@@ -232,9 +236,9 @@ function quizNext() {
 
 function quizFinish() {
   const pct = Math.round((qScore / QUIZ.length) * 100);
-  const prevBest = parseInt(localStorage.getItem("forex_quiz_best") || "0", 10);
+  const prevBest = readBest();
   const isRecord = pct > prevBest;
-  if (isRecord) localStorage.setItem("forex_quiz_best", String(pct));
+  if (isRecord) { try { localStorage.setItem("forex_quiz_best", String(pct)); } catch (e) {} }
 
   let verdict, cls;
   if (pct >= 85) { verdict = "🟢 Excellent foundation. You understand the fundamentals — risk management and discipline."; cls = "calc-ok"; }

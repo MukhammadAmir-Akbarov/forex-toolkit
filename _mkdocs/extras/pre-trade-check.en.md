@@ -198,7 +198,7 @@
 <div class="pretrade-widget">
 
 <div id="pt-item-0" class="pretrade-item" onclick="ptToggle(0)">
-  <input type="checkbox" id="pt-cb-0" onclick="event.stopPropagation(); ptToggle(0)">
+  <input type="checkbox" id="pt-cb-0" onclick="event.stopPropagation(); ptSync(0)">
   <div class="pretrade-item-text">
     <div class="pretrade-item-title">🛑 Stop-loss is set</div>
     <div class="pretrade-item-hint">SL level is defined before entry and placed in the terminal — not just "in your head"</div>
@@ -206,7 +206,7 @@
 </div>
 
 <div id="pt-item-1" class="pretrade-item" onclick="ptToggle(1)">
-  <input type="checkbox" id="pt-cb-1" onclick="event.stopPropagation(); ptToggle(1)">
+  <input type="checkbox" id="pt-cb-1" onclick="event.stopPropagation(); ptSync(1)">
   <div class="pretrade-item-text">
     <div class="pretrade-item-title">💰 Risk ≤ 1% of account balance</div>
     <div class="pretrade-item-hint">Lot size is calculated so that the loss on this trade will not exceed 1% of the account</div>
@@ -214,7 +214,7 @@
 </div>
 
 <div id="pt-item-2" class="pretrade-item" onclick="ptToggle(2)">
-  <input type="checkbox" id="pt-cb-2" onclick="event.stopPropagation(); ptToggle(2)">
+  <input type="checkbox" id="pt-cb-2" onclick="event.stopPropagation(); ptSync(2)">
   <div class="pretrade-item-text">
     <div class="pretrade-item-title">🧮 Position size calculated with a calculator</div>
     <div class="pretrade-item-hint">Lot taken from the calculator — not "by eye" or "as usual"</div>
@@ -222,7 +222,7 @@
 </div>
 
 <div id="pt-item-3" class="pretrade-item" onclick="ptToggle(3)">
-  <input type="checkbox" id="pt-cb-3" onclick="event.stopPropagation(); ptToggle(3)">
+  <input type="checkbox" id="pt-cb-3" onclick="event.stopPropagation(); ptSync(3)">
   <div class="pretrade-item-text">
     <div class="pretrade-item-title">😤 This is not a revenge trade</div>
     <div class="pretrade-item-hint">I am not entering because I just got stopped out and want to "get my money back"</div>
@@ -230,15 +230,15 @@
 </div>
 
 <div id="pt-item-4" class="pretrade-item" onclick="ptToggle(4)">
-  <input type="checkbox" id="pt-cb-4" onclick="event.stopPropagation(); ptToggle(4)">
+  <input type="checkbox" id="pt-cb-4" onclick="event.stopPropagation(); ptSync(4)">
   <div class="pretrade-item-text">
     <div class="pretrade-item-title">📅 Economic calendar checked</div>
-    <div class="pretrade-item-hint">No high-impact news in the next 30 minutes (NFP, rate decision, CPI, etc.)</div>
+    <div class="pretrade-item-hint">No high-impact news in the next 30 minutes, and 30 minutes have passed since the last one (NFP, rate decision, CPI, etc.)</div>
   </div>
 </div>
 
 <div id="pt-item-5" class="pretrade-item" onclick="ptToggle(5)">
-  <input type="checkbox" id="pt-cb-5" onclick="event.stopPropagation(); ptToggle(5)">
+  <input type="checkbox" id="pt-cb-5" onclick="event.stopPropagation(); ptSync(5)">
   <div class="pretrade-item-text">
     <div class="pretrade-item-title">📋 Setup matches the trading plan</div>
     <div class="pretrade-item-hint">This entry is described in my trading plan. I am not trading a "new idea" on the fly</div>
@@ -246,15 +246,15 @@
 </div>
 
 <div id="pt-item-6" class="pretrade-item" onclick="ptToggle(6)">
-  <input type="checkbox" id="pt-cb-6" onclick="event.stopPropagation(); ptToggle(6)">
+  <input type="checkbox" id="pt-cb-6" onclick="event.stopPropagation(); ptSync(6)">
   <div class="pretrade-item-text">
     <div class="pretrade-item-title">📐 RR ≥ 1.5 (potential profit at least 1.5× the risk)</div>
-    <div class="pretrade-item-hint">Distance to TP is at least 1.5 times greater than the distance to SL</div>
+    <div class="pretrade-item-hint">Distance to TP is at least 1.5 times greater than the distance to SL, the target is 2 times</div>
   </div>
 </div>
 
 <div id="pt-item-7" class="pretrade-item" onclick="ptToggle(7)">
-  <input type="checkbox" id="pt-cb-7" onclick="event.stopPropagation(); ptToggle(7)">
+  <input type="checkbox" id="pt-cb-7" onclick="event.stopPropagation(); ptSync(7)">
   <div class="pretrade-item-text">
     <div class="pretrade-item-title">🔢 Daily trade limit not exceeded</div>
     <div class="pretrade-item-hint">I have not yet reached my maximum trades for today (typically 2–3 maximum)</div>
@@ -299,20 +299,26 @@
   var KEY_GREEN = 'ftk-pretrade-greenattempts';
 
   function getCount(key) {
-    return parseInt(localStorage.getItem(key) || '0', 10);
+    try { return parseInt(localStorage.getItem(key) || '0', 10) || 0; } catch (e) { return 0; }
   }
 
   function incCount(key) {
-    localStorage.setItem(key, getCount(key) + 1);
+    // Без try запрет хранилища оставлял человека без вердикта.
+    try { localStorage.setItem(key, getCount(key) + 1); } catch (e) {}
+  }
+
+  function ptSync(idx) {
+    var cb = document.getElementById('pt-cb-' + idx);
+    document.getElementById('pt-item-' + idx).classList.toggle('checked', cb.checked);
   }
 
   function ptToggle(idx) {
     var cb = document.getElementById('pt-cb-' + idx);
-    var item = document.getElementById('pt-item-' + idx);
     cb.checked = !cb.checked;
-    item.classList.toggle('checked', cb.checked);
+    ptSync(idx);
   }
 
+  window.ptSync = ptSync;
   window.ptToggle = ptToggle;
 
   window.ptCheck = function () {
@@ -422,7 +428,7 @@ Got stopped out and now feel the urge to "get the money back right now"? That is
 
 ### 5. Economic calendar
 
-NFP, Fed rate decision, CPI — these are "nuclear" news events. At the moment of release the spread widens and stops slip. For beginners — **do not trade 15–30 minutes before and after** major news.
+NFP, Fed rate decision, CPI — these are "nuclear" news events. At the moment of release the spread widens and stops slip. So **do not open a new trade within 30 minutes before and 30 minutes after** major news.
 
 !!! tip "Where to check"
     [Investing.com/economic-calendar](https://www.investing.com/economic-calendar/) or [ForexFactory.com](https://www.forexfactory.com/calendar) — free, filter events by "High Impact".
@@ -472,7 +478,7 @@ PRE-TRADE CHECKLIST — short version
 ☐  Risk ≤ 1% of deposit
 ☐  Lot calculated with a calculator
 ☐  This is NOT a revenge trade
-☐  News checked (≥ 30 min before event)
+☐  News checked (≥ 30 min before and after the event)
 ☐  Setup is in the trading plan
 ☐  RR ≥ 1.5
 ☐  Daily trade limit not exceeded

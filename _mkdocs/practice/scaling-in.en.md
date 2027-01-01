@@ -33,12 +33,13 @@ This is gambling, not trading.
 BUY 0.01 @ 1.0850   ← opened, risk 1% of account
 Price goes UP to 1.0875 (+25 pips profit)
 First move SL to BE (see "Safe")
-Now risk = 0
+Now the base position's risk ≈ 0 (gaps and slippage remain)
 BUY 0.01 @ 1.0875   ← scale-in #1 on HH breakout
+SL of both straight to 1.0865: base +15, scale-in −10 → the idea is not at a loss
 
 Price reaches 1.0900
 Move SL of both positions above the scale-in entry
-BUY 0.01 @ 1.0900   ← scale-in #2
+BUY 0.005 @ 1.0900  ← scale-in #2
 
 When the trend stops — close everything.
 ```
@@ -56,6 +57,8 @@ First:
 2. Wait for confirmation of the move (new HH / LL)
 3. Only then — scale in
 
+**Risk on the whole idea — the base plus all scale-ins — is no more than 1% of the account.** Breakeven on the base does not cancel the scale-in's risk: it has its own stop and its own possible loss.
+
 ### Rule 2: Scale-in lot = base position lot (or smaller)
 
 ```
@@ -66,26 +69,28 @@ Scale-in #2: 0.005 (even smaller)
 
 **Never increase the lot on a scale-in!** "I'm confident, I'll put 0.05" = a big mistake.
 
+If your broker does not offer a 0.005 lot (the minimum is usually 0.01) — do not round up, skip the second scale-in.
+
 ### Rule 3: Scale in only on a level breakout
 
 Not "on gut feeling", but **on structure**:
 - For BUY: breakout of the previous HH (Higher High)
 - For SELL: breakout of the previous LL (Lower Low)
 
-### Rule 4: No more than 2–3 scale-ins
+### Rule 4: No more than 2 scale-ins
 
 ```
 Base position → scale-in 1 → scale-in 2 → STOP
 ```
 
-If you are making 4–5 scale-ins on a single wave — that is **pride and greed**, not strategy.
+If you are making 3 or more scale-ins on a single wave — that is **pride and greed**, not strategy.
 
 ### Rule 5: On the last scale-in, tighten SL under the previous one
 
 ```
 Base @ 1.0850 → SL 1.0850 (BE)
-Scale-in 1 @ 1.0875 → SL of both 1.0865 (protects 15 pips on the base)
-Scale-in 2 @ 1.0900 → SL of all 1.0885 (protects 25 pips of profit)
+Scale-in 1 @ 1.0875 → SL of both 1.0865 (base +15 pips, scale-in 1 −10)
+Scale-in 2 @ 1.0900 → SL of all 1.0885 (base +35, scale-in 1 +10, scale-in 2 −15)
 ```
 
 ---
@@ -94,18 +99,18 @@ Scale-in 2 @ 1.0900 → SL of all 1.0885 (protects 25 pips of profit)
 
 ### ✅ It MAKES SENSE to scale in:
 
-- A strong trending day (e.g. after FOMC)
+- A strong trending day (after FOMC — only once the market has calmed down and the spread is back to normal)
 - Breakout of a key level with confirmation
 - In a swing (H4+) after consolidation
 - The base position is already at breakeven
-- High volatility in the market (Gold, EUR/USD on news)
 
 ### ❌ It does NOT make sense to scale in:
 
 - In a flat / sideways market
 - On Friday evening (position close is coming soon)
 - If the base position is not yet at breakeven
-- 1–2 hours before a red news event
+- Within 30 minutes before and after a red news event
+- **During the news** (Gold, EUR/USD): the spread widens and the stop may fill at a worse price — the real risk ends up larger than planned
 - If you are already euphoric and "see it all clearly"
 
 ---
@@ -127,20 +132,23 @@ Base 0.01 @ 1.0850 → +100 pips = $10
 Scale-in 1 (0.01) @ 1.0875 → +75 pips = $7.50
 Scale-in 2 (0.005) @ 1.0900 → +50 pips = $2.50
 
-Total: $20 on the same risk (because the base is at BE)
+Total: $20
 ```
 
-**Scaling in doubles the return with proper protection.**
+In this example the profit is twice as large — **but only because price travelled the full 100 pips.** If price reverses after scale-in 1 and hits the shared stop at 1.0865, you keep $0.50 (base +$1.50, scale-in −$1.00); without the scale-in it would have been $1.50.
 
 ### With incorrect scaling in (averaging):
 
 ```
-Base 0.01 @ 1.0850 → -30 pips = -$3
-"Averaging" 0.02 @ 1.0820 → -30 pips = -$6
-"Averaging again" 0.04 @ 1.0790 → -30 pips = -$12
-Price drops another -50 → stopped out on everything = -$50+
+Base 0.01 @ 1.0850
+"Averaging" 0.02 @ 1.0820 → already down $3
+"Averaging again" 0.04 @ 1.0790 → already down $12
+Price drops another -80, to 1.0710 → stopped out on everything:
+  base   -140 pips = -$14
+  second -110 pips = -$22
+  third   -80 pips = -$32
 
-TOTAL: -$71 on a trade that should have been a $3 risk.
+TOTAL: -$68 on a trade that should have been a $3 risk.
 ```
 
 ---
@@ -172,8 +180,8 @@ After 2 scale-ins **always** evaluate:
 
 | Method | What it is | Safe? |
 |---|---|---|
-| **Scaling in (correct)** | Adding to a profit with a protected base | ✅ Yes |
-| **Pyramiding** | Same as scaling in, in trading literature | ✅ Yes |
+| **Scaling in (correct)** | Adding to a profit with a protected base | ⚠️ Only with risk ≤ 1% on the whole idea |
+| **Pyramiding** | Same as scaling in, in trading literature | ⚠️ Same condition |
 | **Martingale** | Doubling the lot after a loss | ❌ Guaranteed account death |
 | **Averaging down** | Adding to a loss | ❌ Destroys accounts |
 | **Hedge-grid** | Grid of orders in both directions | ⚠️ Very risky for beginners |
@@ -190,9 +198,9 @@ Before every scale-in:
 - [ ] Scale-in lot ≤ base lot
 - [ ] This is a scale-in on a level breakout (HH / LL), not "on gut feeling"
 - [ ] I am not on scale-in 3+ (maximum 2)
-- [ ] More than 1 hour until a red news event
+- [ ] More than 30 minutes until a red news event, and more than 30 minutes since the last one
 - [ ] After adding I immediately tighten the SL on both positions
-- [ ] Total risk is still within 2–3% of the account
+- [ ] Risk on the whole idea (base + all scale-ins) is no more than 1% of the account
 
 ---
 

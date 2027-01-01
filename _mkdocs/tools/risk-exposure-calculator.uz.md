@@ -1,5 +1,5 @@
 ---
-widgets: [risk-exposure]
+widgets: [_pip-math, risk-exposure]
 ---
 
 # Umumiy risk kalkulyatori

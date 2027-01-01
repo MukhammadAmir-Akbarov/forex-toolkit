@@ -107,7 +107,7 @@ April:     bought for $200 at $600 → 0.33 shares
 May:       bought for $200 at $620 → 0.32 shares
 ...
 
-Over 10 years → you put in $24,000 and have ≈ $36,500 (at 8%/year growth)
+Over 10 years → you put in $24,000 and have ≈ $36,000 (at 8%/year growth)
 ```
 
 **The main rule:**
@@ -123,12 +123,14 @@ If you start investing $200/month in the S&P 500 at age 25:
 | Years | Amount invested | Capital (at 8%/year) |
 |---|---|---|
 | 5 | $12,000 | $14,600 |
-| 10 | $24,000 | $36,500 |
-| 20 | $48,000 | $117,600 |
-| 30 | $72,000 | $283,100 |
-| **40** | **$96,000** | **$622,000** |
+| 10 | $24,000 | $36,000 |
+| 20 | $48,000 | $113,800 |
+| 30 | $72,000 | $281,700 |
+| **40** | **$96,000** | **$644,200** |
 
-**$200/month → $622,000 over 40 years.** That is the power of compound interest.
+**$200/month → $644,200 over 40 years.** That is the power of compound interest.
+
+> ⚠️ This is a calculation at a steady 8% per year, not a promise. The market grows unevenly: in 2008 the S&P 500 lost about 37%. Past returns do not guarantee future ones.
 
 Forex rarely delivers consistent results better than this, especially accounting for losses.
 
@@ -183,7 +185,7 @@ If you:
 
 > **"Buy a broad ETF and hold it for 30 years. Don't open your terminal more than once a month."**
 
-This is **boring**, but it **works** for 95% of people. Forex is a **profession**. ETF is a **tool**.
+This is **boring**, but over the long run this approach has historically beaten most active traders. Growth is not guaranteed. Forex is a **profession**. ETF is a **tool**.
 
 ---
 
@@ -195,7 +197,7 @@ Do not choose **either forex or ETF**. The best strategy for most people:
 2. **15% of money** → Free funds / emergency cushion
 3. **5% of money** → Forex / crypto (if you really want to trade actively) — this is **money you can afford to lose**
 
-This way you **guarantee** long-term growth. And you still get the satisfaction of active trading.
+This way most of your money is in the broad market, and only what you can afford to lose goes into active trading. **Nobody guarantees growth**: in bad years ETFs fall too.
 
 ---
 
@@ -236,7 +238,7 @@ This way you **guarantee** long-term growth. And you still get the satisfaction 
       "80% ETFs, 15% cushion, 5% for active trading you can afford to lose"
     ],
     "answer": 3,
-    "explain": "Guaranteed long-term growth plus a safe outlet for the urge to trade actively."
+    "explain": "Most of the money is in the broad market, and the risk of active trading is capped at 5%. Nobody guarantees growth, though."
   }
 ]
 </script>

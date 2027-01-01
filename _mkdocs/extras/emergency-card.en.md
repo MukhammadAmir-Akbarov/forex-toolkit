@@ -26,7 +26,7 @@
 
 ### First action: CLOSE MT5
 ```
-1. Save open orders (if any)
+1. Check that every open trade has an SL (do not move it)
 2. Close the terminal
 3. Open this card
 ```
@@ -69,12 +69,18 @@
 
 ### Uzbekistan:
 
-```
-📞 Psychological support hotline:      1187 (free, 24/7)
-📞 Anti-Drug Foundation (addiction):   71-202-15-15
-📞 Ambulance:                          103
-📞 Police:                             102
-```
+- 📞 Single emergency number: [112](tel:112)
+- 📞 Ambulance: [103](tel:103)
+- 📞 Police: [102](tel:102)
+- 📞 Ministry of Health hotline: [1003](tel:1003) — 24/7
+- 📞 Call centre of the Republican Mental Health Centre: [+998 55 515-45-65](tel:+998555154565) — 24/7, anonymous
+
+> **If you have thoughts of harming yourself — call 103 or 112 right away and do not stay alone.**
+
+The call centre was opened to help with drug addiction; it gives medical and psychological advice.
+We found no separate line for gambling addiction — ask there where to turn.
+
+_Checked in January 2027: [112](https://gov.uz/en/advice/502/document/3256), [103](https://gov.uz/uz/advice/63/document/1090), [102](https://gov.uz/ru/iiv), [1003](https://gov.uz/ru/ssv/pages/contacts). Call centre number — as reported by [UzA](https://uza.uz/posts/746307) (August 2025), opening hours — [Ministry of Health](https://gov.uz/uz/ssv/news/view/173769) (August 2026)._
 
 ### International online resources:
 
@@ -139,7 +145,7 @@ Deposit level at which I close my account entirely: $_______
 
 > I commit to using this card whenever I notice any of these crisis signs:
 > - 3+ losses in a row
-> - Drawdown > 10% in a single day
+> - A daily loss above my limit (3%)
 > - Thoughts of borrowing money to trade
 > - The urge to "win it back" immediately
 > - Feeling that I **must** trade
@@ -160,7 +166,7 @@ In a moment of crisis, repeat:
 
 > **"This loss is one point out of a thousand. Discipline matters more than any single trade."**
 
-> **"Money can come back. Health, relationships, and mental well-being — not always."**
+> **"Money is only money. Health, relationships, and mental well-being are worth more."**
 
 ---
 

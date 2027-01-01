@@ -64,7 +64,9 @@ Any strategy is a set of **6 clear rules**:
 Name: "EMA50 Pullback by Trend"
 Type: Trend-following
 Markets: EUR/USD, GBP/USD (majors only, low spread)
-Trading hours: London + US session (12:00–22:00 UTC+3)
+Trading hours: London + US session
+               winter 08:00–22:00 UTC = 13:00–03:00 Tashkent
+               summer 07:00–21:00 UTC = 12:00–02:00 Tashkent
               Avoid Asian session (low liquidity), Friday evening
 
 Timeframes:
@@ -78,11 +80,13 @@ Indicators:
 
 Risk Management:
   - Risk per trade: 0.5% of deposit (beginner) or 1% (experience ≥ 6 months)
-  - Minimum R:R 1:2
+  - Minimum R:R 1:1.5, target 1:2
   - Maximum 2 open trades at the same time
   - Maximum 3 losing trades in a day → stop trading for the day
   - Maximum 6% drawdown per week → pause until Monday
 ```
+
+> **What the code checks.** The backtester (`bot/strategy.py`) ignores the time of day, the day of the week and the news: it looks for a signal on every candle. The hours, Friday and the calendar are on you.
 
 ---
 
@@ -112,8 +116,8 @@ Need **at least one** bullish pattern near EMA50:
   - Above 65 — already overheated, stop will be too wide
 
 ### Step 5. News Filter
-- ☐ No red news on EUR or USD in the **next 2 hours**
-- ☐ It is not Friday after 18:00 UTC+3
+- ☐ **No red news** on EUR or USD within 30 minutes before or after entry
+- ☐ It is not Friday after 18:00 Tashkent time (13:00 UTC)
 
 ### If ALL 5 steps are ☑ — open the long.
 
@@ -140,7 +144,7 @@ Mirror image of the long:
 - ☐ RSI(14) in the **35–60** zone
 
 ### Step 5. News Filter
-- ☐ No red news in the next 2 hours
+- ☐ No red news within 30 minutes before or after entry
 
 ---
 
@@ -178,7 +182,7 @@ TP = entry − 2 × Stop Distance  (for short)
 ### Time in Trade
 
 - If the trade has not moved in either direction for **6 hours** → close manually. The impulse has exhausted itself.
-- Do not leave positions over the weekend (close by Friday 22:00 UTC+3) — Monday gap can hit your stop.
+- Do not leave positions over the weekend (close on Friday by 22:00 Tashkent time = 17:00 UTC) — Monday gap can hit your stop.
 
 ---
 
@@ -304,10 +308,10 @@ After a solid backtest:
 - Stops knocked out by spikes
 - Spreads widen 3–5×
 
-**Solution:** do not open trades 2 hours before or after red news events. Close open positions before NFP if you have already taken profit.
+**Solution:** do not open new trades within 30 minutes before or 30 minutes after red news events. Close or reduce an already open position before NFP, and do not move its stop further away.
 
 ### Low Liquidity
-- Asian session (22:00–08:00 UTC+3) on EUR/USD
+- Asian session before London opens (winter 00:00–08:00 UTC = 05:00–13:00 Tashkent, summer 00:00–07:00 UTC = 05:00–12:00 Tashkent) on EUR/USD
 - Friday evening
 - Holidays (Christmas, New Year, Thanksgiving)
 
