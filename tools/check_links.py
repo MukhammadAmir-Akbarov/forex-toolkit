@@ -45,7 +45,7 @@ _SCRIPT_HREF = re.compile(r"""<a\s[^>]*?\bhref=(["'])([^"'$\s]+)\1""")
 
 
 class _Collector(HTMLParser):
-    """Собирает из HTML-страницы: все id/name (якоря) и все href ссылок."""
+    """Собирает из HTML-страницы: id/name (якоря), href ссылок и src картинок."""
 
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
@@ -63,6 +63,8 @@ class _Collector(HTMLParser):
             self.ids.add(d["name"])
         if tag == "a" and d.get("href"):
             self.hrefs.append(d["href"])
+        if tag == "img" and d.get("src"):
+            self.hrefs.append(d["src"])
 
     def handle_endtag(self, tag: str) -> None:
         self._in_script = False

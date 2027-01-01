@@ -31,7 +31,7 @@ sonli holatlar ulushga kirmaydi.
 | Figura | Topilgan | Ishlagan | Ulush |
 |---|---|---|---|
 | Bolg'a | {{archive.hammer.found}} | {{archive.hammer.worked}} | **{{archive.hammer.rate}}** |
-| Uchayotgan yulduz | {{archive.shooting_star.found}} | {{archive.shooting_star.worked}} | {{archive.shooting_star.rate}} |
+| Tushuvchi yulduz | {{archive.shooting_star.found}} | {{archive.shooting_star.worked}} | {{archive.shooting_star.rate}} |
 | Buqali qamrab olish | {{archive.bullish_engulfing.found}} | {{archive.bullish_engulfing.worked}} | {{archive.bullish_engulfing.rate}} |
 | Ayiqli qamrab olish | {{archive.bearish_engulfing.found}} | {{archive.bearish_engulfing.worked}} | {{archive.bearish_engulfing.rate}} |
 

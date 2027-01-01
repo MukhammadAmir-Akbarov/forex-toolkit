@@ -74,3 +74,9 @@ def test_computed_script_links_are_skipped(tmp_path: Path) -> None:
       b = '<a href="' + url + '">x</a>';
     </script>"""
     assert check_links.check_site(_site(tmp_path, body))[2] == []
+
+
+def test_missing_picture_is_reported(tmp_path: Path) -> None:
+    """Картинка без файла: так узбекская кириллица чуть не осталась без графиков."""
+    site = _site(tmp_path, '<img src="../../images/chart.uz.png">')
+    assert len(check_links.check_site(site)[2]) == 1

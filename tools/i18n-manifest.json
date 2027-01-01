@@ -66,10 +66,10 @@
     },
     "docs/real-analysis.md": {
       "locales": {
-        "en": "33c3eadce8798276d0c9f7181e9f21cd92d722ef7cbb1075d3d7acc4162756dd",
-        "uz": "33c3eadce8798276d0c9f7181e9f21cd92d722ef7cbb1075d3d7acc4162756dd"
+        "en": "12b09143d985a82cc854f6313fe51b2164f100a0c614c9142a625a3092f31e26",
+        "uz": "12b09143d985a82cc854f6313fe51b2164f100a0c614c9142a625a3092f31e26"
       },
-      "ru_sha256": "33c3eadce8798276d0c9f7181e9f21cd92d722ef7cbb1075d3d7acc4162756dd"
+      "ru_sha256": "12b09143d985a82cc854f6313fe51b2164f100a0c614c9142a625a3092f31e26"
     },
     "docs/strategy-details.md": {
       "locales": {

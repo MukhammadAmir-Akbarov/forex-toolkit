@@ -13,6 +13,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from chart_labels import save
 from matplotlib.patches import Rectangle
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -62,12 +63,17 @@ def load(pair: str = "EURUSD", tf: str = "1h") -> pd.DataFrame:
     return df[["open", "high", "low", "close"]].astype(float)
 
 
+def last(df: pd.DataFrame, count: int) -> pd.DataFrame:
+    """Последние свечи. Индикаторы считай до обрезки, иначе начало линий неверно."""
+    return df.tail(count).reset_index(drop=True)
+
+
 # --- 1. Real EMA chart ---
 def chart_real_ema():
-    df = load().tail(200)
-    df = df.reset_index(drop=True)
+    df = load()
     df["ema50"] = df["close"].ewm(span=50, adjust=False).mean()
     df["ema200"] = df["close"].ewm(span=200, adjust=False).mean()
+    df = last(df, 200)
 
     fig, ax = plt.subplots(figsize=(13, 7))
     for i, row in df.iterrows():
@@ -84,15 +90,13 @@ def chart_real_ema():
     )
     ax.set_ylabel("Цена EUR/USD")
     ax.set_xlabel("Свечи (H1)")
-    plt.tight_layout()
-    plt.savefig(OUT / "ema-real.png", dpi=130)
-    plt.close()
+    save(OUT / "ema-real.png")
     print("  ✓ ema-real.png")
 
 
 # --- 2. Real RSI chart ---
 def chart_real_rsi():
-    df = load().tail(150).reset_index(drop=True)
+    df = load()
     delta = df["close"].diff()
     gain = delta.clip(lower=0)
     loss = -delta.clip(upper=0)
@@ -100,6 +104,7 @@ def chart_real_rsi():
     avg_l = loss.ewm(alpha=1 / 14, adjust=False).mean()
     rs = avg_g / avg_l
     df["rsi"] = (100 - 100 / (1 + rs)).fillna(50)
+    df = last(df, 250)  # на 150 свечах нет ни одного захода выше 70
 
     fig, (ax1, ax2) = plt.subplots(
         2, 1, figsize=(13, 8), gridspec_kw={"height_ratios": [3, 1.5]}, sharex=True
@@ -126,20 +131,19 @@ def chart_real_rsi():
     ax2.set_ylim(0, 100)
     ax2.set_ylabel("RSI")
     ax2.legend(fontsize=9, loc="upper left")
-    plt.tight_layout()
-    plt.savefig(OUT / "rsi-real.png", dpi=130)
-    plt.close()
+    save(OUT / "rsi-real.png")
     print("  ✓ rsi-real.png")
 
 
 # --- 3. Real Bollinger ---
 def chart_real_bollinger():
-    df = load().tail(150).reset_index(drop=True)
+    df = load()
     ma = df["close"].rolling(20).mean()
     std = df["close"].rolling(20).std()
     df["upper"] = ma + 2 * std
     df["lower"] = ma - 2 * std
     df["ma"] = ma
+    df = last(df, 150)
 
     fig, ax = plt.subplots(figsize=(13, 7))
     for i, row in df.iterrows():
@@ -147,29 +151,41 @@ def chart_real_bollinger():
             ax, i, row["open"], row["high"], row["low"], row["close"], width=0.7
         )
     ax.plot(df.index, df["ma"], color="#2563eb", linewidth=1.5, label="MA 20")
-    ax.plot(df.index, df["upper"], color="#9333ea", linewidth=1.3, label="Upper +2σ")
-    ax.plot(df.index, df["lower"], color="#9333ea", linewidth=1.3, label="Lower −2σ")
+    ax.plot(
+        df.index,
+        df["upper"],
+        color="#9333ea",
+        linewidth=1.3,
+        label="Верхняя полоса (+2σ)",
+    )
+    ax.plot(
+        df.index,
+        df["lower"],
+        color="#9333ea",
+        linewidth=1.3,
+        label="Нижняя полоса (−2σ)",
+    )
     ax.fill_between(df.index, df["upper"], df["lower"], color="#9333ea", alpha=0.07)
-    ax.legend(fontsize=10, loc="upper left")
+    ax.legend(fontsize=10, loc="lower left")
     ax.set_title(
         "Bollinger Bands (20, 2) — РЕАЛЬНЫЕ данные EUR/USD H1",
         fontsize=12,
         weight="bold",
     )
     ax.set_ylabel("Цена")
-    plt.tight_layout()
-    plt.savefig(OUT / "bollinger-real.png", dpi=130)
-    plt.close()
+    save(OUT / "bollinger-real.png")
     print("  ✓ bollinger-real.png")
 
 
 # --- 4. Real MACD ---
 def chart_real_macd():
-    df = load().tail(150).reset_index(drop=True)
+    df = load()
     ema12 = df["close"].ewm(span=12, adjust=False).mean()
     ema26 = df["close"].ewm(span=26, adjust=False).mean()
-    macd = ema12 - ema26
-    signal = macd.ewm(span=9, adjust=False).mean()
+    df["macd"] = ema12 - ema26
+    df["signal"] = df["macd"].ewm(span=9, adjust=False).mean()
+    df = last(df, 150)
+    macd, signal = df["macd"], df["signal"]
     hist = macd - signal
 
     fig, (ax1, ax2) = plt.subplots(
@@ -191,9 +207,7 @@ def chart_real_macd():
     ax2.axhline(0, color="#9ca3af", linewidth=0.8)
     ax2.set_ylabel("MACD")
     ax2.legend(fontsize=9, loc="upper left")
-    plt.tight_layout()
-    plt.savefig(OUT / "macd-real.png", dpi=130)
-    plt.close()
+    save(OUT / "macd-real.png")
     print("  ✓ macd-real.png")
 
 
@@ -249,9 +263,7 @@ def chart_real_equity():
     )
     ax.legend(loc="upper left", fontsize=9, ncol=2)
     ax.grid(alpha=0.3)
-    plt.tight_layout()
-    plt.savefig(OUT / "equity-multi-pair-real.png", dpi=130)
-    plt.close()
+    save(OUT / "equity-multi-pair-real.png")
     print("  ✓ equity-multi-pair-real.png")
 
 
@@ -259,17 +271,19 @@ def chart_real_equity():
 def chart_real_strategy_example():
     """Найти реальный сигнал в данных и нарисовать его."""
     sys.path.insert(0, str(ROOT / "bot"))
+    from backtest import simulate
     from strategy import detect_signals, prepare_dataframe
 
     df = load()
     df_prep = prepare_dataframe(df)
     signals = detect_signals(df_prep)
-    if not signals:
+    # Страница описывает покупку по тренду, дошедшую до цели: берём среднюю из таких.
+    won = {t.entry_time for t in simulate(df, signals) if t.outcome == "win"}
+    examples = [s for s in signals if s.direction == "long" and s.bar_index in won]
+    if not examples:
         print("  ⚠️  Не нашёл сигналов")
         return
-
-    # Выберем сигнал, который выиграл (чтобы был наглядным)
-    sig = signals[len(signals) // 2]  # средний, чтобы было видно «после»
+    sig = examples[len(examples) // 2]
     idx = sig.bar_index
 
     # Берём окно ±30 свечей от сигнала
@@ -325,15 +339,13 @@ def chart_real_strategy_example():
         bbox=dict(boxstyle="round,pad=0.5", facecolor="#fef3c7", edgecolor="#f59e0b"),
     )
 
-    ax.legend(loc="upper left", fontsize=10)
+    ax.legend(loc="lower right", fontsize=10)
     ax.set_title(
         "РЕАЛЬНЫЙ сигнал EMA50 pullback на EUR/USD H1", fontsize=12, weight="bold"
     )
     ax.set_ylabel("Цена")
     ax.set_xlabel("Свечи")
-    plt.tight_layout()
-    plt.savefig(OUT / "strategy-real.png", dpi=130)
-    plt.close()
+    save(OUT / "strategy-real.png")
     print("  ✓ strategy-real.png")
 
 

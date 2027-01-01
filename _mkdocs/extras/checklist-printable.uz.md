@@ -14,7 +14,7 @@ Telefondan savdo qilsangiz, qog'oz kerak emas. [«Savdodan oldingi ekran»](../t
 |---|---|
 | ☐ | D1 va H4 savdom tomonga ketyapti |
 | ☐ | 50 pipsdan yaqinda menga qarshi kuchli daraja yo'q |
-| ☐ | Bunday kirish rejamda yozilgan. O'quv strategiyasi uchun: H1 da narx EMA50 dan 10 pipsdan uzoq emas; men tomonga figura yopilgan: sotib olishda bolg'a yoki buqali qamrab olish, sotishda uchayotgan yulduz yoki ayiqli qamrab olish; RSI sotib olishda 40–65, sotishda 35–60 |
+| ☐ | Bunday kirish rejamda yozilgan. O'quv strategiyasi uchun: H1 da narx EMA50 dan 10 pipsdan uzoq emas; men tomonga figura yopilgan: sotib olishda bolg'a yoki buqali qamrab olish, sotishda tushuvchi yulduz yoki ayiqli qamrab olish; RSI sotib olishda 40–65, sotishda 35–60 |
 
 | | Pul |
 |---|---|
