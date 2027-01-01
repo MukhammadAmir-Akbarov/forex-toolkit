@@ -5277,7 +5277,7 @@
 <hr />
 <h2 id="2-japanese-candlesticks-anatomy">2. Japanese candlesticks: anatomy</h2>
 <p>A <abbr title="A price bar showing open, high, low and close (body + wicks).">candlestick</abbr> is a graphical representation of price for one period (M1, M5, H1, H4, D1…).</p>
-<p><img alt="Candlestick anatomy" src="../../../docs/images/candle-anatomy.png" /></p>
+<p><img alt="Candlestick anatomy" src="../images/candle-anatomy.png" /></p>
 <p><strong>The four prices that form a <abbr title="A price bar showing open, high, low and close (body + wicks).">candlestick</abbr> — <abbr title="Open-High-Low-Close — the four key prices of a single candle.">OHLC</abbr>:</strong></p>
 <table>
 <thead>
@@ -5321,7 +5321,7 @@
 <hr />
 <h2 id="3-reversal-candlestick-patterns">3. Reversal <abbr title="A price bar showing open, high, low and close (body + wicks).">candlestick</abbr> patterns</h2>
 <p>Patterns work <strong>in context</strong>, not on their own. A hammer at the end of a downtrend at a support level is a signal. The same hammer in the middle of a range is noise.</p>
-<p><img alt="Candlestick patterns" src="../../../docs/images/candle-patterns.png" /></p>
+<p><img alt="Candlestick patterns" src="../images/candle-patterns.png" /></p>
 <h3 id="hammer">Hammer</h3>
 <ul>
 <li>Small body at the top, long lower wick (≥ 2× the body)</li>
@@ -5358,7 +5358,7 @@
 <hr />
 <h2 id="4-trends">4. Trends</h2>
 <p>A trend is the direction of price over a period.</p>
-<p><img alt="Trend types" src="../../../docs/images/trend-types.png" /></p>
+<p><img alt="Trend types" src="../images/trend-types.png" /></p>
 <h3 id="uptrend">Uptrend</h3>
 <p><strong>Sign:</strong> a sequence of <strong>higher highs (HH) and higher lows (HL)</strong> — each successive peak is higher than the previous one, and each successive trough is higher than the previous one.</p>
 <p>Strategy: trade <strong>long only</strong>, enter on pullbacks to support (trendline, <abbr title="Exponential Moving Average — recent candles weigh more than older ones.">EMA</abbr>).</p>
@@ -5378,7 +5378,7 @@
 <hr />
 <h2 id="5-support-and-resistance">5. Support and resistance</h2>
 <p>These are <strong>horizontal price levels</strong> that the market "remembers." Psychologically: at these prices there were many transactions in the past → many participants will react to them again.</p>
-<p><img alt="Support and resistance" src="../../../docs/images/support-resistance.png" /></p>
+<p><img alt="Support and resistance" src="../images/support-resistance.png" /></p>
 <ul>
 <li><strong>Support</strong> — a level from which price bounced UPWARD. Buyers are active.</li>
 <li><strong>Resistance</strong> — a level from which price bounced DOWNWARD. Sellers are active.</li>
@@ -5410,7 +5410,7 @@
 <hr />
 <h2 id="6-moving-averages-ma--ema">6. Moving averages (<abbr title="Moving Average.">MA</abbr> / <abbr title="Exponential Moving Average — recent candles weigh more than older ones.">EMA</abbr>)</h2>
 <p>A moving average is a <strong>smoothed price</strong> over the last N periods. It helps identify trends and levels.</p>
-<p><img alt="EMA example" src="../../../docs/images/ema-example.png" /></p>
+<p><img alt="EMA example" src="../images/ema-example.png" /></p>
 <h3 id="types-of-moving-averages">Types of moving averages</h3>
 <ul>
 <li><strong><abbr title="Simple Moving Average — the average price over N candles.">SMA</abbr> (Simple Moving Average)</strong> — a simple average of closing prices. Reacts slowly.</li>
@@ -5461,7 +5461,7 @@
 <hr />
 <h2 id="7-rsi--relative-strength-index">7. <abbr title="A 0–100 oscillator measuring overbought / oversold conditions.">RSI</abbr> — Relative Strength Index</h2>
 <p><strong><abbr title="A 0–100 oscillator measuring overbought / oversold conditions.">RSI</abbr> (Relative Strength Index)</strong> — an oscillator from 0 to 100. It shows how "overbought" or "oversold" price is.</p>
-<p><img alt="RSI example" src="../../../docs/images/rsi-example.png" /></p>
+<p><img alt="RSI example" src="../images/rsi-example.png" /></p>
 <h3 id="formula-simplified">Formula (simplified)</h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>RSI = 100 - 100 / (1 + RS)
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>RS  = average gain over N periods / average loss over N periods
@@ -5525,7 +5525,7 @@
 <hr />
 <h2 id="8-macd">8. <abbr title="A trend &amp; momentum indicator: difference of two EMAs plus a signal line.">MACD</abbr></h2>
 <p><strong><abbr title="A trend &amp; momentum indicator: difference of two EMAs plus a signal line.">MACD</abbr> (Moving Average Convergence Divergence)</strong> — trend + momentum in one tool.</p>
-<p><img alt="MACD example" src="../../../docs/images/macd-example.png" /></p>
+<p><img alt="MACD example" src="../images/macd-example.png" /></p>
 <h3 id="components">Components</h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>MACD line     = EMA(12) - EMA(26)
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>Signal line   = EMA(9) of MACD
@@ -5557,7 +5557,7 @@
 <hr />
 <h2 id="9-bollinger-bands">9. Bollinger Bands</h2>
 <p><strong>Bollinger Bands</strong> — a <abbr title="The size of price swings over a period.">volatility</abbr> indicator. Three lines:</p>
-<p><img alt="Bollinger Bands" src="../../../docs/images/bollinger-example.png" /></p>
+<p><img alt="Bollinger Bands" src="../images/bollinger-example.png" /></p>
 <ul>
 <li><strong>Middle</strong> — <abbr title="Simple Moving Average — the average price over N candles.">SMA</abbr>(20) — a standard moving average</li>
 <li><strong>Upper</strong> = <abbr title="Simple Moving Average — the average price over N candles.">SMA</abbr>(20) + 2 × standard deviation of price</li>
@@ -5595,7 +5595,7 @@
 <hr />
 <h2 id="10-chart-patterns">10. Chart patterns</h2>
 <p>These are shapes that price draws on a chart — the result of months of participant psychology.</p>
-<p><img alt="Chart patterns" src="../../../docs/images/chart-patterns.png" /></p>
+<p><img alt="Chart patterns" src="../images/chart-patterns.png" /></p>
 <h3 id="head--shoulders">Head &amp; Shoulders</h3>
 <p><strong>Reversal</strong> top pattern:</p>
 <ul>
@@ -6100,7 +6100,7 @@ Educational material, not financial advice
       
     
   
-  <script src="../../../javascripts/widgets/chapter-quiz.js?v=20270101150033"></script>
+  <script src="../../../javascripts/widgets/chapter-quiz.js?v=20270101164106"></script>
   
 
   </body>

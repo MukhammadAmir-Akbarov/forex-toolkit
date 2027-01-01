@@ -4218,7 +4218,7 @@
 <hr />
 <h2 id="ema-50--ema-200--trend"><abbr title="Exponential Moving Average — recent candles weigh more than older ones.">EMA</abbr> 50 / <abbr title="Exponential Moving Average — recent candles weigh more than older ones.">EMA</abbr> 200 — Trend</h2>
 <p>Two moving averages are the foundation of trend trading. When EMA50 is above EMA200 — bullish trend. Below — bearish.</p>
-<p><img alt="EMA 50/200 on real data" src="../../../docs/images/real/ema-real.png" /></p>
+<p><img alt="EMA 50/200 on real data" src="../images/real/ema-real.png" /></p>
 <p><strong>What we see:</strong></p>
 <ul>
 <li>The blue line (EMA50) reacts faster to price movement</li>
@@ -4229,7 +4229,7 @@
 <hr />
 <h2 id="rsi14--overbought--oversold"><abbr title="A 0–100 oscillator measuring overbought / oversold conditions.">RSI</abbr>(14) — Overbought / Oversold</h2>
 <p><abbr title="A 0–100 oscillator measuring overbought / oversold conditions.">RSI</abbr> measures the strength of movement. Above 70 — the market is overbought (a <abbr title="A temporary move against the primary trend.">pullback</abbr> downward is possible). Below 30 — oversold (a bounce upward is possible).</p>
-<p><img alt="RSI on real data" src="../../../docs/images/real/rsi-real.png" /></p>
+<p><img alt="RSI on real data" src="../images/real/rsi-real.png" /></p>
 <p><strong>What we see:</strong></p>
 <ul>
 <li>Red zones at the top (&gt;70) = caution signal for buyers</li>
@@ -4239,7 +4239,7 @@
 <hr />
 <h2 id="bollinger-bands-20-2--volatility">Bollinger Bands (20, 2) — Volatility</h2>
 <p>Bollinger Bands show the "normal" price range. A <abbr title="A price move through a support or resistance level.">breakout</abbr> outside the bands = an extreme, and price often returns to the middle.</p>
-<p><img alt="Bollinger Bands on real data" src="../../../docs/images/real/bollinger-real.png" /></p>
+<p><img alt="Bollinger Bands on real data" src="../images/real/bollinger-real.png" /></p>
 <p><strong>What we see:</strong></p>
 <ul>
 <li>Bands narrow before a strong move (<abbr title="The size of price swings over a period.">volatility</abbr> squeeze)</li>
@@ -4249,7 +4249,7 @@
 <hr />
 <h2 id="macd-12-26-9--trend-momentum"><abbr title="A trend &amp; momentum indicator: difference of two EMAs plus a signal line.">MACD</abbr> (12, 26, 9) — Trend Momentum</h2>
 <p><abbr title="A trend &amp; momentum indicator: difference of two EMAs plus a signal line.">MACD</abbr> shows the difference between two EMAs. A crossover of the <abbr title="A trend &amp; momentum indicator: difference of two EMAs plus a signal line.">MACD</abbr> and signal lines produces entry signals.</p>
-<p><img alt="MACD on real data" src="../../../docs/images/real/macd-real.png" /></p>
+<p><img alt="MACD on real data" src="../images/real/macd-real.png" /></p>
 <p><strong>What we see:</strong></p>
 <ul>
 <li>The blue line (<abbr title="A trend &amp; momentum indicator: difference of two EMAs plus a signal line.">MACD</abbr>) crosses the orange line (signal) from below upward → bullish signal</li>
@@ -4259,17 +4259,18 @@
 <hr />
 <h2 id="real-trading-signal--entry-sl-tp">Real Trading Signal — Entry, <abbr title="Stop Loss — an order that auto-closes a trade at a preset loss level.">SL</abbr>, <abbr title="Take Profit — an order that auto-closes a trade at a target profit.">TP</abbr></h2>
 <p>Here is what a genuine EMA50 <abbr title="A temporary move against the primary trend.">pullback</abbr> signal looks like: price is in a bullish trend, has pulled back to EMA50, and a candle confirms the entry.</p>
-<p><img alt="Real EMA50 pullback signal" src="../../../docs/images/real/strategy-real.png" /></p>
+<p><img alt="Real EMA50 pullback signal" src="../images/real/strategy-real.png" /></p>
 <p><strong>What we see:</strong></p>
 <ul>
 <li>Green dashed line = entry price</li>
 <li>Red dashed line = stop-loss (behind the nearest swing extreme)</li>
 <li>Green dashed line = take-profit (<abbr title="Risk/Reward ratio (1:2 = you aim for $2 of profit for every $1 risked).">R:R</abbr> 1:2)</li>
 </ul>
+<p>Here the price reached the target. That does not always happen: the next chart shows the result of all trades.</p>
 <hr />
 <h2 id="equity-curves--8-currency-pairs-honest-results">Equity Curves — 8 Currency Pairs (Honest Results)</h2>
 <p>This is the <abbr title="Testing a strategy on historical data.">backtest</abbr> result of <strong>one strategy (EMA50 <abbr title="A temporary move against the primary trend.">pullback</abbr>)</strong> on 8 different pairs over ~2 years of real data.</p>
-<p><img alt="Equity curves 8 pairs" src="../../../docs/images/real/equity-multi-pair-real.png" /></p>
+<p><img alt="Equity curves 8 pairs" src="../images/real/equity-multi-pair-real.png" /></p>
 <div class="admonition warning">
 <p class="admonition-title">Key Lesson</p>
 <p>Average Profit Factor = <strong>1.06</strong> — that is nearly break-even. Not a single pair produced PF ≥ 1.5.</p>
@@ -4377,7 +4378,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="January 1, 2027 11:56:15 UTC">January 1, 2027</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="January 1, 2027 15:53:10 UTC">January 1, 2027</span>
   </span>
 
     
@@ -4681,7 +4682,7 @@ Educational material, not financial advice
       
     
   
-  <script src="../../../javascripts/widgets/chapter-quiz.js?v=20270101150033"></script>
+  <script src="../../../javascripts/widgets/chapter-quiz.js?v=20270101164106"></script>
   
 
   </body>

@@ -1,4 +1,4 @@
-const CACHE = "fx-toolkit-v8";
+const CACHE = "fx-toolkit-v9";
 const CORE = [
   "./",
   "./en/",

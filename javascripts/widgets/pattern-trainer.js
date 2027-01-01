@@ -141,7 +141,7 @@
       candle: "Sham", open: "Ochilish", high: "Maksimum", low: "Minimum", close: "Yopilish",
       names: {
         hammer: "Bolg'a",
-        shooting_star: "Uchayotgan yulduz",
+        shooting_star: "Tushuvchi yulduz",
         doji: "Doji",
         bullish_engulfing: "Buqali qamrab olish",
         bearish_engulfing: "Ayiqli qamrab olish"
