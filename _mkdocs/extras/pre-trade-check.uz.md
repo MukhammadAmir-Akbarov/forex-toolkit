@@ -1,3 +1,7 @@
+---
+widgets: [plan-limits]
+---
+
 # 🚦 Savdo oldidan tekshiruv ro'yxati (yashil chiroq)
 
 !!! abstract "Bu tekshiruv ro'yxati nima uchun kerak?"
@@ -209,7 +213,7 @@
   <input type="checkbox" id="pt-cb-1" aria-labelledby="pt-title-1" onclick="event.stopPropagation(); ptSync(1)">
   <div class="pretrade-item-text">
     <div class="pretrade-item-title" id="pt-title-1">💰 Xavf ≤ depozitning 1%</div>
-    <div class="pretrade-item-hint">Lot hajmi shunday hisoblanganki, bu savdodagi zarar hisobning 1% ini oshirmaydi</div>
+    <div class="pretrade-item-hint">Lot hajmi shunday hisoblanganki, bu savdodagi zarar limitdan oshmaydi. Eng yuqori chegara — hisobning 1% i</div>
   </div>
 </div>
 
@@ -257,7 +261,7 @@
   <input type="checkbox" id="pt-cb-7" aria-labelledby="pt-title-7" onclick="event.stopPropagation(); ptSync(7)">
   <div class="pretrade-item-text">
     <div class="pretrade-item-title" id="pt-title-7">🔢 Kunlik savdolar limiti oshirilmagan</div>
-    <div class="pretrade-item-hint">Bugun kunlik maksimal savdolar soniga hali yetganim yo'q (odatda kuniga 2–3 ta maksimum)</div>
+    <div class="pretrade-item-hint">Bugun kunlik maksimal savdolar soniga hali yetganim yo'q (odatda 2–3 ta) va kunlik zarar limitiga ham yetganim yo'q</div>
   </div>
 </div>
 
@@ -323,20 +327,9 @@
 
   window.ptCheck = function () {
     var failed = [];
-    var labels = [
-      'Stop-loss o\'rnatilgan',
-      'Xavf ≤ depozitning 1%',
-      'Pozitsiya hajmi kalkulyator bilan hisoblangan',
-      'Bu qaytarib olish savdosi (revenge trade) emas',
-      'Iqtisodiy taqvim tekshirilgan',
-      'Setu savdo rejasiga mos keladi',
-      'RR ≥ 1.5',
-      'Kunlik savdolar limiti oshirilmagan'
-    ];
-
     for (var i = 0; i < TOTAL; i++) {
       if (!document.getElementById('pt-cb-' + i).checked) {
-        failed.push(labels[i]);
+        failed.push(document.getElementById('pt-title-' + i).textContent);
       }
     }
 
@@ -406,6 +399,8 @@
 }());
 </script>
 
+<div id="plan-limits"></div>
+
 ---
 
 ## 📖 Har bir band nima uchun kerak
@@ -451,6 +446,8 @@ Win Rate 50% va RR = 1.5 bo'lsa → matematik kutish **musbat**. RR = 0.8 bo'lsa
 ### 8. Kunlik savdolar limiti
 
 Ko'proq savdo — ko'proq foyda degani emas. Yangi boshlovchilarda «haddan ortiq savdo» (overtrading) — hisob yo'qotishning 3 ta asosiy sababidan biri. Oldindan hal qiling: kuniga maksimum **2–3 ta savdo**. Limitga yetildi — kompyuter yopildi.
+
+O'z sonlaringizni tekshiruv ro'yxati ostidagi «Mening limitlarim»ga yoki [savdo rejasiga](trading-plan-template.md) yozing. Ikkala joyda limitlar bir xil, ularni [«Savdodan oldingi ekran»](../tools/trade-desk.md) ham tekshiradi.
 
 ---
 

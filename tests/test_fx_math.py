@@ -29,6 +29,7 @@ from forex_toolkit.fx_math import (
     pip_value_in_account_currency,
     pip_value_in_quote,
     pip_value_usd_per_lot,
+    stop_pips,
 )
 
 
@@ -67,6 +68,27 @@ def test_pip_size_knows_the_yen(pair: str, expected: float) -> None:
     фильтр считался в стократно завышенных единицах (см. SESSION-2026-08).
     """
     assert pip_size(pair) == expected
+
+
+# Те же случаи сверяет с браузером tests/test_pip_math.py.
+STOP_CASES = [
+    ("EURUSD", "long", 1.0850, 1.0825, 25),
+    ("EURUSD", "short", 1.08504, 1.08757, 25.3),
+    ("USDJPY", "long", 150.25, 149.95, 30),
+    ("XAUUSD", "short", 3600.55, 3610.05, 95),
+    ("EURUSD", "long", 1.0825, 1.0850, -25),  # стоп не с той стороны
+    ("EURUSD", "short", 1.0850, 1.0850, 0),
+]
+
+
+@pytest.mark.parametrize("pair,direction,entry,stop,expected", STOP_CASES)
+def test_stop_pips_from_two_prices(pair, direction, entry, stop, expected) -> None:
+    assert stop_pips(pair, direction, entry, stop) == expected
+
+
+def test_stop_pips_refuses_an_unknown_direction() -> None:
+    with pytest.raises(ValueError, match=r"^Направление — long или short$"):
+        stop_pips("EURUSD", "buy", 1.0850, 1.0825)
 
 
 def test_pip_size_is_a_hundred_times_bigger_for_yen() -> None:

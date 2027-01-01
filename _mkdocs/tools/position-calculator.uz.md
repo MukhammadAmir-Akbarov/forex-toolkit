@@ -46,6 +46,7 @@ Yumalash          ←  pastga 0.01 gacha (broker minimumi) — real xavf
   color: var(--md-default-fg-color);
 }
 .pos-calc-form input[type=number],
+.pos-calc-form input[type=text],
 .pos-calc-form select {
   margin-top: 0.3rem;
   padding: 0.55rem 0.7rem;
@@ -142,18 +143,21 @@ Yumalash          ←  pastga 0.01 gacha (broker minimumi) — real xavf
 
 <form class="pos-calc-form" onsubmit="return false">
   <label>
-    Hisob balansi (USD)
+    Hisob turi
+    <select id="pc-account" autocomplete="off">
+      <option value="standard">Oddiy (dollar)</option>
+      <option value="cent">Sent hisobi (sent)</option>
+    </select>
+  </label>
+  <label>
+    <span id="pc-balance-label">Hisob balansi (USD)</span>
     <input type="number" id="pc-balance" value="1000" min="1" step="any" autocomplete="off">
+    <span class="pc-meta" id="pc-balance-usd"></span>
   </label>
   <label>
     Savdoga xavf (%)
     <input type="number" id="pc-risk" value="0.5" min="0.01" max="10" step="any" autocomplete="off">
     <span class="pc-meta">Yangi boshlovchiga 0.5% tavsiya etiladi, ko'pi bilan 1%.</span>
-  </label>
-  <label>
-    Stop-loss (pips)
-    <input type="number" id="pc-stop" value="25" min="1" step="any" autocomplete="off">
-    <span class="pc-meta">Kirish nuqtasidan stopgacha bo'lgan masofa.</span>
   </label>
   <label>
     Valyuta jufti
@@ -171,6 +175,12 @@ Yumalash          ←  pastga 0.01 gacha (broker minimumi) — real xavf
       <option value="EURGBP">EUR / GBP</option>
     </select>
   </label>
+  <label class="pc-row-wide">
+    Stop-loss (pips)
+    <input type="number" id="pc-stop" value="25" min="1" step="any" autocomplete="off">
+    <span class="pc-meta">Kirish nuqtasidan stopgacha bo'lgan masofa.</span>
+  </label>
+  <div id="pc-price-stop" class="fx-price-stop pc-row-wide"></div>
   <label>
     USD→UZS kursi (so'm, ixtiyoriy)
     <input type="number" id="pc-uzs" value="12600" min="0" step="any" autocomplete="off">
@@ -205,11 +215,12 @@ Yumalash          ←  pastga 0.01 gacha (broker minimumi) — real xavf
 
 ## Qanday foydalanish kerak
 
-1. **Balans** — joriy hisob balansi USD da (yoki valyutangizning USD ekvivalenti).
-2. **Savdoga xavf** — bir savdoda yo'qotishga tayyor bo'lgan balans foizi. Yangi boshlovchi: **0.5%**.
-3. **Stop-loss** — kirish nuqtasidan stopgacha bo'lgan masofa, grafik tahlilingizdan (long uchun oxirgi minimumdan past, short uchun oxirgi maksimumdan yuqori).
+1. **Hisob turi** — oddiy yoki [sent hisobi](#sent-hisobi).
+2. **Balans** — joriy balans: oddiy hisobda dollarda, sent hisobida sentda, terminal qanday ko'rsatsa, shunday.
+3. **Savdoga xavf** — bir savdoda yo'qotishga tayyor bo'lgan balans foizi. Yangi boshlovchi: **0.5%**.
 4. **Juftlik** — nima bilan savdo qilyapsiz.
-5. **Jonli kursdan foydalanish** — USDJPY va pip qiymati kursga bog'liq bo'lgan boshqa juftliklar uchun. Bepul ro'yxatdan o'tmasdan ishlovchi API orqali ECB kurslarini oladi.
+5. **Stop-loss** — kirish nuqtasidan stopgacha bo'lgan masofa, grafik tahlilingizdan (long uchun oxirgi minimumdan past, short uchun oxirgi maksimumdan yuqori). Faqat narxlarni bilsangiz, shu maydon ostidagi qatorni ochib, kirish va stop narxini yozing: pip o'zi hisoblanadi, iyena va oltinda ham.
+6. **Jonli kursdan foydalanish** — USDJPY va pip qiymati kursga bog'liq bo'lgan boshqa juftliklar uchun. Bepul ro'yxatdan o'tmasdan ishlovchi API orqali ECB kurslarini oladi.
 
 Terminalda **faqat yumalangan lot qiymatini** kiriting — bu real ochish mumkin bo'lgan miqdor.
 
@@ -226,6 +237,23 @@ Terminalda **faqat yumalangan lot qiymatini** kiriting — bu real ochish mumkin
 | **Pozitsiya hajmi** | **0.02 lot** (standartning 1/50) |
 
 Yo'qotish vaqtida: 25 pips × $10/pip × 0.02 lot = **$5** = balansning 0.5%. Aniq.
+
+---
+
+## Sent hisobi
+
+Sent hisobida terminal pulni sentda ko'rsatadi: $100 — bu 10 000 sent (USC). Lot pul hisobida odatda oddiysidan 100 baravar kichik, shuning uchun 1 lotda EUR/USD pipi $10 emas, 10 sent turadi. $100 bilan 0.5% qoidasi faqat shu yerda sig'ishining sababi ham shu:
+
+| $100, xavf 0.5%, stop 25 pips, EUR/USD | Oddiy hisob | Sent hisobi |
+|---|---|---|
+| Terminaldagi balans | 100 USD | 10 000 USC |
+| Rejadagi xavf | $0.50 | 50 sent = $0.50 |
+| Kerakli lot | 0.002 — minimumdan kichik | 0.20 |
+| Ochsangiz, xavf | $2.50 (2.5%), lot 0.01 | $0.50 (0.5%) |
+
+!!! warning "Bu broker sharti, hamma uchun qoida emas"
+    - **Lot hajmi.** Hisob shartlaridan pip qiymatini toping: 1 lotda EUR/USD uchun u 10 sent bo'lishi kerak. Bu 1 000 birlikli lot. Brokeringizda boshqacha bo'lsa, bu hisob-kitob to'g'ri kelmaydi.
+    - **Eng kichik lot.** Ko'pincha 0.01, lekin 0.1 ham bo'ladi — hisob shartlariga qarang. Kalkulyator minimumdan kichik son ko'rsatsa, savdoni o'tkazib yuboring.
 
 ---
 
@@ -251,5 +279,7 @@ Bu kalkulyator [`tools/position_calculator.py`](https://github.com/MukhammadAmir
 # yoki jonli kurs bilan:
 .venv/bin/python tools/position_calculator.py --balance 1000 --risk 0.5 --stop 25 --pair USDJPY --live
 ```
+
+Sent hisobi uchun `--balance`ga sentni yozing: $100 o'rniga 10000. Shunda lot sent hisobining loti bo'ladi, javobdagi `$` belgili summalar esa — sent.
 
 Qulay bo'lganidan foydalaning. Saytdagi kalkulyator to'liq oflayn ishlaydi (birinchi yuklashdan keyin) va sizning raqamlaringizni hech qayerga yubormaydi — barcha hisoblash brauzerda.

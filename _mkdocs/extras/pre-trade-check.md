@@ -1,3 +1,7 @@
+---
+widgets: [plan-limits]
+---
+
 # 🚦 Предторговый чек-лист (зелёный свет)
 
 !!! abstract "Зачем нужен этот чек-лист?"
@@ -209,7 +213,7 @@
   <input type="checkbox" id="pt-cb-1" aria-labelledby="pt-title-1" onclick="event.stopPropagation(); ptSync(1)">
   <div class="pretrade-item-text">
     <div class="pretrade-item-title" id="pt-title-1">💰 Риск ≤ 1% от депозита</div>
-    <div class="pretrade-item-hint">Размер лота рассчитан так, что потеря по этой сделке не превысит 1% счёта</div>
+    <div class="pretrade-item-hint">Размер лота рассчитан так, что потеря по этой сделке не превысит лимит. Потолок — 1% счёта</div>
   </div>
 </div>
 
@@ -257,7 +261,7 @@
   <input type="checkbox" id="pt-cb-7" aria-labelledby="pt-title-7" onclick="event.stopPropagation(); ptSync(7)">
   <div class="pretrade-item-text">
     <div class="pretrade-item-title" id="pt-title-7">🔢 Дневной лимит сделок не превышен</div>
-    <div class="pretrade-item-hint">Сегодня я ещё не достиг своего максимума сделок за день (обычно 2–3 максимум)</div>
+    <div class="pretrade-item-hint">Сегодня я ещё не достиг своего максимума сделок за день (обычно 2–3) и не дошёл до дневного лимита убытка</div>
   </div>
 </div>
 
@@ -323,20 +327,9 @@
 
   window.ptCheck = function () {
     var failed = [];
-    var labels = [
-      'Стоп-лосс выставлен',
-      'Риск ≤ 1% от депозита',
-      'Размер позиции посчитан калькулятором',
-      'Это не отыгрыш (revenge trade)',
-      'Проверен экономический календарь',
-      'Сетап соответствует торговому плану',
-      'RR ≥ 1.5',
-      'Дневной лимит сделок не превышен'
-    ];
-
     for (var i = 0; i < TOTAL; i++) {
       if (!document.getElementById('pt-cb-' + i).checked) {
-        failed.push(labels[i]);
+        failed.push(document.getElementById('pt-title-' + i).textContent);
       }
     }
 
@@ -406,6 +399,8 @@
 }());
 </script>
 
+<div id="plan-limits"></div>
+
 ---
 
 ## 📖 Зачем каждый пункт
@@ -451,6 +446,8 @@ NFP, решение ФРС, CPI — это «ядерные» новости. В
 ### 8. Дневной лимит сделок
 
 Больше сделок — не значит больше прибыли. У новичков «перегруз» (overtrading) — одна из топ-3 причин слива. Реши заранее: максимум **2–3 сделки в день**. Если лимит достигнут — компьютер закрыт.
+
+Свои числа впиши под чек-листом, в «Мои лимиты», или в [торговом плане](trading-plan-template.md). Лимиты там одни и те же, и их же проверяет [«Перед сделкой»](../tools/trade-desk.md).
 
 ---
 

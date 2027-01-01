@@ -1,3 +1,7 @@
+---
+widgets: [plan-limits]
+---
+
 # 🚦 Pre-Trade Checklist (Green Light)
 
 !!! abstract "Why do you need this checklist?"
@@ -209,7 +213,7 @@
   <input type="checkbox" id="pt-cb-1" aria-labelledby="pt-title-1" onclick="event.stopPropagation(); ptSync(1)">
   <div class="pretrade-item-text">
     <div class="pretrade-item-title" id="pt-title-1">💰 Risk ≤ 1% of account balance</div>
-    <div class="pretrade-item-hint">Lot size is calculated so that the loss on this trade will not exceed 1% of the account</div>
+    <div class="pretrade-item-hint">Lot size is calculated so that the loss on this trade will not exceed the limit. The ceiling is 1% of the account</div>
   </div>
 </div>
 
@@ -257,7 +261,7 @@
   <input type="checkbox" id="pt-cb-7" aria-labelledby="pt-title-7" onclick="event.stopPropagation(); ptSync(7)">
   <div class="pretrade-item-text">
     <div class="pretrade-item-title" id="pt-title-7">🔢 Daily trade limit not exceeded</div>
-    <div class="pretrade-item-hint">I have not yet reached my maximum trades for today (typically 2–3 maximum)</div>
+    <div class="pretrade-item-hint">I have not yet reached my maximum trades for today (typically 2–3) or my daily loss limit</div>
   </div>
 </div>
 
@@ -323,20 +327,9 @@
 
   window.ptCheck = function () {
     var failed = [];
-    var labels = [
-      'Stop-loss is set',
-      'Risk ≤ 1% of account balance',
-      'Position size calculated with a calculator',
-      'This is not a revenge trade',
-      'Economic calendar checked',
-      'Setup matches the trading plan',
-      'RR ≥ 1.5',
-      'Daily trade limit not exceeded'
-    ];
-
     for (var i = 0; i < TOTAL; i++) {
       if (!document.getElementById('pt-cb-' + i).checked) {
-        failed.push(labels[i]);
+        failed.push(document.getElementById('pt-title-' + i).textContent);
       }
     }
 
@@ -406,6 +399,8 @@
 }());
 </script>
 
+<div id="plan-limits"></div>
+
 ---
 
 ## 📖 Why Each Item Matters
@@ -451,6 +446,8 @@ With a 50% win rate and RR = 1.5 → the mathematical expectancy is **positive**
 ### 8. Daily trade limit
 
 More trades does not mean more profit. For beginners, overtrading is one of the top-3 reasons for blowing an account. Decide in advance: a maximum of **2–3 trades per day**. Once the limit is reached — close the computer.
+
+Enter your own numbers under the checklist, in “My limits”, or in the [trading plan](trading-plan-template.md). Both places share the same limits, and the [Pre-trade Desk](../tools/trade-desk.md) checks them too.
 
 ---
 

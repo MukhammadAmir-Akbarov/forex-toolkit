@@ -63,6 +63,7 @@ POISON = {
         "maxDrawdown": BAD,
         "discipline": BAD,
         "updated": BAD,
+        "accounts": {"demo": {"trades": 1, "win_rate": BAD}, "real": BAD, "noise": BAD},
     },
     "forex_journal_data_v2": {
         "text": "x",
@@ -81,10 +82,17 @@ POISON = {
     "forex_trade_drafts_v1": [
         {**PLAN, "status": status, "closed_at": "2026-12-01T10:00:00.000Z"}
         for status in ("plan", "open", "closed")
+    ]
+    + [
+        {**PLAN, "source": "manual", "status": "closed", "review_lesson": BAD},
+        {**PLAN, "id": "m", "status": "closed", "account": BAD},
     ],
     "forex_tool_settings_v1": {
         "tradeDesk": {"balance": BAD, "riskPct": BAD, "pair": BAD, "usdUzs": BAD},
-        "riskBudget": {"daily": BAD, "weekly": BAD, "maxTrades": BAD},
+        "riskBudget": {
+            **{"daily": BAD, "weekly": BAD},
+            **{"maxTrades": BAD, "perTrade": BAD},
+        },
         "tax": {"source": "journal", "year": BAD, "profit": BAD, "trades": BAD},
         "monteCarlo": {
             "source": "journal",
@@ -139,6 +147,7 @@ PAGES = (
     "extras/progress/",
     "extras/pre-trade-check/",
     "journal/web-journal/",
+    "journal/demo-vs-real-comparison/",
     "tools/trade-desk/",
     "tools/trade-desk/",
     "tools/replay-trainer/?queue=1",
@@ -268,7 +277,7 @@ def test_translated_home_stays_in_its_language(pw_page, site_url, prefix):
         ".fx-hero a, .fx-features a, .fx-path a", "nodes => nodes.map(a => a.href)"
     )
     local = [href for href in links if href.startswith(site_url)]
-    assert len(local) == 8
+    assert len(local) == 12
     assert all(href.startswith(f"{site_url}/{prefix}") for href in local), local
 
 

@@ -1,3 +1,7 @@
+---
+widgets: [plan-limits]
+---
+
 # Personal Trading Plan (Trading Plan)
 
 > **Fill in this document BEFORE opening your first live account.** Print it out. Sign it. Re-read it once a month.
@@ -99,12 +103,15 @@
 **Daily stop:**
 - _____ consecutive losing trades (I recommend 3)
 - _____ % drawdown of the deposit (I recommend 3%)
+- _____ R lost in a day (1R is the risk on one trade; the Pre-trade Desk starts with 2R)
 
 **Weekly stop:**
 - _____ % drawdown of the deposit (I recommend 6%)
 
 **Minimum R:R:**
 - _____ (I recommend 1:1.5, target 1:2)
+
+<div id="plan-limits"></div>
 
 ---
 
@@ -263,7 +270,7 @@ I open a trade **only if ALL of the following are met:**
 > - Never trading money that I need
 > - Learning from every trade, especially the losing ones
 >
-> I understand that 74–89% of retail traders lose money. I will do everything to be among the 15% who survive — through **discipline, a journal, and risk management**.
+> I understand that 74–89% of retail CFD accounts lose money. I will do everything to be among the 15% who survive — through **discipline, a journal, and risk management**.
 >
 > If I break my plan — I am **obligated** to stop trading for 1 week and rewrite the section that was broken.
 
