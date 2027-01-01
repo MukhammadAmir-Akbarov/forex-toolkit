@@ -6,6 +6,13 @@
 | [`margin_calculator.py`](https://github.com/MukhammadAmir-Akbarov/forex-toolkit/blob/main/tools/margin_calculator.py) | Marja kalkulyatori: ochiq pozitsiya depozitning qancha qismini bloklashini ko'rsatadi |
 | [`chart_generator.py`](https://github.com/MukhammadAmir-Akbarov/forex-toolkit/blob/main/tools/chart_generator.py) | Hujjatlar uchun o'quv grafiklarini yaratish |
 
+Bular to'g'ridan-to'g'ri saytda ishlaydi, hech narsa o'rnatish shart emas:
+
+| Kalkulyator | Nimani hisoblaydi |
+|---|---|
+| [Signallarga obuna qancha turadi](signal-cost.md) | Faqat obuna pulini qoplash uchun qancha foyda kerakligini |
+| [Prop-firma: chellenjdan o'tish ehtimoli](prop-challenge.md) | Bitta o'tishga qancha urinish va badal ketishini |
+
 ## position_calculator.py
 
 Risk-menedjmentingizga asoslanib pozitsiya hajmini lotlarda hisoblaydi.

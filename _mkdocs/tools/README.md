@@ -6,6 +6,13 @@
 | [`margin_calculator.py`](https://github.com/MukhammadAmir-Akbarov/forex-toolkit/blob/main/tools/margin_calculator.py) | Калькулятор маржи: сколько депозита заморозит открытая позиция |
 | [`chart_generator.py`](https://github.com/MukhammadAmir-Akbarov/forex-toolkit/blob/main/tools/chart_generator.py) | Генерация учебных графиков для документации |
 
+Работают прямо на сайте, ставить ничего не нужно:
+
+| Калькулятор | Что считает |
+|---|---|
+| [Сколько стоит подписка на сигналы](signal-cost.md) | Какую прибыль надо показать, чтобы только отбить подписку |
+| [Проп-фирма: шанс пройти челлендж](prop-challenge.md) | Сколько попыток и взносов уходит на одно прохождение |
+
 ## position_calculator.py
 
 Считает размер позиции в лотах на основе твоего риск-менеджмента.

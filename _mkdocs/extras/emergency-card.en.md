@@ -63,6 +63,9 @@
 4. Call a specialist (see below)
 ```
 
+Account already blown? Steps for the first hour, debts and talking to your family — [“I blew my account”](lost-deposit.md).
+Did scammers take the money? [“I already sent the money”](../uz/money-sent.md).
+
 ---
 
 ## 📞 SPECIALIST CONTACTS

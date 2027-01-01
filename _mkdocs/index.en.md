@@ -4,6 +4,8 @@ widgets: [onboarding]
 
 # Forex Trading Toolkit
 
+<p class="fx-lang"><a href="../uz/" hreflang="uz" lang="uz">Saytni o'zbekcha o'qing →</a> <a href="../" hreflang="ru" lang="ru">Читать по-русски →</a></p>
+
 <div class="fx-hero">
   <div class="fx-blob fx-blob--1" aria-hidden="true"></div>
   <div class="fx-blob fx-blob--2" aria-hidden="true"></div>
@@ -11,9 +13,15 @@ widgets: [onboarding]
   <p class="fx-hero__eyebrow">Educational project · Free · MIT License</p>
   <p class="fx-hero__subtitle">A complete forex course from scratch — theory, Python tools,<br>trading strategies and practice in one place.</p>
   <div class="fx-hero__cta">
-    <a href="forex-guide/" class="md-button md-button--primary">Start Learning →</a>
-    <a href="https://github.com/MukhammadAmir-Akbarov/forex-toolkit" class="md-button" target="_blank" rel="noopener">GitHub ↗</a>
+    <a href="first-15/" class="md-button md-button--primary">I'm new — start from zero →</a>
+    <a href="roadmap/#roadmap-diag" class="md-button">I already trade →</a>
   </div>
+  <nav class="fx-urgent" aria-label="Need help right now?">
+    <p>Need help right now?</p>
+    <a href="uz/scam-protection/#mentor-check">🚨 I'm being offered a way to earn</a>
+    <a href="uz/money-sent/">💸 I have already sent money</a>
+    <a href="extras/lost-deposit/">🩹 I blew my deposit</a>
+  </nav>
   <div class="fx-hero__stats">
     <div class="fx-stat"><span class="fx-stat__num" data-target="{{PROJECT_PAGES}}">{{PROJECT_PAGES}}</span><span class="fx-stat__label">pages</span></div>
     <div class="fx-stat"><span class="fx-stat__num" data-target="{{PROJECT_TOOLS}}">{{PROJECT_TOOLS}}</span><span class="fx-stat__label">Python tools</span></div>
@@ -31,7 +39,7 @@ widgets: [onboarding]
     <div class="fx-feature-card__icon">📚</div>
     <div class="fx-feature-card__title">Theory</div>
     <p>25+ guides: from "what is forex" to advanced technical analysis, trading psychology and risk management.</p>
-    <a href="forex-guide/">Read the handbook →</a>
+    <a href="forex-guide/">Open the handbook →</a>
   </div>
   <div class="fx-feature-card">
     <div class="fx-feature-card__icon">🛠️</div>
@@ -43,43 +51,43 @@ widgets: [onboarding]
     <div class="fx-feature-card__icon">🎯</div>
     <div class="fx-feature-card__title">Practice</div>
     <p>6 strategies with unit tests, Replay Trainer for historical practice, a final exam and a trade journal with analytics.</p>
-    <a href="practice/trading-sessions/">Start practicing →</a>
+    <a href="practice/">All practice chapters →</a>
   </div>
 </div>
 
-## The Trader's Path from Zero
+## The beginner's route
 
 <div class="fx-path">
   <div class="fx-path__step">
     <div class="fx-path__num">1</div>
-    <div class="fx-path__icon">📖</div>
-    <div class="fx-path__title">Read</div>
-    <p>Study the theory — from currency market basics to strategies and risk management.</p>
-    <a href="forex-guide/">Open handbook →</a>
+    <div class="fx-path__icon">⏱️</div>
+    <div class="fx-path__title">First 15 minutes</div>
+    <p>Go through the whole working cycle once: lot size, trainer, plan. No real money.</p>
+    <a href="first-15/">Start →</a>
   </div>
   <div class="fx-path__arrow">›</div>
   <div class="fx-path__step">
     <div class="fx-path__num">2</div>
-    <div class="fx-path__icon">🔢</div>
-    <div class="fx-path__title">Calculate</div>
-    <p>Use calculators to size lots, compute margin and evaluate your risk-to-reward ratio.</p>
-    <a href="tools/position-calculator/">Open calculator →</a>
+    <div class="fx-path__icon">🧭</div>
+    <div class="fx-path__title">Readiness test</div>
+    <p>30 questions about your cushion, debts and how you take a loss. Shows whether you should trade at all.</p>
+    <a href="tools/risk-profile/">Take the test →</a>
   </div>
   <div class="fx-path__arrow">›</div>
   <div class="fx-path__step">
     <div class="fx-path__num">3</div>
-    <div class="fx-path__icon">🎮</div>
-    <div class="fx-path__title">Practice</div>
-    <p>Test your skills on historical data with Replay Trainer — no real money at risk.</p>
-    <a href="tools/replay-trainer/">Open trainer →</a>
+    <div class="fx-path__icon">🗺️</div>
+    <div class="fx-path__title">Learning roadmap</div>
+    <p>Study level by level: theory, risk, strategy. Every level ends with a checkpoint.</p>
+    <a href="roadmap/">Open the roadmap →</a>
   </div>
   <div class="fx-path__arrow">›</div>
   <div class="fx-path__step">
     <div class="fx-path__num">4</div>
-    <div class="fx-path__icon">📓</div>
-    <div class="fx-path__title">Journal</div>
-    <p>Keep a trade journal — analyse results and steadily improve your strategy over time.</p>
-    <a href="journal/web-journal/">Open journal →</a>
+    <div class="fx-path__icon">📱</div>
+    <div class="fx-path__title">First demo trade</div>
+    <p>Put MetaTrader 5 on your phone and open a practice trade with a stop and a target.</p>
+    <a href="practice/first-trade-phone/">Open the guide →</a>
   </div>
 </div>
 
@@ -116,7 +124,7 @@ widgets: [onboarding]
 !!! warning "⚠️ IMPORTANT DISCLAIMER"
     This document is **educational material**, not financial advice.
     Forex is a high-risk activity. According to ESMA data, **74–89%** of retail
-    traders lose money. Never trade with money you cannot afford to lose.
+    CFD accounts lose money. Never trade with money you cannot afford to lose.
 
 ## 📜 Disclaimer
 

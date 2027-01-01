@@ -2,12 +2,14 @@
 
 > A concrete step-by-step plan for 100 days (~3 months) of learning. The goal is **not to make money**, but to **lay the groundwork**. After 100 days you will be ready for your first real account with minimal risk.
 
+This is the same [learning roadmap](../roadmap.md), just split by days. Pick one view, by levels or by days, and stick to it. Haven't started yet? First do the [First 15 minutes](../first-15.md) and the [readiness test](../tools/risk-profile.md). Trading from a phone? On day 9 do only steps 1–3 of the [step-by-step guide](../practice/first-trade-phone.md): the app, the demo account and choosing the pair. Open the trade itself on day 29.
+
 ---
 
 ## 🌱 Week 1: Core Theory
 
 ### Day 1
-- [ ] Read `КАК-ПОЛЬЗОВАТЬСЯ.md`
+- [ ] Go through the [First 15 minutes](../first-15.md)
 - [ ] Read sections 1–3 of the main guide (forex-guide.md)
 - [ ] **Do not trade.** Read only.
 

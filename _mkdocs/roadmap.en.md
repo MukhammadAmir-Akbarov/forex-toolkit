@@ -4,6 +4,9 @@ widgets: [roadmap-diag]
 
 # 🗺️ Learning Roadmap
 
+!!! tip "The beginner's route — step 3 of 4"
+    [First 15 minutes](first-15.md) → [readiness test](tools/risk-profile.md) → **learning roadmap** (you are here) → [first demo trade on a phone](practice/first-trade-phone.md)
+
 !!! abstract "How to use this page"
     This is a **step-by-step route** for a beginner who's just starting forex. Each stage has:
 
@@ -15,6 +18,9 @@ widgets: [roadmap-diag]
     **Don't skip ahead** until you've closed the checkpoints. Otherwise you'll lose money for nothing.
 
 <div id="roadmap-diag"></div>
+
+!!! tip "Already trading? Your route is different"
+    **The level check above** (you are here) → [web journal](journal/web-journal.md) with your trades → [am I ready for live](tools/demo-readiness.md) → [broker check](tools/broker-check.md)
 
 <script type="application/json" id="diag-questions">
 [
@@ -274,7 +280,7 @@ widgets: [roadmap-diag]
       <p class="fx-rm__goal">Understand what forex is — and check whether it suits you at all.</p>
       <div class="fx-rm__tags">
         <span class="fx-rm__tag">Pip · Lot · Spread · Leverage</span>
-        <a href="../КАК-ПОЛЬЗОВАТЬСЯ/" class="fx-rm__tag">How to use →</a>
+        <a href="../first-15/" class="fx-rm__tag">First 15 minutes →</a>
       </div>
     </div>
   </div>
@@ -422,8 +428,8 @@ widgets: [roadmap-diag]
 
 | Step | Where | Time |
 |---|---|---|
-| 1. Read "How to use the project" | [Home](index.md) → [How to use](КАК-ПОЛЬЗОВАТЬСЯ.md) | 30 min |
-| 2. Understand structure: handbook, tools, strategies | [README](https://github.com/MukhammadAmir-Akbarov/forex-toolkit/blob/main/README.md) | 15 min |
+| 1. Go through the working cycle once, without money | [First 15 minutes](first-15.md) | 15 min |
+| 2. Learn the first words: what forex is and whether it is legal | [Forex nima?](uz/forex-nima.md) | 15 min |
 | 3. Take the 30-question readiness test | [Readiness test](tools/risk-profile.md) — right in the browser | 20 min |
 | 4. Install Python (optional: the site works without it) | See [instructions](КАК-ПОЛЬЗОВАТЬСЯ.md) | 30 min |
 
@@ -455,7 +461,7 @@ widgets: [roadmap-diag]
 | 3. Glossary — note unfamiliar terms | [extras/glossary.md](extras/glossary.md) | as you read |
 | 4. FAQ — knock out big questions | [extras/faq.md](extras/faq.md) | 1 hour |
 | 5. Open a **demo account** at any regulated broker | See [Broker comparison](extras/brokers-comparison.md) and [Brokers for UZ](uz/brokers-uz.md) | 30 min |
-| 6. Get familiar with MT5 / TradingView interface | YouTube + practice | 2-3 hours |
+| 6. Learn MetaTrader 5 and open a practice trade | [Demo account and first trade on a phone](practice/first-trade-phone.md) | 2-3 hours |
 
 ### ✅ Checkpoint
 
@@ -583,7 +589,7 @@ widgets: [roadmap-diag]
 
     Two options keep the rule:
 
-    - **A cent account.** Its lot is usually 100 times smaller, so 0.5% risk fits even with $100. The balance goes into the calculator in cents. The exact lot size is in the broker's terms.
+    - **A cent account.** Its lot is usually 100 times smaller, so 0.5% risk fits even with $100. In the [calculator](tools/position-calculator.md) choose the “Cent” account type and enter the balance in cents. The exact lot size is in the broker's terms.
     - **Demo until you have $500 or more.** With $500, a 50-pip stop is exactly 1%. Keeping 0.5% with the same stop takes $1000.
 
     This is a calculation, not advice on how much to deposit.

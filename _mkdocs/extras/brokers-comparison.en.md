@@ -175,6 +175,8 @@ You pay $200/month for signals. Out of 100 subscribers:
 - "The market fell, it is not our fault"
 - You will not get your money back
 
+How PAMM and copy trading really work: [a detailed breakdown](../practice/copy-trading.md).
+
 ## If You Have Already Been Scammed
 
 1. **Stop all transfers immediately**

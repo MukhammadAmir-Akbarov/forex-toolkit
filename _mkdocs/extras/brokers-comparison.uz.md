@@ -175,6 +175,8 @@ Signallar uchun oyiga $200 to'laysiz. 100 obunachidan:
 - «Bu bozor tushdi, biz aybdor emasmiz»
 - Pulni qaytarib ololmaysiz
 
+PAMM va kopitreyding aslida qanday ishlaydi: [batafsil tahlil](../practice/copy-trading.md).
+
 ## Agar allaqachon jabrlanib qolgan bo'lsangiz
 
 1. **Barcha o'tkazmalarni to'xtating**

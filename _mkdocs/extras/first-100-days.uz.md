@@ -2,12 +2,14 @@
 
 > Aniq, bosqichma-bosqich 100 kunlik (~3 oy) o'rganish rejasi. Maqsad — **pul ishlash emas**, **zamin tayyorlash**. 100 kundan so'ng siz minimal xavf bilan birinchi haqiqiy hisobga tayyor bo'lasiz.
 
+Bu o'sha [o'quv yo'l xaritasi](../roadmap.md), faqat kunlarga bo'lingan. Bittasini tanlang — bosqichlar bo'yicha yoki kunlar bo'yicha — va o'shandan chiqmang. Hali boshlamadingizmi? Avval [Dastlabki 15 daqiqa](../first-15.md) va [tayyorlik testi](../tools/risk-profile.md). Telefondan savdo qilasizmi? 9-kuni [bosqichma-bosqich qo'llanmadan](../practice/first-trade-phone.md) faqat 1–3-qadamlarni bajaring: ilova, demo hisob va juftlik tanlash. Savdoning o'zini 29-kuni oching.
+
 ---
 
 ## 🌱 1-hafta: Nazariy asos
 
 ### 1-kun
-- [ ] `КАК-ПОЛЬЗОВАТЬСЯ.md` ni o'qib chiqish
+- [ ] [Dastlabki 15 daqiqa](../first-15.md) bo'limidan o'tish
 - [ ] Asosiy qo'llanmaning 1–3-bo'limlarini o'qish (forex-guide.md)
 - [ ] **Savdo qilmaslik.** Faqat o'qish.
 

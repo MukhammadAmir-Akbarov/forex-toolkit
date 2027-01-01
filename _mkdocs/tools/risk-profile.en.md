@@ -4,6 +4,9 @@ widgets: [risk-profile]
 
 # Trading readiness test
 
+!!! tip "The beginner's route — step 2 of 4"
+    [First 15 minutes](../first-15.md) → **readiness test** (you are here) → [learning roadmap](../roadmap.md) → [first demo trade on a phone](../practice/first-trade-phone.md)
+
 !!! abstract "What this test does"
     30 questions about money, time, psychology and health. At the end you get a
     score from 0 to 100% and a list of weak areas. This is the one tool in the

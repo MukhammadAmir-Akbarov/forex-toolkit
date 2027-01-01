@@ -4,6 +4,9 @@ widgets: [risk-profile]
 
 # Savdoga tayyorlik testi
 
+!!! tip "Yangi boshlovchi yo'li — 2-qadam, jami 4 ta"
+    [Dastlabki 15 daqiqa](../first-15.md) → **tayyorlik testi** (siz shu yerdasiz) → [o'quv yo'l xaritasi](../roadmap.md) → [telefonda birinchi demo savdo](../practice/first-trade-phone.md)
+
 !!! abstract "Bu test nima qiladi"
     Pul, vaqt, psixologiya va salomatlik haqida 30 ta savol. Oxirida 0 dan 100%
     gacha baho va zaif tomonlar ro'yxatini olasiz. Bu loyihadagi yagona vosita

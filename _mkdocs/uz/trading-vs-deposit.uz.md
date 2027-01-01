@@ -67,7 +67,7 @@ oching va oyiga `10%` kiriting — u «haqiqiy emas» va yillik ekvivalentni ko'
 - Barqaror savdo qiladigan ozchilik uchun **yiliga 20–40%** (oyiga 1.5–3%) —
   allaqachon kuchli natija: cho'kishlar (drawdown), yomon oylar bilan va hech qanday kafolatsiz.
 - Birinchi yildagi yangi boshlovchi: **ko'pincha minusda**. ESMA ma'lumotlariga
-  ko'ra, **chakana treyderlarning 74–89% pul yo'qotadi**.
+  ko'ra, **chakana CFD hisoblarining 74–89% pul yo'qotadi**.
 - Hatto 50% vinreyt va 1:1 xavf/foyda nisbati bilan yaxshi strategiya ham
   spread va komissiyalardan oldin **nolni** beradi — buni
   [Win Rate × R:R kalkulyatorida](../tools/winrate-rr-calculator.md) tekshiring.

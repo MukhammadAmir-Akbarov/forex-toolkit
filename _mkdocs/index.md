@@ -4,6 +4,8 @@ widgets: [onboarding]
 
 # Forex Trading Toolkit
 
+<p class="fx-lang"><a href="uz/" hreflang="uz" lang="uz">Saytni o'zbekcha o'qing →</a></p>
+
 <div class="fx-hero">
   <div class="fx-blob fx-blob--1" aria-hidden="true"></div>
   <div class="fx-blob fx-blob--2" aria-hidden="true"></div>
@@ -11,9 +13,15 @@ widgets: [onboarding]
   <p class="fx-hero__eyebrow">Образовательный проект · Бесплатно · MIT лицензия</p>
   <p class="fx-hero__subtitle">Полный учебник forex с нуля — теория, Python-инструменты,<br>торговые стратегии и практика в одном месте.</p>
   <div class="fx-hero__cta">
-    <a href="forex-guide/" class="md-button md-button--primary">Начать обучение →</a>
-    <a href="https://github.com/MukhammadAmir-Akbarov/forex-toolkit" class="md-button" target="_blank" rel="noopener">GitHub ↗</a>
+    <a href="first-15/" class="md-button md-button--primary">Я новичок — начать с нуля →</a>
+    <a href="roadmap/#roadmap-diag" class="md-button">Я уже торгую →</a>
   </div>
+  <nav class="fx-urgent" aria-label="Нужна помощь прямо сейчас?">
+    <p>Нужна помощь прямо сейчас?</p>
+    <a href="uz/scam-protection/#mentor-check">🚨 Мне предлагают заработать</a>
+    <a href="uz/money-sent/">💸 Я уже перевёл деньги</a>
+    <a href="extras/lost-deposit/">🩹 Я слил депозит</a>
+  </nav>
   <div class="fx-hero__stats">
     <div class="fx-stat"><span class="fx-stat__num" data-target="{{PROJECT_PAGES}}">{{PROJECT_PAGES}}</span><span class="fx-stat__label">страница</span></div>
     <div class="fx-stat"><span class="fx-stat__num" data-target="{{PROJECT_TOOLS}}">{{PROJECT_TOOLS}}</span><span class="fx-stat__label">Python-инструментов</span></div>
@@ -31,7 +39,7 @@ widgets: [onboarding]
     <div class="fx-feature-card__icon">📚</div>
     <div class="fx-feature-card__title">Теория</div>
     <p>25+ гайдов: от «что такое forex» до продвинутого технического анализа, психологии трейдинга и риск-менеджмента.</p>
-    <a href="forex-guide/">Читать учебник →</a>
+    <a href="forex-guide/">Открыть учебник →</a>
   </div>
   <div class="fx-feature-card">
     <div class="fx-feature-card__icon">🛠️</div>
@@ -43,43 +51,43 @@ widgets: [onboarding]
     <div class="fx-feature-card__icon">🎯</div>
     <div class="fx-feature-card__title">Практика</div>
     <p>6 стратегий с unit-тестами, Replay Trainer для тренировки на истории, итоговый экзамен и журнал сделок.</p>
-    <a href="practice/trading-sessions/">Начать практику →</a>
+    <a href="practice/">Все главы практики →</a>
   </div>
 </div>
 
-## Путь трейдера с нуля
+## Маршрут новичка
 
 <div class="fx-path">
   <div class="fx-path__step">
     <div class="fx-path__num">1</div>
-    <div class="fx-path__icon">📖</div>
-    <div class="fx-path__title">Читай</div>
-    <p>Изучи теорию — от основ валютного рынка до стратегий и риск-менеджмента.</p>
-    <a href="forex-guide/">Открыть учебник →</a>
+    <div class="fx-path__icon">⏱️</div>
+    <div class="fx-path__title">Первые 15 минут</div>
+    <p>Пройди весь рабочий цикл один раз: лот, тренажёр, план. Без реальных денег.</p>
+    <a href="first-15/">Начать →</a>
   </div>
   <div class="fx-path__arrow">›</div>
   <div class="fx-path__step">
     <div class="fx-path__num">2</div>
-    <div class="fx-path__icon">🔢</div>
-    <div class="fx-path__title">Считай</div>
-    <p>Используй калькуляторы для расчёта лотов, маржи, соотношения риска к прибыли.</p>
-    <a href="tools/position-calculator/">Открыть калькулятор →</a>
+    <div class="fx-path__icon">🧭</div>
+    <div class="fx-path__title">Тест готовности</div>
+    <p>30 вопросов про подушку, долги и отношение к убытку. Покажет, стоит ли тебе вообще торговать.</p>
+    <a href="tools/risk-profile/">Пройти тест →</a>
   </div>
   <div class="fx-path__arrow">›</div>
   <div class="fx-path__step">
     <div class="fx-path__num">3</div>
-    <div class="fx-path__icon">🎮</div>
-    <div class="fx-path__title">Тренируйся</div>
-    <p>Проверь навыки на исторических данных с Replay Trainer без риска реальных денег.</p>
-    <a href="tools/replay-trainer/">Открыть тренажёр →</a>
+    <div class="fx-path__icon">🗺️</div>
+    <div class="fx-path__title">Дорожная карта</div>
+    <p>Учись по уровням: теория, риск, стратегия. В конце каждого — контрольная точка.</p>
+    <a href="roadmap/">Открыть карту →</a>
   </div>
   <div class="fx-path__arrow">›</div>
   <div class="fx-path__step">
     <div class="fx-path__num">4</div>
-    <div class="fx-path__icon">📓</div>
-    <div class="fx-path__title">Фиксируй</div>
-    <p>Веди журнал сделок — анализируй результаты и планомерно улучшай стратегию.</p>
-    <a href="journal/web-journal/">Открыть журнал →</a>
+    <div class="fx-path__icon">📱</div>
+    <div class="fx-path__title">Первая сделка на демо</div>
+    <p>Поставь MetaTrader 5 на телефон и открой учебную сделку со стопом и целью.</p>
+    <a href="practice/first-trade-phone/">Открыть инструкцию →</a>
   </div>
 </div>
 
@@ -116,7 +124,7 @@ widgets: [onboarding]
 !!! warning "⚠️ ВАЖНОЕ ПРЕДУПРЕЖДЕНИЕ"
     Этот документ — **образовательный материал**, не финансовый совет.
     Forex — высокорисковая деятельность. По данным ESMA, **74–89%** розничных
-    трейдеров теряют деньги. Никогда не торгуй на деньги, которые не готов потерять.
+    счетов на CFD теряют деньги. Никогда не торгуй на деньги, которые не готов потерять.
 
 ## 📜 Дисклеймер
 

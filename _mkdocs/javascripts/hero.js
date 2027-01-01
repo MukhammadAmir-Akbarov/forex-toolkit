@@ -146,7 +146,7 @@
     var localeRoot = logoBtn ? logoBtn.href : window.location.origin + "/";
 
     var a = document.createElement("a");
-    a.href = localeRoot + "forex-guide/";
+    a.href = localeRoot + "first-15/";
     a.className = "md-button md-button--primary fx-nav-cta";
     a.textContent = labels[lang] || labels.ru;
     header.appendChild(a);

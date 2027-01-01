@@ -144,7 +144,13 @@ plugins:
             "Технический анализ": "Technical analysis"
             "Учебная стратегия": "Sample strategy"
             "📈 Реальный анализ EUR/USD": "📈 Real EUR/USD analysis"
-            "❓ Forex nima? (с чего начать)": "❓ Forex nima? (start here)"
+            "❓ Forex nima?": "❓ What is forex?"
+            "📱 Демо-счёт и первая сделка с телефона": "📱 Demo account and first trade on a phone"
+            "👥 Копитрейдинг и ПАММ": "👥 Copy trading and PAMM"
+            "Я слил депозит — что делать": "I blew my account — what to do"
+            "📨 Цена подписки на сигналы": "📨 Cost of a signal subscription"
+            "🎟️ Проп-фирма и шанс пройти": "🎟️ Prop firm and your odds"
+            "Я уже перевёл деньги": "I already sent the money"
             "Брокеры для УЗ": "Brokers for Uzbekistan"
             "Вывод денег": "Withdrawing money"
             "🧾 Калькулятор налога": "🧾 Tax calculator"
@@ -284,7 +290,13 @@ plugins:
             "Технический анализ": "Texnik tahlil"
             "Учебная стратегия": "O'quv strategiyasi"
             "📈 Реальный анализ EUR/USD": "📈 Real tahlil EUR/USD"
-            "❓ Forex nima? (с чего начать)": "❓ Forex nima? (shu yerdan boshlang)"
+            "❓ Forex nima?": "❓ Forex nima?"
+            "📱 Демо-счёт и первая сделка с телефона": "📱 Demo hisob va telefonda birinchi savdo"
+            "👥 Копитрейдинг и ПАММ": "👥 Kopitreyding va PAMM"
+            "Я слил депозит — что делать": "Depozitni kuydirdim — nima qilish kerak"
+            "📨 Цена подписки на сигналы": "📨 Signallarga obuna narxi"
+            "🎟️ Проп-фирма и шанс пройти": "🎟️ Prop-firma va o'tish ehtimoli"
+            "Я уже перевёл деньги": "Pulni o'tkazib yubordim"
             "Брокеры для УЗ": "O'zbekiston uchun brokerlar"
             "Вывод денег": "Pul yechib olish"
             "🧾 Калькулятор налога": "🧾 Soliq kalkulyatori"
@@ -340,7 +352,7 @@ plugins:
             "🧮 Совокупный риск": "🧮 Umumiy risk"
             "🧭 Тест готовности": "🧭 Tayyorlik testi"
             "🛡️ Проверка брокера": "🛡️ Brokerni tekshirish"
-            "✅ Перед сделкой": "✅ Savdodan oldin"
+            "✅ Перед сделкой": "✅ Savdodan oldingi ekran"
             "🎲 Monte Carlo": "🎲 Monte Carlo"
             "🎴 Тренажёр карточек": "🎴 Kartochka mashqi"
             "🎯 Квиз — готов к реалу?": "🎯 Kviz — real hisobga tayyormisan?"
@@ -471,6 +483,7 @@ nav:
       - ⚙️ Механика брокера: docs/broker-mechanics-101.md
   - Практика:
       - Обзор раздела: practice/README.md
+      - 📱 Демо-счёт и первая сделка с телефона: practice/first-trade-phone.md
       - 🥇 Торговля золотом (XAUUSD): practice/gold-trading.md
       - 🎯 ЛОТ - главное: practice/lot-discipline.md
       - 🛡️ Сейф (Move to BE): practice/breakeven-protocol.md
@@ -479,9 +492,11 @@ nav:
       - 🏛️ Структура рынка: practice/market-structure.md
       - 📡 Торговля на новостях: practice/news-trading-protocol.md
       - 🕐 Торговые сессии: practice/trading-sessions.md
+      - 👥 Копитрейдинг и ПАММ: practice/copy-trading.md
   - Психология:
       - Психология трейдинга: extras/psychology.md
       - 🆘 Ответственная торговля: extras/responsible-trading.md
+      - Я слил депозит — что делать: extras/lost-deposit.md
       - Anti-Tilt протокол: extras/anti-tilt-protocol.md
       - Emergency card: extras/emergency-card.md
       - Daily routine: extras/daily-routine.md
@@ -520,6 +535,8 @@ nav:
       - 📈 Сложный процент: tools/compound-calculator.md
       - 📊 WinRate × RR: tools/winrate-rr-calculator.md
       - 💸 Стоимость торговли: tools/cost-calculator.md
+      - 📨 Цена подписки на сигналы: tools/signal-cost.md
+      - 🎟️ Проп-фирма и шанс пройти: tools/prop-challenge.md
       - 🧮 Совокупный риск: tools/risk-exposure-calculator.md
       - ✅ Перед сделкой: tools/trade-desk.md
       - 🎲 Monte Carlo: tools/monte-carlo.md
@@ -553,11 +570,12 @@ nav:
       - Crypto trading: growth/crypto-trading-guide.md
       - Stocks basics: growth/stocks-basics.md
   - Узбекистан:
-      - ❓ Forex nima? (с чего начать): uz/forex-nima.md
+      - ❓ Forex nima?: uz/forex-nima.md
       - Брокеры для УЗ: uz/brokers-uz.md
       - Вывод денег: uz/withdrawal-guide.md
       - 🧾 Калькулятор налога: uz/tax-calculator.md
       - 🚨 Защита от скама: uz/scam-protection.md
+      - Я уже перевёл деньги: uz/money-sent.md
       - ⚖️ Закон и форекс: uz/law-faq.md
       - 💱 Своп-фри счета: uz/swap-free.md
       - 📊 Трейдинг vs вклад: uz/trading-vs-deposit.md

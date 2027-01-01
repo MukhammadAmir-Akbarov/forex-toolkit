@@ -23,6 +23,7 @@ def open_search(page) -> None:
 
 
 def open_wizard(page) -> None:
+    page.click("#fx-onboarding summary")
     for name in page.evaluate(
         "[...new Set([...document.querySelectorAll('input[name^=onb-]')]"
         ".map(i => i.name))]"

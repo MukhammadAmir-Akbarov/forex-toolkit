@@ -13,6 +13,8 @@
 
 | Chapter | What it covers | Especially useful for |
 |---|---|---|
+| 📱 [First trade on a phone](first-trade-phone.md) | The app, demo account, lot, stop and journal entry, step by step | Those who have not opened a trade yet |
+| 👥 [Copy trading and PAMM](copy-trading.md) | Who holds your money, what it costs and where people get cheated | Those who are offered "we'll trade for you" |
 | 🥇 [Gold trading (XAUUSD)](gold-trading.md) | Specifics of gold: volatility, news, time of day | Everyone — in the CIS it's the main pair |
 | 🎯 [LOT — the main thing](lot-discipline.md) | Why lot size matters more than SL/TP. "Deposit → lot" table | Anyone blowing up their account |
 | 🛡️ [The safe (Move to BE)](breakeven-protocol.md) | When to move SL to breakeven. 4 rules | Those who close "safe" trades at a loss |
@@ -31,7 +33,9 @@
 
 ---
 
-## 🎯 Where to start?
+## 🎯 Which chapter to open
+
+Haven't traded yet? Do the [First 15 minutes](../first-15.md) first.
 
 ### If you're a beginner (< 3 months trading):
 
@@ -76,6 +80,6 @@
 ---
 
 !!! info "Source of the material"
-    All chapters in this section are based on a **methodology distilled** from public archives of a trading community. Specific trades and forecasts are not reproduced — this is a **generalised methodology**, not a replication of someone's channel.
+    All chapters in this section, except the phone guide and the copy trading breakdown, are based on a **methodology distilled** from public archives of a trading community. Specific trades and forecasts are not reproduced — this is a **generalised methodology**, not a replication of someone's channel.
 
     Test every recommendation on a demo account for at least 3 months before applying it to a real deposit.

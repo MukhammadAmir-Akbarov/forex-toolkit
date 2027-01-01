@@ -76,6 +76,7 @@ Be honest. **Three or more "yes" answers — it is time to stop.**
 
 ## Related Resources
 
+- [I blew my account — what to do](lost-deposit.md) — the first hour, debts, talking to your family.
 - [Trading Psychology](psychology.md) — emotions and discipline.
 - [Anti-Tilt Protocol](anti-tilt-protocol.md) — what to do when you are on tilt.
 - [Scam Protection](../uz/scam-protection.md) — fraudsters specifically target
