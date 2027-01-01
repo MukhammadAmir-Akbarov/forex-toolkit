@@ -161,8 +161,12 @@ def test_only_uzbek_pages_are_copied_and_listed_in_sitemap(tmp_path: Path) -> No
     )
     (tmp_path / "sitemap.xml.gz").write_bytes(b"")
 
+    (tmp_path / "uz" / "images").mkdir()
+    (tmp_path / "uz" / "images" / "chart.png").write_bytes(b"png")
+
     translit_cyrl.on_post_build({"site_dir": str(tmp_path), "site_url": base})
 
+    assert (tmp_path / "uz-cyrl" / "images" / "chart.png").read_bytes() == b"png"
     copies = {
         page.relative_to(tmp_path).as_posix(): page.read_text(encoding="utf-8")
         for page in (tmp_path / "uz-cyrl").rglob("*.html")

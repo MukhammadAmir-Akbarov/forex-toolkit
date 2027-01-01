@@ -12,6 +12,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from chart_labels import save
 from matplotlib.patches import Rectangle
 
 OUT = Path(__file__).resolve().parent.parent / "_mkdocs" / "docs" / "images"
@@ -98,59 +99,64 @@ def chart_candle_anatomy():
     ax.set_xticks([])
     ax.set_title("Анатомия японской свечи", fontsize=13, weight="bold")
     ax.set_ylabel("Цена")
-    plt.tight_layout()
-    plt.savefig(OUT / "candle-anatomy.png", dpi=130)
-    plt.close()
+    save(OUT / "candle-anatomy.png")
 
 
 # ---------- 2. Свечные паттерны ----------
 def chart_candle_patterns():
     fig, axes = plt.subplots(1, 4, figsize=(14, 4.5), sharey=True)
+    # Формы те же, что проверяет тренажёр паттернов: у молота и звезды длинная тень
+    # хотя бы вдвое больше тела, вторая короче тела. Фон отмечает сам паттерн.
+    fall = [(1.0836, 1.0838, 1.0826, 1.0828), (1.0828, 1.0830, 1.0816, 1.0818)]
+    rise = [(1.0806, 1.0816, 1.0804, 1.0814), (1.0814, 1.0825, 1.0812, 1.0823)]
     patterns = [
         (
             "Молот\n(разворот вверх)",
+            (2, 2),
             [
-                (0, 1.082, 1.083, 1.078, 1.0822),
-                (1, 1.0822, 1.0826, 1.0805, 1.0825),
-                (2, 1.0825, 1.0830, 1.0823, 1.0828),
+                *fall,
+                (1.0817, 1.0822, 1.0800, 1.0821),
+                (1.0821, 1.0834, 1.0820, 1.0832),
             ],
         ),
         (
             "Поглощение\n(бычье)",
+            (1, 2),
             [
-                (0, 1.082, 1.0824, 1.0815, 1.0817),
-                (1, 1.0816, 1.0832, 1.0815, 1.083),
-                (2, 1.083, 1.0834, 1.0828, 1.0833),
+                *fall,
+                (1.0816, 1.0834, 1.0814, 1.0832),
+                (1.0832, 1.0838, 1.0830, 1.0836),
             ],
         ),
         (
             "Доджи\n(неопределённость)",
+            (3, 3),
             [
-                (0, 1.082, 1.083, 1.0815, 1.082),
-                (1, 1.082, 1.0824, 1.0816, 1.0821),
-                (2, 1.0821, 1.0825, 1.0817, 1.0822),
+                *rise,
+                (1.0823, 1.0832, 1.0821, 1.0830),
+                (1.0830, 1.0838, 1.0822, 1.0830),
             ],
         ),
         (
-            "Падающая\nзвезда",
+            "Падающая звезда\n(разворот вниз)",
+            (2, 2),
             [
-                (0, 1.0822, 1.0828, 1.082, 1.0827),
-                (1, 1.0828, 1.0840, 1.0826, 1.0828),
-                (2, 1.0828, 1.0832, 1.0820, 1.0822),
+                *rise,
+                (1.0825, 1.0841, 1.0820, 1.0821),
+                (1.0821, 1.0822, 1.0808, 1.0810),
             ],
         ),
     ]
-    for ax, (title, candles) in zip(axes, patterns):
-        for x, o, h, low, c in candles:
+    for ax, (title, (first, last), candles) in zip(axes, patterns):
+        for x, (o, h, low, c) in enumerate(candles):
             draw_candle(ax, x, o, h, low, c, width=0.5)
+        ax.axvspan(first - 0.45, last + 0.45, color="#f59e0b", alpha=0.15, zorder=0)
         ax.set_title(title, fontsize=11)
         ax.set_xticks([])
-        ax.set_xlim(-0.7, 2.7)
+        ax.set_xlim(-0.7, 3.7)
     axes[0].set_ylabel("Цена")
     plt.suptitle("Базовые свечные паттерны", fontsize=13, weight="bold", y=1.02)
-    plt.tight_layout()
-    plt.savefig(OUT / "candle-patterns.png", dpi=130, bbox_inches="tight")
-    plt.close()
+    save(OUT / "candle-patterns.png", bbox_inches="tight")
 
 
 # ---------- 3. Типы трендов ----------
@@ -178,7 +184,7 @@ def chart_trend_types():
         if title.startswith("Восход"):
             ax.plot(
                 [0, 49],
-                [1.0795, 1.0938],
+                [1.0790, 1.0937],
                 color="#0ea5e9",
                 linestyle="--",
                 linewidth=1.5,
@@ -188,7 +194,7 @@ def chart_trend_types():
         elif title.startswith("Нисход"):
             ax.plot(
                 [0, 49],
-                [1.1005, 1.086],
+                [1.1010, 1.0863],
                 color="#f97316",
                 linestyle="--",
                 linewidth=1.5,
@@ -196,37 +202,37 @@ def chart_trend_types():
             )
             ax.legend(loc="upper right", fontsize=9)
         else:
-            ax.axhline(1.0870, color="#0ea5e9", linestyle="--", linewidth=1.3)
-            ax.axhline(1.0835, color="#f97316", linestyle="--", linewidth=1.3)
+            ax.axhline(1.0865, color="#f97316", linestyle="--", linewidth=1.3)
+            ax.axhline(1.0835, color="#0ea5e9", linestyle="--", linewidth=1.3)
     axes[0].set_ylabel("Цена")
-    plt.tight_layout()
-    plt.savefig(OUT / "trend-types.png", dpi=130)
-    plt.close()
+    save(OUT / "trend-types.png")
 
 
 # ---------- 4. Поддержка / сопротивление ----------
 def chart_support_resistance():
-    df = synthetic_ohlc(60, seed=13, start=1.0820, vol=0.0008, drift=0.00005)
-    # Прижимаем к уровням
+    # Цена ходит между уровнями: тени дотягиваются до них, тела остаются внутри.
     sup, res = 1.0810, 1.0875
-    df["c"] = np.clip(df["c"], sup - 0.0005, res + 0.0005)
-    df["h"] = np.maximum(df["h"], df["c"]) + 0.0003
-    df["l"] = np.minimum(df["l"], df["c"]) - 0.0003
+    df = synthetic_ohlc(60, seed=13, start=1.08425, vol=0.0003)
+    wave = 0.0027 * np.sin(np.arange(60) / 4.5)
+    df["c"] = (sup + res) / 2 + wave + (df["c"] - df["o"])
+    df["o"] = df["c"].shift(fill_value=df["c"].iloc[0])
+    df["h"] = np.minimum(df[["o", "c"]].max(axis=1) + 0.0004, res + 0.0001)
+    df["l"] = np.maximum(df[["o", "c"]].min(axis=1) - 0.0004, sup - 0.0001)
 
     fig, ax = plt.subplots(figsize=(12, 6))
     for i, row in df.iterrows():
         draw_candle(ax, i, row.o, row.h, row.l, row.c, width=0.6)
     ax.axhline(res, color="#f97316", linewidth=2, label="Сопротивление 1.0875")
     ax.axhline(sup, color="#0ea5e9", linewidth=2, label="Поддержка 1.0810")
+    # Место над линией — под легенду: раньше она закрывала первое касание.
+    ax.set_ylim(1.0802, 1.0887)
     ax.legend(loc="upper left", fontsize=10)
     ax.set_title(
         "Уровни поддержки и сопротивления (EUR/USD, H1)", fontsize=13, weight="bold"
     )
     ax.set_ylabel("Цена")
     ax.set_xlabel("Свечи (H1)")
-    plt.tight_layout()
-    plt.savefig(OUT / "support-resistance.png", dpi=130)
-    plt.close()
+    save(OUT / "support-resistance.png")
 
 
 # ---------- 5. EMA ----------
@@ -243,9 +249,7 @@ def chart_ema():
     ax.legend(fontsize=10, loc="upper left")
     ax.set_title("Скользящие средние EMA 50 и EMA 200", fontsize=13, weight="bold")
     ax.set_ylabel("Цена")
-    plt.tight_layout()
-    plt.savefig(OUT / "ema-example.png", dpi=130)
-    plt.close()
+    save(OUT / "ema-example.png")
 
 
 # ---------- 6. RSI ----------
@@ -285,9 +289,7 @@ def chart_rsi():
     ax2.set_ylabel("RSI")
     ax2.set_xlabel("Свечи")
     ax2.legend(fontsize=9, loc="upper left")
-    plt.tight_layout()
-    plt.savefig(OUT / "rsi-example.png", dpi=130)
-    plt.close()
+    save(OUT / "rsi-example.png")
 
 
 # ---------- 7. MACD ----------
@@ -315,9 +317,7 @@ def chart_macd():
     ax2.set_ylabel("MACD")
     ax2.set_xlabel("Свечи")
     ax2.legend(fontsize=9, loc="upper left")
-    plt.tight_layout()
-    plt.savefig(OUT / "macd-example.png", dpi=130)
-    plt.close()
+    save(OUT / "macd-example.png")
 
 
 # ---------- 8. Bollinger Bands ----------
@@ -351,9 +351,7 @@ def chart_bollinger():
     ax.legend(fontsize=10, loc="upper left")
     ax.set_title("Bollinger Bands (20, 2)", fontsize=13, weight="bold")
     ax.set_ylabel("Цена")
-    plt.tight_layout()
-    plt.savefig(OUT / "bollinger-example.png", dpi=130)
-    plt.close()
+    save(OUT / "bollinger-example.png")
 
 
 # ---------- 9. Графические паттерны ----------
@@ -375,6 +373,7 @@ def chart_patterns():
     axes[0].annotate("Правое\nплечо", (8, 1.0833), fontsize=9, ha="center")
     axes[0].set_title("Голова и плечи\n(разворот вниз)", fontsize=11)
     axes[0].legend(fontsize=9, loc="lower left")
+    axes[0].set_ylim(1.0790, 1.0862)
     axes[0].set_xticks([])
 
     # Треугольник (восходящий)
@@ -398,16 +397,15 @@ def chart_patterns():
     )
     axes[2].plot(x, double_top, color="#2563eb", linewidth=2)
     axes[2].axhline(1.082, color=DOWN, linestyle="--", label="Линия шеи")
-    axes[2].annotate("Вершина 1", (3, 1.0867), fontsize=9, ha="center")
-    axes[2].annotate("Вершина 2", (7, 1.0867), fontsize=9, ha="center")
+    axes[2].annotate("Вершина 1", (3, 1.0862), fontsize=9, ha="center")
+    axes[2].annotate("Вершина 2", (7, 1.0862), fontsize=9, ha="center")
     axes[2].set_title("Двойная вершина\n(разворот вниз)", fontsize=11)
     axes[2].legend(fontsize=9, loc="lower left")
+    axes[2].set_ylim(1.0811, 1.0868)
     axes[2].set_xticks([])
 
     axes[0].set_ylabel("Цена")
-    plt.tight_layout()
-    plt.savefig(OUT / "chart-patterns.png", dpi=130)
-    plt.close()
+    save(OUT / "chart-patterns.png")
 
 
 # ---------- 10. Иллюстрация стратегии ----------
@@ -479,9 +477,7 @@ def chart_strategy_example():
     )
     ax.set_ylabel("Цена")
     ax.set_xlabel("Свечи (H1)")
-    plt.tight_layout()
-    plt.savefig(OUT / "strategy-example.png", dpi=130)
-    plt.close()
+    save(OUT / "strategy-example.png")
 
 
 # ---------- 11. Risk / Reward визуализация ----------

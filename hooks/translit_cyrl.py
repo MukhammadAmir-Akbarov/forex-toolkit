@@ -21,6 +21,7 @@ import gzip
 import html as html_lib
 import json
 import re
+import shutil
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
@@ -354,5 +355,10 @@ def on_post_build(config, **kwargs) -> None:  # noqa: ANN001
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(cloned, encoding="utf-8")
         count += 1
+    # Узбекские картинки лежат рядом со страницами uz/, копия ищет их у себя.
+    for image in src.rglob("*.png"):
+        dest = site / "uz-cyrl" / image.relative_to(src)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(image, dest)
     _extend_sitemap(site, config["site_url"])
     print(f"  ✓ translit_cyrl: сгенерировано {count} кириллических страниц → site/uz-cyrl/")

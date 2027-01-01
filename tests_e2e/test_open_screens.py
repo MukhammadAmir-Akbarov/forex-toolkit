@@ -21,6 +21,9 @@ def open_search(page) -> None:
     page.click("label.md-header__button[for='__search']")
     page.fill(".md-search__input", "стоп")
     page.wait_for_selector(".md-search-result__item")
+    # Полсекунды после открытия фон поиска шире экрана, потом тема закрепляет
+    # страницу. Быстрая машина успевала измерить ширину до этого.
+    page.wait_for_selector("body[data-md-scrolllock]")
 
 
 def open_wizard(page) -> None:

@@ -72,6 +72,8 @@ Here is what a genuine EMA50 pullback signal looks like: price is in a bullish t
 - Red dashed line = stop-loss (behind the nearest swing extreme)
 - Green dashed line = take-profit (R:R 1:2)
 
+Here the price reached the target. That does not always happen: the next chart shows the result of all trades.
+
 ---
 
 ## Equity Curves — 8 Currency Pairs (Honest Results)

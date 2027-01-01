@@ -72,6 +72,8 @@ EMA50 pullback signali qanday ko'rinishini mana shu erda ko'rish mumkin: narx bu
 - Qizil punktir chiziq = stop-loss (eng yaqin ekstremum orqasida)
 - Yashil punktir chiziq = take-profit (R:R 1:2)
 
+Bu yerda narx maqsadga yetdi. Har doim ham shunday bo'lavermaydi: barcha savdolar natijasi keyingi grafikda.
+
 ---
 
 ## Equity Curves — 8 ta Valyuta Juftligi (Halol natija)

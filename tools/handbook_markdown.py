@@ -72,8 +72,19 @@ def plain(runs: list[Run]) -> str:
 
 
 def blocks(path: Path) -> list[Block]:
-    """Блоки главы из файла; картинки ищутся относительно него."""
-    return parse(path.read_text(encoding="utf-8"), path.parent)
+    """Блоки главы из файла; картинки ищутся относительно него.
+
+    У перевода ``page.uz.md`` свои картинки ``x.uz.png``, если они есть. Сайт
+    подставляет их так же (mkdocs-static-i18n).
+    """
+    found = parse(path.read_text(encoding="utf-8"), path.parent)
+    lang = Path(path.stem).suffix  # "", ".en" или ".uz"
+
+    def localized(block: Block) -> Block:
+        own = block.path and block.path.with_suffix(lang + block.path.suffix)
+        return block._replace(path=own) if own and own.exists() else block
+
+    return [localized(block) for block in found]
 
 
 def parse(text: str, base: Path) -> list[Block]:
