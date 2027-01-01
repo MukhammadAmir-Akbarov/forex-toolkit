@@ -95,6 +95,6 @@ def test_deck_mixes_in_mistakes_with_own_progress_keys(deck: Path) -> None:
 def test_exam_quizzes_and_trainers_feed_the_deck(widget: str) -> None:
     src = (WIDGETS / f"{widget}.js").read_text(encoding="utf-8")
     assert re.search(r"window\.FXMistakes\s*\? window\.FXMistakes\.add\(", src)
-    assert src.count("mistakes: function") == 3, "нужны RU/EN/UZ"
+    assert src.count("      mistakes: ") == 3, "нужны RU/EN/UZ"
     if widget in ("exam", "chapter-quiz"):
         assert "a: q.options[q.answer]" in src
