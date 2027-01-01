@@ -28,6 +28,8 @@ hooks:
   # Статическое кириллическое зеркало /uz-cyrl/ (post-build, серверный рендер).
   # Должен идти ПОСЛЕ structured_data.py, чтобы JSON-LD уже был в <head>.
   - hooks/translit_cyrl.py
+  # У каждого языка своя база поиска: общая смешивала языки и весила втрое больше.
+  - hooks/search_by_language.py
 
 extra_css:
   - stylesheets/extra.css
