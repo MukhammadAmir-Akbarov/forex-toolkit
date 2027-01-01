@@ -24,7 +24,7 @@ _LOADED = re.compile(
     r"(?:fetch\(|\bsrc\s*=|@import\s+url\()\s*[\"'`]?(?:https?:)?//([\w.-]+)"
 )
 _URL = re.compile(r"[\"'`]https?://([\w.-]+)")
-_SCRIPT = re.compile(r"<script\b[^>]*>(.*?)</script>", re.S)
+_SCRIPT = re.compile(r"<script\b[^>]*>(.*?)</script[^>]*>", re.S | re.I)
 
 
 def hosts(source: str, scripts: list[str]) -> set[str]:
