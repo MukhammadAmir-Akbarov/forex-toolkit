@@ -73,6 +73,7 @@
           (year + 1) + " в кабинете my.soliq.uz. Годовой итог — прибыли минус убытки — журнал уже посчитал.";
       },
       declLink: "Открыть годовой итог в журнале",
+      declCalendar: "📅 Добавить срок в календарь",
       next: "Следующий шаг",
       profileTitle: "Тест готовности",
       profileMeta: "Отвечает на вопрос, стоит ли тебе торговать вообще.",
@@ -200,6 +201,7 @@
           (year + 1) + " at my.soliq.uz. The journal has already worked out the annual total — profits minus losses.";
       },
       declLink: "Open the annual total in the journal",
+      declCalendar: "📅 Add the deadline to the calendar",
       next: "Next step",
       profileTitle: "Readiness test",
       profileMeta: "Answers whether you should be trading at all.",
@@ -327,6 +329,7 @@
           "-yil 1-aprelgacha my.soliq.uz kabinetida topshiriladi. Yillik yakunni — foyda minus zarar — jurnal allaqachon hisoblagan.";
       },
       declLink: "Jurnalda yillik yakunni ochish",
+      declCalendar: "📅 Muddatni taqvimga qo'shish",
       next: "Keyingi qadam",
       profileTitle: "Tayyorlik testi",
       profileMeta: "Umuman savdo qilish kerakmi degan savolga javob beradi.",
@@ -433,7 +436,8 @@
     "forex_mistake_cards_v1",
     "ftk_news_best",
     "ftk-pretrade-redattempts",
-    "ftk-pretrade-greenattempts"
+    "ftk-pretrade-greenattempts",
+    "ftk-readiness-tries"
   ];
   // Динамические ключи: состояние каждой карточки (ftk-flash-<idx>) и отметки
   // «Моего прогресса» (ftk-progress-<этап>). Списки растут — собираем по префиксу.
@@ -456,7 +460,8 @@
     "ftk_roadmap_diag_v1": "object",
     "forex_onboarding_v1": "object",
     "forex_challenge_v1": "object",
-    "forex_mistake_cards_v1": "array"
+    "forex_mistake_cards_v1": "array",
+    "ftk-readiness-tries": "object"
   };
   var pendingRestore = null;
 
@@ -607,6 +612,8 @@
     var year = today.getFullYear() - 1;
     var counted = 0;
     (rows || []).forEach(function (row) {
+      // Демо — не доход; журнал в годовой итог его тоже не берёт.
+      if (row && row.account === "demo") return;
       // Доход относится к году закрытия, как в yearSummary журнала.
       if (String(row && (row.close_time || row.date) || "").slice(0, 4) === String(year)) counted++;
     });
@@ -936,6 +943,8 @@
       "<p>" + safeText(T.declBody(state.year, state.trades)) + "</p>",
       '<a class="sd-card__link" href="' + page("journal/web-journal/") + '">' +
         safeText(T.declLink) + "</a>",
+      '<div class="fx-tool-actions"><button type="button" class="calc-button" data-ics="declaration">' +
+        safeText(T.declCalendar) + "</button></div>",
       "</section>"
     ].join("");
   }

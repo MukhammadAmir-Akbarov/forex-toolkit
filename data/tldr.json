@@ -24,7 +24,7 @@
     "en": "How to keep a bot running 24/7: rent a VPS, move the files, autostart. You need this only after the strategy is proven.",
     "uz": "Botni 24/7 ishlatish: VPS ijarasi, fayllarni ko'chirish, avtoyuklash. Bu faqat strategiya tekshirilgandan keyin kerak."
   },
-  "bot/README": {
+  "bot": {
     "ru": "Детектор сигналов по стратегии EMA50: скрипт смотрит свежие свечи и шлёт сигнал в Telegram. Это помощник, не «машина денег» — правила решаешь ты.",
     "en": "A signal detector for the EMA50 strategy: the script watches fresh candles and sends signals to Telegram. It's an assistant, not a “money machine” — you make the rules.",
     "uz": "EMA50 strategiyasi bo'yicha signal detektori: skript yangi shamlarni kuzatadi va Telegram'ga signal yuboradi. Bu yordamchi, «pul mashinasi» emas — qoidalarni siz belgilaysiz."
@@ -70,14 +70,9 @@
     "uz": "Broker tanlash mezonlari: regulyatsiya, spredlar, pul chiqarish. Muayyan nomlarning reklamasi emas — istalgan brokerni tekshirish ramkasi."
   },
   "extras/checklist-printable": {
-    "ru": "Одностраничный чек-лист перед сделкой для печати: риск посчитан, уровень есть, новостей нет, план записан. Повесь рядом с монитором.",
-    "en": "A one-page pre-trade checklist for printing: risk computed, level marked, no red news, plan written down. Hang it next to your monitor.",
-    "uz": "Bitimdan oldingi bir varaqli chop etiladigan chek-list: xavf hisoblangan, daraja bor, qizil yangilik yo'q, reja yozilgan. Monitor yoniga osib qo'ying."
-  },
-  "extras/daily-routine": {
-    "ru": "Режим дня трейдера: короткая подготовка утром, сессия по плану, журнал вечером. Рутина — то, что отличает процесс от азарта.",
-    "en": "A trader's daily routine: short morning prep, a session by plan, journal in the evening. Routine is what separates process from gambling.",
-    "uz": "Treyderning kun tartibi: ertalab qisqa tayyorgarlik, reja bo'yicha sessiya, kechqurun jurnal. Tartib — jarayonni qimordan ajratadigan narsa."
+    "ru": "Два листа A4: чек-лист перед сделкой, строки журнала и итог недели. Распечатай, если удобнее ручкой. С телефона то же самое делают «Перед сделкой» и веб-журнал.",
+    "en": "Two A4 sheets: a pre-trade checklist, journal rows and a weekly summary. Print them if you prefer a pen. On a phone, the Pre-trade Desk and the web journal do the same job.",
+    "uz": "Ikkita A4 varaq: savdodan oldingi tekshiruv ro'yxati, jurnal qatorlari va hafta yakuni. Ruchka bilan yozish qulayroq bo'lsa, chop eting. Telefonda xuddi shu ishni «Savdodan oldingi ekran» va veb-jurnal bajaradi."
   },
   "extras/dashboard": {
     "ru": "Личный кабинет: весь твой прогресс по сайту в одном месте — страницы, карточки, привычки, экзамен. Плюс экспорт прогресса в файл для переноса на другое устройство.",
@@ -113,11 +108,6 @@
     "ru": "Весь проект на одной схеме: как учебник, инструменты и практика связаны между собой. Полезно, когда потерялся в разделах.",
     "en": "The whole project on one map: how the textbook, tools and practice connect. Useful when you're lost among the sections.",
     "uz": "Butun loyiha bitta sxemada: darslik, asboblar va amaliyot qanday bog'langan. Bo'limlar orasida adashganda foydali."
-  },
-  "extras/pre-trade-check": {
-    "ru": "Интерактивный «зелёный свет» перед входом: восемь вопросов, и только потом кнопка Buy. Пропустил хоть один — сделки нет.",
-    "en": "An interactive “green light” before entry: eight questions, and only then the Buy button. Miss even one — no trade.",
-    "uz": "Kirishdan oldingi interaktiv «yashil chiroq»: sakkizta savol va faqat shundan keyin Buy tugmasi. Bittasini o'tkazib yuborsangiz — bitim yo'q."
   },
   "extras/progress": {
     "ru": "Трекер пути новичка: галочки по этапам от первого урока до реала. Прогресс хранится в браузере и мотивирует не бросить на середине.",
@@ -184,42 +174,17 @@
     "en": "Stocks as the portfolio's second leg: indices, dividends, long horizons. A way not to keep everything in high-risk forex.",
     "uz": "Portfelning ikkinchi oyoqchasi sifatida aksiyalar: indekslar, dividendlar, uzoq gorizont. Hammasini yuqori xavfli foreksda saqlamaslik usuli."
   },
-  "journal/README": {
-    "ru": "Как вести журнал сделок проекта: что записывать, какие метрики смотреть и когда журнал окупается (спойлер: с первой недели).",
-    "en": "How to keep the project's trading journal: what to record, which metrics to watch, and when it pays off (spoiler: week one).",
-    "uz": "Loyihaning savdo jurnalini qanday yuritish: nimalarni yozish, qaysi ko'rsatkichlarni ko'rish va qachon o'zini oqlaydi (spoyler: birinchi haftadan)."
-  },
-  "journal/demo-vs-real-comparison": {
-    "ru": "Почему на демо зарабатываешь, а на реале сливаешь: сравнительный разбор психологии и исполнения. Помогает понять, готов ли переходить.",
-    "en": "Why you earn on demo but lose on real: a comparative look at psychology and execution. Helps you judge whether you're ready to switch.",
-    "uz": "Nega demoda ishlayapsiz, realda esa yo'qotyapsiz: psixologiya va ijroning qiyosiy tahlili. O'tishga tayyorligingizni baholashga yordam beradi."
-  },
-  "journal/journal-extended": {
-    "ru": "Журнал с отслеживанием психологии: не только входы-выходы, но и состояние, в котором ты торговал. Именно оно чаще всего объясняет результат.",
-    "en": "A journal with psychology tracking: not just entries and exits, but the state you traded in. Most often, that's what explains the result.",
-    "uz": "Psixologiyani kuzatadigan jurnal: faqat kirish-chiqishlar emas, savdo qilgan holatingiz ham. Natijani ko'pincha aynan u tushuntiradi."
-  },
-  "journal/mistakes-log": {
-    "ru": "Отдельный журнал повторяющихся ошибок: одна ошибка — одна строка, пока не исчезнет. Три повтора — меняешь процесс, а не «стараешься лучше».",
-    "en": "A separate log for recurring mistakes: one mistake — one row, until it's gone. Three repeats — change the process, don't just “try harder”.",
-    "uz": "Takrorlanadigan xatolar uchun alohida jurnal: bitta xato — bitta qator, yo'qolguncha. Uch takror — jarayonni o'zgartirasiz, «yaxshiroq harakat» emas."
-  },
-  "journal/trading-journal-template": {
-    "ru": "Шаблон простого журнала: дата, сетап, результат в R, вывод. Минимум полей — чтобы вёлся каждый день, а не только в понедельник.",
-    "en": "A simple journal template: date, setup, result in R, takeaway. Minimal fields — so it gets filled daily, not just on Mondays.",
-    "uz": "Oddiy jurnal shabloni: sana, setap, R dagi natija, xulosa. Minimal maydonlar — har kuni to'ldirilishi uchun, faqat dushanba emas."
+  "journal": {
+    "ru": "Что записывать в журнал, что делать до и после сессии, что считать раз в неделю и раз в месяц. Начни с шести полей на сделку, остальное добавишь позже.",
+    "en": "What to write in the journal, what to do before and after the session, what to count once a week and once a month. Start with six fields per trade; add the rest later.",
+    "uz": "Jurnalga nimani yozish, sessiyadan oldin va keyin nima qilish, haftada va oyda nimani hisoblash. Har bir savdoga oltita maydondan boshlang, qolganini keyin qo'shasiz."
   },
   "journal/web-journal": {
     "ru": "Онлайн-журнал прямо на сайте: вносишь сделки, считает winrate и средний R, всё в браузере. Начни с него, а не с «идеальной таблицы».",
     "en": "An online journal right on the site: log trades, it computes winrate and average R, all in the browser. Start here, not with a “perfect spreadsheet”.",
     "uz": "Saytning o'zidagi onlayn jurnal: bitimlarni kiritasiz, winrate va o'rtacha R ni hisoblaydi, hammasi brauzerda. «Ideal jadval» bilan emas, shundan boshlang."
   },
-  "journal/weekly-report-template": {
-    "ru": "Шаблон еженедельного отчёта: цифры недели, лучшая и худшая сделка, одно изменение на следующую. Неделя — минимальный честный срез.",
-    "en": "A weekly report template: the week's numbers, best and worst trade, one change for the next. A week is the smallest honest sample.",
-    "uz": "Haftalik hisobot shabloni: hafta raqamlari, eng yaxshi va eng yomon bitim, keyingisi uchun bitta o'zgarish. Hafta — eng kichik halol kesim."
-  },
-  "practice/README": {
+  "practice": {
     "ru": "Раздел про реальную торговлю автора: что работает за пределами учебника — сессии, новости, доливка, сейф. Читать после основ.",
     "en": "The section on the author's real trading: what works beyond the textbook — sessions, news, scaling in, breakeven. Read after the basics.",
     "uz": "Muallifning real savdosi haqidagi bo'lim: darslikdan tashqarida nima ishlaydi — sessiyalar, yangiliklar, qo'shimcha kirish, seyf. Asoslardan keyin o'qing."
@@ -274,15 +239,15 @@
     "en": "A step-by-step route from zero to real trading: 7 levels with checkpoints. Includes a 20-question diagnostic that crosses out the levels you already know.",
     "uz": "Noldan realgacha bosqichma-bosqich marshrut: nazorat nuqtali 7 bosqich. 20 savolli diagnostika bor — bilgan bosqichlaringizni chizib tashlaydi."
   },
-  "tools/README": {
+  "tools": {
     "ru": "Обзор всех браузерных инструментов проекта: калькуляторы, тренажёры, экзамен. Страница-карта, если не знаешь, с чего начать.",
     "en": "An overview of all the project's browser tools: calculators, trainers, the exam. A map page if you don't know where to start.",
     "uz": "Loyihaning barcha brauzer asboblari sharhi: kalkulyatorlar, trenajorlar, imtihon. Qayerdan boshlashni bilmasangiz, xarita-sahifa."
   },
   "tools/broker-check": {
-    "ru": "Чек-лист проверки брокера перед депозитом: лицензия, спреды, отзывы о выводе. Пять минут проверки дешевле одного «застрявшего» вывода.",
-    "en": "A broker check before depositing: license, spreads, withdrawal reviews. Five minutes of checking is cheaper than one “stuck” withdrawal.",
-    "uz": "Depozitdan oldin broker tekshiruvi: litsenziya, spredlar, pul chiqarish sharhlari. Besh daqiqalik tekshiruv bitta «qotgan» chiqaruvdan arzon."
+    "ru": "Проверка брокера перед депозитом: списки предупреждений, лицензия, красные флаги. Пять минут проверки дешевле одного «застрявшего» вывода.",
+    "en": "A broker check before depositing: warning lists, licence, red flags. Five minutes of checking is cheaper than one “stuck” withdrawal.",
+    "uz": "Depozitdan oldin broker tekshiruvi: ogohlantirish ro'yxatlari, litsenziya, qizil bayroqlar. Besh daqiqalik tekshiruv bitta «qotgan» chiqaruvdan arzon."
   },
   "tools/compound-calculator": {
     "ru": "Сложный процент на твоих цифрах: как растёт счёт при фиксированном проценте в месяц. Отрезвляет: +5% в месяц — это очень хорошо, а не «мало».",
@@ -382,12 +347,17 @@
   "tools/risk-profile": {
     "ru": "Тест готовности к реальной торговле: психология, деньги, процесс. Показывает, какую именно дверь ты ещё не закрыл.",
     "en": "A readiness test for real trading: psychology, money, process. Shows exactly which door you haven't closed yet.",
-    "uz": "Real savdogа tayyorlik testi: psixologiya, pul, jarayon. Qaysi eshikni hali yopmaganingizni aynan ko'rsatadi."
+    "uz": "Real savdoga tayyorlik testi: psixologiya, pul, jarayon. Qaysi eshikni hali yopmaganingizni aynan ko'rsatadi."
+  },
+  "tools/long-history": {
+    "ru": "Учебная стратегия на дневных свечах EUR/USD за десять лет, с мартом 2020 и 2022 годом: итог около нуля и восемь лет без нового максимума счёта. Одного хорошего года мало, чтобы верить стратегии.",
+    "en": "A teaching strategy on ten years of daily EUR/USD candles, including March 2020 and 2022: a result near zero and eight years without a new account high. One good year is not enough to trust a strategy.",
+    "uz": "O'quv strategiyasi EUR/USD ning o'n yillik kunlik shamlarida, 2020-yil marti va 2022-yil bilan: natija nolga yaqin, sakkiz yil yangi cho'qqi yo'q. Strategiyaga ishonish uchun bitta yaxshi yil yetmaydi."
   },
   "tools/strategy-ranking": {
-    "ru": "Шесть стратегий честно сравнены на одном периоде: лидер меняется от периода к периоду. Вывод: «лучшая стратегия» — функция выборки, а не вечная истина.",
-    "en": "Six strategies honestly compared on one period: the leader changes from period to period. Takeaway: the “best strategy” is a function of the sample, not eternal truth.",
-    "uz": "Oltita strategiya bir davrda halol taqqoslangan: yetakchi davrdan davrga o'zgaradi. Xulosa: «eng yaxshi strategiya» — tanlanma funksiyasi, mangu haqiqat emas."
+    "ru": "Шесть стратегий честно сравнены на одном периоде: лидер меняется от периода к периоду, а со спредом 1.5 пипса на втором отрезке в плюсе не остаётся никто. Вывод: «лучшая стратегия» — функция выборки, а не вечная истина.",
+    "en": "Six strategies honestly compared on one period: the leader changes from period to period, and with a 1.5-pip spread none of them stays in profit on the second period. Takeaway: the “best strategy” is a function of the sample, not eternal truth.",
+    "uz": "Oltita strategiya bir davrda halol taqqoslangan: yetakchi davrdan davrga o'zgaradi, 1.5 pipslik spred bilan esa ikkinchi davrda birortasi ham foydada qolmaydi. Xulosa: «eng yaxshi strategiya» — tanlanma funksiyasi, mangu haqiqat emas."
   },
   "tools/trade-desk": {
     "ru": "Рабочий стол сделки: перед входом собираешь все расчёты и чек-листы на одном экране. Заменяет десять открытых вкладок.",
@@ -473,6 +443,11 @@
     "ru": "10 задач по 20 секунд: депозит, риск%, стоп — назови лот. Лот = (депозит × риск%) ÷ (стоп × $10); типовые ошибки ×10 и ÷10 разбираются после каждого ответа.",
     "en": "10 problems, 20 seconds each: deposit, risk%, stop — name the lot. Lot = (deposit × risk%) ÷ (stop × $10); the classic ×10 and ÷10 mistakes are broken down after each answer.",
     "uz": "10 ta masala, har biri 20 soniya: depozit, risk%, stop — lotni ayting. Lot = (depozit × risk%) ÷ (stop × $10); ×10 va ÷10 odatiy xatolar har javobdan keyin tahlil qilinadi."
+  },
+  "tools/stop-trainer": {
+    "ru": "Реальный часовой график, вход известен — поставь стоп. Верный стоп стоит за ближайшим минимумом или максимумом, не ближе одной ATR и без лишнего расстояния. Исход сделки на оценку не влияет.",
+    "en": "A real hourly chart with a known entry — place the stop. A correct stop sits behind the nearest low or high, no closer than one ATR and with no extra distance. The outcome does not affect the grade.",
+    "uz": "Haqiqiy soatlik grafik, kirish ma'lum — stopni qo'ying. To'g'ri stop eng yaqin minimum yoki maksimum orqasida, bitta ATRdan yaqin emas va ortiqcha masofasiz turadi. Savdo natijasi bahoga ta'sir qilmaydi."
   },
   "tools/signal-cost": {
     "ru": "Подписка за $30 при депозите $200 — это 15% в месяц только на выход в ноль, а сильный результат — 1–3%. «Десять сигналов подряд» из тысячи каналов даст один и без умения.",

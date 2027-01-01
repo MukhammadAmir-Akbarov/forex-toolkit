@@ -1869,6 +1869,12 @@ label[for="__drawer"].fx-menu-hint::after {
 .md-typeset code { word-break: break-word; }
 .md-typeset pre code { word-break: normal; }
 
+/* Код в найденном переносится: прокрутить его вбок с клавиатуры внутри ссылки нельзя. */
+.md-search-result__article pre > code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 /* ── G. Admonition — компактнее на телефоне ───────────────────────── */
 @media (max-width: 480px) {
   .md-typeset .admonition,
@@ -2675,6 +2681,14 @@ label[for="__drawer"].fx-menu-hint::after {
 .sr-caution {
   font-size: 0.88rem;
   color: var(--md-default-fg-color--light);
+}
+.sr-spread label { font-weight: 600; font-variant-numeric: tabular-nums; }
+.sr-spread input {
+  display: block;
+  width: 100%;
+  max-width: 28rem;
+  min-height: 44px;
+  accent-color: var(--md-primary-fg-color);
 }
 
 /* ── Ведение открытой позиции ─────────────────────────────────────────── */

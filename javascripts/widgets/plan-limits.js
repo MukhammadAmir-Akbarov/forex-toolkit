@@ -1,5 +1,5 @@
 /*
- * «Мои лимиты» на страницах торгового плана и предторгового чек-листа.
+ * «Мои лимиты» на странице торгового плана.
  *
  * Хранилище одно — riskBudget в forex_tool_settings_v1: его же читает и пишет
  * «Перед сделкой» (trade-desk.js). Пустое поле — своего лимита нет, действует
@@ -16,7 +16,7 @@
   var T = F.pick({
     ru: {
       title: "Мои лимиты",
-      intro: 'Впиши числа из своего торгового плана. Они подставятся в <a href="../pre-trade-check/">чек-лист</a> и в <a href="../../tools/trade-desk/">«Перед сделкой»</a>. Пустое поле — общее правило сайта.',
+      intro: 'Впиши числа из своего торгового плана. Они подставятся в <a href="../../tools/trade-desk/">«Перед сделкой»</a>. Пустое поле — общее правило сайта.',
       perTrade: "Риск на сделку, % (новичку 0.5)",
       daily: "Дневной лимит убытка, R",
       maxTrades: "Сделок в день, не больше",
@@ -25,15 +25,11 @@
       ceiling: function (risk) { return "⚠️ Риск " + risk + "% выше 1%. Для новичка это потолок, а обычный риск — 0.5%."; },
       bad: "Не сохранено. Риск — от 0.01 до 10%, дневной лимит — больше нуля, сделки — целое число от 1.",
       saved: "Сохранено в этом браузере.",
-      full: "Не сохранено: браузер запретил запись или в нём кончилось место.",
-      checkRisk: function (risk) { return "💰 Риск ≤ " + risk + "% от депозита — лимит из моего плана"; },
-      checkDay: function (parts) { return "🔢 Дневной лимит из моего плана не исчерпан: " + parts.join(", "); },
-      checkTrades: function (n) { return "сделок сегодня меньше " + n; },
-      checkLoss: function (r) { return "убыток за день меньше " + r + "R"; }
+      full: "Не сохранено: браузер запретил запись или в нём кончилось место."
     },
     en: {
       title: "My limits",
-      intro: 'Enter the numbers from your trading plan. They go into the <a href="../pre-trade-check/">checklist</a> and the <a href="../../tools/trade-desk/">Pre-trade Desk</a>. An empty field means the general rule of this site.',
+      intro: 'Enter the numbers from your trading plan. They go into the <a href="../../tools/trade-desk/">Pre-trade Desk</a>. An empty field means the general rule of this site.',
       perTrade: "Risk per trade, % (beginner: 0.5)",
       daily: "Daily loss limit, R",
       maxTrades: "Trades per day, at most",
@@ -42,15 +38,11 @@
       ceiling: function (risk) { return "⚠️ Risk of " + risk + "% is above 1%. That is the ceiling for a beginner; the usual risk is 0.5%."; },
       bad: "Not saved. Risk goes from 0.01 to 10%, the daily limit is above zero, trades are a whole number from 1.",
       saved: "Saved in this browser.",
-      full: "Not saved: the browser blocked writing or ran out of space.",
-      checkRisk: function (risk) { return "💰 Risk ≤ " + risk + "% of account balance — the limit from my plan"; },
-      checkDay: function (parts) { return "🔢 The daily limit from my plan is not used up: " + parts.join(", "); },
-      checkTrades: function (n) { return "fewer than " + n + " trades today"; },
-      checkLoss: function (r) { return "today's loss is under " + r + "R"; }
+      full: "Not saved: the browser blocked writing or ran out of space."
     },
     uz: {
       title: "Mening limitlarim",
-      intro: 'Savdo rejangizdagi sonlarni yozing. Ular <a href="../pre-trade-check/">tekshiruv ro\'yxatiga</a> va <a href="../../tools/trade-desk/">«Savdodan oldingi ekran»ga</a> qo\'yiladi. Bo\'sh maydon — saytning umumiy qoidasi.',
+      intro: 'Savdo rejangizdagi sonlarni yozing. Ular <a href="../../tools/trade-desk/">«Savdodan oldingi ekran»ga</a> qo\'yiladi. Bo\'sh maydon — saytning umumiy qoidasi.',
       perTrade: "Bitta savdoga xavf, % (yangi boshlovchiga 0.5)",
       daily: "Kunlik zarar limiti, R",
       maxTrades: "Kuniga savdolar, ko'pi bilan",
@@ -59,11 +51,7 @@
       ceiling: function (risk) { return "⚠️ " + risk + "% xavf 1% dan yuqori. Yangi boshlovchi uchun bu eng yuqori chegara, odatdagi xavf — 0.5%."; },
       bad: "Saqlanmadi. Xavf — 0.01 dan 10% gacha, kunlik limit — noldan katta, savdolar — 1 dan boshlab butun son.",
       saved: "Shu brauzerda saqlandi.",
-      full: "Saqlanmadi: brauzer yozishni taqiqladi yoki joy tugadi.",
-      checkRisk: function (risk) { return "💰 Xavf ≤ depozitning " + risk + "% — rejamdagi limit"; },
-      checkDay: function (parts) { return "🔢 Rejamdagi kunlik limit tugamagan: " + parts.join(", "); },
-      checkTrades: function (n) { return "bugungi savdolar " + n + " tadan kam"; },
-      checkLoss: function (r) { return "kunlik zarar " + r + "R dan kam"; }
+      full: "Saqlanmadi: brauzer yozishni taqiqladi yoki joy tugadi."
     }
   });
 
@@ -102,9 +90,6 @@
     '</div><p id="pl-note" class="fx-tool-note" aria-live="polite"></p>';
 
   var note = document.getElementById("pl-note");
-  var riskTitle = document.getElementById("pt-title-1");
-  var dayTitle = document.getElementById("pt-title-7");
-  var general = riskTitle && dayTitle ? [riskTitle.textContent, dayTitle.textContent] : null;
 
   function input(name) { return document.getElementById("pl-" + name); }
 
@@ -116,14 +101,6 @@
       : T.unit);
     if (status) lines.push(status);
     note.textContent = lines.join(" ");
-    if (!general) return;
-    var parts = [];
-    if (limits.maxTrades) parts.push(T.checkTrades(limits.maxTrades));
-    if (limits.daily) parts.push(T.checkLoss(limits.daily));
-    // Лимит выше потолка пункт не смягчает: остаётся общее «не больше 1%».
-    riskTitle.textContent = limits.perTrade && limits.perTrade <= 1 ? T.checkRisk(limits.perTrade) : general[0];
-    // Дневной убыток «Перед сделкой» пишет и по умолчанию, «моим» его делает план.
-    dayTitle.textContent = limits.maxTrades ? T.checkDay(parts) : general[1];
   }
 
   function save() {

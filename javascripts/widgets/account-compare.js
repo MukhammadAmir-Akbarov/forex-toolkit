@@ -96,7 +96,7 @@
     var onJournal = Boolean(document.getElementById("journal-widget"));
     var demo = data && data.demo || {}, real = data && data.real || {};
     var link = '<p><a href="' +
-      (onJournal ? "../demo-vs-real-comparison/" : "../web-journal/") + '">' +
+      (onJournal ? "../#demo-real" : "../web-journal/") + '">' +
       (onJournal ? T.why : T.journal) + "</a></p>";
     root.className = "journal-tax-summary";
     if (!(demo.trades > 0 || real.trades > 0)) {
