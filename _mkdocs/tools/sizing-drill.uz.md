@@ -2,7 +2,7 @@
 widgets: [sizing-drill]
 ---
 
-# ⏱️ Sayzing drilli: 20 soniyada lot
+# ⏱️ Lot hisoblash mashqi: 20 soniyada lot
 
 !!! abstract "Bu nima"
     Tezlik trenajyori: 10 ta masala, har biri 20 soniya — depozit, risk
@@ -34,7 +34,7 @@ $10 ÷ (25 × $10) = **0.04 lot**.
 - **÷10** — lotni mini-lot bilan adashtirdingiz. Qarama-qarshi chekka: to'g'ri
   prognozni ham yutqazadigan «belgi uchun» bitim.
 - **Ikki baravar risk** — 1% o'rniga 2% dan hisobladingiz. Esda tuting: risk
-  chiziqli o'sadi, pasayish psixologiyasi — yo'q.
+  chiziqli o'sadi, cho'kish psixologiyasi — yo'q.
 
 ## Qanday mashq qilish kerak
 
@@ -47,7 +47,7 @@ $10 ÷ (25 × $10) = **0.04 lot**.
 
 - [Pozitsiya kalkulyatori](position-calculator.md) — barcha juftliklar bilan to'liq versiya.
 - [Pipslar va ularning narxi](pip-calculator.md) — bu $10 qayerdan keladi.
-- [Yakuniy imtihon](exam.md) — u yerda sayzing to'liq stsenariylar ichida.
+- [Yakuniy imtihon](exam.md) — u yerda lot hisoblash to'liq ssenariylar ichida.
 
 !!! danger "Moliyaviy maslahat emas"
     Drill risk arifmetikasini o'rgatadi, pul topishni emas. To'g'ri lot

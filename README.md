@@ -21,8 +21,8 @@
 ## 🗂️ Полная структура
 
 ```
-trading/
-├── forex_toolkit/                 ← Python-пакет (публикуемый на PyPI)
+forex-toolkit/
+├── forex_toolkit/                 ← Python-пакет (ставится из исходников)
 │   ├── fx_math.py                 ← ЕДИНЫЙ источник формул (pip-value, calc_lots)
 │   ├── indicators.py              ← EMA, SMA, RSI, ATR, Bollinger, MACD
 │   ├── candles.py                 ← свечные паттерны (молот, доджи, поглощение)
@@ -54,7 +54,6 @@ trading/
 ├── advanced/                      ← MT5, Telegram, Streamlit, walk-forward, broker_api/
 ├── uz/                            ← tax-calculator.py (локальные скрипты)
 ├── tests/                         ← unit + браузерные e2e (счётчик — на главной сайта)
-├── dist/                          ← собранный wheel
 ├── mkdocs.yml · pyproject.toml · CLAUDE.md
 ├── data/                          ← скачанные котировки (gitignored)
 └── .venv/                         ← Python-окружение (gitignored)
@@ -75,6 +74,8 @@ trading/
 4. [extras/psychology.md](_mkdocs/extras/psychology.md) — психология
 
 ### Если хочешь использовать инструменты
+
+Сначала установи проект — раздел «Установка с нуля» ниже. На Windows вместо `.venv/bin/python` пиши `.venv\Scripts\python`.
 
 ```bash
 # Калькулятор позиции — ПЕРЕД каждой сделкой
@@ -107,8 +108,8 @@ trading/
 .venv/bin/python tools/news_scraper.py --high-only
 
 # Streamlit интерактивный дашборд
-pip install streamlit
-streamlit run advanced/streamlit_app.py
+.venv/bin/pip install -e ".[web]"
+.venv/bin/streamlit run advanced/streamlit_app.py --server.address localhost
 ```
 
 ## 📚 Что есть в проекте
@@ -167,8 +168,15 @@ streamlit run advanced/streamlit_app.py
 Проект — устанавливаемый пакет, зависимости описаны в `pyproject.toml`:
 
 ```bash
-python3 -m venv .venv
-.venv/bin/pip install -e ".[dev]"     # ядро + тесты/линт/mkdocs
+git clone https://github.com/MukhammadAmir-Akbarov/forex-toolkit.git
+cd forex-toolkit
+python3 -m venv .venv                  # Windows: py -m venv .venv
+.venv/bin/pip install -e .             # Windows: .venv\Scripts\pip install -e .
+```
+
+Этого хватит, чтобы запускать инструменты. Для разработки:
+```bash
+.venv/bin/pip install -e ".[dev]"     # тесты, линт, mkdocs
 .venv/bin/pytest -q                    # все unit-тесты должны пройти
 ```
 
@@ -179,12 +187,8 @@ python3 -m venv .venv
 .venv/bin/pip install -e ".[all]"      # всё сразу
 ```
 
-Для Telegram-бота (опционально):
-```bash
-# (requests уже установлен)
-export TELEGRAM_BOT_TOKEN="your_token"
-export TELEGRAM_CHAT_ID="your_chat_id"
-```
+Telegram-бот настраивается отдельно: токен хранится в файле `.env`, а не в коде —
+см. [SETUP-telegram.md](_mkdocs/advanced/SETUP-telegram.md).
 
 ## 📋 Дорожная карта обучения
 

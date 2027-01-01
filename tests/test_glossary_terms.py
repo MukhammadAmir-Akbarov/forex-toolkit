@@ -18,10 +18,12 @@
 
 from __future__ import annotations
 
+import importlib.util
 import json
 import re
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -158,13 +160,45 @@ def test_parser_reads_abbreviation_tables() -> None:
     assert item["short"] == "Average True Range — Средний истинный диапазон"
 
 
-def test_uzbek_pages_have_no_half_translated_words() -> None:
-    """Было «skользящая» и «Bezubyток»: латиница с хвостом из русского слова."""
+def test_pages_have_no_words_with_mixed_alphabets() -> None:
+    """Было «Tрeнд» и «Bezubyток»: с чужими буквами слово не находит поиск."""
     mixed = re.compile(r"\w*(?:[A-Za-z][А-Яа-яЁё]|[А-Яа-яЁё][A-Za-z])\w*")
     found = [
         f"{page.relative_to(ROOT)}:{number}: {match.group()}"
-        for page in sorted((ROOT / "_mkdocs").rglob("*.uz.md"))
+        for page in sorted((ROOT / "_mkdocs").rglob("*.md"))
         for number, line in enumerate(page.read_text("utf-8").splitlines(), 1)
         for match in mixed.finditer(line.replace("\\n", " "))
     ]
     assert not found, "\n".join(found)
+
+
+@pytest.mark.parametrize("locale", ["en", "uz"])
+def test_entries_stand_under_their_own_letter(locale: str) -> None:
+    """Переводы долго хранили порядок русского алфавита: Volatility — в разделе C."""
+    letter, wrong = "", []
+    for line in SOURCES[locale].read_text("utf-8").splitlines():
+        if line.startswith("## "):
+            letter = line[3:]
+        elif line.startswith("**") and not line[2:].startswith(letter):
+            wrong.append(f"{letter}: {line[:40]}")
+    assert not wrong, "\n".join(wrong)
+
+
+def test_tooltip_language_follows_the_source_file() -> None:
+    """Раздел uz/ есть и в русской версии: по URL он получал узбекские подсказки."""
+    spec = importlib.util.spec_from_file_location(
+        "glossary_tooltips", ROOT / "hooks" / "glossary_tooltips.py"
+    )
+    hook = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(hook)
+    for src_uri, lang in {
+        "uz/brokers-uz.md": "ru",
+        "uz/brokers-uz.en.md": "en",
+        "uz/brokers-uz.uz.md": "uz",
+    }.items():
+        page = SimpleNamespace(
+            url="uz/brokers-uz/", file=SimpleNamespace(src_uri=src_uri)
+        )
+        text = hook.on_page_markdown("", page=page, config=None, files=None)
+        expected = ROOT / "includes" / f"abbreviations.{lang}.md"
+        assert text.strip() == expected.read_text("utf-8").strip(), src_uri

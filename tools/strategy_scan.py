@@ -11,7 +11,7 @@
 такой же артефакт отбора, как «лучшие параметры» на странице про переобучение.
 
 Ни симуляция сделок, ни статистика не переписываются: берём `simulate` и
-`stats` из `strategies/compare.py`.
+`stats` из `bot/backtest.py`.
 
 Запуск:
     python tools/strategy_scan.py --csv data/EURUSD_1h.csv
@@ -30,34 +30,18 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "bot"))
 
+from backtest import simulate, stats  # noqa: E402
+from forex_toolkit.fx_math import pip_size  # noqa: E402
 from strategies import breakout, breakout_v2, london_open  # noqa: E402
 from strategies import mean_reversion, three_soldiers  # noqa: E402
-from strategies.common import Direction, Signal  # noqa: E402
-from strategies.compare import simulate, stats  # noqa: E402
+from strategy import detect_signals, prepare_dataframe  # noqa: E402
 
 MIN_TRADES = 20
 
 
-def _ema_pullback(df: pd.DataFrame) -> list[Signal]:
+def _ema_pullback(df: pd.DataFrame, pip_size: float) -> list:
     """Штатная стратегия проекта — та, что живёт в bot/strategy.py."""
-    from strategy import detect_signals, prepare_dataframe
-
-    prepared = prepare_dataframe(df)
-    return [
-        Signal(
-            bar_index=s.bar_index,
-            timestamp=s.timestamp,
-            direction=Direction(s.direction.value),
-            entry=s.entry,
-            stop=s.stop,
-            take=s.take,
-            stop_pips=s.stop_pips,
-            rr=s.rr,
-            reason=s.reason,
-            strategy="ema_pullback",
-        )
-        for s in detect_signals(prepared)
-    ]
+    return detect_signals(prepare_dataframe(df), pip_size=pip_size)
 
 
 STRATEGIES: dict[str, object] = {
@@ -94,15 +78,14 @@ def _half(df: pd.DataFrame, ratio: float) -> tuple[pd.DataFrame, pd.DataFrame]:
     return df.iloc[:cut], df.iloc[cut:]
 
 
-def _measure(df: pd.DataFrame, detect) -> dict:
-    trades = simulate(df, detect(df))
-    numbers = stats(trades)
+def _measure(df: pd.DataFrame, detect, pip: float) -> dict:
+    numbers = stats(simulate(df, detect(df, pip_size=pip), pip_size=pip))
     return {
         "total_r": round(float(numbers["total_r"]), 3),
         "trades": int(numbers["total"]),
-        "win_rate": round(float(numbers["win_rate"]), 2),
-        "profit_factor": round(min(float(numbers["pf"]), 99), 3),
-        "max_dd": round(float(numbers["dd"]), 3),
+        "win_rate": round(float(numbers["win_rate"]) * 100, 2),
+        "profit_factor": round(min(float(numbers["profit_factor"]), 99), 3),
+        "max_dd": round(float(numbers["max_drawdown_r"]), 3),
     }
 
 
@@ -110,14 +93,16 @@ def scan(csv: Path, ratio: float = 0.6) -> dict:
     raw = pd.read_csv(csv)
     df = _with_time_index(raw)
     past, future = _half(df, ratio)
+    pair = csv.stem.split("_")[0]
+    pip = pip_size(pair)
 
     rows = []
     for name, detect in STRATEGIES.items():
         print(f"{name}…", end=" ", flush=True)
         row = {
             "name": name,
-            "past": _measure(past, detect),
-            "future": _measure(future, detect),
+            "past": _measure(past, detect, pip),
+            "future": _measure(future, detect, pip),
         }
         print(
             f"прошлое {row['past']['total_r']:+.1f}R за {row['past']['trades']},"
@@ -128,7 +113,7 @@ def scan(csv: Path, ratio: float = 0.6) -> dict:
     return {
         "meta": {
             "source": csv.name,
-            "pair": csv.stem.split("_")[0],
+            "pair": pair,
             "timeframe": csv.stem.split("_")[-1],
             "bars_total": len(df),
             "bars_past": len(past),

@@ -52,6 +52,32 @@ def test_sizing_drill_never_teaches_to_exceed_the_risk():
         assert lot in problem["options"]
         assert len(set(problem["options"])) == 4
         assert lot * problem["stop"] * 10 <= problem["riskUsd"] + 1e-6, problem
+        assert problem["risk"] <= 1, problem
+
+
+@needs_node
+def test_sizing_drill_answer_has_no_favourite_place():
+    """Верный ответ стоял в середине почти всегда — его угадывали без расчёта."""
+    problems = call("sizing-drill", "__fxDrillProblems", 800)
+    places = [problem["options"].index(problem["lot"]) for problem in problems]
+    for place in range(4):
+        assert 0.15 < places.count(place) / len(places) < 0.35, place
+
+
+@needs_node
+def test_tax_deadline_names_the_year_and_says_when_it_has_passed():
+    """В мае считают и прошлый год: его срок прошёл, а не «через год»."""
+
+    def deadlines(today, year=None):
+        return [
+            (item["year"], item["late"])
+            for item in call("tax", "__fxTaxDeadlines", today, year)
+        ]
+
+    assert deadlines("2027-01-15") == [(2026, False)]
+    assert deadlines("2027-05-10") == [(2027, False), (2026, True)]
+    assert deadlines("2027-05-10", 2026) == [(2026, True)]
+    assert deadlines("2027-05-10", 2027) == [(2027, False)]
 
 
 @needs_node
@@ -68,6 +94,13 @@ def test_declaration_year_is_the_nearest_first_of_april(today, year):
 
     assert module.declaration_year(date.fromisoformat(today)) == year
     assert call("tax", "__fxDeclarationYear", today) == year
+
+    # Срок называем вместе с годом дохода, прошедший — отдельно, как на странице.
+    note = module.deadline_note(date.fromisoformat(today))
+    for item in call("tax", "__fxTaxDeadlines", today):
+        assert f"прибыль за {item['year']} год" in note.lower()
+        assert f"1 апреля {item['year'] + 1} года" in note
+        assert ("уже прошёл" in note) or not item["late"]
 
 
 # ─────────── Ведение позиции и «навык или везение» ───────────
@@ -91,6 +124,35 @@ def test_partial_is_booked_when_one_candle_jumps_to_the_target():
         plan=Plan(partial_at=1.0, partial_fraction=0.5),
     )
     assert outcome.total_r == pytest.approx(1.5)
+
+
+# ─────────── Общий риск на несколько сделок ───────────
+
+
+@pytest.mark.parametrize(
+    ("method", "lots", "risks", "total"),
+    [
+        # $20 поровну: 10/(20×10) = 0.05; 10/(40×10) = 0.025 → вниз до 0.02.
+        ("equal", ["0.05", "0.02"], ["10.00", "8.00"], "1.80%"),
+        # По 1/стоп: 13.33 и 6.67 → 0.066 и 0.016, тоже вниз.
+        ("weighted", ["0.06", "0.01"], ["12.00", "4.00"], "1.60%"),
+    ],
+)
+def test_several_trades_share_one_risk_budget(
+    monkeypatch, capsys, method, lots, risks, total
+):
+    import multi_position_sizer
+
+    argv = ["sizer", "-d", "1000", "-r", "2", "--allocation", method]
+    argv += ["--trade", "EURUSD", "20", "--trade", "GBPUSD", "40"]
+    monkeypatch.setattr("sys.argv", argv)
+    assert multi_position_sizer.main() == 0
+
+    out = capsys.readouterr().out
+    rows = [line.split() for line in out.splitlines() if line[3:6] == "USD"]
+    assert [row[-3] for row in rows] == lots
+    assert [row[-1] for row in rows] == risks
+    assert f"Реальный использованный риск: {total}" in out
 
 
 # ─────────── Бэктест: пауза, просадка, гэп ───────────

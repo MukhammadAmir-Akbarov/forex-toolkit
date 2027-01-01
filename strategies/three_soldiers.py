@@ -2,7 +2,8 @@
 Three Soldiers / Three Crows стратегия.
 
 Идея: три подряд бычьих свечи с растущими телами и закрытиями = сильный
-импульс вверх. Входим long на 4-й свече с целью продолжения движения.
+импульс вверх. Входим long по закрытию третьей свечи, то есть на открытии
+четвёртой, с целью продолжения движения.
 """
 from __future__ import annotations
 
@@ -18,14 +19,10 @@ def detect(
     stop_buffer_pips: float = 5,
 ) -> list[Signal]:
     signals: list[Signal] = []
-    if len(df) < 5:
-        return signals
-
-    for i in range(3, len(df)):
-        a = df.iloc[i - 3]
-        b = df.iloc[i - 2]
-        c = df.iloc[i - 1]
-        d = df.iloc[i]
+    for i in range(2, len(df)):
+        a = df.iloc[i - 2]
+        b = df.iloc[i - 1]
+        c = df.iloc[i]
 
         # LONG: 3 бычьих с растущими closes, тело растёт
         body_a = a["close"] - a["open"]
@@ -35,7 +32,7 @@ def detect(
                 and c["close"] > b["close"] > a["close"]
                 and body_b > body_a * 0.5
                 and body_c > body_b * 0.5):
-            entry = d["open"] if d["open"] > c["close"] else c["close"]
+            entry = c["close"]
             stop = a["low"] - stop_buffer_pips * pip_size
             risk = entry - stop
             if risk <= 0:
@@ -59,7 +56,7 @@ def detect(
                 and c["close"] < b["close"] < a["close"]
                 and body_b > body_a * 0.5
                 and body_c > body_b * 0.5):
-            entry = d["open"] if d["open"] < c["close"] else c["close"]
+            entry = c["close"]
             stop = a["high"] + stop_buffer_pips * pip_size
             risk = stop - entry
             if risk <= 0:

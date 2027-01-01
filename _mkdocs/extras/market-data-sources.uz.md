@@ -72,7 +72,7 @@ Juda muhim, lekin baholanmagan mavzu. **Agar EURUSD long va GBPUSD long savdo qi
 
 | Sayt | Tavsif |
 |---|---|
-| **[YeMB kalendari](https://www.ecb.europa.eu/press/calendars/html/index.en.html)** | Kim qachon chiqish qiladi. Fed / BoE / BoJ ham shunday e'lon qiladi. |
+| **[YeMB taqvimi](https://www.ecb.europa.eu/press/calendars/html/index.en.html)** | Kim qachon chiqish qiladi. Fed / BoE / BoJ ham shunday e'lon qiladi. |
 | **[BIS: markaziy bank stavkalari](https://www.bis.org/statistics/cbpol.htm)** | Xalqaro hisob-kitoblar bankining rasmiy jamlanmasi. |
 
 ---

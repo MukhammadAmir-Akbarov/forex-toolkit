@@ -20,6 +20,7 @@ import errno
 import json
 import shutil
 import subprocess
+from math import comb
 from pathlib import Path
 
 import pytest
@@ -115,6 +116,15 @@ HABIT_CASES = {
         + [trade(i, -25.0, emotion="fomo", pair="GBPJPY") for i in range(10, 14)]
     ),
     "чистый месяц": [trade(i, 5.0) for i in range(1, 12)],
+    "норма из двух сделок — не норма": (
+        [trade(i, -5.0, rules="no", pair="GBPJPY") for i in range(1, 7)]
+        + [trade(i, 900.0) for i in range(20, 22)]
+    ),
+    "вред важнее суммы": (
+        [trade(i, -1.0, pair="AUDUSD") for i in range(1, 4)]
+        + [trade(i, 0.5, pair="GBPJPY") for i in range(4, 24)]
+        + [trade(i, 20.0) for i in range(4, 24)]
+    ),
     "две сделки — не привычка": (
         [trade(i, 8.0) for i in range(1, 10)]
         + [trade(i, -500.0, rules="no") for i in range(20, 22)]
@@ -190,6 +200,26 @@ def test_months_match_python() -> None:
         {"date": "2025-12-31"},
     ]
     assert call("journal", "__fxMonths", trades) == months_in(trades)
+
+
+@pytest.mark.parametrize(
+    ("value", "pnl", "expected"),
+    [
+        ("Win", None, "win"),
+        ("open", 0, "open"),
+        ("opened", 5, "open"),
+        ("", None, "open"),
+        ("", 0, "be"),
+        ("", -3, "loss"),
+    ],
+)
+def test_trade_outcome_matches_python(value, pnl, expected) -> None:
+    """Сделка без результата открыта, а не закрыта в безубыток."""
+    from forex_toolkit.coach import _outcome
+
+    row = {"outcome": value, "result_usd": "" if pnl is None else pnl}
+    assert _outcome(row) == expected
+    assert call("journal", "__fxOutcome", value, pnl) == expected
 
 
 # ─────────────────────────── Сама песочница ────────────────────────────────
@@ -470,8 +500,9 @@ def test_rank_correlation_matches_python_including_ties() -> None:
 _PM_TRADE = {"entryIndex": 0, "entry": 100.0, "stop": 90.0, "take": 120.0}
 
 
-def _bar(high, low, close=None):
-    return {"open": low, "high": high, "low": low, "close": close or low}
+def _bar(high, low, close=None, open_=None):
+    opened = min(max(100, low), high) if open_ is None else open_
+    return {"open": opened, "high": high, "low": low, "close": close or low}
 
 
 PM_CASES = {
@@ -491,6 +522,15 @@ PM_CASES = {
         {"trail_r": 1},
     ),
     "таймаут": ([_bar(100, 100, 100), _bar(105, 99, 104)], {}),
+    "гэп за стоп": ([_bar(100, 100, 100), _bar(88, 84, 86, open_=85)], {}),
+    "гэп за безубыток": (
+        [_bar(100, 100, 100), _bar(112, 99, 108), _bar(97, 94, 95, open_=96)],
+        {"breakeven_at": 1},
+    ),
+    "безубыток задет внутри свечи": (
+        [_bar(100, 100, 100), _bar(112, 97, 98), _bar(97, 94, 95, open_=96)],
+        {"breakeven_at": 1},
+    ),
 }
 
 
@@ -566,6 +606,31 @@ def test_position_management_verdict_matches_python() -> None:
     assert got_verdict["hurt"] == expected.hurt
     assert got_verdict["same"] == expected.same
     assert round(got_verdict["difference"], 6) == round(expected.difference, 6)
+
+
+# ─────────────────────────── Тренажёр стакана: везение или умение ──────────
+
+
+def _coin(hits: int, rounds: int) -> float:
+    """Шанс монетки угадать не меньше ``hits`` раз."""
+    return sum(comb(rounds, k) for k in range(hits, rounds + 1)) / 2**rounds
+
+
+@pytest.mark.parametrize("locale", ["ru", "en", "uz"])
+def test_dom_trainer_calls_only_rare_luck_a_skill(locale: str) -> None:
+    """«Умение» — только то, что монетка повторяет реже раза из двадцати."""
+    verdict = {
+        hits: call("dom-trainer", "__fxDomVerdict", hits, locale=locale)
+        for hits in range(11)
+    }
+    great = [hits for hits in verdict if verdict[hits] == verdict[10]]
+    assert all(_coin(hits, 10) < 0.05 for hits in great)
+    assert verdict[7] not in (verdict[10], verdict[6])
+
+    suffix = "" if locale == "ru" else f".{locale}"
+    page = (ROOT / f"_mkdocs/tools/dom-trainer{suffix}.md").read_text(encoding="utf-8")
+    for hits, rounds in ((7, 10), (8, 10), (9, 10), (20, 30)):
+        assert f"{_coin(hits, rounds):.1%}" in page, f"{hits} из {rounds}"
 
 
 # ─────────────────────────── Кабинет: сколько учебника прочитано ───────────

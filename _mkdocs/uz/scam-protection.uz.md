@@ -14,16 +14,16 @@ widgets: [_share-card, mentor-check, chapter-quiz]
 > Tekshirilgan: **2026-12-23**. Huquqiy holat va kontaktlar o'zgaradi —
 > harakatdan oldin birlamchi manbalar bilan solishtiring ([napp.uz](https://napp.uz)).
 
-!!! danger "90% sxemadan himoya qiladigan bitta qoida"
+!!! danger "90% sxemalardan himoya qiladigan bitta qoida"
     **Hech kim bozorda daromadni kafolatlay olmaydi.** Agar sizga «oyiga 10%»,
-    «xavfsiz daromad», «depozitni ikki barobar qilamiz» deyishsa — bu **treyding
+    «risksiz daromad», «depozitni ikki barobar qilamiz» deyishsa — bu **treyding
     emas, balki pulni tortib olish sxemasi**. Haqiqiy bozor — bu xavf: ESMA
-    ma'lumotlariga ko'ra, chakana treyderlarning 74–89% pul yo'qotadi.
+    ma'lumotlariga ko'ra, chakana treyderlarning 74–89% i pul yo'qotadi.
     Daromad kafolati — ta'rifiga ko'ra yolg'on.
 
-O'zbekistonda foreksga yangi kelganlar oqimi savodxonlikdan tez o'smoqda —
-firibgarlar shundan foydalanadi. Quyida — pul o'tkazishdan **oldin** sxemani
-qanday tanib olish kerakligi.
+O'zbekistonda foreksga yangi kelganlar oqimi moliyaviy savodxonlikdan tezroq o'smoqda —
+firibgarlar shundan foydalanadi. Quyida — firibgarlikni pul o'tkazishdan
+**oldin** qanday tanib olish.
 
 ## 🧭 Ustozni tekshiring {#mentor-check}
 
@@ -38,66 +38,67 @@ Ustoz tavsiya qilgan brokerni [broker tekshiruvi](../tools/broker-check.md) orqa
 
 1. **Kafolatlangan daromad.** «Haftasiga 5%», «belgilangan foyda». Haqiqiy
    bozorda kafolat yo'q — faqat ehtimollar bor.
-2. **«Ishonchli boshqaruv».** Notanish odam pulingizni «foiz evaziga» savdo
-   qilishni taklif qiladi. 99% holatda pul shunchaki yo'qoladi. Litsenziyasiz
+2. **«Ishonchli boshqaruv».** Notanish odam «foiz evaziga» sizning
+   pulingiz bilan savdo qilishni taklif qiladi. 99% holatda pul shunchaki yo'qoladi. Litsenziyasiz
    jismoniy shaxsga kapital berish — deyarli har doim firibgarlik.
 3. **Shaxsiy kartaga pul.** **Jismoniy shaxsning Humo/Uzcard** kartasiga,
-   shaxsiy hamyonga USDT o'tkazishni so'rashadi. Litsenziyalangan provayder
+   shaxsiy hamyonga USDT o'tkazishni so'rashadi yoki «yordamchim orqali
+   to'ldiring» deyishadi. Litsenziyalangan provayder
    bunday ishlamaydi.
-4. **Vaqt bilan bosim.** «Joylar tugayapti», «kurs faqat bugun», «bozor
+4. **Shoshiltirish.** «Joylar tugayapti», «kurs faqat bugun», «bozor
    yopilishidan oldin ulgurish kerak». Shoshilinchlik tanqidiy fikrlashni
    o'chiradi — firibgarga aynan shu kerak.
 5. **Instagram/Telegram'dagi «ustoz»** — Lamborghini, pul dastalari va
    «shogirdlar hisoboti» skrinshotlari bilan. Foyda skrinshotlari bir daqiqada
    soxtalashtiriladi.
-6. **Pulni yechib bo'lmaydi.** Depozit darhol qabul qilinadi, lekin yechishga —
-   «avval soliq/komissiya/verifikatsiya to'la». Bu **firibgarlikning ikkinchi
-   bosqichi**: yechish uchun to'lash mumkin emas, hech qachon.
-7. **Referal piramida.** Asosiy daromad — «do'stlaringni olib kel», savdo emas.
+6. **Pulni yechib bo'lmaydi.** Depozit darhol qabul qilinadi, lekin yechish uchun —
+   «avval soliq/komissiya/verifikatsiya pulini to'lang». Bu **firibgarlikning
+   ikkinchi bosqichi**: pulni yechish uchun hech qachon to'lov qilmang.
+7. **Referal piramida.** Asosiy daromad — «do'stlaringizni olib keling», savdo emas.
    Bu treyding niqobidagi MLM-piramida.
 
-## ✅ To'lashdan oldin qanday tekshirish
+## ✅ To'lashdan oldin qanday tekshirish kerak
 
-!!! info "5 daqiqalik checklist"
+!!! info "5 daqiqalik chek-list"
     - [ ] **O'zbekistonda litsenziya.** Kriptoaktivlar bilan har qanday ish
           faqat **NAPP reyestridagi** provayderlar orqali qonuniy —
-          [napp.uz](https://napp.uz). Reyestrda yo'q → ishlama.
+          [napp.uz](https://napp.uz). Reyestrda yo'q → ishlamang.
     - [ ] **Broker regulyatori.** Jiddiy foreks-broker regulyator nazoratida
           bo'ladi (FCA, CySEC, ASIC va h.k.). Litsenziya raqamini **regulyatorning
-          o'z saytida** tekshir, brokerning saytida emas.
+          o'z saytida** tekshiring, brokerning saytida emas.
     - [ ] **Pul kimga ketadi.** Faqat kompaniyaning rasmiy rekvizitlari, shaxsiy
           karta emas. Jismoniy shaxsga o'tkazma = qizil bayroq.
-    - [ ] **Avval demo.** Oddiy platforma demo-hisob beradi. «Faqat real, demo
-          yo'q» — ehtiyot bo'lish sababi.
-    - [ ] **Sharhlarni qidir.** Kompaniya nomi + «scam», «pul bermayapti»,
-          «aldov» so'zlari — rus va o'zbek tilida. Yangi shikoyatlar = to'xta.
+    - [ ] **Avval demo.** Normal platforma demo-hisob beradi. «Faqat real, demo
+          yo'q» — hushyor tortish uchun sabab.
+    - [ ] **Sharhlarni qidiring.** Kompaniya nomi + «scam», «pul bermayapti»,
+          «aldov» so'zlari — rus va o'zbek tilida. Yangi shikoyatlar = to'xtang.
 
 ## 🎭 Tipik sxemalar (nom bo'yicha emas, tur bo'yicha)
 
 - **«Kafolatli» signal guruhlari.** Depozitni quritadigan «signallar» uchun
-  to'laysiz; sotuvchi bozordan emas, obunadan daromad qiladi.
+  to'laysiz; sotuvchi bozordan emas, obunadan daromad oladi.
 - **Foyda va'dasi bilan copy-trading.** Savdolarni nusxalash qonuniy vosita,
   lekin ustiga **daromad kafolati** qo'shilsa — firibgarlikka aylanadi.
-- **Majburiy depozitli «o'qitish»** «hamkor» broker orqali — ustoz sizning
-  yo'qotishlaringizdan komissiya oladi (CPA-hamkorlik).
-- **Soxta birjalar va ilovalar.** Chiroyli interfeys, chizilgan grafiklar,
+- **Majburiy depozitli «o'qitish».** Depozitni «hamkor» brokerga kiritasiz —
+  ustoz esa yo'qotishlaringizdan komissiya oladi (CPA-hamkorlik).
+- **Soxta birjalar va ilovalar.** Chiroyli interfeys, soxta grafiklar,
   pulni yechib bo'lmaydi. Ko'pincha bir-ikki oydan keyin yo'qoladi.
 - **Firibgar «prop-firmalar».** Texnik jihatdan o'tib bo'lmaydigan «challenge»
   uchun haq oladi va qoidaga ko'ra to'lamaydi.
 
-## 🆘 Agar pulni allaqachon o'tkazgan bo'lsang
+## 🆘 Agar pulni allaqachon o'tkazgan bo'lsangiz
 
-!!! warning "Xotirjam va tez harakat qil"
-    1. **To'lovlarni to'xtat.** Hech qanday «yechish uchun qo'shimcha to'lov» —
+!!! warning "Xotirjam va tez harakat qiling"
+    1. **To'lovlarni to'xtating.** Hech qanday «yechish uchun qo'shimcha to'lov» —
        bu ikkinchi aldov.
-    2. **Kartani bloklab** yoki o'tkazmalarni to'xtatib qo'y (bank yoki ilova
-       orqali), agar keyingi yechib olishlardan shubha bo'lsa.
-    3. **Dalillarni yig':** yozishmalar, cheklar, havolalar, ismlar, karta
+    2. **Kartani bloklang yoki o'tkazmalarni to'xtating** (bank yoki ilova
+       orqali), agar yana pul yechib olishlaridan shubhangiz bo'lsa.
+    3. **Dalillarni yig'ing:** yozishmalar, cheklar, havolalar, ismlar, karta
        raqamlari, sayt skrinshotlari (sayt yo'qolishi mumkin).
-    4. **Ariza ber** ichki ishlar organlariga (yagona raqam **112** yoki **102**) va/yoki
-       prokuraturaga. Qanchalik erta — shuncha ko'p imkoniyat.
-    5. **Boshqalarni ogohlantir** — [loyiha Discussions](https://github.com/MukhammadAmir-Akbarov/forex-toolkit/discussions)da
-       yoz, yangi kelganlar sxemani ko'rsin.
+    4. **Ariza bering** — ichki ishlar organlariga (yagona raqam **112** yoki **102**) va/yoki
+       prokuraturaga. Qancha erta bo'lsa — imkoniyat shuncha ko'p.
+    5. **Boshqalarni ogohlantiring** — [loyiha Discussions](https://github.com/MukhammadAmir-Akbarov/forex-toolkit/discussions)da
+       yozing, yangi kelganlar sxemani ko'rsin.
 
     Muhim: pulni qaytarish har doim ham mumkin emas. Shuning uchun asosiy himoya —
     yuqoridagi qizil bayroqlar bosqichida **pul o'tkazmaslik**.
@@ -124,27 +125,27 @@ ESMA (chakana treyderlar yo'qotishlari statistikasi), [gazeta.uz](https://www.ga
   {
     "q": "«Treyding»dagi firibgarlik sxemasining asosiy belgisi?",
     "options": [
-      "Kafolatlangan daromad va'dasi («oyiga 10%, risksiz»)",
-      "Mobil ilovaning borligi",
-      "Chiroyli taqdimot",
-      "Tez ro'yxatdan o'tish"
+      "Kafolatlangan daromad va'dasi",
+      "1:500 va undan katta kredit yelkasi",
+      "Ijtimoiy tarmoq va blogerlardagi reklama",
+      "Har bir ochilgan savdo uchun komissiya"
     ],
     "answer": 0,
-    "explain": "Bozorda kafolatlangan daromad mumkin emas: chakana treyderlarning 74–89%i pul yo'qotadi. Kafolat = pulni tortib olish sxemasi."
+    "explain": "Bozorda kafolatlangan daromad bo'lishi mumkin emas: chakana treyderlarning 74–89% i pul yo'qotadi. Kafolat = pulni tortib olish sxemasi."
   },
   {
     "q": "Yangi brokerda hisobni to'ldirishdan OLDIN nima qilish kerak?",
     "options": [
-      "Minimal to'lab, pul yechishni tekshirish",
-      "Litsenziyani regulyatorlar reestrida tekshirish (FCA, CySEC, ASIC va boshqalar)",
-      "Telegram chatda sharhlarni o'qish",
-      "Hech narsa — brokerlar sukut bo'yicha halol"
+      "Eng kam summani kiritib, yechib ko'rish",
+      "Litsenziyani regulyator reyestridan tekshirish",
+      "Menejerdan litsenziya raqamini so'rash",
+      "Telegramdagi treyderlar chatida sharhlarni o'qish"
     ],
     "answer": 1,
-    "explain": "Litsenziya faqat regulyatorlarning rasmiy reestrlarida tekshiriladi; «Brokerni tekshirish» sahifasi ularga to'g'ridan-to'g'ri havolalar quradi."
+    "explain": "Litsenziya faqat regulyatorlarning rasmiy reyestrlarida tekshiriladi; «Brokerni tekshirish» sahifasi ularga to'g'ridan-to'g'ri havolalar beradi."
   },
   {
-    "q": "Kafolatlangan daromad bilan «ishonchli boshqaruv» — bu:",
+    "q": "Xususiy shaxsning daromadi kafolatlangan «ishonchli boshqaruv»i — bu:",
     "options": [
       "Investitsiya kiritishning qulay usuli",
       "Deyarli har doim noqonuniy sxema",
@@ -152,7 +153,7 @@ ESMA (chakana treyderlar yo'qotishlari statistikasi), [gazeta.uz](https://www.ga
       "Odam mashhur bo'lsa, mumkin"
     ],
     "answer": 1,
-    "explain": "Daromad va'dasi bilan pul yig'uvchi shaxs — klassik qizil bayroq: litsenziya yo'q + kafolat = firibgarlik."
+    "explain": "Daromad va'da qilib pul yig'adigan xususiy shaxs — klassik qizil bayroq: litsenziya yo'q + kafolat = firibgarlik."
   }
 ]
 </script>

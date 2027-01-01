@@ -63,8 +63,9 @@ def test_no_banner_when_cards_reviewed_today(site_url, pw_page):
     page = pw_page
     _enable_reminders(page, site_url)
     page.evaluate(
+        # Местная дата: так её пишет тренажёр (sv-SE даёт вид ГГГГ-ММ-ДД).
         "localStorage.setItem('ftk-flash-lastday',"
-        " new Date().toISOString().slice(0, 10))"
+        " new Date().toLocaleDateString('sv-SE'))"
     )
 
     page.goto(f"{site_url}/tools/seasonality/")

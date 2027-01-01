@@ -6,7 +6,7 @@ widgets: [chapter-quiz]
 # O'zbekistonda qonun va foreks: yangi boshlovchilar uchun FAQ
 
 > ⚠️ O'quv materiali, **yuridik yoki soliq maslahati emas**.
-> Tekshirildi: **2026-11-01**. Qonunlar va qoidalar o'zgaradi — har qanday
+> Tekshirildi: **2026-11-01**, soliqlar va kriptobirjalar reyestri — **2027-01-01**. Qonunlar va qoidalar o'zgaradi — har qanday
 > harakatdan oldin birlamchi manbalarga murojaat qiling: [lex.uz](https://lex.uz),
 > [cbu.uz](https://cbu.uz), [napp.uz](https://napp.uz), [soliq.uz](https://soliq.uz).
 
@@ -65,8 +65,8 @@ _Tekshirildi 2026-11-01 · manbalar: [cbu.uz](https://cbu.uz), [napp.uz](https:/
 
 - USDT'ni so'mga almashtirish **faqat NAPP litsenziyalangan provayderlar orqali
   qonuniy**: CoinPay ([coinpay.uz](https://coinpay.uz)), Telegram ichidagi hamyon,
-  Asterium birjasi. UzNEX (Kobea) 2026-yil 25-mayda litsenziyadan mahrum bo'lgan.
-  Joriy reyestr — [napp.uz](https://napp.uz).
+  Asterium va T-FIRM birjalari (ikkinchisining litsenziyasi 2026-yil 16-dekabrdan). UzNEX (Kobea)
+  2026-yil 25-mayda litsenziyadan mahrum bo'lgan. Amaldagi ro'yxat — [NAPP reyestri](https://napp.uz/ru/pages/erlsp).
 - **P2P** (Binance va boshqa platformalar) O'zbekiston rezidenatlari uchun
   **2025-yil 26-maydan yopilgan va qonundan tashqari** — NAPP tushuntirishlariga
   ko'ra fuqarolarning P2P orqali operatsiyalari noqonuniy va javobgarlikka
@@ -78,23 +78,25 @@ _Tekshirildi 2026-11-01 · manbalar: [cbu.uz](https://cbu.uz), [napp.uz](https:/
 
 👉 Bosqichma-bosqich (qonuniy kanallar) — [Pul yechib olish bo'yicha qo'llanma](withdrawal-guide.md)da.
 
-_Tekshirildi 2026-11-01 · manbalar: [napp.uz](https://napp.uz), [spot.uz](https://www.spot.uz/ru/2025/05/28/blocked-p2p/), [gazeta.uz](https://www.gazeta.uz/en/2025/01/17/binance/). Ishonch darajasi: yuqori._
+_Tekshirildi 2026-11-01, reyestr — 2027-01-01 · manbalar: [NAPP reyestri](https://napp.uz/ru/pages/erlsp), [spot.uz](https://www.spot.uz/ru/2025/05/28/blocked-p2p/), [gazeta.uz](https://www.gazeta.uz/en/2025/01/17/binance/). Ishonch darajasi: yuqori._
 
 ## Treyding daromadidan soliq to'lash kerakmi?
 
 Ha. Qisqacha:
 
-- Stavka — **JShDS 12%** (2026 yilga joriy).
+- Stavka — **JShDS 12%**, 2027-yilda o'zgarmadi.
 - **Yillik sof natija** deklaratsiya qilinadi (foyda − zarar), **har bir
   bitim** alohida emas.
-- Deklaratsiya topshirish muddati — keyingi yilning **1-aprelgacha**,
-  [my.soliq.uz](https://my.soliq.uz) shaxsiy kabineti orqali. Soliq xizmatining
-  aloqa markazi — **1198**.
+- Deklaratsiya topshirish muddati — keyingi yilning **1-apreligacha**,
+  [my.soliq.uz](https://my.soliq.uz) shaxsiy kabineti orqali, to'lash — **1-iyunigacha**.
+  2026-yil uchun bu 2027-yil 1-aprel va 1-iyun. Soliq xizmatining aloqa markazi — **1198**.
+- **Navoiy yoki Chirchiqda doimiy ro'yxatda** turasizmi (olti oy va undan ko'p)? 2026 va 2027-yillar uchun u yerda barcha daromad
+  va xarajatlar deklaratsiya qilinadi — [batafsil](tax-calculator.md#2027-yilda-nima-ozgardi).
 - Broker hisobotlari va o'tkazma tasdiqlashlarini **kamida 3 yil** saqlang.
 
 🧮 Soliq miqdorini hisoblash: [Soliq kalkulyatori](tax-calculator.md).
 
-_Tekshirildi 2026-11-01 · manbalar: [soliq.uz](https://soliq.uz), [my.soliq.uz](https://my.soliq.uz). Stavka va tartibni har doim soliq.uz da tekshiring._
+_Tekshirildi 2027-01-01 · manbalar: [Soliq kodeksi](https://lex.uz/docs/4674902), 381, 393, 397, 398-moddalar; [soliq.uz](https://soliq.uz). Stavka va tartibni har doim soliq.uz da tekshiring._
 
 ## Pulni qonuniy ravishda qanday kiritish va yechib olish mumkin?
 
@@ -153,10 +155,10 @@ _Tekshirildi 2026-11-01 · manbalar: [napp.uz](https://napp.uz), 102 xizmati._
   {
     "q": "O'zbekistonda jismoniy shaxslar uchun chakana foreks maqomi qanday?",
     "options": [
-      "To'liq taqiqlangan",
-      "Chet elning tartibga solinadigan brokeri orqali to'g'ridan-to'g'ri taqiqlanmagan, lekin mahalliy litsenziyalar yo'q — kulrang zona",
-      "To'liq qonunlashtirilgan, mahalliy litsenziyalar beriladi",
-      "Faqat banklarga ruxsat"
+      "Taqiqlangan: har qanday bitim uchun jarima solinadi",
+      "To'g'ridan-to'g'ri taqiqlanmagan, mahalliy litsenziya yo'q",
+      "Qonuniylashtirilgan: mahalliy brokerlarga litsenziya beriladi",
+      "Faqat O'zbekiston banklari orqali ruxsat etilgan"
     ],
     "answer": 1,
     "explain": "Alohida o'zbek foreks-regulyatori yo'q; bu kulrang zona — birlamchi manbalar bilan solishtiring (lex.uz, cbu.uz)."
@@ -164,21 +166,21 @@ _Tekshirildi 2026-11-01 · manbalar: [napp.uz](https://napp.uz), 102 xizmati._
   {
     "q": "O'zbekistonda kriptoaktivlarni kim tartibga soladi?",
     "options": [
-      "Markaziy bank",
-      "NAPP — faqat uning reestridagi provayderlar orqali qonuniy",
-      "Moliya vazirligi",
-      "Hech kim"
+      "Markaziy bank — bank litsenziyalari orqali",
+      "Moliya vazirligi — kriptobirjalar reestri orqali",
+      "Hech kim — bozor tartibga solinmaydi",
+      "NAPP — provayderlar reestri orqali"
     ],
-    "answer": 1,
+    "answer": 3,
     "explain": "NAPP litsenziyali provayderlar reestrini yuritadi; P2P va undan tashqari operatsiyalar qonun tashqarisida, jinoiy javobgarlikkacha."
   },
   {
     "q": "Treyding daromadiga qanday soliq va deklaratsiya muddati qo'llaniladi?",
     "options": [
       "JShDS 12%, 1-aprelgacha topshiriladi",
-      "QQS 20%, 1-maygacha",
+      "JShDS 20%, 1-maygacha topshiriladi",
       "Soliq 0%, deklaratsiya kerak emas",
-      "30%, yilning istalgan kuni"
+      "JShDS 12%, uni brokerning o'zi ushlab qoladi"
     ],
     "answer": 0,
     "explain": "Daromad deklaratsiya qilinadi: JShDS 12%, keyingi yilning 1-apreligacha my.soliq.uz kabinetida."

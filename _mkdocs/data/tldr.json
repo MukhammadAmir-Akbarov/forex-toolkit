@@ -37,7 +37,7 @@
   "docs/fundamental-analysis-guide": {
     "ru": "Экономика, которая двигает валюты: ставки, инфляция, отчёты. Для новичка достаточно календаря и правила «не стоять в сделке в красные новости».",
     "en": "The economics that moves currencies: rates, inflation, reports. For a beginner, a calendar plus “don't hold trades through red news” is enough.",
-    "uz": "Valyutalarni harakatlantiradigan iqtisod: stavkalar, inflyatsiya, hisobotlar. Boshlovchiga kalendar va «qizil yangiliklarda bitimda turma» qoidasi kifoya."
+    "uz": "Valyutalarni harakatlantiradigan iqtisod: stavkalar, inflyatsiya, hisobotlar. Boshlovchiga taqvim va «qizil yangiliklarda bitimda turma» qoidasi kifoya."
   },
   "docs/order-types-mechanics": {
     "ru": "Market, limit, stop и отложенные ордера: чем отличаются и когда какой ставить. Главное — вход всегда заранее известен, стоп — тоже.",
@@ -107,7 +107,7 @@
   "extras/market-data-sources": {
     "ru": "Где брать котировки, календарь новостей и сигналы проекта: список источников с пояснениями, чему можно верить.",
     "en": "Where to get quotes, the news calendar and the project's signals: a list of sources with notes on what can be trusted.",
-    "uz": "Kotirovkalar, yangiliklar kalendari va loyiha signallarini qayerdan olish: izohlar bilan manbalar ro'yxati, nimaga ishonish mumkin."
+    "uz": "Kotirovkalar, yangiliklar taqvimi va loyiha signallarini qayerdan olish: izohlar bilan manbalar ro'yxati, nimaga ishonish mumkin."
   },
   "extras/mind-map": {
     "ru": "Весь проект на одной схеме: как учебник, инструменты и практика связаны между собой. Полезно, когда потерялся в разделах.",
@@ -217,7 +217,7 @@
   "practice/README": {
     "ru": "Раздел про реальную торговлю автора: что работает за пределами учебника — сессии, новости, доливка, сейф. Читать после основ.",
     "en": "The section on the author's real trading: what works beyond the textbook — sessions, news, scaling in, breakeven. Read after the basics.",
-    "uz": "Muallifning real savdosi haqidagi bo'lim: darslikdan tashqarida nima ishlaydi — sessiyalar, yangiliklar, dolivka, seyf. Asoslardan keyin o'qing."
+    "uz": "Muallifning real savdosi haqidagi bo'lim: darslikdan tashqarida nima ishlaydi — sessiyalar, yangiliklar, qo'shimcha kirish, seyf. Asoslardan keyin o'qing."
   },
   "practice/breakeven-protocol": {
     "ru": "Когда переносить стоп в безубыток: не сразу (выбьет шумом) и не поздно. Чёткие правила +R, при которых сделка становится «бесплатной».",
@@ -252,7 +252,7 @@
   "practice/scaling-in": {
     "ru": "Доливка к прибыльной позиции: добавляться только по плану, с пересчётом общего риска. Доливка «на эмоциях» превращает один риск в три.",
     "en": "Adding to a winning position: add only by plan, with total risk recomputed. Emotional adds turn one risk into three.",
-    "uz": "Foydali pozitsiyaga dolivka: faqat reja bo'yicha, umumiy xavfni qayta hisoblab. «Hissiyot bilan» dolivka bitta xavfni uchtaga aylantiradi."
+    "uz": "Foydali pozitsiyaga qo'shimcha kirish: faqat reja bo'yicha, umumiy xavfni qayta hisoblab. «Hissiyot bilan» qo'shimcha kirish bitta xavfni uchtaga aylantiradi."
   },
   "practice/trading-sessions": {
     "ru": "Часы рынка: Токио тихий, Лондон и Нью-Йорк двигают цену, пересечение — пик дня. Торгуй свою сессию, а не «когда освободился».",
@@ -302,7 +302,7 @@
   "tools/margin-calculator": {
     "ru": "Маржа и плечо на пальцах: сколько денег заморозит брокер под позицию и где граница маржин-кола.",
     "en": "Margin and leverage made tangible: how much money the broker freezes for a position and where the margin-call line is.",
-    "uz": "Marja va richag oddiy tilda: broker pozitsiya ostiga qancha pul muzlatadi va marjin-kol chegarasi qayerda."
+    "uz": "Marja va kredit yelkasi oddiy tilda: broker pozitsiya ostiga qancha pul muzlatadi va marjin-kol chegarasi qayerda."
   },
   "tools/market-analytics": {
     "ru": "Две карты из реальных котировок: в какие часы пары реально двигаются и какие пары ходят вместе. Отвечает «когда садиться» и «сколько позиций у меня на самом деле».",
@@ -437,7 +437,7 @@
   "tools/weekly-review": {
     "ru": "Три крупнейших движения последней недели по восьми парам — с графиками и ходом в ATR. Плюс метод, как за 15 минут найти причину движения в календаре новостей.",
     "en": "The three biggest moves of the last week across eight pairs — with charts and the move in ATR. Plus a method to find the move's cause in the news calendar in 15 minutes.",
-    "uz": "Sakkiz juftlik bo'yicha o'tgan haftaning uchta eng katta harakati — grafiklar va ATR dagi xod bilan. Plyus 15 daqiqada yangiliklar kalendaridan harakat sababini topish usuli."
+    "uz": "Sakkiz juftlik bo'yicha o'tgan haftaning uchta eng katta harakati — grafiklar va ATR dagi xod bilan. Plyus 15 daqiqada yangiliklar taqvimidan harakat sababini topish usuli."
   },
   "tools/dom-trainer": {
     "ru": "Симулятор стакана и ленты: 25 тиков наблюдения → прогноз на 5. Дисбаланс даёт слабый, но настоящий сигнал; 7/10 — уже умение.",
@@ -447,7 +447,7 @@
   "tools/seasonality": {
     "ru": "Карта 8 пар × 12 месяцев из дневных свечей: средний ход месяца, медиана и доля плюсовых лет. Тонкие ячейки приглушены — это фон для плана, а не сигнал.",
     "en": "8 pairs × 12 months map from daily candles: average month move, median and share of positive years. Thin cells are dimmed — background for planning, not a signal.",
-    "uz": "Kunlik shamchalardan 8 juftlik × 12 oy xaritasi: oyning o'rtacha xodi, mediana va ijobiy yillar ulushi. Ingichka kataklar o'chiq — bu reja uchun fon, signal emas."
+    "uz": "Kunlik shamlardan 8 juftlik × 12 oy xaritasi: oyning o'rtacha xodi, mediana va ijobiy yillar ulushi. Ingichka kataklar o'chiq — bu reja uchun fon, signal emas."
   },
   "tools/sizing-drill": {
     "ru": "10 задач по 20 секунд: депозит, риск%, стоп — назови лот. Лот = (депозит × риск%) ÷ (стоп × $10); типовые ошибки ×10 и ÷10 разбираются после каждого ответа.",

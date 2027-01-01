@@ -269,9 +269,11 @@ def main() -> int:
 
     if args.check:
         if failures:
-            print(f"\n❌ Не воспроизводятся: {failures} из {len(SHOWCASES)}.")
+            print(f"\n❌ Не воспроизводятся: {failures} из {len(showcases)}.")
             return 1
-        print("\n✅ Все витрины пересчитываются одной командой и совпадают.")
+        print(
+            f"\n✅ Проверено витрин: {len(showcases)} из {len(SHOWCASES)}, все совпадают."
+        )
     return 0
 
 

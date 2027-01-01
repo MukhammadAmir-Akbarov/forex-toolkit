@@ -116,7 +116,7 @@
       },
       steps: {
         first15: "Birinchi 15 daqiqa — ish sikli", guide: "Darslik: forex asoslari", diag: "Diagnostika: bilganingizni o'chiring",
-        riskProfile: "Tayyorlik testi (zaxira, psixologiya)", position: "Pozitsiya kalkulyatori", drawdown: "Nega tushish xavfli",
+        riskProfile: "Tayyorlik testi (zaxira, psixologiya)", position: "Pozitsiya kalkulyatori", drawdown: "Nega cho'kish xavfli",
         replay: "Replay: tarixda pulsiz qarorlar", flash: "Kartochkalar: atamalarni mustahkamlang", journal: "Savdo jurnali",
         readiness: "Realga tayyormanmi? — demo xulosasi", broker: "Brokerni tekshirish", overfitting: "Nega bektest aldaydi",
         exam: "Yakuniy imtihon",

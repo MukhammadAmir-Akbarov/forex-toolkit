@@ -6,24 +6,26 @@
 
 - ✅ 24/7 signal yuboradigan Telegram-bot
 - ✅ Siz uxlayotganingizda kechasi savdo qiladigan MT5 EA
-- ✅ Ochiq kirish imkoniyatli Streamlit-ilova
+- ✅ O'zingizning istalgan kompyuteringizdan ochiladigan Streamlit-panel
 - ✅ Cron-vazifalar (har kuni bektestlash, har hafta hisobot)
 
 ## VPS qachon KERAK EMAS
 
 - ❌ Faqat demo-o'rganish
 - ❌ Qo'l bilan savdo qilasiz (noutbuk har doim yoningizda)
-- ❌ Oyiga 100 USD dan kam sarflashga tayyor (VPS — infratuzilma xarajati)
+- ❌ Har oy $5–15 to'lashga tayyor emassiz (Windows'dagi MT5 uchun — $16–50)
 
 ## Qancha turadi
 
 | Provayder | Narx | Nima uchun mos |
 |---|---|---|
-| **Hetzner CX22** | ~€4/oy | Telegram-bot, Streamlit |
+| **Hetzner CX23** | ~€6/oy | Telegram-bot, Streamlit |
 | **DigitalOcean Basic** | $6/oy | Har qanday Python-skript |
 | **AWS EC2 t4g.small** | ~$15/oy | Yuqori unumdorlik |
 | **Contabo VPS S** | €5/oy | Byudjet varianti |
 | **Rossiya provayderlar** | $3-10/oy | MDH uchun, ammo sanksiyalar |
+
+Narxlar taxminiy va o'zgarib turadi — provayder saytida tekshiring.
 
 **Tavsiya:** Hetzner yoki DigitalOcean. Oddiy, ishonchli.
 
@@ -40,12 +42,12 @@
 3. **Add Server**:
    - Location: **Helsinki** (O'zbekiston uchun tezroq) yoki **Falkenstein**
    - OS: **Ubuntu 24.04**
-   - Type: **CX22** (€4.51/oy: 2 vCPU, 4GB RAM, 40GB SSD)
+   - Type: **CX23** (~€6/oy: 2 vCPU, 4GB RAM, 40GB SSD)
    - Authentication: **Add SSH key** (lokal yarating, pastga qarang)
-   - Name: `forex-bot-server`
+   - Name: `my-bot-server`
 4. **Create** tugmasini bosing → 30 soniyadan keyin server tayyor
 
-#### SSH kalitini yaratish (Mac'ingizda)
+#### SSH kalitini yaratish (o'z kompyuteringizda)
 
 ```bash
 ssh-keygen -t ed25519 -C "your_email@example.com"
@@ -56,10 +58,10 @@ cat ~/.ssh/id_ed25519.pub
 
 ### 2-qadam: Serverga ulanish
 
-Yaratilgandan so'ng **IP-manzil** olasiz, masalan `116.203.45.67`.
+Yaratilgandan so'ng **IP-manzil** olasiz. Quyidagi misollarda `203.0.113.10` yozilgan — o'rniga o'zingiznikini qo'ying.
 
 ```bash
-ssh root@116.203.45.67
+ssh root@203.0.113.10
 # birinchi marta tasdiqlash so'raldi, yes deb javob bering
 ```
 
@@ -82,15 +84,15 @@ cp ~/.ssh/authorized_keys /home/trader/.ssh/
 chown -R trader:trader /home/trader/.ssh
 chmod 700 /home/trader/.ssh
 
-# Root kirish imkonini yopish (xavfsizlik)
+# YANGI terminal oynasida kirish ishlashini tekshiring: ssh trader@203.0.113.10
+# Shundan keyingina root kirishini yoping:
 nano /etc/ssh/sshd_config
 # Topib o'zgartiring: PermitRootLogin no
 systemctl restart ssh
 
-# Xavfsizlik devori
+# Xavfsizlik devori: tashqaridan faqat SSH ochiq
 apt install ufw -y
 ufw allow OpenSSH
-ufw allow 8501  # streamlit (agar kerak bo'lsa)
 ufw enable
 
 # Root'dan chiqish
@@ -99,7 +101,7 @@ exit
 
 Bundan keyin `trader` sifatida ulaning:
 ```bash
-ssh trader@116.203.45.67
+ssh trader@203.0.113.10
 ```
 
 ### 4-qadam: Botni joylashtirish
@@ -107,30 +109,35 @@ ssh trader@116.203.45.67
 ```bash
 # VPS da
 cd ~
-git clone https://github.com/yourusername/trading.git
-# YOKI fayllarni Mac'ingizdan scp orqali ko'chiring:
-# scp -r /Users/mukhammadamir/Sites/WORK/trading trader@116.203.45.67:~/
-
-cd trading
+git clone https://github.com/MukhammadAmir-Akbarov/forex-toolkit.git
+cd forex-toolkit
 
 # Virtual muhit
 python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt  # pastga qarang
-# Yoki qo'lda:
-.venv/bin/pip install matplotlib numpy pandas python-docx jinja2 \
-    yfinance requests beautifulsoup4 reportlab
+.venv/bin/pip install -e .           # bot uchun yetarli
+.venv/bin/pip install -e ".[web]"    # Streamlit panel ham kerak bo'lsa
 ```
 
-`requirements.txt` yarating:
-
-```bash
-cd /Users/mukhammadamir/Sites/WORK/trading
-.venv/bin/pip freeze > requirements.txt
-```
+Kutubxonalar ro'yxati `pyproject.toml` da yozilgan, alohida fayl yaratish shart emas.
 
 ### 5-qadam: Telegram-botni servis sifatida ishga tushirish
 
-Systemd-unit yarating — bu xizmat nosozlikda qayta ishga tushadi va qayta yuklaganda ham boshlanadi:
+Avval tokenlarni faqat egasi o'qiy oladigan faylga yozing:
+
+```bash
+cd ~/forex-toolkit
+touch .env && chmod 600 .env
+nano .env
+```
+
+```ini
+TELEGRAM_BOT_TOKEN=123456789:ABCdef...
+TELEGRAM_CHAT_ID=123456789
+```
+
+`.env` allaqachon `.gitignore` da bor, Git'ga tushmaydi. Tokenni unit faylining o'ziga yozmang: bunday fayllarni serverning istalgan foydalanuvchisi o'qiy oladi.
+
+Endi systemd-unit, ya'ni servis tavsifini yarating. Bot root nomidan emas, oddiy `trader` foydalanuvchisi nomidan ishlaydi:
 
 ```bash
 sudo nano /etc/systemd/system/telegram-alerts.service
@@ -145,10 +152,10 @@ After=network.target
 [Service]
 Type=oneshot
 User=trader
-WorkingDirectory=/home/trader/trading
-Environment="TELEGRAM_BOT_TOKEN=YOUR_TOKEN_HERE"
-Environment="TELEGRAM_CHAT_ID=YOUR_CHAT_ID"
-ExecStart=/home/trader/trading/.venv/bin/python advanced/telegram_alerts.py --symbol EURUSD
+NoNewPrivileges=true
+WorkingDirectory=/home/trader/forex-toolkit
+EnvironmentFile=/home/trader/forex-toolkit/.env
+ExecStart=/home/trader/forex-toolkit/.venv/bin/python advanced/telegram_alerts.py --symbol EURUSD
 
 [Install]
 WantedBy=multi-user.target
@@ -196,8 +203,9 @@ After=network.target
 [Service]
 Type=simple
 User=trader
-WorkingDirectory=/home/trader/trading
-ExecStart=/home/trader/trading/.venv/bin/streamlit run advanced/streamlit_app.py --server.address 0.0.0.0 --server.port 8501
+NoNewPrivileges=true
+WorkingDirectory=/home/trader/forex-toolkit
+ExecStart=/home/trader/forex-toolkit/.venv/bin/streamlit run advanced/streamlit_app.py --server.address 127.0.0.1 --server.port 8501 --server.headless true
 Restart=always
 
 [Install]
@@ -205,11 +213,44 @@ WantedBy=multi-user.target
 ```
 
 ```bash
+sudo systemctl daemon-reload
 sudo systemctl enable streamlit-forex.service
 sudo systemctl start streamlit-forex.service
 ```
 
-Brauzerde oching: `http://116.203.45.67:8501`
+⚠️ **Panelda parol yo'q.** Shuning uchun u faqat serverning o'zini (`127.0.0.1`) tinglaydi va internetdan ochilmaydi. Unga SSH-tunnel orqali kiring — **o'z kompyuteringizda** yozing:
+
+```bash
+ssh -N -L 8501:127.0.0.1:8501 trader@203.0.113.10
+```
+
+Buyruq hech narsa chiqarmaydi — bu normal: oyna ochiq turguncha tunnel ishlaydi. Brauzerda http://localhost:8501 ni oching, ish tugagach Ctrl+C bosing.
+
+#### SSH'siz kirish kerak bo'lsa: HTTPS va parol
+
+Server IP manziliga yo'naltirilgan o'z domeningiz kerak bo'ladi. Caddy HTTPS sertifikatini o'zi oladi va parol so'raydi:
+
+```bash
+sudo apt install caddy -y
+caddy hash-password    # parol so'raydi va uning xeshini ko'rsatadi
+sudo nano /etc/caddy/Caddyfile
+```
+
+```text
+panel.example.com {
+    basicauth {
+        trader XESHNI_SHU_YERGA
+    }
+    reverse_proxy 127.0.0.1:8501
+}
+```
+
+```bash
+sudo ufw allow 80,443/tcp
+sudo systemctl reload caddy
+```
+
+Caddy 2.8 va undan yangi versiyalarda `basicauth` o'rniga `basic_auth` yoziladi. Xavfsizlik devorida 8501-portni ochmang: u orqali parolsiz kirib olishadi.
 
 ---
 
@@ -268,19 +309,21 @@ Konfiguratsiyalar va jurnallarni zaxiralash muhim.
 #### Xuddi shu VPS'ga cron-zaxiralash
 
 ```bash
-# crontab -e ichida
-0 3 * * * tar -czf ~/backups/trading-$(date +\%Y\%m\%d).tar.gz ~/trading
+mkdir -p ~/backups
+
+# crontab -e ichida (kutubxonalarsiz va tokenlarsiz)
+0 3 * * * tar -czf ~/backups/forex-$(date +\%Y\%m\%d).tar.gz --exclude=.venv --exclude=.env -C ~ forex-toolkit
 ```
 
 #### S3 / Backblaze'ga zaxiralash (tashqi)
 
 ```bash
 # rclone o'rnatish
-curl https://rclone.org/install.sh | sudo bash
+sudo apt install rclone -y
 rclone config  # Backblaze B2 / AWS S3 sozlash
 
 # cron da
-0 4 * * * rclone sync ~/trading/journal/ remote:forex-backup/journal/
+0 4 * * * rclone sync ~/forex-toolkit/journal/ remote:forex-backup/journal/
 ```
 
 ### Uptime monitoringi
@@ -293,8 +336,8 @@ Serveringizni **ping** qilib, yiqilsa xabar yuboradigan bepul xizmatlar:
 
 UptimeRobot sozlash:
 1. Ro'yxatdan o'tish
-2. Add monitor → HTTP
-3. URL: `http://YOUR_IP:8501` (Streamlit)
+2. Add monitor → **Ping** (panel tashqaridan yopiq, serverning o'zini tekshiramiz)
+3. Manzil: serveringizning IP manzili
 4. Interval: 5 daqiqa
 5. Xabar: email / Telegram
 
@@ -318,7 +361,7 @@ journalctl --since "24 hours ago" -u telegram-alerts.service
 
 ### Asosiy qoidalar
 
-1. **Kodda parol bo'lmasin.** `.env`-fayllar yoki systemd Environment ishlating.
+1. **Kodda parol bo'lmasin.** Tokenlarni `600` huquqli `.env` faylida saqlang.
 2. **SSH faqat kalit orqali.** Parollarni o'chiring:
    ```bash
    sudo nano /etc/ssh/sshd_config
@@ -341,10 +384,10 @@ journalctl --since "24 hours ago" -u telegram-alerts.service
 
 ### Nima QILMASLIK kerak
 
-- ❌ **Broker parollaringizni** VPS da ochiq saqlang
-- ❌ MT5 ingizga **ommaviy kirish** bering
-- ❌ GitHub dan **shaxsiy jurnal ma'lumotlari** bo'lgan repozitoryni klonlang
-- ❌ Bir serverni bir nechta mijoz / do'stlar uchun ishlating
+- ❌ **Broker parollaringizni** VPS da ochiq saqlamang
+- ❌ MT5 ingizga **ommaviy kirish** bermang
+- ❌ GitHub dan **shaxsiy jurnal ma'lumotlari** bo'lgan repozitoriyni klonlamang
+- ❌ Bir serverni bir nechta mijoz / do'stlar uchun ishlatmang
 
 ---
 
@@ -352,17 +395,17 @@ journalctl --since "24 hours ago" -u telegram-alerts.service
 
 ### Kamroq to'lash yo'llari
 
-1. **Hetzner**: soatbay to'lov → kerak bo'lmaganda o'chirib qo'ying
+1. **Hetzner**: soatbay to'lov. O'chirib qo'yilgan server uchun ham pul olinadi — keraksizini **butunlay yo'q qiling** (Delete)
 2. **DigitalOcean credits** — yangi foydalanuvchilar uchun $100-200 promo-kodlar mavjud
-3. **AWS Free Tier** — 1 yil bepul (t2.micro)
-4. **Oracle Free Tier** — ARM-server umrbod bepul (4 CPU, 24GB RAM!)
+3. **AWS Free Tier** — yangi foydalanuvchilarga 6 oyga $200 gacha kredit
+4. **Oracle Free Tier** — bepul ARM-server (2 CPU, 12 GB RAM), lekin bekor turganini qaytarib olishlari mumkin
 
 ### Telegram-bot uchun minimal konfiguratsiya
 
 - 1 vCPU
 - 512 MB RAM (yetarli)
 - 10 GB SSD
-- = **$3-5/oy**
+- = **$4–6/oy**
 
 MT5 uchun ko'proq kerak:
 - 2+ vCPU
@@ -377,22 +420,20 @@ MT5 uchun ko'proq kerak:
 
 | Xizmat | Nima | Cheklovlar |
 |---|---|---|
-| **GitHub Actions** | Cron-vazifalar | 2000 min/oy |
+| **GitHub Actions** | Cron-vazifalar | Yopiq repozitoriy — 2000 min/oy |
 | **Railway.app** | Konteynerlar | $5/oy kredit |
-| **Render.com** | Xizmatlar | Uyqu rejimli bepul daraja |
-| **PythonAnywhere** | Python-skriptlar | Doimiy ishlatish uchun $5/oy |
+| **Render.com** | Xizmatlar | Jadval bo'yicha vazifalar — $1/oydan |
+| **PythonAnywhere** | Python-skriptlar | Jadval bo'yicha vazifalar — $10/oydan |
 | **Replit** | Har qanday kod | Har doim onlayn uchun pullik |
 
 ### Faqat Telegram-bot bo'lsa
 
-VPS sotib olmasangiz ham bo'ladi — **GitHub Actions** dan foydalaning:
-
-`.github/workflows/telegram-alerts.yml`:
+VPS sotib olmasangiz ham bo'ladi — **GitHub Actions** dan foydalaning. **Fork** tugmasi bilan [repozitoriy](https://github.com/MukhammadAmir-Akbarov/forex-toolkit) nusxasini oling, **Actions** bo'limida ishga tushirishga ruxsat bering va nusxangizga `.github/workflows/telegram-alerts.yml` faylini qo'shing:
 ```yaml
 name: Telegram Alerts
 on:
   schedule:
-    - cron: '0 * * * *'  # har soat
+    - cron: '5 * * * *'  # har soat
   workflow_dispatch:
 
 jobs:
@@ -402,15 +443,15 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
-      - run: pip install -r requirements.txt
+          python-version: '3.12'
+      - run: pip install -e .
       - env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python advanced/telegram_alerts.py
 ```
 
-GitHub'ga joylang → Settings → Secrets → tokenlarni qo'shing → tayyor, bepul.
+Tokenlarni **Settings → Secrets and variables → Actions** bo'limiga qo'shing — tayyor, bepul. Ochiq repozitoriyda GitHub 60 kun o'zgarish bo'lmasa jadvalni o'chiradi; uni **Actions** bo'limida qayta yoqish mumkin.
 
 ---
 
@@ -423,7 +464,8 @@ GitHub'ga joylang → Settings → Secrets → tokenlarni qo'shing → tayyor, b
 ☐ Xavfsizlik devori (ufw / Windows Firewall) sozlandi
 ☐ Loyiha klonlandi
 ☐ venv yaratildi, bog'liqliklar o'rnatildi
-☐ .env fayli tokenlar bilan joyida (Git'da emas!)
+☐ .env fayli tokenlar bilan joyida, huquqlari 600 (Git'da emas!)
+☐ Panel 127.0.0.1 ni tinglaydi, 8501-port xavfsizlik devorida yopiq
 ☐ Systemd-servis sozlandi va ishga tushirildi
 ☐ Loglar tekshirildi
 ☐ UptimeRobot sozlandi

@@ -1,325 +1,323 @@
-# Forex atamalar lug'ati
+# Forex atamalari lug'ati
 
-> Loyihadagi barcha atamalarning alifbo tartibi bo'yicha lug'ati. Qo'llanmada noma'lum so'z uchrasasa — bu yerdan qidiring.
+> Loyihadagi barcha atamalar alifbo tartibida. Darslikda notanish so'z uchrasa, shu yerdan qidiring. Inglizcha nomi qavs ichida turadi.
 
 ## A
 
-**Ask** — brokerning sizga valyuta sotish narxi (siz SOTIB OLADIGAN narx). Har doim Bid dan yuqori.
+**Ask** — broker sizga valyuta sotadigan narx (SIZ shu narxda sotib olasiz). Har doim Bid dan yuqori.
 
-**Ascending** — o'suvchi, yuqoriga yo'nalgan. «Ascending triangle» = o'suvchi uchburchak.
+**Asosiy valyuta (Base currency)** — juftlikdagi birinchi valyuta. EUR/USD da asosiy valyuta — EUR. Kurs 1 EUR necha USD turishini ko'rsatadi.
 
-**Aussie** — AUD/USD juftligi uchun slenq so'z.
+**Aussie** — AUD/USD juftligining treyderlar orasidagi laqabi.
+
+**Ayiq bozori (Bearish)** — tushayotgan bozor. Ayiq panjasi bilan yuqoridan pastga uradi.
 
 ## B
 
-**Bazis valyuta (Base currency)** — juftlikdagi birinchi valyuta. EUR/USD da bazis valyuta = EUR. Kurs 1 EUR necha USD ekanligini ko'rsatadi.
+**Barlar (Bars)** — narxni ko'rsatishning boshqa usuli: ikkita «mo'ylovi» bor tik chiziq (chapdagisi ochilish, o'ngdagisi yopilish narxi). Shamlar bilan bir xil ma'lumot beradi.
 
-**Bars** — narxning muqobil ko'rinishi: ikkita «mo'ylov» bilan vertikal chiziq (chapda ochilish, o'ngda yopilish). Shamlarning analogi.
+**Bayroq (Flag)** — trend davom etishini bildiruvchi pattern: kuchli impuls + qisqa konsolidatsiya.
 
-**Break-even (zararsizlik)** — savdoni nol natijada yopish (komissiya hisobga olingan holda). Shuningdek: «stopni zararsizlikka siljitish» = 1R o'tgandan keyin SL ni kirish narxiga ko'chirish.
+**Bektest (Backtest)** — strategiyani tarixiy ma'lumotlarda tekshirish.
 
-**Bid** — brokerning sizdan valyuta sotib olish narxi (siz SOTADIGAN narx). Har doim Ask dan past.
+**Bid** — broker sizdan valyuta sotib oladigan narx (SIZ shu narxda sotasiz). Har doim Ask dan past.
 
-**Bullish** — o'suvchi bozor / kayfiyat. Ho'kiz shoxlarini yuqoriga ko'taradi.
+**Bolg'a (Hammer)** — yuqoriga burilish patterni: tepasida kichik tana, pastida uzun soya.
 
-**Backtest** — strategiyani tarixiy ma'lumotlarda tekshirish.
+**Bosh va yelkalar (Head & Shoulders)** — cho'qqidagi burilish patterni: chap yelka → bosh (balandroq) → o'ng yelka.
 
-## V
+**Bo'yin chizig'i (Neckline)** — «bosh va yelkalar» patternidagi qo'llab-quvvatlash chizig'i.
 
-**Valyuta jufti (Currency pair)** — bir-biriga nisbatan kotirovka qilinadigan ikki valyuta: EUR/USD, GBP/JPY va boshqalar.
+**Buqa bozori (Bullish)** — o'sayotgan bozor yoki o'sish kayfiyati. Buqa shoxi bilan pastdan yuqoriga uradi.
 
-**Volatillik (Volatility)** — narx tebranishlarining amplitudasi. Yuqori volatillik = qisqa vaqt ichida katta harakatlar.
+**Burilish (Reversal)** — trend yo'nalishining o'zgarishi.
 
-**Uptrend (O'suvchi trend)** — ketma-ket higher highs va higher lows.
+## C
 
-**Win rate (Winrate)** — daromadli savdolar foizi. Yaxshi ko'rsatkich: R:R 1:2 da ≥ 40%.
-
-## G
-
-**Gap** — bir shamning yopilishi va keyingisining ochilishi o'rtasidagi narx bo'shlig'i. Ko'pincha dushanbaning ochilishida sodir bo'ladi.
-
-**Head & Shoulders (Bosh va elkalar)** — tepa reversal patterni: chap elka → bosh (yuqoriroq) → o'ng elka.
-
-**Gistogramma** — MACD ning ustunli qismi: MACD va signal chizig'i o'rtasidagi farq.
+**Cable** — GBP/USD juftligining treyderlar orasidagi laqabi.
 
 ## D
 
-**Double top (Ikki tepa)** — reversal patterni: narx ikki marta qarshilik darajasini yorib o'ta olmaydi, so'ng pastga buriladi.
+**Daraja (Level)** — ilgari narx ko'p marta burilgan gorizontal narx.
 
-**Double bottom (Ikki tubi)** — aksincha: pastdagi reversal patterni.
+**Demo-hisob (Demo account)** — real bozor kotirovkalari, lekin virtual pul bilan ishlaydigan hisob. O'qishning majburiy bosqichi.
 
-**Demo-hisob** — real bozor kotirovkalarida virtual pul bilan hisob. O'qishning majburiy bosqichi.
+**Depozit (Deposit)** — savdo hisobingizdagi pul miqdori.
 
-**Depozit** — savdo hisobingizdagi pul miqdori.
+**Depozitni kuydirish (Blow up)** — hisobdagi pulning hammasini yo'qotish.
 
-**Divergence (Divergensiya)** — narx va indikator orasidagi tafovut: narx yangi ekstremal darajaga yetadi, indikator — yo'q. Zaiflashish signali.
+**Divergensiya (Divergence)** — narx va indikatorning bir-biriga mos kelmasligi: narx yangi ekstremumga chiqadi, indikator esa yo'q. Harakat zaiflashayotganini bildiradi.
 
-**Doji** — ochilishi ≈ yopilishiga teng sham (kichik tana). Noaniqlik belgisi.
-
-**Long-term (Uzoq muddatli)** — bir necha haftadan yillargacha bo'lgan gorizont.
-
-**Drawdown (Drawdaun)** — balans maksimumidan og'ish, qo'shilma.
+**Doji** — ochilish va yopilish narxi deyarli teng sham (tanasi kichik). Noaniqlik belgisi.
 
 ## E
 
-**ECN (Electronic Communication Network)** — orderlari to'g'ridan-to'g'ri bozorga chiqariladigan hisob turi. Haqiqiy spreadlar + komissiya, brokersiz marjin.
+**ECN (Electronic Communication Network)** — orderlar to'g'ridan-to'g'ri bozorga chiqariladigan hisob turi. Real spred + komissiya, broker ustamasi yo'q.
 
-**EMA (Exponential Moving Average)** — eksponensial harakatlanuvchi o'rtacha. So'nggi shamlar eski shamlardan ko'ra ko'proq og'irlikka ega.
+**ECN-hisob** — ECN ga qarang.
 
-## J
+**Ekspiratsiya (Expiry)** — opsion va fyucherslarda: shartnoma muddati tugaydigan sana.
 
-**Trading Journal (Savdo jurnali)** — har bir savdoni yozib borishingiz kerak bo'lgan majburiy hujjat: kirish, chiqish, sabab, natija, xatolar.
+**Ekspozitsiya (Exposure)** — ochiq pozitsiyalarning umumiy hajmi.
 
-## Z
+**EMA (Exponential Moving Average)** — eksponensial harakatlanuvchi o'rtacha. So'nggi shamlarning og'irligi eskilarnikidan katta.
 
-**Yopilish (Close)** — shamning so'nggi narxi / pozitsiyani yopish.
+**Equity** — hisobning joriy balansi + ochiq savdolarning hozirgi foyda yoki zarari.
 
-**Order (Buyurtma)** — brokerga pozitsiyani ochish yoki yopish buyrug'i.
+**Equity curve** — equity vaqt o'tishi bilan qanday o'zgarganini ko'rsatuvchi grafik.
+
+**Expectancy** — bitta savdodan kutiladigan natija: (Win rate × o'rtacha foyda) − (Loss rate × o'rtacha zarar).
+
+## F
+
+**Fibonacci** — orqaga chekinish darajalari: 23.6%, 38.2%, 50%, 61.8%, 78.6%.
+
+**Flet (Flat, Range)** — aniq trendsiz yon harakat.
+
+**FOMO (Fear of Missing Out)** — harakatni o'tkazib yuborish qo'rquvi. Signalsiz savdoga kirishga undaydi.
+
+**Forex (FX)** — xorijiy valyutalar almashtiriladigan bozor.
+
+**Fundamental tahlil (Fundamental Analysis, FA)** — makroiqtisodiy omillar tahlili: markaziy bank stavkasi, inflyatsiya, bandlik, YaIM.
+
+## G
+
+**Gep (Price gap)** — bitta shamning yopilishi bilan keyingisining ochilishi orasidagi narx uzilishi. Ko'pincha dushanba kuni bozor ochilganda bo'ladi.
+
+**Gistogramma (Histogram)** — MACD ning ustunli qismi: MACD bilan signal chizig'i orasidagi farq.
+
+## H
+
+**Harakatlanuvchi o'rtacha (Moving Average)** — oxirgi N davr bo'yicha silliqlangan narx. Turlari: SMA, EMA.
+
+**Harami** — sham patterni: katta sham ichidagi kichik sham.
 
 ## I
 
-**Impuls (Impulse)** — narxning kuchli yo'nalishli harakati.
+**Ikki cho'qqi (Double top)** — burilish patterni: narx qarshilik darajasini ikki marta yorib o'ta olmaydi, keyin pastga buriladi.
 
-**Indikator (Indicator)** — qaror qabul qilishga yordam beradigan narxning matematik funksiyasi (RSI, MACD, MA, Bollinger Bands).
+**Ikki tub (Double bottom)** — buning aksi: pastdagi burilish patterni.
 
-**Execution (Ijro etish)** — orderingizni bozorga qo'yish jarayoni. Market (bozor bo'yicha) va Instant (ko'rsatilgan narx bo'yicha) bo'ladi.
+**Impuls (Impulse)** — narxning bir tomonga kuchli harakati.
+
+**Indikator (Indicator)** — narxdan hisoblanadigan va qaror qabul qilishga yordam beradigan matematik funksiya (RSI, MACD, MA, Bollinger Bands).
 
 ## K
 
-**Cable** — GBP/USD uchun slenq so'z.
+**Kirish narxi (Entry price)** — pozitsiya ochilgan narx.
 
-**Kiwi** — NZD/USD uchun slenq so'z.
+**Kiwi** — NZD/USD juftligining treyderlar orasidagi laqabi.
 
-**Pin Bar** — uzun soya va kichik tanali sham — reversal signali.
+**Ko'tariluvchi (Ascending)** — yuqoriga yo'nalgan. «Ascending triangle» = ko'tariluvchi uchburchak.
+
+**Ko'tariluvchi trend (Uptrend)** — cho'qqilar ham, tublar ham tobora yuqorilab boradi (higher highs, higher lows).
 
 **Kotirovka (Quote)** — juftlikning joriy narxi: Bid / Ask.
 
-**Leverage (Kreditli richag)** — pozitsiya hajmining o'z kapitalga nisbati. 1:100 = $100 ga $10 000 ochiladi.
+**Kredit yelkasi (Leverage)** — pozitsiya hajmining o'z pulingizga nisbati. 1:100 bo'lsa, $100 bilan $10 000 lik pozitsiya ochasiz.
 
-**Cross (Kross-jut)** — USD siz jut: EUR/GBP, EUR/JPY va boshqalar.
+**Kross-juftlik (Cross)** — USD qatnashmagan juftlik: EUR/GBP, EUR/JPY va boshqalar.
 
 ## L
 
-**Neckline** — «Bosh va elkalar» patteridagi qo'llab-quvvatlash chizig'i.
+**Likvidlik (Liquidity)** — aktivni narxini sezilarli o'zgartirmasdan sotib olish yoki sotish qanchalik osonligi.
 
-**Long** — sotib olish. Narx o'sishiga tikish.
+**Long** — sotib olish. Narx oshishiga tikish.
 
-**Lockup** — ochiq pozitsiya ostidagi marjinni muzlatish.
-
-**Lot** — hajm birligi. 1 standart lot = 100 000 bazis valyuta birligi.
-
-**Likvidlik (Liquidity)** — aktivni narxni sezilarli darajada o'zgartirmasdan qanchalik oson sotib olish/sotish mumkinligi.
+**Lot** — hajm birligi. 1 standart lot = asosiy valyutaning 100 000 birligi.
 
 ## M
 
 **MACD** — trend va momentum indikatori: tez va sekin EMA orasidagi farq + signal chizig'i.
 
-**Market Maker** — doimo Bid va Ask kotirovka qiladigan bozor ishtirokchisi. Odatda banklar.
+**Major juftliklar (Majors)** — USD qatnashgan eng likvidli juftliklar: EUR/USD, GBP/USD, USD/JPY va boshqalar.
 
-**Margin (Marjin)** — ochiq pozitsiya ostida muzlatilgan summa.
+**Maqsadli foyda (Target)** — teyk-profit darajasi.
 
-**Margin Call** — brokerning ogohlantirishi: «erkin marjining tugab bormoqda, tez orada majburiy yopilish».
+**Margin Call** — brokerning ogohlantirishi: «erkin marjangiz tugayapti, tez orada pozitsiyalar majburan yopiladi».
 
-**Majors (Mejorlar)** — USD bilan eng likvidli jutlar: EUR/USD, GBP/USD, USD/JPY va boshqalar.
+**Marja (Margin)** — ochiq pozitsiya uchun garov sifatida band qilingan pul.
 
-**Bearish** — tushuvchi bozor. Ayiq panjasini pastga uradi.
+**Market-meyker (Market Maker)** — doimiy ravishda Bid va Ask narxini e'lon qilib turadigan bozor ishtirokchisi. Odatda banklar.
 
-**Mikro-lot** — standart lotning 0.01 = 1 000 birlik bazis valyuta. Yangi boshlovchilar uchun minimum.
+**Mikro-lot** — standart lotning 0.01 qismi = asosiy valyutaning 1 000 birligi. Yangi boshlovchi uchun eng kichik hajm.
 
-**Mini-lot** — standart lotning 0.1 = 10 000 birlik.
-
-**Hammer (Bolg'a)** — bullish reversal patterni: yuqorida kichik tana, uzun pastki soya.
+**Mini-lot** — standart lotning 0.1 qismi = 10 000 birlik.
 
 ## N
 
-**NFP (Non-Farm Payrolls)** — AQSHdagi bandlik ma'lumotlari (qishloq xo'jaligi tashqari). Har oyning birinchi jumasida chiqadi. Oyning eng muhim yangiligi.
+**NFP (Non-Farm Payrolls)** — AQSH bandlik hisoboti (qishloq xo'jaligidan tashqari). Har oyning birinchi juma kuni chiqadi. Oyning eng muhim yangiligi.
 
-**Nonfarm** — NFP ning xalq nomi.
+**Nonfarm** — NFP ning og'zaki nomi.
 
 ## O
 
-**OHLC** — Open, High, Low, Close — shamni tashkil etuvchi to'rtta narx.
-
-**Pullback / Retracement (Pullback)** — asosiy trendga qarshi vaqtinchalik harakat.
-
-**Order** — brokerga buyruq: pozitsiyani ochish, yopish, o'zgartirish.
-
 **Ochilish (Open)** — shamning birinchi narxi / pozitsiyani ochish.
 
-**Overnight** — savdo kunining yopilishi orqali pozitsiyani ko'chirish. Swap bilan birga keladi.
+**OHLC** — Open, High, Low, Close — shamni hosil qiladigan to'rtta narx.
+
+**Order (Buyurtma)** — brokerga berilgan buyruq: pozitsiyani ochish, yopish yoki o'zgartirish.
+
+**Order ijrosi (Execution)** — broker orderingizni qanday bajarishi. Market (bozor narxida) va Instant (ko'rsatilgan narxda) turlari bor.
+
+**Orqaga chekinish (Pullback, Retracement)** — asosiy trendga qarshi vaqtinchalik harakat.
+
+**Ortiqcha sotib olingan (Overbought)** — RSI > 70. Narx juda tez ko'tarilgan, orqaga chekinishi mumkin.
+
+**Ortiqcha sotilgan (Oversold)** — RSI < 30. Buning aksi.
+
+**Overnight** — pozitsiyani savdo kuni yopilgandan keyin ham ochiq qoldirish. Buning uchun svop hisoblanadi.
 
 ## P
 
-**Shooting Star** — bearish reversal patterni: pastda kichik tana, uzun yuqori soya.
+**Pattern** — grafikdagi taniqli narx shakli. O'zi foydani kafolatlamaydi: tarixda tekshiring.
 
-**Pattern (Patterni)** — statistik ahamiyatga ega bo'lgan narx harakatining xarakterli shakli.
+**Pin-bar (Pin Bar)** — soyasi uzun, tanasi kichik sham — burilish signali.
 
-**Overbought (Ortiqcha sotib olingan)** — RSI > 70. Narx juda tez o'sgan, pullback mumkin.
+**Pip (Pips)** — narx o'zgarishining standart birligi. Odatda verguldan keyingi 4-raqam (0.0001), iyena juftliklarida 2-raqam (0.01). Bu darslikda «punkt» ham aynan shu.
 
-**Oversold (Ortiqcha sotilgan)** — RSI < 30. Aksincha holat.
+**Pipetka (Pipette, Point)** — pipning 1/10 qismi: verguldan keyingi 5-raqam, iyena juftliklarida 3-raqam. MT5 da point so'zi aynan pipetkani bildiradi: 100 point = 10 pip.
 
-**Pip** — narx o'zgarishining standart birligi. Odatda verguldan keyin 4-raqam (0.0001), iyena juftliklarida 2-raqam (0.01). Bu darslikda «punkt» ham aynan shu.
+**Profit** — foyda, savdoning musbat natijasi.
 
-**Engulfing (Yutuvchi)** — shamli patterni: ikkinchi shamning tanasi birinchisini to'liq qoplaydi.
+**Profit Factor** — foydalar yig'indisi / zararlar yig'indisi. Yaxshi: ≥ 1.5.
 
-**Support (Qo'llab-quvvatlash)** — narx yuqoriga qaytib turgan daraja.
+**Punkt** — pip bilan bir xil: 0.0001, iyena juftliklarida 0.01. Ehtiyot bo'ling: MT5 dagi point — punkt emas, undan 10 marta kichik pipetka.
 
-**Profit Factor** — daromadlar yig'indisi / zararlar yig'indisi. Yaxshi: ≥ 1.5.
+## Q
 
-**Breakout** — qarshilik yoki qo'llab-quvvatlash darajasini yorib o'tish.
+**Qamrab olish (Engulfing)** — sham patterni: ikkinchi shamning tanasi birinchisining tanasini to'liq qoplaydi.
 
-**Drawdown (Qo'shilma)** — maksimumdan balansning kamayishi.
+**Qarshilik (Resistance)** — narx yetib borib, pastga qaytgan daraja.
 
-**Profit** — daromad.
-
-**Pipette (Point)** — pipning 1/10 qismi: verguldan keyin 5-raqam, iyena juftliklarida 3-raqam. MT5 da `point` so'zi aynan shuni bildiradi: 100 `point` = 10 pip.
-
-**Punkt** — pip bilan bir xil: 0.0001, iyena juftliklarida 0.01. Ehtiyot bo'ling: MT5 dagi `point` — punkt emas, undan 10 barobar kichik pipetka.
+**Qo'llab-quvvatlash (Support)** — narx tushib borib, yuqoriga qaytgan daraja.
 
 ## R
 
-**Reversal (Reversal)** — trend yo'nalishining o'zgarishi.
+**Retest** — yorib o'tilgan darajani tasdiqlash uchun narxning unga qaytishi.
 
-**Retest** — tasdiqlash uchun yorilgan darajaga narxning qaytishi.
+**Risk/Reward (R:R)** — savdodagi xavf bilan foyda nisbati. R:R 1:2 = $1 xavf evaziga $2 foyda mo'ljallanadi.
 
-**Risk/Reward (R:R)** — savdodagi risk va daromad nisbati. R:R 1:2 = $1 risk uchun $2 daromad mo'ljallanadi.
-
-**Risk-management** — risk boshqaruvi: pozitsiya hajmi, stoplar, diversifikatsiya.
-
-**RSI (Relative Strength Index)** — 0–100 osillyator. Ortiqcha sotib olinganlik/ortiqcha sotilganlik.
+**RSI (Relative Strength Index)** — 0–100 oralig'idagi ossillyator. Ortiqcha sotib olingan va ortiqcha sotilgan holatlarni ko'rsatadi.
 
 ## S
 
-**Candles (Shamlar)** — narxning grafik ko'rinishi: tana + soyalar.
+**Savdo jurnali (Trading Journal)** — har bir savdo yoziladigan majburiy hujjat: kirish, chiqish, sabab, natija, xatolar.
 
-**Swing** — grafikdagi mahalliy ekstremal.
-
-**Swap** — pozitsiyani kechaga ko'chirishning komissiyasi. Musbat va manfiy bo'lishi mumkin.
-
-**Setup** — strategiya qoidalariga javob beradigan muayyan savdo holati.
+**Setup** — strategiya qoidalariga mos keladigan aniq savdo vaziyati.
 
 **Signal** — strategiya qoidalari bo'yicha kirish nuqtasi.
 
-**Scalping** — daqiqali taymfreymlarda, kichik daromadlar bilan savdo.
+**Skalping (Scalping)** — daqiqalik taymfreymlarda kichik foyda uchun savdo qilish.
 
-**Moving Average (Skol'zyashchaya o'rtacha)** — N so'nggi davr uchun silliqlangan narx. SMA, EMA.
+**Spred (Spread)** — Ask va Bid orasidagi farq. Brokerga to'lov.
 
-**Drain / Blow up** — depozitning to'liq yo'qolishi.
+**Stop Loss (SL)** — zarar belgilangan miqdorga yetganda savdoni avtomatik yopadigan order.
 
-**Resistance (Qarshilik)** — narx pastga qaytib turgan daraja.
+**Stop Out** — marja kritik darajaga tushganda broker pozitsiyani majburan yopishi.
 
-**Spread** — Ask va Bid orasidagi farq. Brokerga to'lov.
+**Sving (Swing)** — grafikdagi mahalliy ekstremum (cho'qqi yoki tub).
 
-**Stop Loss (SL)** — belgilangan zararda savdoni avtomatik yopuvchi order.
+**Sving-treyding (Swing trading)** — bir necha soatdan bir necha kungacha davom etadigan savdo.
 
-**Stop Out** — kritik marjin darajasida broker tomonidan majburiy pozitsiyani yopish.
-
-**Swing trading** — bir necha soatdan bir necha kungacha savdo.
+**Svop (Swap)** — pozitsiyani kechasi ochiq qoldirganlik uchun to'lov. Musbat ham, manfiy ham bo'lishi mumkin.
 
 ## T
 
-**Timeframe (TF)** — shamning masshtabi: M1, M5, M15, H1, H4, D1, W1, MN.
+**Take Profit (TP)** — belgilangan foydaga yetganda savdoni avtomatik yopadigan order.
 
-**Take Profit (TP)** — belgilangan daromadga yetganda savdoni avtomatik yopuvchi order.
+**Taymfreym (Timeframe, TF)** — bitta sham qamrab oladigan vaqt: M1, M5, M15, H1, H4, D1, W1, MN.
 
-**Candle body (Sham tanasi)** — Open va Close orasidagi to'rtburchak.
-
-**Wick / Shadow (Sham soyasi)** — tanadan yuqoriga va pastga High va Low gacha bo'lgan chiziqlar.
-
-**Tilt** — zarardan keyingi psixologik holat: g'azab, o'chib ketish istagi, impulsiv savdolar.
+**Tilt** — zarardan keyingi ruhiy holat: g'azab, yo'qotganini qaytarib olish istagi, o'ylamay ochilgan savdolar.
 
 **Trend** — narxning barqaror yo'nalishi: yuqoriga, pastga yoki yon tomonga.
 
-**Trend following** — trend yo'nalishi bo'yicha savdo uslubi.
+**Trend bo'yicha savdo (Trend following)** — trend yo'nalishida savdo qilish uslubi.
 
-**Pip** — Pip ga qarang.
+**Tushuvchi yulduz (Shooting Star)** — pastga burilish patterni: pastida kichik tana, tepasida uzun soya.
 
 ## U
 
-**Level (Daraja)** — tarixan reversal bo'lib kelgan gorizontal narx.
+**Uzoq muddat (Long-term)** — bir necha haftadan bir necha yilgacha bo'lgan davr.
 
-**Averaging down** — reversalni umid qilib zarar pozitsiyasini oshirish. **Xavfli usul, yangi boshlovchilarga taqiqlanadi.**
+## V
 
-## F
+**Valyuta juftligi (Currency pair)** — bir-biriga nisbatan narxlanadigan ikki valyuta: EUR/USD, GBP/JPY va boshqalar.
 
-**Fibonacci** — 23.6%, 38.2%, 50%, 61.8%, 78.6% pullback darajalari.
+**Volatillik (Volatility)** — narx tebranishlarining kattaligi. Yuqori volatillik = qisqa vaqtda katta harakatlar.
 
-**Flag (Bayroq)** — trend davom etish patterni: kuchli impuls + qisqa konsolidatsiya.
+## W
 
-**Flat / Range** — aniq trend bo'lmagan yon harakat.
-
-**FOMO (Fear of Missing Out)** — harakatni o'tkazib yuborish qo'rquvi. Signalsiz kirishga majbur qiladi.
-
-**Forex (FX)** — xorijiy valyutalarni almashtirish bozori.
-
-**Fundamental Analysis (FA)** — makroiqtisodiy omillarni tahlil qilish: markaziy bank stavkasi, inflyatsiya, bandlik, YaIM.
+**Win rate (Winrate)** — foydali savdolar foizi. Yaxshi: R:R 1:2 bo'lganda ≥ 40%.
 
 ## X
 
-**Hedging (Xedjlash)** — riskdan himoya uchun qarama-qarshi pozitsiyani ochish.
+**Xavfni boshqarish (Risk management)** — pozitsiya hajmi, stoplar, diversifikatsiya orqali zararni cheklash.
 
-**Harami** — shamli patterni: katta sham ichida kichik sham.
+**Xedj-fond (Hedge fund)** — murakkab strategiyalar qo'llaydigan institutsional investor.
 
-**Hedge fund** — murakkab strategiyalardan foydalanadigan institutsional investor.
+**Xedjlash (Hedging)** — xavfdan himoyalanish uchun qarama-qarshi pozitsiya ochish.
 
-## Ts
+## Y
 
-**Target (Maqsad)** — take-profit darajasi.
+**Yopilish (Close)** — shamning oxirgi narxi / pozitsiyani yopish.
 
-**Entry price (Kirish narxi)** — pozitsiya ochildan narx.
+**Yorib o'tish (Breakout)** — narxning qarshilik yoki qo'llab-quvvatlash darajasidan o'tib ketishi.
 
-**Exit price (Chiqish narxi)** — pozitsiya yopildagi narx.
+## Z
 
-## Ch
+**Zararsizlik (Break-even)** — savdoni nolga yopish (komissiyani hisobga olgan holda). «Stopni zararsizlikka ko'chirish» = narx 1R yurgach, SL ni kirish narxiga surish.
 
-**Checklist** — savdoni ochishdan oldin majburiy shartlar ro'yxati.
+## O'
+
+**O'rtalashtirish (Averaging down)** — narx burilishiga umid qilib, zarardagi pozitsiyani kattalashtirish. **Xavfli usul, yangi boshlovchilarga taqiqlanadi.**
 
 ## Sh
 
+**Sham soyasi (Wick, Shadow)** — tanadan tepaga (High) va pastga (Low) chiqqan chiziqlar.
+
+**Sham tanasi (Body)** — Open va Close orasidagi to'rtburchak.
+
+**Shamlar (Candles)** — narxning grafikdagi ko'rinishi: tana + soyalar.
+
 **Short** — sotish. Narx tushishiga tikish.
 
-**Noise (Shovqin)** — ma'lumot tashimaydigan tasodifiy narx tebranishlari.
+**Shovqin (Noise)** — narxning hech qanday ma'lumot bermaydigan tasodifiy tebranishlari.
 
-## E
+## Ch
 
-**Expiry (Ekspiratsiya)** — optsionlar va fyucherslar uchun: muddati tugash sanasi.
+**Chek-list (Checklist)** — savdo ochishdan oldin bajarilishi shart bo'lgan bandlar ro'yxati.
 
-**Exposure (Ekspozitsiya)** — ochiq pozitsiyalarning umumiy hajmi.
+**Chiqish narxi (Exit price)** — pozitsiya yopilgan narx.
 
-**ECN-hisob** — ECN ga qarang.
-
-**Equity** — hisob joriy balansi + ochiq savdolarning suzuvchi natijasi.
-
-**Equity curve** — ekvitining vaqt bo'yicha o'zgarish grafigi.
-
-**Expectancy** — bitta savdoning kutilgan natijasi: (Win rate × O'rtacha G'alaba) − (Yutqazish darajasi × O'rtacha Zarar).
+**Cho'kish (Drawdown)** — balansning eng yuqori nuqtasidan pasayishi.
 
 ## Mahalliy o'zbekcha atamalar
 
-Platformalarda inglizcha nomlar ko'p ishlatiladi. Quyidagi jadval ularni o'zbekcha
-mazmuni bilan tez solishtirish uchun berilgan; qavsdagi atama platformadagi odatiy nomdir.
+Platformalarda ko'pincha inglizcha nomlar turadi. Jadvalda har bir o'zbekcha atama
+yonida uning platformadagi nomi va qisqa ma'nosi berilgan.
 
 | O'zbekcha atama | Platformadagi nom | Qisqa ma'nosi |
 |---|---|---|
-| **Hisob balansi** | Balance | Yopilgan savdolardan keyingi hisobdagi pul. |
-| **Hisob kapitali** | Equity | Balans va ochiq savdolarning joriy natijasi. |
+| **Hisob balansi** | Balance | Yopilgan savdolar natijasi hisobga olingan pul. |
+| **Hisob kapitali** | Equity | Balans + ochiq savdolarning joriy foyda yoki zarari. |
 | **Ochiq pozitsiya** | Open position | Hali yopilmagan faol savdo. |
-| **Yopiq pozitsiya** | Closed position | Natijasi balansga yozilgan tugallangan savdo. |
-| **Xarid narxi** | Ask | Valyutani sotib oladigan narx. |
-| **Sotuv narxi** | Bid | Valyutani sotadigan narx. |
+| **Yopiq pozitsiya** | Closed position | Tugagan, natijasi balansga yozilgan savdo. |
+| **Xarid narxi** | Ask | Siz valyutani sotib oladigan narx. |
+| **Sotuv narxi** | Bid | Siz valyutani sotadigan narx. |
 | **Narx farqi** | Spread | Ask va Bid orasidagi farq. |
 | **Zararni cheklash** | Stop Loss | Rejalashtirilgan zararda savdoni yopuvchi order. |
 | **Foyda maqsadi** | Take Profit | Rejalashtirilgan foydada savdoni yopuvchi order. |
-| **Xavf miqdori** | Risk amount | Stop ishlasa yo'qotilishi mumkin bo'lgan summa. |
+| **Xavf miqdori** | Risk amount | Stop ishlasa yo'qotadigan summangiz. |
 | **Savdo hajmi** | Position size | Pozitsiyaning lot yoki birlikdagi kattaligi. |
-| **Kredit yelkasi** | Leverage | Kichik kapital bilan katta pozitsiyani boshqarish nisbati. |
-| **Marja talabi** | Margin requirement | Pozitsiyani ochish uchun bloklanadigan mablag'. |
+| **Kredit yelkasi** | Leverage | Pozitsiya hajmining o'z pulingizga nisbati. |
+| **Marja talabi** | Margin requirement | Pozitsiya ochish uchun band qilinadigan mablag'. |
 | **Erkin marja** | Free margin | Yangi pozitsiyalar uchun qolgan mablag'. |
-| **Marja chaqiruvi** | Margin Call | Marja xavfli darajaga tushgani haqidagi ogohlantirish. |
-| **Majburiy yopilish** | Stop Out | Marja yetmaganda broker pozitsiyani avtomatik yopishi. |
-| **Narx sirpanishi** | Slippage | So'ralgan va amalda bajarilgan narx orasidagi farq. |
+| **Marja ogohlantirishi** | Margin Call | Marja xavfli darajaga tushgani haqidagi ogohlantirish. |
+| **Majburiy yopilish** | Stop Out | Marja yetmay qolganda broker pozitsiyani o'zi yopishi. |
+| **Narx sirpanishi** | Slippage | Siz so'ragan narx bilan order bajarilgan narx orasidagi farq. |
 | **Qayta kotirovka** | Requote | Broker avvalgi narx o'rniga yangi narx taklif qilishi. |
-| **Bozor likvidligi** | Market liquidity | Aktivni narxga kuchli ta'sirsiz sotib olish yoki sotish osonligi. |
+| **Bozor likvidligi** | Market liquidity | Narxga sezilarli ta'sir qilmasdan sotib olish yoki sotish osonligi. |
 | **Narx o'zgaruvchanligi** | Volatility | Narx tebranishlarining tezligi va kattaligi. |
 
 ## Inglizcha qisqartmalar
@@ -328,28 +326,28 @@ mazmuni bilan tez solishtirish uchun berilgan; qavsdagi atama platformadagi odat
 |---|---|---|
 | **ATR** | Average True Range | O'rtacha haqiqiy diapazon (volatillik) |
 | **CFD** | Contract for Difference | Farq bo'yicha shartnoma |
-| **DD** | Drawdown | Qo'shilma |
-| **EA** | Expert Advisor | Savdo maslahatchi (bot) MT4/MT5 |
+| **DD** | Drawdown | Cho'kish |
+| **EA** | Expert Advisor | MT4/MT5 dagi savdo roboti (bot) |
 | **ECN** | Electronic Communication Network | Elektron tarmoq |
-| **EMA** | Exponential Moving Average | Eksponensial skol'zyashchaya o'rtacha |
-| **FOMC** | Federal Open Market Committee | FRS stavkalari bo'yicha qo'mita |
+| **EMA** | Exponential Moving Average | Eksponensial harakatlanuvchi o'rtacha |
+| **FOMC** | Federal Open Market Committee | FRS ning stavka belgilaydigan qo'mitasi |
 | **FX** | Foreign Exchange | Forex |
-| **MA** | Moving Average | Skol'zyashchaya o'rtacha |
+| **MA** | Moving Average | Harakatlanuvchi o'rtacha |
 | **MACD** | Moving Average Convergence Divergence | Trend indikatori |
-| **MM** | Money Management | Kapital boshqaruvi |
-| **MTF** | Multi-Timeframe | Ko'p taymfreymli tahlil |
-| **NFP** | Non-Farm Payrolls | AQSHda qishloq xo'jaligi tashqari bandlik |
-| **P&L** | Profit and Loss | Daromad va zarar |
+| **MM** | Money Management | Kapitalni boshqarish |
+| **MTF** | Multi-Timeframe | Bir nechta taymfreymda tahlil |
+| **NFP** | Non-Farm Payrolls | AQSH bandligi (qishloq xo'jaligidan tashqari) |
+| **P&L** | Profit and Loss | Foyda va zarar |
 | **PF** | Profit Factor | Profit-faktor |
-| **R** | Risk unit | Risk birligi |
-| **RR / R:R** | Risk/Reward | Risk/daromad nisbati |
+| **R** | Risk unit | Xavf birligi |
+| **RR / R:R** | Risk/Reward | Xavf va foyda nisbati |
 | **RSI** | Relative Strength Index | Nisbiy kuch indeksi |
 | **SL** | Stop Loss | Stop-loss |
-| **SMA** | Simple Moving Average | Oddiy skol'zyashchaya o'rtacha |
+| **SMA** | Simple Moving Average | Oddiy harakatlanuvchi o'rtacha |
 | **TA** | Technical Analysis | Texnik tahlil |
 | **TF** | Timeframe | Taymfreym |
 | **TP** | Take Profit | Teyk-profit |
-| **WR** | Win Rate | Winrate |
+| **WR** | Win Rate | Foydali savdolar foizi |
 
 ---
 

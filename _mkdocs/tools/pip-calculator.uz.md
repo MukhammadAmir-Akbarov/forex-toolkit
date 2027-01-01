@@ -5,7 +5,7 @@ widgets: [_pip-math, pip]
 # 💲 Pip qiymati kalkulyatori
 
 !!! abstract "Nima uchun bu kerak"
-    Pip — bu **narx harakatining eng kichik birligi**. Har bir pipda qancha pul yutish yoki yo'qotishingiz **pozitsiya hajmi** va **juftlik**ka bog'liq. Pip qiymatini tushunmasdan xavfni to'g'ri hisoblash mumkin emas.
+    Pip — bu **narx harakati o'lchanadigan standart qadam** (undan kichigi faqat pipetka — pipning o'ndan biri). Har bir pipda qancha pul yutish yoki yo'qotishingiz **pozitsiya hajmi** va **juftlik**ka bog'liq. Pip qiymatini tushunmasdan xavfni to'g'ri hisoblash mumkin emas.
 
 ## Formula
 
@@ -15,6 +15,8 @@ Pip o'lchami          =  Ko'pchilik juftliklar uchun 0.0001, JPY-juftliklar uchu
 Pip qiymati (USD)     =  pip_o'lchami × lot          (USD ikkinchi: EUR/USD, XAU/USD)
                          pip_o'lchami × lot / kurs   (USD birinchi: USD/JPY)
 ```
+
+Juftlikda dollar bo'lmasa, pip avval ikkinchi valyutada chiqadi va u dollarga o'tkaziladi: EUR/JPY uchun **USD/JPY** kursiga bo'linadi, EUR/GBP uchun **GBP/USD** kursiga ko'paytiriladi. Buning uchun juftlikning o'z kursi kerak emas.
 
 ---
 
@@ -86,7 +88,7 @@ Pip qiymati (USD)     =  pip_o'lchami × lot          (USD ikkinchi: EUR/USD, XA
 | GBP/USD | $1.00 | $10.00 |
 | USD/JPY (kurs ~150) | $0.67 | $6.67 |
 | USD/CHF (kurs ~0.88) | $1.14 | $11.36 |
-| EUR/JPY (kurs EUR/JPY ~162) | $0.67 | $6.67 |
+| EUR/JPY (kurs USD/JPY ~150) | $0.67 | $6.67 |
 | EUR/GBP (kurs GBP/USD ~1.27) | $1.27 | $12.70 |
 | XAU/USD (oltin) | $1.00 | $10.00 |
 

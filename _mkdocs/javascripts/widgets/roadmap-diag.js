@@ -145,7 +145,8 @@
         v: 1,
         passed: passed,
         scores: scores,
-        date: new Date().toISOString().slice(0, 10),
+        // Местная дата: по UTC тест, пройденный ночью в Ташкенте, уезжал на вчера.
+        date: new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10),
       }));
     } catch (error) {}
   }

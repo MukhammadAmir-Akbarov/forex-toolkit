@@ -127,13 +127,13 @@ Harakatlar:
 ```
 Harakatlar:
 1. Kechagi kunning VAH va VAL ini toping
-2. Narx pastdan VAL ga yaqinlashib qaytsa → long
-3. Narx tepadan VAH ga yaqinlashib qaytsa → short
+2. Narx yuqoridan VAL ga tushib, tepaga qaytsa → long
+3. Narx pastdan VAH ga ko'tarilib, pastga qaytsa → short
 4. Stop VA tashqarisida
 5. Maqsad — POC
 ```
 
-### 3.3 LVN Breakout
+### 3.3 LVN ni yorib o'tish (LVN Breakout)
 
 **G'oya:** Narx past hajmli zonalardan tez o'tib ketadi.
 
@@ -265,10 +265,10 @@ prognoz va tangaga qarshi halol hisob.
   {
     "q": "POC (Point of Control) — bu…",
     "options": [
-      "Narx ochilgan daraja",
-      "Maksimal savdo hajmli daraja",
-      "Kunlik svechaning o'rtasi",
-      "Trend proboy nuqtasi"
+      "Savdo sessiyasi ochilgan daraja",
+      "Savdo hajmi eng katta bo'lgan daraja",
+      "Kunning eng yuqori va eng past narxi o'rtasi",
+      "Yorib o'tilgach trend boshlangan daraja"
     ],
     "answer": 1,
     "explain": "POC — hajm bo'yicha davrning eng «halol» narxi; POC Magnet kabi strategiyalar uning atrofida quriladi."
@@ -276,10 +276,10 @@ prognoz va tangaga qarshi halol hisob.
   {
     "q": "Nima uchun chakana forexda haqiqiy stakanni (Order Book) ko'rib bo'lmaydi?",
     "options": [
-      "Forex — markazlashmagan OTC bozor, yagona stakan mavjud emas",
+      "Bozor birjadan tashqari: yagona stakan yo'q",
       "Brokerlar uni mijozlardan ataylab yashiradi",
-      "Stakan faqat banklarda bor",
-      "MT5 stakanni qo'llab-quvvatlamaydi"
+      "Stakan bor, lekin u faqat banklarga ochiq",
+      "MT5 terminali uni ko'rsata olmaydi"
     ],
     "answer": 0,
     "explain": "Kripto va aksiya birjalaridan farqli. O'rniga proksi ishlatiladi: tick volume yoki CME fyuchers hajmi."
@@ -287,10 +287,10 @@ prognoz va tangaga qarshi halol hisob.
   {
     "q": "LVN (past hajmli zona) odatda narx…",
     "options": [
-      "Bu zonada uzoq qotib qoladi",
-      "U yerda kafolatlangan buriladi",
-      "Tasodifiy tebranadi",
-      "Bu zonani tez yugurib o'tadi"
+      "Bu zonada uzoq ushlanib qoladi",
+      "Undan qo'llab-quvvatlashdagidek qaytadi",
+      "Kun oxirigacha unga qaytib keladi",
+      "Bu zonadan tez o'tib ketadi"
     ],
     "answer": 3,
     "explain": "Past likvidlik → narx zonani sirpanib o'tadi. HVN teskarisiga — qo'llab-quvvatlash/qarshilik kabi ishlaydi."

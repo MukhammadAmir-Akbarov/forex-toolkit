@@ -5,7 +5,7 @@ widgets: [chapter-quiz]
 
 # Brokerdan O'zbekistonga pul yechib olish qo'llanmasi
 
-> ⚠️ Ma'lumot umumiy, tuzilgan sanada (tekshirildi 2026-11-01). Aniq komissiyalar, muddatlar va **huquqiy holat** o'zgarib turadi — operatsiyadan oldin tekshirib oling.
+> ⚠️ Ma'lumot umumiy, tuzilgan sanada (komissiyalar — 2026-11-01, soliqlar va kriptobirjalar reyestri — 2027-01-01). Aniq komissiyalar, muddatlar va **huquqiy holat** o'zgarib turadi — operatsiyadan oldin tekshirib oling.
 
 !!! danger "Muhim: O'zbekistonda P2P-kripto almashuvi noqonuniy"
     **2025-yil 26-may**dan Binance O'zbekiston rezidentlari uchun P2P ni o'chirib qo'ydi, va Milliy
@@ -15,9 +15,9 @@ widgets: [chapter-quiz]
 
     **USDT ni so'mga qonuniy almashtirish faqat** NAPP tomonidan litsenziyalangan provayderlar orqali mumkin:
     Binance — hamkor **CoinPay** ([coinpay.uz](https://coinpay.uz)) orqali,
-    **Telegram ichidagi hamyon**, shuningdek **Asterium** birjasi va litsenziyalangan
-    kripto-do'konlar. **UzNEX (Kobea) 2026-yil 25-mayda litsenziyadan mahrum bo'ldi** —
-    reyestr o'zgarib turadi, dolzarb ro'yxatni [napp.uz](https://napp.uz) saytidan tekshiring.
+    **Telegram ichidagi hamyon**, shuningdek **Asterium** va **T-FIRM** birjalari (ikkinchisining litsenziyasi
+    2026-yil 16-dekabrdan) va litsenziyalangan kripto-do'konlar. **UzNEX (Kobea) 2026-yil 25-mayda litsenziyadan mahrum bo'ldi**,
+    kuzda to'rtta kripto-do'kon litsenziyasi ham to'xtatib qo'yildi — almashtirishdan oldin [NAPP reyestrini](https://napp.uz/ru/pages/erlsp) oching.
     Kriptoaktivlar bilan operatsiyalardan 2029-yil 1-yanvargacha soliq olinmaydi
     ([PQ-3832, 2-band](https://lex.uz/docs/3806053), 2027-yil yanvarda tekshirildi).
     **Bu forex foydasini soliqdan ozod qilmaydi**: uni kriptoda emas, brokerda topgansiz.
@@ -127,7 +127,7 @@ widgets: [chapter-quiz]
       feePct: 0,
       exchangeSpread: 0,
       speed: '3–7 ish kuni',
-      note: 'Belgilangan miqdor: broker $0–30 + vositachi bank $15–25 + o\'z bankingiz $0–20. O\'rta qiymat $52 olindi.'
+      note: 'Belgilangan miqdor: broker $0–30 + vositachi bank $15–25 + o\'z bankingiz $0–20, jami odatda $30–75. O\'rta qiymat $52 olindi.'
     },
     wise: {
       label: 'Wise',
@@ -254,7 +254,7 @@ widgets: [chapter-quiz]
 | Usul | Tezlik | Komissiya | Miqdor | Murakkablik | O'zbekistonda qonuniylik |
 |---|---|---|---|---|---|
 | 💳 Visa/Mastercard USD | 1-5 kun | 1-3% | $5k gacha | 🟢 oddiy | ✅ bank kanali |
-| 🏦 SWIFT O'zbekiston bankiga | 3-7 kun | $25-50 | $1k+ | 🟡 o'rta | ✅ bank kanali |
+| 🏦 SWIFT O'zbekiston bankiga | 3-7 kun | $30-75, summaga bog'liq emas | ~$2 600 dan | 🟡 o'rta | ✅ bank kanali |
 | 📲 Wise | 1-3 kun | 1-2% | $10k gacha | 🟡 o'rta | ✅ bank kanali |
 | 💵 Skrill / Neteller | 1-2 kun | 2-3% | $5k gacha | 🟢 oddiy | ⚠️ bankdan so'mda kiritishni aniqlang |
 | 💰 USDT → litsenziyalangan birja | 15-60 daqiqa | ~2% + $4 | limitsiz | 🟡 o'rta | ✅ faqat CoinPay/Asterium orqali |
@@ -326,9 +326,18 @@ $1 000 yechib olish misoli:
 - Broker komissiyasi: $0-30 (brokerga qarab)
 - Vositachi bank komissiyasi: $15-25
 - O'z bank komissiyangiz: $0-20
-- **Jami: $30-75** miqdordan qat'i nazar (belgilangan)
+- **Jami odatda $30-75** miqdordan qat'i nazar (belgilangan)
 
-**$2 000+ miqdorda foydali.**
+**Qaysi summadan foydali.** SWIFT uchun eng kam summa yo'q, lekin komissiya $500 uchun ham, $5 000 uchun ham bir xil. Yuqoridagi kalkulyatordagidek $52 ni olamiz:
+
+| Yechish | SWIFT | Karta, 2% |
+|---|---|---|
+| $500 | $52 (10.4%) | $10 |
+| $1 000 | $52 (5.2%) | $20 |
+| $2 600 | $52 (2%) | $52 |
+| $5 000 | $52 (1%) | $100 |
+
+**$2 600** gacha karta arzonroq, undan yuqorida SWIFT (52 ÷ 0.02 = 2 600). O'z brokeringiz va bankingiz tariflarini qo'ying: chegara siljiydi.
 
 ### Kamchiliklari
 - Uzoq
@@ -397,12 +406,12 @@ Har bir yechib olishdan keyin saqlang:
 
 ## Soliqlar — qisqacha
 
-Hisoblash uchun [tax-calculator.py](https://github.com/MukhammadAmir-Akbarov/forex-toolkit/blob/main/uz/tax-calculator.py) ga qarang.
+Summani hisoblash: [soliq kalkulyatori](tax-calculator.md).
 
 Asosiy:
 - **Yillik sof daromad** (foyda − zarar) deklaratsiya qilinadi
-- Jismoniy shaxslardan daromad solig'i 12% (2026 holatida)
-- Deklaratsiya keyingi yilning 1 aprelgacha topshiriladi, soliq 1 iyungacha to'lanadi
+- Jismoniy shaxslardan daromad solig'i 12%, 2027-yilda o'zgarmadi
+- Deklaratsiya keyingi yilning 1-apreligacha topshiriladi, soliq 1-iyunigacha to'lanadi. 2026-yil uchun bu 2027-yil 1-aprel va 1-iyun
 - Soliq har bir bitimdan emas, balki **yil bo'yicha jami foydadan** to'lanadi
 - Yechish usuli hech narsani o'zgartirmaydi: karta, SWIFT yoki USDT — forex foydasi bir xil deklaratsiya qilinadi
 - [PQ-3832](https://lex.uz/docs/3806053) imtiyozi faqat kriptoaktivlarning o'zi bilan operatsiyalar uchun. USDT da yechilgan forex foydasi haqida alohida tushuntirish topmadik: shubha bo'lsa, soliq idorasidan so'rang — [1198](tel:1198)
@@ -439,10 +448,10 @@ Manba: [Soliq kodeksi](https://lex.uz/docs/4674902), 381, 393, 397, 398-moddalar
   {
     "q": "O'zbekistonda USDTni so'mga qanday qonuniy almashtirish mumkin?",
     "options": [
-      "Binanceda P2P orqali",
-      "NAPP reestridagi litsenziyali provayderlar orqali",
-      "Telegramdagi ayirboshlash orqali",
-      "Istalgan vositachi orqali"
+      "Yirik birjaning P2P bo'limi orqali",
+      "NAPP reestridagi provayder orqali",
+      "Sharhlari yaxshi ayirboshlovchi orqali",
+      "Bank kartasi bor tanish orqali"
     ],
     "answer": 1,
     "explain": "O'zbekiston rezidentlari uchun P2P qonun tashqarisida; qonuniy — faqat NAPP reestridagi provayderlar (dolzarb ro'yxat napp.uzda)."
@@ -450,10 +459,10 @@ Manba: [Soliq kodeksi](https://lex.uz/docs/4674902), 381, 393, 397, 398-moddalar
   {
     "q": "Kripto bilan ishlamoqchi bo'lmasang, qaysi yechish kanallari qonuniy?",
     "options": [
-      "SWIFT / Visa-Mastercard / Wise",
-      "Faqat kripto",
-      "Tanishlar orqali naqd pul",
-      "Qonuniy yo'llar yo'q"
+      "SWIFT, Visa/Mastercard kartalari, Wise",
+      "Chet eldagi tanishlar orqali naqd pul olish",
+      "Boshqa odamning kartasiga o'tkazma",
+      "Hech biri: faqat kripto qonuniy"
     ],
     "answer": 0,
     "explain": "Bank kanallari (SWIFT, kartalar, Wise) qonuniy va hisobot bo'yicha osonroq — kripto bilan ishlamaydiganlarga gid aynan ularni tavsiya qiladi."
@@ -461,12 +470,12 @@ Manba: [Soliq kodeksi](https://lex.uz/docs/4674902), 381, 393, 397, 398-moddalar
   {
     "q": "Forexda foyda qildingiz va uni litsenziyali provayder orqali USDT da yechdingiz. Soliq-chi?",
     "options": [
-      "Soliq yo'q: kripto soliqdan ozod",
-      "Forex foydasi deklaratsiya qilinadi: 12% JShDS",
-      "Faqat bank so'rasa to'lanadi",
-      "50% soliq"
+      "Soliq yo'q: kripto operatsiyalari imtiyozli",
+      "Soliqni provayder yechishda ushlab qolgan",
+      "Faqat bank so'rasa, soliq to'lanadi",
+      "Foyda deklaratsiya qilinadi: 12% JShDS"
     ],
-    "answer": 1,
+    "answer": 3,
     "explain": "Imtiyoz kriptoaktivlar bilan operatsiyalarga tegishli, foyda esa brokerda olingan. Yechish usuli uni deklaratsiya qilish majburiyatini o'zgartirmaydi."
   }
 ]

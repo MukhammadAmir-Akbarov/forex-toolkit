@@ -61,7 +61,8 @@ tushunarsiz bo'lib qoladi.
 1. **Daromad manbaini tashlamang.** Kapital yetarli bo'lgunicha treyding maosh
    o'rnini bosmaydi, u yonma-yon o'rganiladigan ko'nikma.
 2. **Muddatni halol sanang.** Kalkulyator sizning jamg'armangiz bilan maqsadga
-   necha oyda yetishni ko'rsatadi. Odatda bu yillar — va bu normal.
+   necha oyda yetishni ko'rsatadi va shu vaqtdagi foydadan JShDSni ayiradi.
+   Odatda bu yillar — va bu normal.
 3. **Avval yo'qotmaslikni o'rganing.** Ishlaydigan strategiyasiz kapital
    shunchaki tezroq kamayadi. O'zingizni [tayyorlik testi](risk-profile.md) va
    [jurnal](../journal/web-journal.md) bilan tekshiring.

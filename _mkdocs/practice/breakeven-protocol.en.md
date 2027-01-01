@@ -101,7 +101,7 @@ Total: +5%
 ```
 10 trades, risk 1%, RR = 1:2, BE at +50% to TP
 Of 5 "wins" — 2 went to BE (reversed after safe) = +0%
-Of 5 "losses" — 0 losses (some also went to BE)
+Of 5 "losses" — 1 reached +50% and went to BE, 4 hit the stop
 
 3 wins × 2% = +6%
 3 BE × 0% = 0%
@@ -161,10 +161,10 @@ Idea: **session change (London → NY, NY → Asia) = reversal risk**. Protectin
   {
     "q": "What is a 'breakeven move' (the 'safe')?",
     "options": [
-      "Closing the position manually at zero",
-      "Moving the Stop Loss to the entry price — the risk on the position almost disappears",
-      "Insuring the position with the broker",
-      "Doubling the lot after a profit"
+      "Closing half of the position in profit",
+      "Moving the Stop Loss to the entry price",
+      "Moving the Take Profit closer to the price",
+      "Closing the trade manually at zero"
     ],
     "answer": 1,
     "explain": "Once the SL sits at the entry price, price can reverse, but the trade closes near zero. A small loss is possible because of spread, swap or a gap."
@@ -172,10 +172,10 @@ Idea: **session change (London → NY, NY → Asia) = reversal risk**. Protectin
   {
     "q": "When is moving the stop to breakeven correct?",
     "options": [
-      "Immediately after opening the trade",
-      "When price has covered 10% of the way to the take-profit",
-      "After reaching 1:1 RR, 50% of the way to TP, or ahead of a strong level",
-      "Only at the end of the trading day"
+      "Right after opening, to remove the risk",
+      "When price has covered 10% of the way to TP",
+      "After 1:1 RR or half the way to TP",
+      "As soon as the trade shows any profit"
     ],
     "answer": 2,
     "explain": "Moving too early gets the position knocked out by an ordinary pullback. Guides: 50% of the way to TP, profit equal to risk (1:1), a strong level or a red news release ahead."
@@ -183,12 +183,12 @@ Idea: **session change (London → NY, NY → Asia) = reversal risk**. Protectin
   {
     "q": "Why mustn't you move the stop to breakeven too early?",
     "options": [
-      "Brokers forbid early moves",
-      "The market 'breathes': a pullback will stop you out before the main move",
-      "The move fee grows",
-      "The take-profit gets cancelled"
+      "The broker charges a fee for every move",
+      "Moving the stop cancels the take-profit",
+      "Brokers do not execute a stop set at entry",
+      "A normal pullback stops you out too soon"
     ],
-    "answer": 1,
+    "answer": 3,
     "explain": "Give price room: move to breakeven after structure confirms the move (a new HH/LL from the entry)."
   }
 ]

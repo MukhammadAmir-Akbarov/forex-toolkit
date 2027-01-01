@@ -25,8 +25,21 @@ widgets: [dom-trainer]
 
 ## Qanday natija mahorat hisoblanadi
 
-**10 tadan 7+** — disbalansni tangadan yaxshi o'qiysiz. **10 tadan 5–6** —
+Bitta seriya — atigi 10 ta taxmin, shuning uchun omadni mahorat deb o'ylash oson.
+Oddiy tanga shunday yoki undan yaxshi natijani qanchalik tez-tez beradi:
+
+| Natija | Tanga shuncha yoki undan ko'p beradi |
+|---|---|
+| 10 tadan 7 | 17.2% — har oltinchi seriyada |
+| 10 tadan 8 | 5.5% — 18 seriyadan bittasida |
+| 10 tadan 9 | 1.1% — 93 seriyadan bittasida |
+| 30 tadan 20, ketma-ket uch seriya | 4.9% — 20 holatdan bittasida |
+
+Shuning uchun **10 tadan 9+** yoki ketma-ket uch seriyada **30 tadan 20+** mahoratga
+o'xshaydi, **10 tadan 7–8** esa yaxshi natija, lekin hali isbot emas. **10 tadan 5–6** —
 tasodifiy taxmin darajasi: xafa bo'lmang, trenajyorning asosiy sabog'i aynan shu.
+Faqat eng yaxshi seriyani emas, hammasini ketma-ket hisoblang.
+
 Stakan **javob emas, ehtimol** beradi va signal ataylab zaif qilingan —
 haqiqiy bozorda spred va shovqin undan ham ko'proqni yeydi.
 
@@ -47,7 +60,7 @@ faqat risk-menejment ustunligi bilan savdo qilish.
 
 - [Order Flow / Volume Profile](../growth/order-flow-volume-profile.md) — nazariya: delta, absorbsiya, hajm profili.
 - [Bozor tuzilishi](../practice/market-structure.md) — bu 5 tik katta masshtabda qayerga ketadi.
-- [Replay trenajyori](replay-trainer.md) — xuddi shu mashq, lekin shamchalarda.
+- [Replay trenajyori](replay-trainer.md) — xuddi shu mashq, lekin shamlarda.
 
 !!! danger "Moliyaviy maslahat emas"
     Simulyatsiya — o'quv modeli, daromad va'dasi emas. Trenajyordagi signal

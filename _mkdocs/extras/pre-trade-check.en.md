@@ -198,65 +198,65 @@
 <div class="pretrade-widget">
 
 <div id="pt-item-0" class="pretrade-item" onclick="ptToggle(0)">
-  <input type="checkbox" id="pt-cb-0" onclick="event.stopPropagation(); ptSync(0)">
+  <input type="checkbox" id="pt-cb-0" aria-labelledby="pt-title-0" onclick="event.stopPropagation(); ptSync(0)">
   <div class="pretrade-item-text">
-    <div class="pretrade-item-title">🛑 Stop-loss is set</div>
+    <div class="pretrade-item-title" id="pt-title-0">🛑 Stop-loss is set</div>
     <div class="pretrade-item-hint">SL level is defined before entry and placed in the terminal — not just "in your head"</div>
   </div>
 </div>
 
 <div id="pt-item-1" class="pretrade-item" onclick="ptToggle(1)">
-  <input type="checkbox" id="pt-cb-1" onclick="event.stopPropagation(); ptSync(1)">
+  <input type="checkbox" id="pt-cb-1" aria-labelledby="pt-title-1" onclick="event.stopPropagation(); ptSync(1)">
   <div class="pretrade-item-text">
-    <div class="pretrade-item-title">💰 Risk ≤ 1% of account balance</div>
+    <div class="pretrade-item-title" id="pt-title-1">💰 Risk ≤ 1% of account balance</div>
     <div class="pretrade-item-hint">Lot size is calculated so that the loss on this trade will not exceed 1% of the account</div>
   </div>
 </div>
 
 <div id="pt-item-2" class="pretrade-item" onclick="ptToggle(2)">
-  <input type="checkbox" id="pt-cb-2" onclick="event.stopPropagation(); ptSync(2)">
+  <input type="checkbox" id="pt-cb-2" aria-labelledby="pt-title-2" onclick="event.stopPropagation(); ptSync(2)">
   <div class="pretrade-item-text">
-    <div class="pretrade-item-title">🧮 Position size calculated with a calculator</div>
+    <div class="pretrade-item-title" id="pt-title-2">🧮 Position size calculated with a calculator</div>
     <div class="pretrade-item-hint">Lot taken from the calculator — not "by eye" or "as usual"</div>
   </div>
 </div>
 
 <div id="pt-item-3" class="pretrade-item" onclick="ptToggle(3)">
-  <input type="checkbox" id="pt-cb-3" onclick="event.stopPropagation(); ptSync(3)">
+  <input type="checkbox" id="pt-cb-3" aria-labelledby="pt-title-3" onclick="event.stopPropagation(); ptSync(3)">
   <div class="pretrade-item-text">
-    <div class="pretrade-item-title">😤 This is not a revenge trade</div>
+    <div class="pretrade-item-title" id="pt-title-3">😤 This is not a revenge trade</div>
     <div class="pretrade-item-hint">I am not entering because I just got stopped out and want to "get my money back"</div>
   </div>
 </div>
 
 <div id="pt-item-4" class="pretrade-item" onclick="ptToggle(4)">
-  <input type="checkbox" id="pt-cb-4" onclick="event.stopPropagation(); ptSync(4)">
+  <input type="checkbox" id="pt-cb-4" aria-labelledby="pt-title-4" onclick="event.stopPropagation(); ptSync(4)">
   <div class="pretrade-item-text">
-    <div class="pretrade-item-title">📅 Economic calendar checked</div>
+    <div class="pretrade-item-title" id="pt-title-4">📅 Economic calendar checked</div>
     <div class="pretrade-item-hint">No high-impact news in the next 30 minutes, and 30 minutes have passed since the last one (NFP, rate decision, CPI, etc.)</div>
   </div>
 </div>
 
 <div id="pt-item-5" class="pretrade-item" onclick="ptToggle(5)">
-  <input type="checkbox" id="pt-cb-5" onclick="event.stopPropagation(); ptSync(5)">
+  <input type="checkbox" id="pt-cb-5" aria-labelledby="pt-title-5" onclick="event.stopPropagation(); ptSync(5)">
   <div class="pretrade-item-text">
-    <div class="pretrade-item-title">📋 Setup matches the trading plan</div>
+    <div class="pretrade-item-title" id="pt-title-5">📋 Setup matches the trading plan</div>
     <div class="pretrade-item-hint">This entry is described in my trading plan. I am not trading a "new idea" on the fly</div>
   </div>
 </div>
 
 <div id="pt-item-6" class="pretrade-item" onclick="ptToggle(6)">
-  <input type="checkbox" id="pt-cb-6" onclick="event.stopPropagation(); ptSync(6)">
+  <input type="checkbox" id="pt-cb-6" aria-labelledby="pt-title-6" onclick="event.stopPropagation(); ptSync(6)">
   <div class="pretrade-item-text">
-    <div class="pretrade-item-title">📐 RR ≥ 1.5 (potential profit at least 1.5× the risk)</div>
+    <div class="pretrade-item-title" id="pt-title-6">📐 RR ≥ 1.5 (potential profit at least 1.5× the risk)</div>
     <div class="pretrade-item-hint">Distance to TP is at least 1.5 times greater than the distance to SL, the target is 2 times</div>
   </div>
 </div>
 
 <div id="pt-item-7" class="pretrade-item" onclick="ptToggle(7)">
-  <input type="checkbox" id="pt-cb-7" onclick="event.stopPropagation(); ptSync(7)">
+  <input type="checkbox" id="pt-cb-7" aria-labelledby="pt-title-7" onclick="event.stopPropagation(); ptSync(7)">
   <div class="pretrade-item-text">
-    <div class="pretrade-item-title">🔢 Daily trade limit not exceeded</div>
+    <div class="pretrade-item-title" id="pt-title-7">🔢 Daily trade limit not exceeded</div>
     <div class="pretrade-item-hint">I have not yet reached my maximum trades for today (typically 2–3 maximum)</div>
   </div>
 </div>

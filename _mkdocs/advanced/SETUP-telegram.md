@@ -29,7 +29,7 @@ Take Profit: 1.09020 (R:R 1:2.0)
 1. Открой Telegram, найди контакт **@BotFather**
 2. Напиши `/newbot`
 3. BotFather попросит **имя бота** — например: «Forex Signals My Bot»
-4. Затем попросит **username** — должен заканчиваться на `bot`, например: `forex_signals_amir_bot`
+4. Затем попросит **username** — должен заканчиваться на `bot`, например: `my_forex_signals_bot`
 5. Получишь сообщение с **токеном**:
    ```
    123456789:ABCdefGHIjklMNOpqrSTUvwxYZ
@@ -47,7 +47,7 @@ Take Profit: 1.09020 (R:R 1:2.0)
 3. Получишь сообщение с твоим **ID**, например:
    ```
    👤 Id: 123456789
-   First name: Amir
+   First name: Ali
    ```
 
    Это твой `TELEGRAM_CHAT_ID`.
@@ -57,29 +57,41 @@ Take Profit: 1.09020 (R:R 1:2.0)
 1. Напиши **что-нибудь** созданному боту в Telegram (любое сообщение, например «привет»)
 2. Открой в браузере:
    ```
-   https://api.telegram.org/bot<TWOI_TOKEN>/getUpdates
+   https://api.telegram.org/bot<TOKEN>/getUpdates
    ```
-   (вместо `<TWOI_TOKEN>` подставь токен из шага 1)
+   (вместо `<TOKEN>` подставь токен из шага 1)
 3. В JSON-ответе найди `"chat":{"id":123456789,...}` — это твой chat_id
 
-## Шаг 3: Установка переменных окружения
+## Шаг 3: Токены в файле `.env`
 
-Открой терминал в проекте:
+Проекта ещё нет на компьютере? [Скачай его и поставь библиотеки](../КАК-ПОЛЬЗОВАТЬСЯ.md) — раздел 5, делается один раз.
+
+Открой терминал и создай в папке проекта файл, который может прочитать только его владелец:
 
 ```bash
-cd /Users/mukhammadamir/Sites/WORK/trading
-
-# Замени на свои значения
-export TELEGRAM_BOT_TOKEN="123456789:ABCdef..."
-export TELEGRAM_CHAT_ID="123456789"
+cd ~/forex-toolkit
+touch .env && chmod 600 .env
+nano .env
 ```
 
-Чтобы переменные сохранились между сессиями — добавь в `~/.zshrc`:
+Впиши в него свои значения:
+
+```ini
+TELEGRAM_BOT_TOKEN=123456789:ABCdef...
+TELEGRAM_CHAT_ID=123456789
+```
+
+Загрузи их в терминал (в каждом новом окне — заново):
 
 ```bash
-echo 'export TELEGRAM_BOT_TOKEN="123456789:ABCdef..."' >> ~/.zshrc
-echo 'export TELEGRAM_CHAT_ID="123456789"' >> ~/.zshrc
-source ~/.zshrc
+set -a; . ./.env; set +a
+```
+
+**Windows (PowerShell):** вместо файла задай переменные прямо в окне, а в командах ниже пиши `.venv\Scripts\python` вместо `.venv/bin/python`:
+
+```powershell
+$env:TELEGRAM_BOT_TOKEN = "123456789:ABCdef..."
+$env:TELEGRAM_CHAT_ID = "123456789"
 ```
 
 ## Шаг 4: Тестовый запуск
@@ -110,21 +122,16 @@ crontab -e
 
 Добавь строку:
 ```cron
-0 * * * * cd /Users/mukhammadamir/Sites/WORK/trading && /Users/mukhammadamir/Sites/WORK/trading/.venv/bin/python advanced/telegram_alerts.py >> /tmp/telegram_alerts.log 2>&1
+5 * * * * cd ~/forex-toolkit && set -a && . ./.env && .venv/bin/python advanced/telegram_alerts.py >> /tmp/telegram_alerts.log 2>&1
 ```
 
-Эта строка запускает скрипт **в начале каждого часа**. Логи сохраняются в `/tmp/telegram_alerts.log`.
+Эта строка запускает скрипт **каждый час в 5 минут** — часовая свеча к этому времени уже закрыта. Логи сохраняются в `/tmp/telegram_alerts.log`.
 
-⚠️ В cron нет переменных окружения! Добавь их в команду:
-```cron
-0 * * * * cd /Users/mukhammadamir/Sites/WORK/trading && TELEGRAM_BOT_TOKEN="123..." TELEGRAM_CHAT_ID="123..." /Users/mukhammadamir/Sites/WORK/trading/.venv/bin/python advanced/telegram_alerts.py >> /tmp/telegram_alerts.log 2>&1
-```
-
-Или используй файл `.env` (см. ниже).
+В cron нет твоих переменных, поэтому строка сама читает файл `.env` из шага 3.
 
 ### Вариант Б: launchd (macOS, более правильный способ)
 
-Создай файл `~/Library/LaunchAgents/com.amir.forex-alerts.plist`:
+Создай файл `~/Library/LaunchAgents/local.forex-alerts.plist`:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -133,19 +140,13 @@ crontab -e
 <plist version="1.0">
 <dict>
   <key>Label</key>
-  <string>com.amir.forex-alerts</string>
+  <string>local.forex-alerts</string>
   <key>ProgramArguments</key>
   <array>
-    <string>/Users/mukhammadamir/Sites/WORK/trading/.venv/bin/python</string>
-    <string>/Users/mukhammadamir/Sites/WORK/trading/advanced/telegram_alerts.py</string>
+    <string>/bin/sh</string>
+    <string>-c</string>
+    <string>cd ~/forex-toolkit; set -a; . ./.env; exec .venv/bin/python advanced/telegram_alerts.py</string>
   </array>
-  <key>EnvironmentVariables</key>
-  <dict>
-    <key>TELEGRAM_BOT_TOKEN</key>
-    <string>123456789:ABCdef...</string>
-    <key>TELEGRAM_CHAT_ID</key>
-    <string>123456789</string>
-  </dict>
   <key>StartCalendarInterval</key>
   <dict>
     <key>Minute</key>
@@ -161,50 +162,32 @@ crontab -e
 
 Запусти:
 ```bash
-launchctl load ~/Library/LaunchAgents/com.amir.forex-alerts.plist
+launchctl load ~/Library/LaunchAgents/local.forex-alerts.plist
 ```
 
 Будет запускаться каждый час в 5 минут.
 
 Остановить:
 ```bash
-launchctl unload ~/Library/LaunchAgents/com.amir.forex-alerts.plist
+launchctl unload ~/Library/LaunchAgents/local.forex-alerts.plist
 ```
 
 ### Вариант В: облачный сервер (для постоянной работы)
 
-Можно развернуть на:
-- **Heroku** (бесплатный план — 550 часов/месяц)
-- **PythonAnywhere** (бесплатно, простая настройка cron)
-- **Render** (бесплатный план)
-- **Контейнер на VPS** (если есть)
+Компьютер при этом держать включённым не нужно. На Windows это и есть самый простой путь.
 
-Не буду углубляться — сначала разберись с локальным запуском.
+- **GitHub Actions** — бесплатно, сервер не нужен
+- **VPS** (свой сервер) — от $4–6 в месяц
+
+Оба способа по шагам — в [гайде по серверу](SETUP-vps-deployment.md). Но сначала разберись с локальным запуском.
 
 ## Шаг 6: Хранение токена безопасно
 
 **⚠️ Никогда не пушь токен в Git!**
 
-Создай файл `.env` в корне:
-
-```bash
-TELEGRAM_BOT_TOKEN=123456789:ABCdef...
-TELEGRAM_CHAT_ID=123456789
-```
-
-`.env` уже в `.gitignore`.
-
-Загружай через [python-dotenv](https://pypi.org/project/python-dotenv/):
-
-```bash
-.venv/bin/pip install python-dotenv
-```
-
-В начале `telegram_alerts.py` (можно добавить):
-```python
-from dotenv import load_dotenv
-load_dotenv()
-```
+- Токен лежит только в файле `.env` с правами `600`. Файл уже в `.gitignore`.
+- Не вписывай токен в код, в строку cron и в `~/.zshrc`: такие файлы часто копируют и показывают другим.
+- Токен увидел кто-то чужой? Напиши @BotFather команду `/revoke` — старый токен перестанет работать, и ты получишь новый.
 
 ## Шаг 7: Расширение функциональности
 
@@ -231,7 +214,7 @@ done
 ### Группа сигналов с друзьями
 1. Создай группу в Telegram
 2. Добавь твоего бота в группу
-3. Сделай бота **админом** (через @BotFather)
+3. Сделай бота **админом** в настройках группы (раздел «Администраторы»)
 4. Получи group chat_id (тоже через `/getUpdates`, в JSON будет отрицательный ID)
 5. Используй этот ID как `TELEGRAM_CHAT_ID`
 
@@ -251,11 +234,11 @@ done
 ## Troubleshooting
 
 ### Бот не отвечает на /start
-- Возможно, неправильный токен
-- Проверь, что бот не заблокирован
+- Это нормально: скрипт только отправляет сообщения и на команды не отвечает
 
 ### Сообщения не приходят
-- Проверь chat_id — должен быть **твой** ID, не username
+- Напиши боту `/start`: пока ты не начал диалог, бот не может тебе писать
+- Проверь токен и chat_id — должен быть **твой** ID, не username
 - Запусти с `--dry-run` — увидишь, генерируются ли сигналы вообще
 
 ### yfinance падает

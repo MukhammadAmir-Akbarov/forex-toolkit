@@ -4,10 +4,6 @@ widgets: [chapter-quiz]
 
 # EUR/USD bo'yicha haqiqiy texnik tahlil
 
-!!! info "🌐 Tarjima / Перевод"
-    Bu — sahifaning oʻzbekcha versiyasi. Asl nusxasi rus tilida; tilni sahifa yuqorisidagi til tanlagich orqali almashtirish mumkin.
-    *Это узбекская версия страницы; оригинал доступен на русском.*
-
 > Quyidagi barcha grafiklar **EUR/USD H1 bo'yicha haqiqiy tarixiy ma'lumotlar** asosida (1 soatlik shamlar), yfinance orqali yuklab olingan. Hech qanday sintetik ma'lumot yo'q.
 
 ---
@@ -85,7 +81,7 @@ Bu **bitta strategiya (EMA50 pullback)** ning 8 ta turli juftlikda ~2 yillik haq
 ![Equity curves 8 ta juftlik](images/real/equity-multi-pair-real.png)
 
 !!! warning "Muhim saboq"
-    O'rtacha Profit Factor = **1.07** — bu deyarli zararsizlik. Birorta ham juftlik PF ≥ 1.5 ga erishmadi.
+    O'rtacha Profit Factor = **1.06** — bu deyarli zararsizlik. Birorta ham juftlik PF ≥ 1.5 ga erishmadi.
     
     **Xulosa:** EUR/USD da yaxshi ishlaydigan strategiya boshqa juftliklarda ham ishlaydi deb bo'lmaydi. Shuning uchun faqat bitta juftlikdagi bektest natijasiga ishonib bo'lmaydi.
 
@@ -93,20 +89,20 @@ Bu **bitta strategiya (EMA50 pullback)** ning 8 ta turli juftlikda ~2 yillik haq
 
 ## Tahlilni o'zingiz qanday ishga tushirish mumkin
 
-Barcha skriptlar allaqachon loyihada mavjud:
+Barcha skriptlar loyihada bor. [Uni yuklab oling va kutubxonalarni o'rnating](../КАК-ПОЛЬЗОВАТЬСЯ.md) (5-bo'lim), keyin loyiha papkasidan ishga tushiring. Windows'da `.venv/bin/python` o'rniga `.venv\Scripts\python` yozing.
 
 ```bash
 # Yangi ma'lumotlarni yuklab olish (8 juftlik × 2 vaqt oralig'i)
-python advanced/download_all_pairs.py
+.venv/bin/python advanced/download_all_pairs.py
 
 # Yangi ma'lumotlar asosida barcha 6 ta grafikni qayta yaratish
-python tools/chart_generator_real.py
+.venv/bin/python tools/chart_generator_real.py
 
 # Ko'p juftlikli bektest ishga tushirish
-python advanced/multi_pair_backtest.py
+.venv/bin/python advanced/multi_pair_backtest.py
 
 # Bugungi iqtisodiy taqvim (Forex Factory)
-python tools/news_scraper.py
+.venv/bin/python tools/news_scraper.py
 ```
 
 ---
@@ -117,13 +113,13 @@ Bizda `tools/news_scraper.py` skripti mavjud — u bugungi muhim voqealarni yukl
 
 ```bash
 # Bugungi muhim voqealarni ko'rsatish
-python tools/news_scraper.py
+.venv/bin/python tools/news_scraper.py
 
 # Ertaga
-python tools/news_scraper.py --date tomorrow
+.venv/bin/python tools/news_scraper.py --day tomorrow
 
 # Shu hafta uchun
-python tools/news_scraper.py --date this-week
+.venv/bin/python tools/news_scraper.py --day this-week
 ```
 
 Qizil belgili voqealar (yuqori ta'sir) — eng muhimlari. Bular:
@@ -141,23 +137,23 @@ Qizil belgili voqealar (yuqori ta'sir) — eng muhimlari. Bular:
 <script type="application/json" id="chapter-quiz-questions">
 [
   {
-    "q": "Bitta strategiyani 8 juftlikda bektest qilish o'rtacha Profit Factor 1.07 berdi. Asosiy xulosa?",
+    "q": "Bitta strategiyani 8 juftlikda bektest qilish o'rtacha Profit Factor 1.06 berdi. Asosiy xulosa?",
     "options": [
       "Strategiya barcha juftliklarda bir xil yaxshi ishlaydi",
-      "Bitta juftlikdagi natija boshqalarida ishlashini kafolatlamaydi",
-      "Bektestlar umuman befoyda",
-      "EUR/USD — savdo qilishga arziydigan yagona juftlik"
+      "Bir juftlikdagi yutuq boshqalarida kafolat bermaydi",
+      "Bektest befoyda: u bozor haqida hech narsa aytmaydi",
+      "Faqat EUR/USD savdoga arziydi, qolgan juftliklar — shovqin"
     ],
     "answer": 1,
-    "explain": "PF 1.07 — deyarli zararsizlik, hech bir juftlik ≥ 1.5 bermadi. Shuning uchun yagona juftlikdagi bektestga ishonib bo'lmaydi."
+    "explain": "PF 1.06 — deyarli zararsizlik, hech bir juftlik ≥ 1.5 bermadi. Shuning uchun yagona juftlikdagi bektestga ishonib bo'lmaydi."
   },
   {
     "q": "Narx yuqori Bollinger chizig'iga tegdi. Bu…",
     "options": [
-      "Sotish signali",
-      "Bir soat ichida o'rta chiziqqa qaytish kafolati",
-      "Squeeze belgisi va tez orada volatillik portlashi",
-      "Diapazon ekstremumi — kirish emas, tasdiq kerak"
+      "Sotish signali: narx me'yordan chiqib ketdi",
+      "O'rta chiziqqa qaytish kafolati",
+      "Siqilish boshlanishi va yaqin keskin harakat",
+      "Diapazon cheti, lekin hali signal emas"
     ],
     "answer": 3,
     "explain": "Chiziqqa tegish ≠ signal. Trendda narx «chiziq bo'ylab yurishi» mumkin — bu kuch belgisi, burilish emas."
@@ -165,10 +161,10 @@ Qizil belgili voqealar (yuqori ta'sir) — eng muhimlari. Bular:
   {
     "q": "Qizil yangiliklar (NFP, CPI, stavka qarorlari) uchun yangi boshlovchi qoidasi:",
     "options": [
-      "Voqeadan 30 daqiqa oldin va 30 daqiqa keyin savdo qilmaslik",
-      "Faqat yangiliklarda savdo qilish — eng katta harakatlar u yerda",
-      "Foydani qo'ldan chiqarmaslik uchun NFP oldidan lotni ikki baravar qilish",
-      "Yangiliklar texnik tahlilga ta'sir qilmaydi"
+      "30 daqiqa oldin va 30 daqiqa keyin savdo ochmaslik",
+      "Bir daqiqa oldin keng stop bilan kirish",
+      "Narxning ikki tomoniga kutilayotgan order qo'yish",
+      "Birinchi daqiqani kutib, harakat ortidan kirish"
     ],
     "answer": 0,
     "explain": "Qizil voqealarda volatillik keskin oshadi, stopni normal harakatsiz spayk uzib olishi mumkin."

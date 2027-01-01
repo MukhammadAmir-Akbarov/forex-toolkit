@@ -16,6 +16,7 @@ from collections import Counter
 from pathlib import Path
 from types import SimpleNamespace
 
+import handbook_chapters
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -76,16 +77,24 @@ def _overfitting_rows() -> list[dict]:
 CLAIMS = [
     (
         "tools/strategy-ranking.md",
-        "Худшая на прошлом стала **первой**",
+        "**предпоследняя на прошлом**",
         lambda: (
-            page_numbers.value("strategies.rows").splitlines()[-1].endswith("→ 1 |")
+            page_numbers.value("strategies.rows").splitlines()[-2].endswith("→ 1 |")
         ),
     ),
     (
         "tools/strategy-ranking.md",
-        "Своё место не сохранила ни одна",
+        "Своё место не сохранила ни одна стратегия",
         lambda: (
             not re.search(r"\| (\d+) → \1 \|", page_numbers.value("strategies.rows"))
+        ),
+    ),
+    (
+        "tools/strategy-ranking.md",
+        "плюс превратился в минус",
+        lambda: re.search(
+            r"\| Three Soldiers \| \+[\d.]+R \| −",
+            page_numbers.value("strategies.rows"),
         ),
     ),
     (
@@ -138,8 +147,8 @@ CLAIMS = [
     ),
     (
         "tools/multipair.md",
-        "то есть ноль",
-        lambda: 0 < number("multipair.USDJPY.r") < 1,
+        "то есть почти ноль",
+        lambda: all(0 < number(f"multipair.{p}.r") < 2 for p in ("USDJPY", "AUDUSD")),
     ),
     (
         "tools/multipair.md",
@@ -148,11 +157,10 @@ CLAIMS = [
     ),
     (
         "tools/strategy-ranking.md",
-        "оказалась худшей на прошлом и лучшей на будущем",
-        lambda: (
-            page_numbers.value("strategies.rows")
-            .splitlines()[-1]
-            .startswith("| London")
+        "она в минусе на обеих частях: последняя на прошлом, вторая на\nбудущем",
+        lambda: re.fullmatch(
+            r"\| London Open Range \| \*\*−[\d.]+R\*\* \| −[\d.]+R \| 6 → 2 \|",
+            page_numbers.value("strategies.rows").splitlines()[-1],
         ),
     ),
     (
@@ -296,9 +304,10 @@ def test_every_token_has_a_value() -> None:
 
 
 def test_the_printed_guide_has_no_tokens() -> None:
-    """PDF и DOCX собираются из этих файлов мимо хука."""
-    for path in DOCS.glob("forex-guide*.md"):
-        assert not _tokens(path), path.name
+    """PDF и DOCX собираются из этих глав мимо хука."""
+    for lang in ("ru", *handbook_chapters.LOCALES):
+        for _, path in handbook_chapters.chapters(lang):
+            assert not _tokens(path), path.name
 
 
 def _render(markdown: str) -> str:

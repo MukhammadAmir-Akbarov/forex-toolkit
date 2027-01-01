@@ -27,7 +27,7 @@
 
 ## 1. What Forex Is and Realistic Expectations
 
-**Forex** (Foreign Exchange, FX) is the international currency exchange market. It is the largest financial market in the world, with a daily turnover of **over $7.5 trillion** (BIS data, 2022).
+**Forex** (Foreign Exchange, FX) is the international currency exchange market. It is the largest financial market in the world, with a daily turnover of about **$9.6 trillion** ([BIS survey, April 2025](https://www.bis.org/statistics/rpfx25_fx.htm)). Three years earlier, in the 2022 survey, it was $7.5 trillion.
 
 ### Who Trades on Forex
 - **Central banks** — manage the exchange rate of the national currency
@@ -170,17 +170,17 @@ You believe EUR/USD will rise from 1.0850 to 1.0900 (50 pips).
 In the terminal you enter **0.04 lots** (that is 4 micro lots of 0.01).
 
 ### Step 3. Opening the Position
-- Buy EUR/USD 0.04 lot at the Ask price 1.08512
+- Buy EUR/USD 0.04 lot at the Ask price 1.08512 (above the chart price by the spread, 1.2 pips)
 - Stop Loss: 1.0825
-- Take Profit: 1.0900 (risk/reward = 1:2)
+- Take Profit: 1.0900
+- That leaves 48.8 pips to the target and 26.2 to the stop. Risk/reward comes out at **1:1.86**, not exactly 1:2: the spread took the difference.
 
 The broker locks up margin: (0.04 × 100,000 × 1.0850) / 30 = ~$145.
 
 ### Step 4a. The Trade Moves Into Profit
 Price reaches 1.0900, TP triggers:
 - Profit = (1.0900 − 1.08512) × 0.04 × 100,000 ≈ **$19.50**
-- Minus the spread ≈ $0.50
-- **Net profit ≈ $19**
+- The spread (≈ $0.50) is already inside this figure: you entered at the Ask and exited at the Bid. It is not deducted a second time.
 
 ### Step 4b. The Trade Moves Into Loss
 Price falls to 1.0825, SL triggers:

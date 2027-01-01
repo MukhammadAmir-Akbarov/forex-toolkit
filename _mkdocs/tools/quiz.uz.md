@@ -39,112 +39,112 @@
 <script>
 const QUIZ = [
   {
-    q: "Yangi boshlovchi uchun bir savdodagi maksimal ruxsat etilgan xavf qancha?",
-    options: ["Depozitning 0.5–1%", "Depozitning 5–10%", "Barcha erkin qoldiq", "Savdoga ishonch darajasiga qarab"],
+    q: "Yangi boshlovchi uchun bir savdodagi maksimal ruxsat etilgan risk qancha?",
+    options: ["Depozitning 0.5–1%", "Depozitning 5–10%", "Yo'qotishga achinmaydigan summa", "Signalga ishonchga qarab"],
     correct: 0,
-    explain: "Yangi boshlovchi uchun — savdoga 0.5–1%. 1% xavfda ketma-ket 10 ta yo'qotish ham depozitning atigi ~10% ini oladi va hisob bir qator muvaffaqiyatsizliklardan omon qoladi. 5–10% yomon bir haftada depozitni yo'q qiladi."
+    explain: "Yangi boshlovchi uchun — savdoga 0.5–1%. 1% riskda ketma-ket 10 ta yo'qotish ham depozitning atigi ~10% ini oladi va hisob bir qator muvaffaqiyatsizliklardan omon qoladi. 5–10% bitta yomon haftada depozitni yo'q qiladi."
   },
   {
     q: "Savdoga kirishdan OLDIN nima albatta qo'yilishi kerak?",
-    options: ["Kattaroq Take Profit — foyda muhimroq", "Stop-loss", "Hajmni savdo davomida tanlayman", "Kirish darajasi, stopni qarshi ketsa qo'yaman"],
-    correct: 1,
-    explain: "Stop-loss — bu sizning xato qilganingizni tan olish haqidagi oldindan qabul qilingan qaror. Usiz bozorning bitta burilishi hisobni nolga tushirishi mumkin. Stop kirish DAN OLDIN qo'yiladi, «vaziyatga qarab» emas."
+    options: ["Take-profit: foyda zarardan muhimroq", "Kirish: narx qarshi ketsa, stop qo'shaman", "Hajm: uni savdo davomida tanlash mumkin", "Stop-loss: xatoni tan oladigan nuqta"],
+    correct: 3,
+    explain: "Stop-loss — bu sizning xato qilganingizni tan olish haqidagi oldindan qabul qilingan qaror. Usiz bozorning bitta burilishi hisobni nolga tushirishi mumkin. Stop kirishdan OLDIN qo'yiladi, «vaziyatga qarab» emas."
   },
   {
-    q: "Real pulga o'tishdan oldin demo-da kamida qancha savdo qilish kerak?",
+    q: "Real pulga o'tishdan oldin demoda kamida qancha savdo qilish kerak?",
     options: ["Bir necha kun — mexanikasi oddiy", "Bir hafta, agar plyusda savdo qilinsa", "Kamida 3 oy", "Ketma-ket 20 ta foydali savdo bo'lguncha"],
     correct: 2,
     explain: "Jurnal bilan kamida 3 oy barqaror demo-savdo. Demo platforma mexanikasini va intizomni pulni yo'qotmay o'rgatadi. Realga shoshilish — eng keng tarqalgan xato."
   },
   {
     q: "Win Rate 45%, RR (risk-mukofot) 1:2. Strategiya uzoq muddatda…",
-    options: ["Zararli — g'alabalar kam", "Matematik jihatdan foydali", "Neytral", "Omilga bog'liq"],
+    options: ["Zararli: g'alabalar yarmidan kam", "Foydali: savdosiga taxminan +0.35R", "Neytral: natija nol atrofida bo'ladi", "Oldindan aytib bo'lmaydi: omadga bog'liq"],
     correct: 1,
-    explain: "EV = 0.45×2 − 0.55×1 = +0.35R savdoga. RR 1:2 da foyda ko'rish uchun savdolarning ~34% ini yutish kifoya. Win Rate o'z-o'zicha RR siz hech narsani anglatmaydi."
+    explain: "EV = 0.45×2 − 0.55×1 = +0.35R savdoga. RR 1:2 da foyda ko'rish uchun savdolarning ~34% ini yutish kifoya. RRsiz Win Rate o'zi hech narsani anglatmaydi."
   },
   {
     q: "Broker «oyiga 30% kafolatlangan foyda» va'da qilmoqda. Bu…",
-    options: ["Mumkin, agar uning o'z savdo tizimi bo'lsa", "Firibgarlik belgisi", "Katta kapitalli boshqaruvchilar uchun normal", "Yuqori yelkada real"],
-    correct: 1,
-    explain: "Bozorda kafolatlangan foyda mavjud emas. Chakana treyderlarning 74–89% pul yo'qotadi. Har qanday «daromad kafolati» — firibgarlikning qizil bayrog'i."
+    options: ["Mumkin, agar uning o'z savdo tizimi bo'lsa", "Katta kapitalli boshqaruvchilar uchun odatiy hol", "Firibgarlik belgisi: bunday kafolat bo'lmaydi", "Real, lekin faqat katta kredit yelkasi bilan"],
+    correct: 2,
+    explain: "Bozorda kafolatlangan foyda mavjud emas. Chakana treyderlarning 74–89% i pul yo'qotadi. Har qanday «daromad kafolati» — firibgarlikning qizil bayrog'i."
   },
   {
-    q: "Katta kredit richagi (1:500) nima uchun kerak?",
-    options: ["Ko'proq daromad olish uchun", "U xavfli — zararni ham kuchaytiradi", "Savdo uchun majburiy", "Xavfni kamaytiradi"],
-    correct: 1,
-    explain: "Richag HAM foydani, HAM zararni kuchaytiradi. Xavfni pozitsiya hajmi va stop boshqaradi, richag emas. Katta richag depozitdan katta pozitsiya ochishga imkon beradi — va uni tezroq yo'qotishga."
+    q: "Katta kredit yelkasi (1:500) aslida nima beradi?",
+    options: ["Risk o'zgarmagan holda ko'proq foyda", "Kamroq risk: pulning ozroq qismi band bo'ladi", "Imkoniyat: usiz kichik hisob ochib bo'lmaydi", "Kattaroq pozitsiya, lekin zarar ham kattaroq"],
+    correct: 3,
+    explain: "Kredit yelkasi HAM foydani, HAM zararni kuchaytiradi. Riskni pozitsiya hajmi va stop boshqaradi, kredit yelkasi emas. Katta kredit yelkasi depozitdan katta pozitsiya ochishga imkon beradi — va uni tezroq yo'qotishga."
   },
   {
     q: "Narx stopga yaqin keldi, lekin «hozir buriladi» deb o'ylayapsiz. Nima qilish kerak?",
-    options: ["Stopni naridan uzaytirish", "Hech narsa — stop bu stop", "Pozitsiyani qo'shish (o'rtalashtirish)", "Stopni qo'lda olib tashlash"],
-    correct: 1,
-    explain: "Stopni o'z zararingizga qarab siljitish katta zararga olib boradi. Stop — sizning oldindan qabul qilingan qoidangiz. «Hozir buriladi» — bu umid, tahlil emas."
+    options: ["Hech narsa: stop o'z joyida qoladi", "Stopni yana 10 pips uzoqroqqa surish", "Yaxshiroq narxda pozitsiyaga qo'shish", "Stopni olib tashlab, narxni o'zingiz kuzatish"],
+    correct: 0,
+    explain: "Stopni zarar tomonga surish katta yo'qotishga olib boradi. Stop — sizning oldindan qabul qilingan qoidangiz. «Hozir buriladi» — bu umid, tahlil emas."
   },
   {
     q: "Savdo jurnalining asosiy maqsadi nima?",
-    options: ["Soliq uchun savdolarni yozib borish", "O'zingizning takrorlanuvchi xatolaringizni topish", "Oylik yakuniy foydani hisoblash", "Muvaffaqiyatli kirishlar skrinshotini saqlash"],
-    correct: 1,
+    options: ["Soliq uchun savdolarni yozib borish", "Oylik yakuniy foydani hisoblash", "Takrorlanuvchi xatolaringizni topish", "Muvaffaqiyatli kirishlar skrinshotini saqlash"],
+    correct: 2,
     explain: "Jurnal patternlarni ko'rsatadi: qaysi vaqtda, qaysi juftliklarda, qaysi kayfiyatda pul yo'qotishingizni. Jurnalsiz bir xil xatolarni qayta-qayta takrorlaysiz va buni sezmaysiz."
   },
   {
     q: "Ketma-ket 3 ta savdoda yutqazdingiz va katta pozitsiya bilan «qaytarib olmoqchi» bo'lyapsiz. Bu…",
-    options: ["Mantiqiy: zarar seriyasidan keyin yutuq ehtimoli yuqoriroq", "Tilt — to'xtatish signali", "Risk 1% bo'lib qolsa, joiz", "Bosqichma-bosqich oshirilsa ishlaydigan usul"],
+    options: ["Mantiqiy: zarar seriyasidan keyin yutuq ehtimoli oshadi", "Tilt: qaytarib olish emas, to'xtash vaqti", "Joiz, agar stop yaqinroq qo'yilsa", "Bosqichma-bosqich oshirilsa, ishlaydigan usul"],
     correct: 1,
     explain: "Qaytarib olish istagi (revenge trading) tilt holatida depozitlarni yo'q qiladi. Bir qator yo'qotishlardan keyin to'g'ri yo'l — hajmni kamaytirish yoki tanaffus olish, stavkani oshirish emas."
   },
   {
-    q: "Depozit 50% ga tushdi. Boshqa nuqtaga qaytish uchun qancha daromad kerak?",
+    q: "Depozit 50% ga tushdi. Boshlang'ich nuqtaga qaytish uchun necha foiz ishlab topish kerak?",
     options: ["50%", "75%", "100%", "25%"],
     correct: 2,
-    explain: "Drawdown matematikasi murosasiz: −50% qayta tiklash uchun +100% talab qiladi. Shuning uchun kapitalini himoya qilish foydani quvib yetishdan muhimroq — katta drawdownlarni deyarli qoplayb bo'lmaydi."
+    explain: "Cho'kish (drawdown) matematikasi murosasiz: −50% qayta tiklash uchun +100% talab qiladi. Shuning uchun kapitalni himoya qilish foyda ketidan quvishdan muhimroq — katta cho'kishlarni qoplash deyarli imkonsiz."
   },
   {
     q: "Muhim yangilik (NFP, FED yig'ilishi) oldidan spred kengayadi va narx keskin harakat qiladi. Yangi boshlovchiga yaxshisi…",
-    options: ["Kutilayotgan harakat tomoniga oldindan kirish", "Kirishdan saqlanish", "Stopni kengroq qo'yish, uchib ketmasligi uchun", "Raqamlar chiqishi bilan darhol kirish"],
-    correct: 1,
+    options: ["30 daqiqa oldin va 30 daqiqa keyin kirmaslik", "Kutilayotgan harakat tomoniga oldindan kirish", "Urib ketmasligi uchun stopni kengroq qo'yish", "Raqamlar chiqishi bilan darhol kirish"],
+    correct: 0,
     explain: "Yangilik chiqish paytida keskin harakatlar va siljishlar stoplarni eng yomon narxda urib chiqaradi. Muhim yangiliklardan 30 daqiqa oldin va 30 daqiqa keyin savdo ochmaslik yangi boshlovchi uchun xavfsizroq."
   },
   {
     q: "Brokerni qanday tanlash kerak?",
-    options: ["Eng past spred va komissiya bo'yicha", "Regulyator litsenziyasi mavjudligiga qarab (FCA, CySEC, ASIC)", "Sharhlardagi pul yechish tezligi bo'yicha", "Platforma va ilova qulayligi bo'yicha"],
-    correct: 1,
-    explain: "Asosiysi — regulyatsiya. FCA/CySEC/ASIC litsenziyasi mijozlar mablag'larini ajratish va nazoratni bildiradi. Bonuslar va katta richag — ko'pincha litsenziyasiz kompaniyalarda marketing."
+    options: ["Eng past spred va komissiyaga qarab", "Sharhlardagi pul yechish tezligiga qarab", "Platforma va ilovaning qulayligiga qarab", "Regulyator reestridagi litsenziyaga qarab"],
+    correct: 3,
+    explain: "Asosiysi — regulyatsiya. FCA/CySEC/ASIC litsenziyasi mijozlar mablag'larini ajratish va nazoratni bildiradi. Bonuslar va katta kredit yelkasi — ko'pincha litsenziyasiz kompaniyalarda marketing."
   },
   {
-    q: "Depozit $1000, xavf 1%, stop 25 pips, EUR/USD ($10/pip lotga). Pozitsiya hajmi?",
+    q: "Depozit $1000, risk 1%, stop 25 pips, EUR/USD ($10/pip lotga). Pozitsiya hajmi?",
     options: ["0.04 lot", "0.4 lot", "1 lot", "0.004 lot"],
     correct: 0,
-    explain: "Xavf = $10. Lot = 10 / (25 × 10) = 0.04. Avval pullarda ruxsat etilgan xavfni hisoblaysiz, keyin — stopdan pozitsiya hajmini. Hech qachon teskari emas."
+    explain: "Risk = $10. Lot = 10 / (25 × 10) = 0.04. Avval ruxsat etilgan riskni pulda hisoblaysiz, keyin stopga qarab pozitsiya hajmini. Hech qachon teskarisi emas."
   },
   {
     q: "Risk-menejmentda R (1R) nima?",
-    options: ["Foyda hajmi", "Savdodagi xavfingiz miqdori (stopgacha bo'lgan masofa)", "Kredit richagi", "Spred hajmi"],
+    options: ["Savdodagi foyda: take-profitdagi daromad", "Savdodagi risk: stopdagi zarar", "Barcha ochiq savdolarning umumiy riski", "Savdoda foydaning riskka nisbati"],
     correct: 1,
-    explain: "1R — xavf birligi, sizning stop-lossing giz pullarda. Foydani R da o'lchash qulay: +2R «xavf qilgandan ikki baravar ko'p oldim» degani. Bu savdolarni hajmidan qat'iy nazar taqqoslanadigan qiladi."
+    explain: "1R — risk birligi, ya'ni stop-lossingizning puldagi qiymati. Foydani R da o'lchash qulay: +2R «tavakkal qilganimdan ikki baravar ko'p oldim» degani. Bu savdolarni hajmidan qat'iy nazar taqqoslanadigan qiladi."
   },
   {
-    q: "Tarixdagi backtest +200% ko'rsatdi. Bu nimani anglatadi…",
-    options: ["Realda ham shunday bo'ladi", "O'tgan narsa kelajakni kafolatlamaydi, real odatda yomonroq", "Hoziroq realga o'tish mumkin", "Strategiya mukammal"],
-    correct: 1,
-    explain: "Backtest psixologiyani, siljishlarni, bozor o'zgarishini va ortiqcha moslashtirish xavfini (overfitting) hisobga olmaydi. Real natija deyarli har doim yomonroq. Backtest — yomon g'oyalar filtri, foyda va'dasi emas."
+    q: "Tarixdagi backtest +200% ko'rsatdi. Bu nimani anglatadi?",
+    options: ["Realda natija ehtimol yomonroq bo'ladi", "Realda natija taxminan shunday bo'ladi", "Strategiyani darhol realda yoqish mumkin", "Tarix kamaytiradi: realda yaxshiroq bo'ladi"],
+    correct: 0,
+    explain: "Backtest psixologiyani, siljishlarni, bozor o'zgarishini va ortiqcha moslashtirish riskini (overfitting) hisobga olmaydi. Real natija deyarli har doim yomonroq. Backtest — yomon g'oyalar filtri, foyda va'dasi emas."
   },
   {
     q: "Ijara/ovqat uchun ajratilgan pullarga savdo qilish mumkinmi?",
-    options: ["Ha, to'lov muddatigacha qaytarilsa", "Qat'iyan yo'q", "Bir qismini, agar risk 1% bo'lsa", "Agar bu qisqa stopli bir martalik savdo bo'lsa"],
-    correct: 1,
+    options: ["Ha, to'lov muddatigacha qaytarilsa", "Ha, agar bir qismi bo'lsa va risk 1% bo'lsa", "Ha, agar savdo bitta va stop qisqa bo'lsa", "Yo'q: bu pulni yo'qotib bo'lmaydi"],
+    correct: 3,
     explain: "Faqat yo'qotilsa ham hayotingizga ta'sir qilmaydigan pullarga savdo qiling. «Tirikchilik pullari» intizomni buzadigan hissiy bosim yaratadi."
   },
   {
-    q: "Foydali savdo musbat tomonga ketdi. Stopni zararsizklikka (BE) qachon siljitish kerak?",
-    options: ["Kirishdan darhol", "Narx siz tomonda ma'qul masofani bosib o'tganda", "Hech qachon siljitmaslik", "Qo'rquv paydo bo'lganda"],
+    q: "Foydali savdo musbat tomonga ketdi. Stopni zararsizlikka (BE) qachon siljitish kerak?",
+    options: ["Kirish bilanoq, riskni yo'qotish uchun", "Narx stop masofasicha yurganda", "Savdo ilk pipslarda foydaga chiqqanda", "Foydani yo'qotishdan qo'rqqan paytda"],
     correct: 1,
-    explain: "Muhim darajadan o'tgandan keyin zararsizklikka ko'chirish foydani himoya qiladi va xavfni olib tashlaydi. Lekin juda erta BE (boshida) oddiy narx tebranishlarida chiqarib yuboradi."
+    explain: "Mo'ljal — 1R harakat: narx stopgacha bo'lgan masofani bosib o'tgan. Ko'chirish savdoni to'liq zarardan himoya qiladi, lekin juda erta BE (boshida) oddiy narx tebranishlarida chiqarib yuboradi."
   },
   {
     q: "Yangi boshlovchilar pul yo'qotishining asosiy sababi…",
-    options: ["Yomon indikatorlar", "Intizom va risk-menejmentning yo'qligi", "Kichik depozit", "Noto'g'ri broker"],
-    correct: 1,
-    explain: "Na indikatorlar, na «maxfiy strategiya». O'z qoidalarini buzish tufayli yo'qotadi: katta xavf, stopsiz kirish, qaytarib olishga urinish, his-tuyg'u asosida savdo. Intizom har qanday strategiyadan muhimroq."
+    options: ["Grafikdagi indikatorlarni noto'g'ri tanlash", "Boshlang'ich depozitning juda kichikligi", "O'z qoidalari va risk chegarasini buzish", "Broker va spredni noto'g'ri tanlash"],
+    correct: 2,
+    explain: "Na indikatorlar, na «maxfiy strategiya». Pul o'z qoidalarini buzish tufayli yo'qotiladi: katta risk, stopsiz kirish, qaytarib olishga urinish, his-tuyg'u asosida savdo. Intizom har qanday strategiyadan muhimroq."
   }
 ];
 
@@ -337,5 +337,5 @@ window.addEventListener("DOMContentLoaded", showBest);
 - [Treyding psixologiyasi](../extras/psychology.md) — tilt, FOMO, qaytarib olish
 - [Pozitsiya kalkulyatori](position-calculator.md) — xavfdan lot qanday hisoblanadi
 - [WinRate × RR](winrate-rr-calculator.md) — nima uchun bog'liqlik muhim, Win Rate emas
-- [Kartochka trenajoyi](flashcards.md) — yodlash uchun 105 ta atama
+- [Kartochkalar trenajyori](flashcards.md) — yodlash uchun 104 ta atama
 - [Barbod bo'lish xavfi](risk-of-ruin.md) — Monte-Karlo: depozitni yo'qotish ehtimoli

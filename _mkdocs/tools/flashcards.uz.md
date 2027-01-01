@@ -266,7 +266,7 @@
     <select id="ftk-tag-select">
       <option value="all">Barcha kartochkalar (104)</option>
     </select>
-    <button class="ftk-btn-reset" id="ftk-reset-btn" title="Barcha kartochkalar bo'yicha progressni tiklash">Progressni tiklash</button>
+    <button class="ftk-btn-reset" id="ftk-reset-btn" title="Barcha kartochkalar bo'yicha progressni tozalash">Progressni tozalash</button>
   </div>
 
   <!-- Card area -->
@@ -297,7 +297,7 @@
   </div>
 
   <div class="ftk-empty" id="ftk-empty" style="display:none">
-    Bu mavzudagi barcha kartochkalar o'rganildi! Boshqa mavzuni tanlang yoki progressni tiklang.
+    Bu mavzudagi barcha kartochkalar o'rganildi! Boshqa mavzuni tanlang yoki unutmaslik uchun takrorlashda davom eting.
   </div>
 
 </div>
@@ -311,7 +311,7 @@
     {front:"Spread",back:"Ask va Bid o'rtasidagi farq. Har bir savdo uchun brokerga to'lov.",tags:["forex","basic"]},
     {front:"Bid",back:"Broker sizdan valyuta SOTIB OLADIGAN narx (siz sotadigan narx). Ask dan past.",tags:["forex","basic"]},
     {front:"Ask",back:"Broker sizga valyuta SOTADIGAN narx (siz sotib oladigan narx). Bid dan yuqori.",tags:["forex","basic"]},
-    {front:"Leverage",back:"Kredit richagi. 1:30 → $100 depozit $3 000 pozitsiya ochishga imkon beradi. Foyda ham, zarar ham oshadi.",tags:["forex","basic"]},
+    {front:"Leverage",back:"Kredit yelkasi. 1:30 → $100 depozit $3 000 pozitsiya ochishga imkon beradi. Foyda ham, zarar ham oshadi.",tags:["forex","basic"]},
     {front:"Margin",back:"Ochiq pozitsiya ostida muzlatilgan summa (garov sifatida).",tags:["forex","basic"]},
     {front:"Long",back:"Xarid. Narx oshishiga tikish.",tags:["forex","basic"]},
     {front:"Short",back:"Sotuv. Narx tushishiga tikish.",tags:["forex","basic"]},
@@ -354,7 +354,7 @@
     {front:"Divergence",back:"Narx va indikator o'rtasidagi tafovut: narx yangi ekstremal nuqtaga yetadi, indikator esa yo'q. Zaiflashuv signali.",tags:["technical","patterns"]},
     {front:"Head and Shoulders",back:"Bosh va yelkalar. Tepa burilish patterni: chap yelka → bosh (yuqoriroq) → o'ng yelka.",tags:["technical","patterns"]},
     {front:"Double Top",back:"Ikki tepa. Narx darajani ikki marta yorib o'tolmaydi, keyin pastga buriladi.",tags:["technical","patterns"]},
-    {front:"Triangle",back:"Uchburchak. Ko'tariluvchi = ko'pincha yuqoriga yorilib chiqadi. Tushuvchi = ko'pincha pastga. Simmetrik = oldindan aytib bo'lmaydi.",tags:["technical","patterns"]},
+    {front:"Triangle",back:"Uchburchak. Ko'tariluvchi = ko'pincha yuqoriga yorib o'tadi. Tushuvchi = ko'pincha pastga. Simmetrik = oldindan aytib bo'lmaydi.",tags:["technical","patterns"]},
     {front:"Flag",back:"Bayroq. Trend davomi patterni: kuchli impuls + qisqa konsolidatsiya.",tags:["technical","patterns"]},
     {front:"Fibonacci",back:"Orqaga chekinish darajalari: 23.6%, 38.2%, 50%, 61.8%, 78.6%. Orqaga chekinishda kirish zonalari sifatida ishlatiladi.",tags:["technical","levels"]},
     {front:"Risk Reward (R:R)",back:"Xavf va foyda nisbati. R:R 1:2 = $1 xavf uchun $2 foydaga mo'ljallash. Yangi boshlovchi uchun minimum: 1:1.5, maqsad: 1:2.",tags:["risk","basic"]},
@@ -376,7 +376,7 @@
     {front:"ECN Account",back:"Orderlarni to'g'ridan-to'g'ri bozorga chiqarish. Tor spread + komissiya. Tajribalilar uchun.",tags:["basic","broker"]},
     {front:"Market Order",back:"Joriy bozor narxida bajarilish uchun order.",tags:["basic","orders"]},
     {front:"Limit Order",back:"Joriy narxdan pastda sotib olish / yuqorida sotish uchun kechiktirilgan order.",tags:["basic","orders"]},
-    {front:"Stop Order",back:"Joriy narxdan yuqorida sotib olish / pastda sotish uchun kechiktirilgan order (yorib chiqish uchun).",tags:["basic","orders"]},
+    {front:"Stop Order",back:"Joriy narxdan yuqorida sotib olish / pastda sotish uchun kechiktirilgan order (yorib o'tish uchun).",tags:["basic","orders"]},
     {front:"Slippage",back:"Sirpanish. Haqiqiy bajarilish narxi kutilganidan farq qiladi. Ayniqsa yangiliklar paytida.",tags:["basic","orders"]},
     {front:"Liquidity",back:"Likvidlik. Narxni sezilarli o'zgartirmay sotib olish/sotish qanchalik oson.",tags:["basic","market"]},
     {front:"Volatility",back:"Volatillik. Davr uchun narx tebranishlarining amplitudasi.",tags:["basic","market"]},
@@ -452,6 +452,14 @@
     try { localStorage.setItem('ftk-flash-session', JSON.stringify(obj)); } catch(e) {}
   }
 
+  // Mahalliy sana: UTC bo'yicha Toshkentda yangi kun faqat soat 5 da boshlanardi.
+  function localDay(shift) {
+    var d = new Date();
+    d.setDate(d.getDate() + shift);
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' +
+      String(d.getDate()).padStart(2, '0');
+  }
+
   function getStreak() {
     var streak = 0;
     var lastDay = '';
@@ -459,15 +467,16 @@
       streak = parseInt(localStorage.getItem('ftk-flash-streak') || '0', 10);
       lastDay = localStorage.getItem('ftk-flash-lastday') || '';
     } catch(e) {}
+    // Oxirgi belgi bugun yoki kecha bo'lsagina seriya davom etadi.
+    if (lastDay !== localDay(0) && lastDay !== localDay(-1)) streak = 0;
     return {streak: streak, lastDay: lastDay};
   }
 
   function touchStreak() {
-    var today = new Date().toISOString().slice(0, 10);
+    var today = localDay(0);
     var s = getStreak();
     if (s.lastDay === today) return; // уже отметились сегодня
-    var yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
-    var newStreak = (s.lastDay === yesterday) ? s.streak + 1 : 1;
+    var newStreak = s.streak + 1;
     try {
       localStorage.setItem('ftk-flash-streak', String(newStreak));
       localStorage.setItem('ftk-flash-lastday', today);
@@ -544,6 +553,7 @@
   });
 
   var tagSelect = document.getElementById('ftk-tag-select');
+  tagSelect.options[0].textContent = tagSelect.options[0].textContent.replace(/\d+/, CARDS.length);
   Object.keys(tagSet).sort().forEach(function(t) {
     var count = CARDS.filter(function(c){ return c.tags.indexOf(t) !== -1; }).length;
     var opt = document.createElement('option');
@@ -575,7 +585,6 @@
   var elKnewBtn     = document.getElementById('ftk-knew-btn');
   var elDidntBtn    = document.getElementById('ftk-didnt-btn');
   var elEmpty       = document.getElementById('ftk-empty');
-  var elCardArea    = document.getElementById('ftk-card-area');
   var elLearnedCount= document.getElementById('ftk-learned-count');
   var elTotalCount  = document.getElementById('ftk-total-count');
   var elPct         = document.getElementById('ftk-pct');
@@ -614,6 +623,8 @@
       return getState(i).streak >= LEARNED_THRESHOLD;
     }).length;
     elRemaining.textContent = activeIndices.length - activeLearnedCount;
+    // To'plam o'rganildi: buni aytamiz, lekin kartochkalar takrorlash uchun qoladi.
+    elEmpty.style.display = activeLearnedCount === activeIndices.length ? 'block' : 'none';
 
     var s = getStreak();
     elStreakNum.textContent = s.streak;
@@ -623,17 +634,6 @@
 
   /* ─────────── показать карточку ─────────── */
   function showCard(idx) {
-    if (idx < 0) {
-      // пустой результат (все выучены в этой теме)
-      elCardArea.style.display = 'none';
-      document.getElementById('ftk-btn-row').style.display = 'none';
-      elEmpty.style.display = 'block';
-      return;
-    }
-    elCardArea.style.display = '';
-    document.getElementById('ftk-btn-row').style.display = '';
-    elEmpty.style.display = 'none';
-
     var card = CARDS[idx];
     var tagLabel = card.tags.map(function(t){ return tagLabelMap[t] || t; }).join(' · ');
     var s = getState(idx);
@@ -718,7 +718,7 @@
 
   /* ─────────── сброс прогресса ─────────── */
   document.getElementById('ftk-reset-btn').addEventListener('click', function() {
-    if (!confirm('Barcha kartochkalar progressini tiklashni xohlaysizmi? Bu brauzerdan barcha natijalarni o\'chiradi.')) return;
+    if (!confirm('Barcha kartochkalar progressini tozalaysizmi? Brauzerdagi barcha natijalar o\'chadi.')) return;
     for (var i = 0; i < CARDS.length; i++) {
       try { localStorage.removeItem(stateKey(i)); } catch(e) {}
     }

@@ -28,8 +28,9 @@ The home pair is EUR/USD, shown in bold.
 ## The answer turned out subtler than expected
 
 Honestly: I expected a collapse. It did not happen — **{{multipair.profitable}} pairs out of {{multipair.pairs}}
-stayed positive**. But on USD/JPY that means {{multipair.USDJPY.r}} over two years, which is
-zero, and the spread is not included. Only four pairs made a clear profit.
+stayed positive**. But on USD/JPY and AUD/USD that means {{multipair.USDJPY.r}} and {{multipair.AUDUSD.r}}
+over two years, which is almost zero, and the spread is not included. Only four
+pairs made a clear profit.
 
 But the sign is not the thing to look at. Look at four other things.
 

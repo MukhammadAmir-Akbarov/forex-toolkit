@@ -24,8 +24,8 @@ widgets: [roadmap-diag]
     "options": [
       "0.01 — verguldan keyingi ikkinchi belgi",
       "0.0001 — verguldan keyingi to'rtinchi belgi",
-      "Narxning bir sent harakati",
-      "Narxning 1% i"
+      "0.001 — verguldan keyingi uchinchi belgi",
+      "0.00001 — verguldan keyingi beshinchi belgi"
     ],
     "answer": 1
   },
@@ -33,20 +33,20 @@ widgets: [roadmap-diag]
     "level": 0,
     "q": "Spred — bu…",
     "options": [
-      "pul chiqarish uchun broker komissiyasi",
-      "pozitsiyani ertaga o'tkazish to'lovi",
-      "sotib olish (Ask) va sotish (Bid) narxi orasidagi farq",
-      "depozitni ko'paytiradigan richag"
+      "savdo ochish uchun broker komissiyasi",
+      "pozitsiyani tunda ushlab turish to'lovi",
+      "Ask va Bid narxlari orasidagi farq",
+      "kirish narxi va stop orasidagi masofa"
     ],
     "answer": 2
   },
   {
     "level": 0,
-    "q": "Depozit $1000, richag 1:100. Broker qanday hajmli pozitsiya ochishga ruxsat beradi?",
+    "q": "Depozit $1000, kredit yelkasi 1:100. Broker qanday hajmli pozitsiya ochishga ruxsat beradi?",
     "options": [
       "$100 000 gacha",
+      "$1 000 000 gacha",
       "$10 000 gacha",
-      "$1100 gacha",
       "$1000 gacha"
     ],
     "answer": 0
@@ -55,21 +55,21 @@ widgets: [roadmap-diag]
     "level": 0,
     "q": "Foreksdagi standart lot — bu…",
     "options": [
+      "bazaviy valyutaning 1000 birligi",
       "bazaviy valyutaning 10 000 birligi",
-      "bazaviy valyutaning 100 000 birligi",
-      "$100",
-      "1000 unsiya"
+      "har qanday juftlikda 100 000 dollar",
+      "bazaviy valyutaning 100 000 birligi"
     ],
-    "answer": 1
+    "answer": 3
   },
   {
     "level": 1,
     "q": "Ko'tarilish trendi — bu … seriyasi",
     "options": [
       "pastroq maksimumlar va minimumlar",
-      "bir xil o'lchamdagi shamlar",
+      "birorta ham korreksiyasiz o'suvchi shamlar",
       "yuqoriroq maksimumlar va minimumlar",
-      "o'sib boruvchi hajmlar"
+      "yuqoriroq maksimumlar va pastroq minimumlar"
     ],
     "answer": 2
   },
@@ -78,9 +78,9 @@ widgets: [roadmap-diag]
     "q": "Qo'llab-quvvatlash darajasi — narx ilgari … hudud",
     "options": [
       "to'xtab, yuqoriga burilgan",
-      "har doim yumaloq sonda turgan",
-      "tarixiy maksimum qo'ygan",
-      "indikatorni kesib o'tgan"
+      "to'xtab, pastga burilgan",
+      "to'xtamasdan tez o'tib ketgan",
+      "oldingi maksimumni yorib o'tib, tezlashgan"
     ],
     "answer": 0
   },
@@ -88,10 +88,10 @@ widgets: [roadmap-diag]
     "level": 1,
     "q": "Narx o'sib borayotgan EMA 50 dan yuqorida. Bu odatda qanday o'qiladi?",
     "options": [
-      "Ayiq fon — sotish izlanadi",
-      "Buqa fon — sotib olish ustuvor",
-      "Kafolatlangan flet",
-      "Darhol sotish signali"
+      "Ayiq foni: sotish ustuvor",
+      "Buqa foni: sotib olish ustuvor",
+      "Flet: narx o'rtacha chiziqqa qaytadi",
+      "Qizib ketgan: EMA 50 dan sotish vaqti"
     ],
     "answer": 1
   },
@@ -99,21 +99,21 @@ widgets: [roadmap-diag]
     "level": 1,
     "q": "Qo'llab-quvvatlash darajasida uzun pastki fitilli sham ko'pincha nimani bildiradi?",
     "options": [
-      "sotuvchilar bozorni to'liq nazorat qiladi",
-      "hajm bozordan ketgan",
+      "bozorni sotuvchilar nazorat qilmoqda",
+      "daraja yorib o'tildi, narx pastroqqa ketadi",
       "xaridorlar pasayishni to'xtatgan",
-      "tez orada gep bo'ladi"
+      "bozorda deyarli hajm qolmagan"
     ],
     "answer": 2
   },
   {
     "level": 2,
-    "q": "Bitim uchun 1% xavfda ketma-ket o'n ta zarar taxminan qanchasini oladi?",
+    "q": "Bitim uchun 1% riskda ketma-ket o'n ta zarar taxminan qanchasini oladi?",
     "options": [
-      "butun hisobni",
-      "hisobning yarmi",
+      "hisobning taxminan 50% i",
+      "hisobning taxminan 20% i",
       "hisobning taxminan 10% i",
-      "hisobning aynan 1% i"
+      "hisobning taxminan 1% i"
     ],
     "answer": 2
   },
@@ -132,10 +132,10 @@ widgets: [roadmap-diag]
     "level": 2,
     "q": "Treydingdagi FOMO — bu…",
     "options": [
-      "harakatni o'tkazib yuborish qo'rquvi, signalsiz kirish",
-      "kechiktirilgan order turi",
-      "tungi pozitsiya to'lovi",
-      "broker ochko'zligi"
+      "harakatni o'tkazib yuborish qo'rquvi",
+      "zararli savdoni yopish qo'rquvi",
+      "zararni darhol qaytarib olish istagi",
+      "foydani juda erta yopish odati"
     ],
     "answer": 0
   },
@@ -143,10 +143,10 @@ widgets: [roadmap-diag]
     "level": 2,
     "q": "Savdo rejasi nima uchun kerak?",
     "options": [
-      "Brokerni hayratda qoldirish uchun",
-      "Qarorlar bitimdan oldin, hissiyotda emas, qabul qilinishi uchun",
-      "Kamroq soliq to'lash uchun",
-      "Yangiliklarni taxmin qilish uchun"
+      "Narx yo'nalishini aniqroq topish uchun",
+      "Qarorni savdodan oldin qabul qilish uchun",
+      "Har bir savdo foydada yopilishi uchun",
+      "Foydadan keyin lotni dadilroq oshirish uchun"
     ],
     "answer": 1
   },
@@ -154,10 +154,10 @@ widgets: [roadmap-diag]
     "level": 3,
     "q": "Bektest — bu…",
     "options": [
-      "demo hisobda savdo",
-      "strategiya qoidalarini tarixiy ma'lumotlarda tekshirish",
-      "maksimal foyda uchun parametrlarni sozlash",
-      "real hisobda mikrolot bilan savdo"
+      "demo hisobda qoidalar bo'yicha savdo qilish",
+      "qoidalarni tarixiy ma'lumotlarda tekshirish",
+      "real hisobda mikrolot bilan savdo qilish",
+      "parametrlarni eng yaxshi natijaga moslash"
     ],
     "answer": 1
   },
@@ -165,10 +165,10 @@ widgets: [roadmap-diag]
     "level": 3,
     "q": "Nega bektestdagi «ideal» parametrlar xavfli?",
     "options": [
-      "Broker ularni taqiqlaydi",
-      "Ular o'tmishga moslangan va kelajakda ishlamasligi mumkin",
-      "Spred ularni buzadi",
-      "Ular terminal xotirasini ko'p egallaydi"
+      "Broker ularni ko'rib, sizga qarshi savdo qiladi",
+      "Ular o'tgan ma'lumotlarga moslangan",
+      "Realda ular kattaroq depozit talab qiladi",
+      "Ular aynan bir oyda eskiradi"
     ],
     "answer": 1
   },
@@ -176,10 +176,10 @@ widgets: [roadmap-diag]
     "level": 3,
     "q": "Real hisobdan oldin nega 50+ demo bitim kerak?",
     "options": [
-      "Strategiyani besh bitim bilan emas, statistika bilan baholash uchun",
-      "Terminalni «qizdirish» uchun",
-      "Bu brokerlarning talabi",
-      "Richagni oshirish uchun"
+      "Strategiya bo'yicha statistika yig'ish uchun",
+      "Broker real hisobga ruxsat berishi uchun",
+      "Katta kredit yelkasiga ko'nikish uchun",
+      "Birorta ham zarar bermaydigan sozlamani topish uchun"
     ],
     "answer": 0
   },
@@ -187,10 +187,10 @@ widgets: [roadmap-diag]
     "level": 3,
     "q": "Qanday birinchi strategiya to'g'ri?",
     "options": [
-      "Ishonchlilik uchun o'n indikatorli",
-      "Pullik signal chatidan olingan",
-      "Martingejl — har qanday zararni qaytaradi",
-      "Kirish, stop va chiqishning aniq yozma qoidalari bilan"
+      "Ishonchlilik uchun o'nta indikatorlisi",
+      "Win rate'i yuqori pullik chatdan olingani",
+      "Har zarardan keyin lotni ikki karra oshiradigani",
+      "Kirish va chiqish qoidalari yozma bo'lgani"
     ],
     "answer": 3
   },
@@ -199,9 +199,9 @@ widgets: [roadmap-diag]
     "q": "Savdo jurnali nima uchun yuritiladi?",
     "options": [
       "Takrorlanadigan xatolarni topish uchun",
-      "Faqat soliq hisoboti uchun",
-      "Chiroyli skrinshotlar uchun",
-      "Signallarni sotish uchun"
+      "Soliq idorasiga ko'rsatish uchun",
+      "Yaxshi kirish nuqtalarini eslab qolish uchun",
+      "Oylik umumiy foydani ko'rish uchun"
     ],
     "answer": 0
   },
@@ -209,10 +209,10 @@ widgets: [roadmap-diag]
     "level": 4,
     "q": "WinRate 40%, o'rtacha RR 1:2. Bu qanday tizim?",
     "options": [
+      "Zararli: bitimiga −0.2R",
+      "Nolga teng: foyda zararga teng",
       "Zararli: g'alabalar yarmidan kam",
-      "Nolga teng",
-      "Hech narsa deyib bo'lmaydi",
-      "Foydali: bitimiga +0.2R kutilma"
+      "Foydali: bitimiga +0.2R"
     ],
     "answer": 3
   },
@@ -220,10 +220,10 @@ widgets: [roadmap-diag]
     "level": 4,
     "q": "Nega o'rtacha R bitta bitim natijasidan muhimroq?",
     "options": [
-      "Bitta bitim — shovqin, seriya tizimni ko'rsatadi",
-      "Shunday hisoblash tezroq",
-      "Jurnal shuni talab qiladi",
-      "Stoplar qisqaradi"
+      "Seriya tizimni ko'rsatadi, bitta bitim — shovqin",
+      "O'rtacha R doim bitta bitimdan yuqori bo'ladi",
+      "Broker marjangizni shu bo'yicha hisoblaydi",
+      "U narx keyin qayerga borishini ko'rsatadi"
     ],
     "answer": 0
   },
@@ -231,12 +231,12 @@ widgets: [roadmap-diag]
     "level": 4,
     "q": "Xuddi shu xato jurnalda uchinchi marta takrorlandi. Nimani o'zgartirish kerak?",
     "options": [
-      "Jarayon va chek-listni, «ehtiyotkorroq bo'lishga harakat» emas",
-      "Qoplash uchun xavfni oshirish",
-      "Valyuta juftligini almashtirish",
-      "O'qishni tashlash — meniki emas"
+      "Riskni: zararni qaytarish uchun oshirish",
+      "Valyuta juftligini: bunisida chiqmayapti",
+      "Strategiyani: u endi ishlamayotgani aniq",
+      "Chek-listni: shu xatoga tekshiruv qo'shish"
     ],
-    "answer": 0
+    "answer": 3
   }
 ]
 </script>
@@ -273,7 +273,7 @@ widgets: [roadmap-diag]
       </div>
       <p class="fx-rm__goal">Foreks nima ekanini tushunish va u sizga to'g'ri kelishini tekshirish.</p>
       <div class="fx-rm__tags">
-        <span class="fx-rm__tag">Pips · Lot · Spred · Richag</span>
+        <span class="fx-rm__tag">Pips · Lot · Spred · Kredit yelkasi</span>
         <a href="../КАК-ПОЛЬЗОВАТЬСЯ/" class="fx-rm__tag">Qanday foydalanish →</a>
       </div>
     </div>
@@ -429,7 +429,7 @@ widgets: [roadmap-diag]
 
 ### ✅ Nazorat nuqtasi
 
-- [ ] Men **pips**, **lot**, **spred**, **richag** nima ekanini bilaman
+- [ ] Men **pips**, **lot**, **spred**, **kredit yelkasi** nima ekanini bilaman
 - [ ] **Forexda 74-89% pul yo'qotishini** tushunaman
 - [ ] Tayyorlik testi **> 50%** ko'rsatdi
 - [ ] Python o'rnatgan bo'lsam: u **ishlaydi**, `pytest` o'tadi
@@ -598,7 +598,7 @@ widgets: [roadmap-diag]
 - [ ] Jurnalda **30+ real savdo**
 - [ ] Hech bir savdoda **1% xavfdan oshmadim**, odatda 0.5% ni saqladim
 - [ ] Balans **15% dan ortiq tushmadi**
-- [ ] Hissiy qarorlarsiz **prosadkaga chiday olaman**
+- [ ] Hissiy qarorlarsiz **cho'kishga chiday olaman**
 
 ---
 

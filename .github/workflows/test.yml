@@ -46,7 +46,8 @@ jobs:
       - name: Install
         run: |
           python -m pip install --upgrade pip
-          pip install -e ".[dev]"
+          # docs — чтобы тесты книги (PDF/DOCX) здесь не пропускались
+          pip install -e ".[dev,docs]"
       - name: pytest with coverage threshold
         # Покрытие меряется по пакету forex_toolkit (см. pyproject [tool.coverage]),
         # фактически ~98%. Порог можно только повышать.
@@ -237,5 +238,16 @@ jobs:
           pip install -e ".[dev,e2e]"
       - name: Install Chromium for Playwright
         run: python -m playwright install --with-deps chromium
+      - name: Install axe-core (доступность открытых экранов)
+        run: npm ci --ignore-scripts
       - name: Run browser tests (собирает сайт, сверяет виджеты с tools/)
+        env:
+          FTK_SCREENS: screens
         run: pytest tests_e2e/ -q
+      - name: Снимки открытых экранов
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: screens
+          path: screens
+          if-no-files-found: ignore

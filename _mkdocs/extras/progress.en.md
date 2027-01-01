@@ -438,30 +438,32 @@ function ftkSetDone(id, val) {
 }
 
 /* ── STREAK ─────────────────────────────────────────────────── */
-function ftkGetStreak() {
-  return parseInt(ftkGet('progress-streak') || '0', 10);
+// Local date YYYY-MM-DD: in UTC the new day in Tashkent would only start at 5 am.
+function ftkLocalDay(shift) {
+  var d = new Date();
+  d.setDate(d.getDate() + shift);
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' +
+    String(d.getDate()).padStart(2, '0');
 }
 function ftkGetLastDay() {
   return ftkGet('progress-lastday') || '';
 }
+// A broken streak is zero, not the last number.
+function ftkGetStreak() {
+  var last = ftkGetLastDay();
+  if (last !== ftkLocalDay(0) && last !== ftkLocalDay(-1)) return 0;
+  return parseInt(ftkGet('progress-streak') || '0', 10);
+}
 
 function ftkMarkDay() {
-  var today = new Date().toISOString().slice(0, 10); // YYYY-MM-DD
-  var last  = ftkGetLastDay();
-  var streak = ftkGetStreak();
+  var today = ftkLocalDay(0);
 
-  if (last === today) {
+  if (ftkGetLastDay() === today) {
     ftkShowToast('Already marked today. Come back tomorrow!');
     return;
   }
 
-  var yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
-  if (last === yesterday) {
-    streak = streak + 1;
-  } else {
-    streak = 1; // streak broken or first time
-  }
-
+  var streak = ftkGetStreak() + 1;
   ftkSet('progress-streak', String(streak));
   ftkSet('progress-lastday', today);
   ftkRender();
@@ -490,23 +492,18 @@ function ftkRender() {
   document.getElementById('ftk-bar-pct-txt').textContent = done + ' / ' + FTK_TOTAL;
 
   // Streak
-  var streak = ftkGetStreak();
-  var last   = ftkGetLastDay();
-  document.getElementById('ftk-streak').textContent = streak;
+  var last = ftkGetLastDay();
+  document.getElementById('ftk-streak').textContent = ftkGetStreak();
 
-  var today = new Date().toISOString().slice(0, 10);
   var streakMsg;
-  if (last === today) {
+  if (last === ftkLocalDay(0)) {
     streakMsg = 'Already marked today. Great work!';
-  } else if (streak === 0) {
+  } else if (!last) {
     streakMsg = 'Click "Mark Today" to start your streak.';
+  } else if (last === ftkLocalDay(-1)) {
+    streakMsg = 'Don\'t forget to mark today or your streak will reset!';
   } else {
-    var yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
-    if (last === yesterday) {
-      streakMsg = 'Don\'t forget to mark today or your streak will reset!';
-    } else {
-      streakMsg = 'Streak broken. Start fresh — click "Mark Today".';
-    }
+    streakMsg = 'Streak broken. Start fresh — click "Mark Today".';
   }
   document.getElementById('ftk-streak-msg').textContent = streakMsg;
 

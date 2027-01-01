@@ -6,7 +6,7 @@ widgets: [journal]
 
 !!! abstract "Bu vosita nima qiladi"
     CSV jurnal yoki MT5 HTML hisobotini yuklang — brauzer Win Rate, Profit Factor, P&L, jami R,
-    maksimal pasayish va intizomni hisoblaydi. Savdolarni sana, juftlik,
+    maksimal cho'kish va intizomni hisoblaydi. Savdolarni sana, juftlik,
     yo'nalish va qoidalarga rioya bo'yicha filtrlash mumkin.
 
     «Savdodan oldin» ekranidagi rejalar bu yerda avtomatik ko'rinadi. Ularni
@@ -73,7 +73,7 @@ forex-journal import-mt5 report.html --out journal/mt5-trades.csv
       <div class="journal-card"><div class="journal-card-label">Profit Factor</div><div class="journal-card-value" id="journal-m-pf">0</div></div>
       <div class="journal-card"><div class="journal-card-label">Sof P&L</div><div class="journal-card-value" id="journal-m-pnl">$0</div></div>
       <div class="journal-card"><div class="journal-card-label">Jami R</div><div class="journal-card-value" id="journal-m-r">0R</div></div>
-      <div class="journal-card"><div class="journal-card-label">Maks. pasayish</div><div class="journal-card-value" id="journal-m-dd">$0</div></div>
+      <div class="journal-card"><div class="journal-card-label">Maks. cho'kish</div><div class="journal-card-value" id="journal-m-dd">$0</div></div>
       <div class="journal-card"><div class="journal-card-label">Qoidaga rioya</div><div class="journal-card-value" id="journal-m-discipline">0%</div></div>
       <div class="journal-card"><div class="journal-card-label">Ko'rsatildi</div><div class="journal-card-value" id="journal-m-filtered">0 / 0</div></div>
     </div>
@@ -133,7 +133,7 @@ id,date,time,pair,direction,setup,risk_usd,result_usd,result_r,outcome,followed_
 - **Win Rate** faqat Win/Loss bo'yicha hisoblanadi; break-even foizni buzmaydi.
 - **Profit Factor** = jami foyda / jami zarar.
 - **Jami R** `result_r` dan olinadi; maydon bo'lmasa, `result_usd / risk_usd`.
-- **Maksimal pasayish** — equity oldingi cho'qqidan eng chuqur tushgan masofa.
+- **Maksimal cho'kish (drawdown)** — equity oldingi cho'qqidan eng chuqur tushgan masofa.
 - **Qoidaga rioya** — maydon to'ldirilgan savdolardagi `yes` ulushi.
 
 Ishonchli xulosa uchun bitta strategiyada kamida **30 ta savdo** to'plang.
@@ -143,7 +143,7 @@ Ishonchli xulosa uchun bitta strategiyada kamida **30 ta savdo** to'plang.
 Tanlangan strategiya versiyasi har bir savdo rejasi bilan saqlanadi. Qoidalar
 o'zgarsa yangi versiya yaratiladi, shu sabab turli tajribalar statistikasi
 aralashmaydi. Maqsadli savdolar soniga yetgach laboratoriya expectancy, intizom,
-pasayish va jami R ni ko'rsatadi.
+cho'kish va jami R ni ko'rsatadi.
 
 Yopilgan savdolardagi xatolar lokal mashqlar navbatini avtomatik yaratadi:
 stopni ko'chirish, FOMO va qoida buzilishi Replay uchun 10 ta mashq vazifasiga

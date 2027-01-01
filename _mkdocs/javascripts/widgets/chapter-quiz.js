@@ -64,7 +64,7 @@
       cabinet: "All your progress is in the dashboard →"
     },
     uz: {
-      title: "O'zingni sinash: bob bo'yicha 3 ta savol",
+      title: "O'zingizni sinang: bob bo'yicha 3 ta savol",
       start: "▶ Viktorinani boshlash",
       counter: function (i, n) { return i + " / " + n + " savol"; },
       next: "Keyingi",

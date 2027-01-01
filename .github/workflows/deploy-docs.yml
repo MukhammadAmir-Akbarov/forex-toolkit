@@ -7,6 +7,8 @@ on:
       - "_mkdocs/**"
       - "hooks/**"
       - "overrides/**"
+      - "includes/**"
+      - "forex_toolkit/**"
       - "mkdocs.yml"
       - ".github/workflows/deploy-docs.yml"
   workflow_dispatch:

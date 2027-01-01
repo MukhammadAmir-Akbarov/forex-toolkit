@@ -28,8 +28,9 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass, field
 
-# Ставка НДФЛ для резидента Узбекистана, проверено 2026-08-05 по сообщениям
-# Налогового комитета. Меняется — правь здесь и в _mkdocs/uz/tax-calculator.md.
+# Ставка НДФЛ для резидента Узбекистана, проверено 2027-01-01 по Налоговому
+# кодексу, ст. 381 (lex.uz/docs/4674893). Меняется — правь здесь и в
+# _mkdocs/uz/tax-calculator.md.
 DEFAULT_RATE = 0.12
 
 # Срок подачи декларации за прошедший год.

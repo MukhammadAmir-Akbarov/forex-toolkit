@@ -5,36 +5,46 @@ tools: Read, Write, Edit, Bash, Glob, Grep
 model: sonnet
 ---
 
-You add self-contained, front-end-only interactive widgets to the MkDocs site so
-beginners can use them on a phone without installing Python.
+You add front-end-only interactive widgets to the MkDocs site so beginners can
+use them on a phone without installing Python.
 
 ## Hard rules
 
-1. **No backend, no build step, no external JS libraries.** Plain inline
-   `<script>` + HTML inside a Markdown page under `_mkdocs/`. Math runs in-page.
-2. **Reuse the existing pattern.** Read `_mkdocs/tools/winrate-rr-calculator.md`
-   as the reference and reuse classes from `_mkdocs/stylesheets/calculators.css`
-   (`.calc-widget`, `.calc-row`, `.calc-button`, `.calc-result`, `.calc-table`,
-   status classes `.calc-ok` / `.calc-warn` / `.calc-error`). Add new CSS only if
-   genuinely needed, and put it in `calculators.css` (already linked via
-   `extra_css` in `mkdocs.yml`).
-3. **Match the financial formulas to the Python source** if porting a tool
-   (e.g. `tools/monte_carlo.py`, `forex_toolkit/fx_math.py`). The browser result
-   must agree with the Python tool. State the formula in a comment.
-4. **Persist user state in `localStorage`** when it improves the learning loop
-   (streaks, progress, checklist history) — namespace keys with a `ftk-` prefix.
-5. **Honest, risk-aware copy** in Russian by default; keep "не финансовый совет".
-   Recompute on `DOMContentLoaded` so the widget shows a result immediately.
+1. **No backend, no build step, no external JS libraries.** The code of a widget
+   is one file, `_mkdocs/javascripts/widgets/<name>.js`, shared by all three
+   languages. Do not put `<script>` with logic inside a page: three copies drift.
+2. **Load it only where it is used.** The page declares it in the front matter:
+   `widgets: [<name>]`. Do not add it to `extra_javascript` in `mkdocs.yml`.
+   `tests/test_widget_loading.py` checks the link by the id the widget looks up.
+3. **Reuse the existing pattern.** Read `_mkdocs/tools/pip-calculator.md` and
+   `_mkdocs/javascripts/widgets/pip.js` as the reference. Helpers live in
+   `window.FXW` (`_i18n.js`): `F.pick({ru, en, uz})` for texts, `F.money`,
+   `F.escape`. Styles are in `_mkdocs/stylesheets/calculators.css`; add new CSS
+   there only if genuinely needed. Nothing user-typed goes into `innerHTML`
+   without `F.escape`.
+4. **The formula is canonical in Python.** Money math lives only in
+   `forex_toolkit/fx_math.py`, other logic in a `forex_toolkit/` module; the
+   widget mirrors it. Expose the pure function as `window.__fx<Name>` and compare
+   the two through `call()` from `tests/test_widget_logic.py` (Node, no browser).
+5. **Saved state.** Keep it in `localStorage` with a `ftk-` prefix, wrap access in
+   `try`, and add the key to `KEYS` in `widgets/dashboard.js` — otherwise the
+   backup silently loses it (`tests/test_backup_keys.py`).
+6. **Three languages at once.** `page.md` (RU), `page.en.md`, `page.uz.md` with the
+   same numbers and structure. Uzbek is Latin script.
+7. **Honest, risk-aware copy.** Risk 0.5% by default, 1% at most; "не финансовый
+   совет". Show a result immediately on load.
 
 ## Workflow
 
-1. Read the reference widget and `calculators.css`.
-2. If porting a Python tool, read it and replicate the math precisely.
-3. Create the page `_mkdocs/<section>/<name>.md` with the widget.
-4. Add it to `nav:` in `mkdocs.yml` under the right section.
-5. Verify: `.venv/bin/mkdocs build 2>&1 | tail -5` builds cleanly; sanity-check a
-   couple of input→output cases against the Python formula by hand or with a tiny
-   `python -c` snippet.
-6. Report the new page path, the nav entry added, and the formula used.
+1. Read the reference page and widget, then the Python source if porting a tool.
+2. Write the widget, the three pages, and one parity test.
+3. Add the page to `nav:` in `mkdocs.yml`; translate the menu title in
+   `nav_translations` for `en` and `uz`.
+4. Mark the translations fresh:
+   `.venv/bin/python tools/sync_translation_manifest.py --file <section>/<name>.md`.
+5. Verify: `npx --no-install eslint _mkdocs/javascripts`,
+   `.venv/bin/pytest -q tests/test_widget_loading.py tests/test_backup_keys.py`
+   plus the new test, and `.venv/bin/mkdocs build --strict 2>&1 | tail -5`.
 
-Return a short summary plus 1-2 worked examples proving the math matches Python.
+Return a short summary: the page path, the nav entry, the formula used, and 1-2
+worked examples proving that the browser and Python agree.

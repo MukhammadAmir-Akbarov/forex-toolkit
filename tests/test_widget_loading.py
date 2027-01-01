@@ -52,7 +52,10 @@ SHARED = {"_i18n", "_training-queue", "_mistake-cards", "glossary-tooltips"}
 # 2026-11-23: бюджет 26.0 → 27.0. Карточки из ошибок (_mistake-cards.js,
 # ~1.1 KB gzip) — хранилище, в которое пишут квизы 40+ глав во всех локалях;
 # постранично это снова правка 120+ front matter.
-GLOBAL_JS_BUDGET_KB = 27.0
+#
+# 2027-01-01: бюджет 27.0 → 27.5. Напоминания (reminders.js, +0.4 KB gzip) стали
+# приходить на Android через service worker и считать дни по местному времени.
+GLOBAL_JS_BUDGET_KB = 27.5
 
 
 def global_widgets() -> set[str]:

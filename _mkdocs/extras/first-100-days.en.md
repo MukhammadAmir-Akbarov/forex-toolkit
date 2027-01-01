@@ -67,12 +67,12 @@
 - [ ] Print and sign it
 
 ### Day 13
-- [ ] Run `tools/position_calculator.py`
+- [ ] Open the [position calculator](../tools/position-calculator.md)
 - [ ] Practice: "with $1000 and 0.5% risk, how many lots on EUR/USD with a 25-pip stop?"
 
 ### Day 14 (rest day)
 - [ ] Re-read your Trading Plan
-- [ ] Install Anki, import `extras/anki-cards.csv`
+- [ ] Open the [term flashcards](../tools/flashcards.md) and go through the first 10. If you use Anki, download the deck there with the button under the card
 
 ---
 
@@ -81,7 +81,7 @@
 ### Days 15–21
 - [ ] Read `docs/technical-analysis.md` in full
 - [ ] Study charts **carefully**
-- [ ] Do Anki cards every day for 15 minutes
+- [ ] Review the flashcards every day for 15 minutes
 
 ### Day 22
 - [ ] Read `docs/strategy-details.md`
@@ -109,7 +109,7 @@
 **Every day:**
 1. Launch MT5
 2. Review H4 and H1 on EUR/USD
-3. Check the Forex Factory calendar (`tools/news_scraper.py`)
+3. Check the news calendar on [Forex Factory](https://www.forexfactory.com/calendar)
 4. If there is a setup → **checklist** → calculator → trade
 5. If there is none — **do not trade**
 6. After each closed trade — journal entry
@@ -131,7 +131,7 @@
 
 ### Days 51–57
 - [ ] **No trading this week.** Analysis only.
-- [ ] Run `tools/journal_dashboard.py` — review metrics
+- [ ] Load your journal into the [web journal](../journal/web-journal.md) — review metrics
 - [ ] Open `journal/mistakes-log.md` — write out **5 main mistakes**
 - [ ] For each mistake — a **systemic solution** (not "I'll try harder")
 - [ ] Re-read `extras/psychology.md` — which patterns do I recognise in myself?
@@ -169,13 +169,16 @@
 
 ## 🎓 Week 13: Final Analysis + Expansion
 
+> The commands below are for those who have [installed the project on their computer](../КАК-ПОЛЬЗОВАТЬСЯ.md) (section 5). Without it, the web journal is enough.
+
 ### Days 85–91
-- [ ] Run `journal/monthly_report.py` — review the report
+- [ ] Build the monthly report: `.venv/bin/python journal/monthly_report.py --month 2026-05` (use your own month)
 - [ ] Compare with the first 30 trades — is there progress?
 - [ ] Read `journal/demo-vs-real-comparison.md` (preparing for live)
 
 ### Days 92–95
-- [ ] Run `bot/backtest.py --csv data/EURUSD_1h.csv` — review backtest on real data
+- [ ] Download the history: `.venv/bin/python advanced/data_downloader.py --symbol EURUSD`
+- [ ] Review the backtest on real data: `.venv/bin/python bot/backtest.py --csv data/EURUSD_1h.csv --spread-pips 2`
 - [ ] **Compare** with my results — better or worse?
 - [ ] If worse than the backtest — why?
 

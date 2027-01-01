@@ -12,7 +12,7 @@ widgets: [_pip-math, margin]
 ## Formula
 
 ```
-Marja ($)          =  Lotlar × Kontrakt × Asosiy valyutaning USD kursi / Richak
+Marja ($)          =  Lotlar × Kontrakt × Asosiy valyutaning USD kursi / Kredit yelkasi
 Foydalanish (%)    =  Marja / Depozit × 100
 
 Kontrakt = 100 000 (standart lot), oltinda — 100 unsiya
@@ -20,7 +20,7 @@ Kontrakt = 100 000 (standart lot), oltinda — 100 unsiya
 
 Asosiy valyuta — juftlikdagi birinchi valyuta, garov aynan undan olinadi:
 
-| Juftlik | Asosiy valyutaning USD kursi | 0.01 lot, richak 1:30 |
+| Juftlik | Asosiy valyutaning USD kursi | 0.01 lot, kredit yelkasi 1:30 |
 |---|---|---|
 | EUR/USD, narx 1.08 | juftlik narxi: 1.08 | 1 000 € = $1 080 → **$36.00** |
 | USD/JPY, narx 150 | 1 (bu dollarning o'zi) | $1 000 → **$33.33** |
@@ -157,7 +157,7 @@ Asosiy valyuta — juftlikdagi birinchi valyuta, garov aynan undan olinadi:
     <span class="mc-meta">Broker terminalidagi Ask narxi.</span>
   </label>
   <label>
-    Richak (1:X)
+    Kredit yelkasi, leverage (1:X)
     <select id="mc-leverage">
       <option value="10">1:10</option>
       <option value="20">1:20</option>
@@ -207,7 +207,7 @@ Asosiy valyuta — juftlikdagi birinchi valyuta, garov aynan undan olinadi:
     <div class="mc-result-row"><span>Balans</span><span id="mc-out-deposit">—</span></div>
     <div class="mc-result-row"><span>Lotlar</span><span id="mc-out-lots">—</span></div>
     <div class="mc-result-row"><span>Juftlik narxi</span><span id="mc-out-price">—</span></div>
-    <div class="mc-result-row"><span>Richak</span><span id="mc-out-leverage">—</span></div>
+    <div class="mc-result-row"><span>Kredit yelkasi</span><span id="mc-out-leverage">—</span></div>
     <div class="mc-result-row"><span>Kontrakt hajmi</span><span id="mc-out-contract">—</span></div>
     <div class="mc-result-row"><span>Talab qilinadigan marja</span><span id="mc-out-margin">—</span></div>
     <div class="mc-result-row"><span>Erkin marja</span><span id="mc-out-free">—</span></div>
@@ -262,7 +262,7 @@ Boshlang'ich sharoitlar:
 - Depozit: **$1 000**
 - Juftlik: **EUR/USD**, narxi **1.0800**
 - Hajm: **0.01 lot** (mikrolot)
-- Richak: **1:30**
+- Kredit yelkasi: **1:30**
 
 ```
 Marja = 0.01 × 100 000 × 1.0800 / 30 = $36.00
@@ -285,7 +285,7 @@ Yuqoridagi kalkulyator bir xil natija beradi: **$36.00**. Bu Python vositasi nat
 1. **Balans** — joriy hisob balansi USD da.
 2. **Lotlar** — ochmoqchi bo'lgan pozitsiya hajmi.
 3. **Narx** — terminaldan joriy Ask narxi.
-4. **Richak** — hisobingizning richagi (brokerda tekshirib oling; Yevropada 1:30 keng tarqalgan).
+4. **Kredit yelkasi** — hisobingizdagi nisbat (brokerda tekshirib oling; Yevropada 1:30 keng tarqalgan).
 5. **Lot turi** — ko'pchilik forex brokerlar uchun standart lot.
 
 **Marja foydalanishiga** alohida e'tibor bering:

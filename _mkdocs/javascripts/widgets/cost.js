@@ -60,7 +60,7 @@
       },
     },
     uz: {
-      pips: " punkt",
+      pips: " pips",
       perTrade: " / savdo",
       errDeposit: "Balans 0 dan katta bo'lishi kerak.",
       errLots: "Lotlar 0 dan katta bo'lishi kerak.",
@@ -69,10 +69,10 @@
         return "ℹ️ Svop musbat — tunga olib o'tganingiz uchun sizga to'lashadi (savdoga " + m + "). Bu xarajatni kamaytiradi.";
       },
       beHigh: function (p) {
-        return "⚠️ Zarar ko'rmaslik nuqtasi " + p + " — savdo xarajati yuqori. Qisqa teyklarda u foydaning katta qismini yeydi.";
+        return "⚠️ Zarar ko'rmaslik nuqtasi " + p + " — savdo xarajati yuqori. Maqsad yaqin bo'lsa, u foydaning katta qismini yeydi.";
       },
       overDanger: function (p) {
-        return "⛔ Yillik xarajat = depozitning " + p + " qismi. Bu juda ko'p — klassik overtrading. Kamroq va kattaroq teyk bilan savdo qiling.";
+        return "⛔ Yillik xarajat = depozitning " + p + " qismi. Bu juda ko'p — bu ortiqcha savdo (overtrading) belgisi. Kamroq va uzoqroq maqsad bilan savdo qiling.";
       },
       overWarn: function (p) {
         return "⚠️ Yillik xarajat = depozitning " + p + " qismi. Sezilarli ulush — savdo chastotasi va spredlarni ko'rib chiqing.";

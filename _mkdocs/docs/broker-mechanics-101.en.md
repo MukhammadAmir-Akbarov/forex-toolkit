@@ -225,8 +225,10 @@ If loss on position = $946 (from $1000 only $54 left)
 → Broker closes position by force
 ```
 
-!!! danger "Never open a position that uses more than 10% of your account as margin"
-    Rule: one position's margin ≤ 2–5% of deposit. Otherwise a few extreme moves → Stop Out.
+!!! danger "Keep the margin of all open positions within 20% of your account"
+    In the example above $108 of $1000 is in use, that is 10.8%: there is room. From 20 to 50% the load
+    is already high, above 50% is a direct road to Stop Out. But margin does not replace risk sizing:
+    work out the volume from the stop and a 0.5% risk per trade. Check yourself with the [margin calculator](../tools/margin-calculator.md).
 
 ---
 
@@ -290,10 +292,10 @@ Broker profit ≈ client losses (without going to market)
   {
     "q": "You hold a long EUR/USD: EUR rate 4.0%, USD rate 5.5%. What is the overnight swap?",
     "options": [
-      "Positive — you get credited",
-      "Negative — you pay",
-      "Always zero",
-      "It depends only on the broker's spread"
+      "Positive: the rate difference is credited",
+      "Negative: the rate difference is charged",
+      "Zero: the buy and the sell cancel out",
+      "Any: the broker sets it through the spread"
     ],
     "answer": 1,
     "explain": "You hold the lower-rate currency (4.0%) and borrowed the higher-rate one (5.5%) — you pay the difference. A short EUR/USD would earn a positive swap."

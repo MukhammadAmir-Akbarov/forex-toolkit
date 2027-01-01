@@ -1,223 +1,323 @@
 [
  {
   "term": "Ask",
-  "short": "brokerning sizga valyuta sotish narxi (siz SOTIB OLADIGAN narx). Har doim Bid dan yuqori."
+  "short": "broker sizga valyuta sotadigan narx (SIZ shu narxda sotib olasiz). Har doim Bid dan yuqori."
  },
  {
-  "term": "Ascending",
-  "short": "o'suvchi, yuqoriga yo'nalgan. «Ascending triangle» = o'suvchi uchburchak."
- },
- {
-  "term": "Aussie",
-  "short": "AUD/USD juftligi uchun slenq so'z."
- },
- {
-  "term": "Bazis valyuta",
-  "short": "juftlikdagi birinchi valyuta. EUR/USD da bazis valyuta = EUR. Kurs 1 EUR necha USD ekanligini ko'rsatadi."
+  "term": "Asosiy valyuta",
+  "short": "juftlikdagi birinchi valyuta. EUR/USD da asosiy valyuta — EUR. Kurs 1 EUR necha USD turishini ko'rsatadi."
  },
  {
   "term": "Base currency",
-  "short": "juftlikdagi birinchi valyuta. EUR/USD da bazis valyuta = EUR. Kurs 1 EUR necha USD ekanligini ko'rsatadi."
+  "short": "juftlikdagi birinchi valyuta. EUR/USD da asosiy valyuta — EUR. Kurs 1 EUR necha USD turishini ko'rsatadi."
+ },
+ {
+  "term": "Aussie",
+  "short": "AUD/USD juftligining treyderlar orasidagi laqabi."
+ },
+ {
+  "term": "Ayiq bozori",
+  "short": "tushayotgan bozor. Ayiq panjasi bilan yuqoridan pastga uradi."
+ },
+ {
+  "term": "Bearish",
+  "short": "tushayotgan bozor. Ayiq panjasi bilan yuqoridan pastga uradi."
+ },
+ {
+  "term": "Barlar",
+  "short": "narxni ko'rsatishning boshqa usuli: ikkita «mo'ylovi» bor tik chiziq (chapdagisi ochilish, o'ngdagisi yopilish narxi). Shamlar bilan bir xil ma'lumot beradi."
  },
  {
   "term": "Bars",
-  "short": "narxning muqobil ko'rinishi: ikkita «mo'ylov» bilan vertikal chiziq (chapda ochilish, o'ngda yopilish). Shamlarning analogi."
+  "short": "narxni ko'rsatishning boshqa usuli: ikkita «mo'ylovi» bor tik chiziq (chapdagisi ochilish, o'ngdagisi yopilish narxi). Shamlar bilan bir xil ma'lumot beradi."
  },
  {
-  "term": "Break-even",
-  "short": "savdoni nol natijada yopish (komissiya hisobga olingan holda). Shuningdek: «stopni zararsizlikka siljitish» = 1R o'tgandan keyin SL ni kirish narxiga ko'chirish."
+  "term": "Bayroq",
+  "short": "trend davom etishini bildiruvchi pattern: kuchli impuls + qisqa konsolidatsiya."
  },
  {
-  "term": "zararsizlik",
-  "short": "savdoni nol natijada yopish (komissiya hisobga olingan holda). Shuningdek: «stopni zararsizlikka siljitish» = 1R o'tgandan keyin SL ni kirish narxiga ko'chirish."
+  "term": "Flag",
+  "short": "trend davom etishini bildiruvchi pattern: kuchli impuls + qisqa konsolidatsiya."
  },
  {
-  "term": "Bid",
-  "short": "brokerning sizdan valyuta sotib olish narxi (siz SOTADIGAN narx). Har doim Ask dan past."
- },
- {
-  "term": "Bullish",
-  "short": "o'suvchi bozor / kayfiyat. Ho'kiz shoxlarini yuqoriga ko'taradi."
+  "term": "Bektest",
+  "short": "strategiyani tarixiy ma'lumotlarda tekshirish."
  },
  {
   "term": "Backtest",
   "short": "strategiyani tarixiy ma'lumotlarda tekshirish."
  },
  {
-  "term": "Valyuta jufti",
-  "short": "bir-biriga nisbatan kotirovka qilinadigan ikki valyuta: EUR/USD, GBP/JPY va boshqalar."
+  "term": "Bid",
+  "short": "broker sizdan valyuta sotib oladigan narx (SIZ shu narxda sotasiz). Har doim Ask dan past."
  },
  {
-  "term": "Currency pair",
-  "short": "bir-biriga nisbatan kotirovka qilinadigan ikki valyuta: EUR/USD, GBP/JPY va boshqalar."
+  "term": "Bolg'a",
+  "short": "yuqoriga burilish patterni: tepasida kichik tana, pastida uzun soya."
  },
  {
-  "term": "Volatillik",
-  "short": "narx tebranishlarining amplitudasi. Yuqori volatillik = qisqa vaqt ichida katta harakatlar."
+  "term": "Hammer",
+  "short": "yuqoriga burilish patterni: tepasida kichik tana, pastida uzun soya."
  },
  {
-  "term": "Volatility",
-  "short": "narx tebranishlarining amplitudasi. Yuqori volatillik = qisqa vaqt ichida katta harakatlar."
- },
- {
-  "term": "Uptrend",
-  "short": "ketma-ket higher highs va higher lows."
- },
- {
-  "term": "O'suvchi trend",
-  "short": "ketma-ket higher highs va higher lows."
- },
- {
-  "term": "Win rate",
-  "short": "daromadli savdolar foizi. Yaxshi ko'rsatkich: R:R 1:2 da ≥ 40%."
- },
- {
-  "term": "Winrate",
-  "short": "daromadli savdolar foizi. Yaxshi ko'rsatkich: R:R 1:2 da ≥ 40%."
- },
- {
-  "term": "Gap",
-  "short": "bir shamning yopilishi va keyingisining ochilishi o'rtasidagi narx bo'shlig'i. Ko'pincha dushanbaning ochilishida sodir bo'ladi."
+  "term": "Bosh va yelkalar",
+  "short": "cho'qqidagi burilish patterni: chap yelka → bosh (balandroq) → o'ng yelka."
  },
  {
   "term": "Head & Shoulders",
-  "short": "tepa reversal patterni: chap elka → bosh (yuqoriroq) → o'ng elka."
+  "short": "cho'qqidagi burilish patterni: chap yelka → bosh (balandroq) → o'ng yelka."
  },
  {
-  "term": "Bosh va elkalar",
-  "short": "tepa reversal patterni: chap elka → bosh (yuqoriroq) → o'ng elka."
+  "term": "Bo'yin chizig'i",
+  "short": "«bosh va yelkalar» patternidagi qo'llab-quvvatlash chizig'i."
  },
  {
-  "term": "Gistogramma",
-  "short": "MACD ning ustunli qismi: MACD va signal chizig'i o'rtasidagi farq."
+  "term": "Neckline",
+  "short": "«bosh va yelkalar» patternidagi qo'llab-quvvatlash chizig'i."
  },
  {
-  "term": "Double top",
-  "short": "reversal patterni: narx ikki marta qarshilik darajasini yorib o'ta olmaydi, so'ng pastga buriladi."
+  "term": "Buqa bozori",
+  "short": "o'sayotgan bozor yoki o'sish kayfiyati. Buqa shoxi bilan pastdan yuqoriga uradi."
  },
  {
-  "term": "Ikki tepa",
-  "short": "reversal patterni: narx ikki marta qarshilik darajasini yorib o'ta olmaydi, so'ng pastga buriladi."
+  "term": "Bullish",
+  "short": "o'sayotgan bozor yoki o'sish kayfiyati. Buqa shoxi bilan pastdan yuqoriga uradi."
  },
  {
-  "term": "Double bottom",
-  "short": "aksincha: pastdagi reversal patterni."
+  "term": "Burilish",
+  "short": "trend yo'nalishining o'zgarishi."
  },
  {
-  "term": "Ikki tubi",
-  "short": "aksincha: pastdagi reversal patterni."
+  "term": "Reversal",
+  "short": "trend yo'nalishining o'zgarishi."
+ },
+ {
+  "term": "Cable",
+  "short": "GBP/USD juftligining treyderlar orasidagi laqabi."
+ },
+ {
+  "term": "Daraja",
+  "short": "ilgari narx ko'p marta burilgan gorizontal narx."
+ },
+ {
+  "term": "Level",
+  "short": "ilgari narx ko'p marta burilgan gorizontal narx."
  },
  {
   "term": "Demo-hisob",
-  "short": "real bozor kotirovkalarida virtual pul bilan hisob. O'qishning majburiy bosqichi."
+  "short": "real bozor kotirovkalari, lekin virtual pul bilan ishlaydigan hisob. O'qishning majburiy bosqichi."
+ },
+ {
+  "term": "Demo account",
+  "short": "real bozor kotirovkalari, lekin virtual pul bilan ishlaydigan hisob. O'qishning majburiy bosqichi."
  },
  {
   "term": "Depozit",
   "short": "savdo hisobingizdagi pul miqdori."
  },
  {
-  "term": "Divergence",
-  "short": "narx va indikator orasidagi tafovut: narx yangi ekstremal darajaga yetadi, indikator — yo'q. Zaiflashish signali."
+  "term": "Deposit",
+  "short": "savdo hisobingizdagi pul miqdori."
+ },
+ {
+  "term": "Depozitni kuydirish",
+  "short": "hisobdagi pulning hammasini yo'qotish."
+ },
+ {
+  "term": "Blow up",
+  "short": "hisobdagi pulning hammasini yo'qotish."
  },
  {
   "term": "Divergensiya",
-  "short": "narx va indikator orasidagi tafovut: narx yangi ekstremal darajaga yetadi, indikator — yo'q. Zaiflashish signali."
+  "short": "narx va indikatorning bir-biriga mos kelmasligi: narx yangi ekstremumga chiqadi, indikator esa yo'q. Harakat zaiflashayotganini bildiradi."
+ },
+ {
+  "term": "Divergence",
+  "short": "narx va indikatorning bir-biriga mos kelmasligi: narx yangi ekstremumga chiqadi, indikator esa yo'q. Harakat zaiflashayotganini bildiradi."
  },
  {
   "term": "Doji",
-  "short": "ochilishi ≈ yopilishiga teng sham (kichik tana). Noaniqlik belgisi."
- },
- {
-  "term": "Long-term",
-  "short": "bir necha haftadan yillargacha bo'lgan gorizont."
- },
- {
-  "term": "Uzoq muddatli",
-  "short": "bir necha haftadan yillargacha bo'lgan gorizont."
- },
- {
-  "term": "Drawdown",
-  "short": "balans maksimumidan og'ish, qo'shilma."
- },
- {
-  "term": "Drawdaun",
-  "short": "balans maksimumidan og'ish, qo'shilma."
+  "short": "ochilish va yopilish narxi deyarli teng sham (tanasi kichik). Noaniqlik belgisi."
  },
  {
   "term": "ECN",
-  "short": "orderlari to'g'ridan-to'g'ri bozorga chiqariladigan hisob turi. Haqiqiy spreadlar + komissiya, brokersiz marjin."
+  "short": "orderlar to'g'ridan-to'g'ri bozorga chiqariladigan hisob turi. Real spred + komissiya, broker ustamasi yo'q."
  },
  {
   "term": "Electronic Communication Network",
-  "short": "orderlari to'g'ridan-to'g'ri bozorga chiqariladigan hisob turi. Haqiqiy spreadlar + komissiya, brokersiz marjin."
+  "short": "orderlar to'g'ridan-to'g'ri bozorga chiqariladigan hisob turi. Real spred + komissiya, broker ustamasi yo'q."
+ },
+ {
+  "term": "ECN-hisob",
+  "short": "orderlar to'g'ridan-to'g'ri bozorga chiqariladigan hisob turi. Real spred + komissiya, broker ustamasi yo'q."
+ },
+ {
+  "term": "Ekspiratsiya",
+  "short": "opsion va fyucherslarda: shartnoma muddati tugaydigan sana."
+ },
+ {
+  "term": "Expiry",
+  "short": "opsion va fyucherslarda: shartnoma muddati tugaydigan sana."
+ },
+ {
+  "term": "Ekspozitsiya",
+  "short": "ochiq pozitsiyalarning umumiy hajmi."
+ },
+ {
+  "term": "Exposure",
+  "short": "ochiq pozitsiyalarning umumiy hajmi."
  },
  {
   "term": "EMA",
-  "short": "eksponensial harakatlanuvchi o'rtacha. So'nggi shamlar eski shamlardan ko'ra ko'proq og'irlikka ega."
+  "short": "eksponensial harakatlanuvchi o'rtacha. So'nggi shamlarning og'irligi eskilarnikidan katta."
  },
  {
   "term": "Exponential Moving Average",
-  "short": "eksponensial harakatlanuvchi o'rtacha. So'nggi shamlar eski shamlardan ko'ra ko'proq og'irlikka ega."
+  "short": "eksponensial harakatlanuvchi o'rtacha. So'nggi shamlarning og'irligi eskilarnikidan katta."
  },
  {
-  "term": "Trading Journal",
-  "short": "har bir savdoni yozib borishingiz kerak bo'lgan majburiy hujjat: kirish, chiqish, sabab, natija, xatolar."
+  "term": "Equity",
+  "short": "hisobning joriy balansi + ochiq savdolarning hozirgi foyda yoki zarari."
  },
  {
-  "term": "Savdo jurnali",
-  "short": "har bir savdoni yozib borishingiz kerak bo'lgan majburiy hujjat: kirish, chiqish, sabab, natija, xatolar."
+  "term": "Equity curve",
+  "short": "equity vaqt o'tishi bilan qanday o'zgarganini ko'rsatuvchi grafik."
  },
  {
-  "term": "Yopilish",
-  "short": "shamning so'nggi narxi / pozitsiyani yopish."
+  "term": "Expectancy",
+  "short": "bitta savdodan kutiladigan natija: (Win rate × o'rtacha foyda) − (Loss rate × o'rtacha zarar)."
  },
  {
-  "term": "Close",
-  "short": "shamning so'nggi narxi / pozitsiyani yopish."
+  "term": "Fibonacci",
+  "short": "orqaga chekinish darajalari: 23.6%, 38.2%, 50%, 61.8%, 78.6%."
  },
  {
-  "term": "Order",
-  "short": "brokerga pozitsiyani ochish yoki yopish buyrug'i."
+  "term": "Flet",
+  "short": "aniq trendsiz yon harakat."
  },
  {
-  "term": "Buyurtma",
-  "short": "brokerga pozitsiyani ochish yoki yopish buyrug'i."
+  "term": "Flat",
+  "short": "aniq trendsiz yon harakat."
+ },
+ {
+  "term": "Range",
+  "short": "aniq trendsiz yon harakat."
+ },
+ {
+  "term": "FOMO",
+  "short": "harakatni o'tkazib yuborish qo'rquvi. Signalsiz savdoga kirishga undaydi."
+ },
+ {
+  "term": "Fear of Missing Out",
+  "short": "harakatni o'tkazib yuborish qo'rquvi. Signalsiz savdoga kirishga undaydi."
+ },
+ {
+  "term": "Forex",
+  "short": "xorijiy valyutalar almashtiriladigan bozor."
+ },
+ {
+  "term": "FX",
+  "short": "xorijiy valyutalar almashtiriladigan bozor."
+ },
+ {
+  "term": "Fundamental tahlil",
+  "short": "makroiqtisodiy omillar tahlili: markaziy bank stavkasi, inflyatsiya, bandlik, YaIM."
+ },
+ {
+  "term": "Fundamental Analysis",
+  "short": "makroiqtisodiy omillar tahlili: markaziy bank stavkasi, inflyatsiya, bandlik, YaIM."
+ },
+ {
+  "term": "FA",
+  "short": "makroiqtisodiy omillar tahlili: markaziy bank stavkasi, inflyatsiya, bandlik, YaIM."
+ },
+ {
+  "term": "Gep",
+  "short": "bitta shamning yopilishi bilan keyingisining ochilishi orasidagi narx uzilishi. Ko'pincha dushanba kuni bozor ochilganda bo'ladi."
+ },
+ {
+  "term": "Price gap",
+  "short": "bitta shamning yopilishi bilan keyingisining ochilishi orasidagi narx uzilishi. Ko'pincha dushanba kuni bozor ochilganda bo'ladi."
+ },
+ {
+  "term": "Gistogramma",
+  "short": "MACD ning ustunli qismi: MACD bilan signal chizig'i orasidagi farq."
+ },
+ {
+  "term": "Histogram",
+  "short": "MACD ning ustunli qismi: MACD bilan signal chizig'i orasidagi farq."
+ },
+ {
+  "term": "Harakatlanuvchi o'rtacha",
+  "short": "oxirgi N davr bo'yicha silliqlangan narx. Turlari: SMA, EMA."
+ },
+ {
+  "term": "Moving Average",
+  "short": "oxirgi N davr bo'yicha silliqlangan narx. Turlari: SMA, EMA."
+ },
+ {
+  "term": "Harami",
+  "short": "sham patterni: katta sham ichidagi kichik sham."
+ },
+ {
+  "term": "Ikki cho'qqi",
+  "short": "burilish patterni: narx qarshilik darajasini ikki marta yorib o'ta olmaydi, keyin pastga buriladi."
+ },
+ {
+  "term": "Double top",
+  "short": "burilish patterni: narx qarshilik darajasini ikki marta yorib o'ta olmaydi, keyin pastga buriladi."
+ },
+ {
+  "term": "Ikki tub",
+  "short": "buning aksi: pastdagi burilish patterni."
+ },
+ {
+  "term": "Double bottom",
+  "short": "buning aksi: pastdagi burilish patterni."
  },
  {
   "term": "Impuls",
-  "short": "narxning kuchli yo'nalishli harakati."
+  "short": "narxning bir tomonga kuchli harakati."
  },
  {
   "term": "Impulse",
-  "short": "narxning kuchli yo'nalishli harakati."
+  "short": "narxning bir tomonga kuchli harakati."
  },
  {
   "term": "Indikator",
-  "short": "qaror qabul qilishga yordam beradigan narxning matematik funksiyasi (RSI, MACD, MA, Bollinger Bands)."
+  "short": "narxdan hisoblanadigan va qaror qabul qilishga yordam beradigan matematik funksiya (RSI, MACD, MA, Bollinger Bands)."
  },
  {
   "term": "Indicator",
-  "short": "qaror qabul qilishga yordam beradigan narxning matematik funksiyasi (RSI, MACD, MA, Bollinger Bands)."
+  "short": "narxdan hisoblanadigan va qaror qabul qilishga yordam beradigan matematik funksiya (RSI, MACD, MA, Bollinger Bands)."
  },
  {
-  "term": "Execution",
-  "short": "orderingizni bozorga qo'yish jarayoni. Market (bozor bo'yicha) va Instant (ko'rsatilgan narx bo'yicha) bo'ladi."
+  "term": "Kirish narxi",
+  "short": "pozitsiya ochilgan narx."
  },
  {
-  "term": "Ijro etish",
-  "short": "orderingizni bozorga qo'yish jarayoni. Market (bozor bo'yicha) va Instant (ko'rsatilgan narx bo'yicha) bo'ladi."
- },
- {
-  "term": "Cable",
-  "short": "GBP/USD uchun slenq so'z."
+  "term": "Entry price",
+  "short": "pozitsiya ochilgan narx."
  },
  {
   "term": "Kiwi",
-  "short": "NZD/USD uchun slenq so'z."
+  "short": "NZD/USD juftligining treyderlar orasidagi laqabi."
  },
  {
-  "term": "Pin Bar",
-  "short": "uzun soya va kichik tanali sham — reversal signali."
+  "term": "Ko'tariluvchi",
+  "short": "yuqoriga yo'nalgan. «Ascending triangle» = ko'tariluvchi uchburchak."
+ },
+ {
+  "term": "Ascending",
+  "short": "yuqoriga yo'nalgan. «Ascending triangle» = ko'tariluvchi uchburchak."
+ },
+ {
+  "term": "Ko'tariluvchi trend",
+  "short": "cho'qqilar ham, tublar ham tobora yuqorilab boradi (higher highs, higher lows)."
+ },
+ {
+  "term": "Uptrend",
+  "short": "cho'qqilar ham, tublar ham tobora yuqorilab boradi (higher highs, higher lows)."
  },
  {
   "term": "Kotirovka",
@@ -228,116 +328,96 @@
   "short": "juftlikning joriy narxi: Bid / Ask."
  },
  {
-  "term": "Leverage",
-  "short": "pozitsiya hajmining o'z kapitalga nisbati. 1:100 = $100 ga $10 000 ochiladi."
+  "term": "Kredit yelkasi",
+  "short": "pozitsiya hajmining o'z pulingizga nisbati. 1:100 bo'lsa, $100 bilan $10 000 lik pozitsiya ochasiz."
  },
  {
-  "term": "Kreditli richag",
-  "short": "pozitsiya hajmining o'z kapitalga nisbati. 1:100 = $100 ga $10 000 ochiladi."
+  "term": "Leverage",
+  "short": "pozitsiya hajmining o'z pulingizga nisbati. 1:100 bo'lsa, $100 bilan $10 000 lik pozitsiya ochasiz."
+ },
+ {
+  "term": "Kross-juftlik",
+  "short": "USD qatnashmagan juftlik: EUR/GBP, EUR/JPY va boshqalar."
  },
  {
   "term": "Cross",
-  "short": "USD siz jut: EUR/GBP, EUR/JPY va boshqalar."
- },
- {
-  "term": "Kross-jut",
-  "short": "USD siz jut: EUR/GBP, EUR/JPY va boshqalar."
- },
- {
-  "term": "Neckline",
-  "short": "«Bosh va elkalar» patteridagi qo'llab-quvvatlash chizig'i."
- },
- {
-  "term": "Long",
-  "short": "sotib olish. Narx o'sishiga tikish."
- },
- {
-  "term": "Lockup",
-  "short": "ochiq pozitsiya ostidagi marjinni muzlatish."
- },
- {
-  "term": "Lot",
-  "short": "hajm birligi. 1 standart lot = 100 000 bazis valyuta birligi."
+  "short": "USD qatnashmagan juftlik: EUR/GBP, EUR/JPY va boshqalar."
  },
  {
   "term": "Likvidlik",
-  "short": "aktivni narxni sezilarli darajada o'zgartirmasdan qanchalik oson sotib olish/sotish mumkinligi."
+  "short": "aktivni narxini sezilarli o'zgartirmasdan sotib olish yoki sotish qanchalik osonligi."
  },
  {
   "term": "Liquidity",
-  "short": "aktivni narxni sezilarli darajada o'zgartirmasdan qanchalik oson sotib olish/sotish mumkinligi."
+  "short": "aktivni narxini sezilarli o'zgartirmasdan sotib olish yoki sotish qanchalik osonligi."
+ },
+ {
+  "term": "Long",
+  "short": "sotib olish. Narx oshishiga tikish."
+ },
+ {
+  "term": "Lot",
+  "short": "hajm birligi. 1 standart lot = asosiy valyutaning 100 000 birligi."
  },
  {
   "term": "MACD",
   "short": "trend va momentum indikatori: tez va sekin EMA orasidagi farq + signal chizig'i."
  },
  {
-  "term": "Market Maker",
-  "short": "doimo Bid va Ask kotirovka qiladigan bozor ishtirokchisi. Odatda banklar."
- },
- {
-  "term": "Margin",
-  "short": "ochiq pozitsiya ostida muzlatilgan summa."
- },
- {
-  "term": "Marjin",
-  "short": "ochiq pozitsiya ostida muzlatilgan summa."
- },
- {
-  "term": "Margin Call",
-  "short": "brokerning ogohlantirishi: «erkin marjining tugab bormoqda, tez orada majburiy yopilish»."
+  "term": "Major juftliklar",
+  "short": "USD qatnashgan eng likvidli juftliklar: EUR/USD, GBP/USD, USD/JPY va boshqalar."
  },
  {
   "term": "Majors",
-  "short": "USD bilan eng likvidli jutlar: EUR/USD, GBP/USD, USD/JPY va boshqalar."
+  "short": "USD qatnashgan eng likvidli juftliklar: EUR/USD, GBP/USD, USD/JPY va boshqalar."
  },
  {
-  "term": "Mejorlar",
-  "short": "USD bilan eng likvidli jutlar: EUR/USD, GBP/USD, USD/JPY va boshqalar."
+  "term": "Maqsadli foyda",
+  "short": "teyk-profit darajasi."
  },
  {
-  "term": "Bearish",
-  "short": "tushuvchi bozor. Ayiq panjasini pastga uradi."
+  "term": "Target",
+  "short": "teyk-profit darajasi."
+ },
+ {
+  "term": "Margin Call",
+  "short": "brokerning ogohlantirishi: «erkin marjangiz tugayapti, tez orada pozitsiyalar majburan yopiladi»."
+ },
+ {
+  "term": "Marja",
+  "short": "ochiq pozitsiya uchun garov sifatida band qilingan pul."
+ },
+ {
+  "term": "Margin",
+  "short": "ochiq pozitsiya uchun garov sifatida band qilingan pul."
+ },
+ {
+  "term": "Market-meyker",
+  "short": "doimiy ravishda Bid va Ask narxini e'lon qilib turadigan bozor ishtirokchisi. Odatda banklar."
+ },
+ {
+  "term": "Market Maker",
+  "short": "doimiy ravishda Bid va Ask narxini e'lon qilib turadigan bozor ishtirokchisi. Odatda banklar."
  },
  {
   "term": "Mikro-lot",
-  "short": "standart lotning 0.01 = 1 000 birlik bazis valyuta. Yangi boshlovchilar uchun minimum."
+  "short": "standart lotning 0.01 qismi = asosiy valyutaning 1 000 birligi. Yangi boshlovchi uchun eng kichik hajm."
  },
  {
   "term": "Mini-lot",
-  "short": "standart lotning 0.1 = 10 000 birlik."
- },
- {
-  "term": "Hammer",
-  "short": "bullish reversal patterni: yuqorida kichik tana, uzun pastki soya."
- },
- {
-  "term": "Bolg'a",
-  "short": "bullish reversal patterni: yuqorida kichik tana, uzun pastki soya."
+  "short": "standart lotning 0.1 qismi = 10 000 birlik."
  },
  {
   "term": "NFP",
-  "short": "AQSHdagi bandlik ma'lumotlari (qishloq xo'jaligi tashqari). Har oyning birinchi jumasida chiqadi. Oyning eng muhim yangiligi."
+  "short": "AQSH bandlik hisoboti (qishloq xo'jaligidan tashqari). Har oyning birinchi juma kuni chiqadi. Oyning eng muhim yangiligi."
  },
  {
   "term": "Non-Farm Payrolls",
-  "short": "AQSHdagi bandlik ma'lumotlari (qishloq xo'jaligi tashqari). Har oyning birinchi jumasida chiqadi. Oyning eng muhim yangiligi."
+  "short": "AQSH bandlik hisoboti (qishloq xo'jaligidan tashqari). Har oyning birinchi juma kuni chiqadi. Oyning eng muhim yangiligi."
  },
  {
   "term": "Nonfarm",
-  "short": "NFP ning xalq nomi."
- },
- {
-  "term": "OHLC",
-  "short": "Open, High, Low, Close — shamni tashkil etuvchi to'rtta narx."
- },
- {
-  "term": "Pullback",
-  "short": "asosiy trendga qarshi vaqtinchalik harakat."
- },
- {
-  "term": "Retracement",
-  "short": "asosiy trendga qarshi vaqtinchalik harakat."
+  "short": "NFP ning og'zaki nomi."
  },
  {
   "term": "Ochilish",
@@ -348,164 +428,172 @@
   "short": "shamning birinchi narxi / pozitsiyani ochish."
  },
  {
-  "term": "Overnight",
-  "short": "savdo kunining yopilishi orqali pozitsiyani ko'chirish. Swap bilan birga keladi."
+  "term": "OHLC",
+  "short": "Open, High, Low, Close — shamni hosil qiladigan to'rtta narx."
  },
  {
-  "term": "Shooting Star",
-  "short": "bearish reversal patterni: pastda kichik tana, uzun yuqori soya."
+  "term": "Order",
+  "short": "brokerga berilgan buyruq: pozitsiyani ochish, yopish yoki o'zgartirish."
  },
  {
-  "term": "Pattern",
-  "short": "statistik ahamiyatga ega bo'lgan narx harakatining xarakterli shakli."
+  "term": "Buyurtma",
+  "short": "brokerga berilgan buyruq: pozitsiyani ochish, yopish yoki o'zgartirish."
  },
  {
-  "term": "Patterni",
-  "short": "statistik ahamiyatga ega bo'lgan narx harakatining xarakterli shakli."
+  "term": "Order ijrosi",
+  "short": "broker orderingizni qanday bajarishi. Market (bozor narxida) va Instant (ko'rsatilgan narxda) turlari bor."
  },
  {
-  "term": "Overbought",
-  "short": "RSI > 70. Narx juda tez o'sgan, pullback mumkin."
+  "term": "Execution",
+  "short": "broker orderingizni qanday bajarishi. Market (bozor narxida) va Instant (ko'rsatilgan narxda) turlari bor."
+ },
+ {
+  "term": "Orqaga chekinish",
+  "short": "asosiy trendga qarshi vaqtinchalik harakat."
+ },
+ {
+  "term": "Pullback",
+  "short": "asosiy trendga qarshi vaqtinchalik harakat."
+ },
+ {
+  "term": "Retracement",
+  "short": "asosiy trendga qarshi vaqtinchalik harakat."
  },
  {
   "term": "Ortiqcha sotib olingan",
-  "short": "RSI > 70. Narx juda tez o'sgan, pullback mumkin."
+  "short": "RSI > 70. Narx juda tez ko'tarilgan, orqaga chekinishi mumkin."
  },
  {
-  "term": "Oversold",
-  "short": "RSI < 30. Aksincha holat."
+  "term": "Overbought",
+  "short": "RSI > 70. Narx juda tez ko'tarilgan, orqaga chekinishi mumkin."
  },
  {
   "term": "Ortiqcha sotilgan",
-  "short": "RSI < 30. Aksincha holat."
+  "short": "RSI < 30. Buning aksi."
+ },
+ {
+  "term": "Oversold",
+  "short": "RSI < 30. Buning aksi."
+ },
+ {
+  "term": "Overnight",
+  "short": "pozitsiyani savdo kuni yopilgandan keyin ham ochiq qoldirish. Buning uchun svop hisoblanadi."
+ },
+ {
+  "term": "Pattern",
+  "short": "grafikdagi taniqli narx shakli. O'zi foydani kafolatlamaydi: tarixda tekshiring."
+ },
+ {
+  "term": "Pin-bar",
+  "short": "soyasi uzun, tanasi kichik sham — burilish signali."
+ },
+ {
+  "term": "Pin Bar",
+  "short": "soyasi uzun, tanasi kichik sham — burilish signali."
  },
  {
   "term": "Pip",
-  "short": "narx o'zgarishining standart birligi. Odatda verguldan keyin 4-raqam (0.0001), iyena juftliklarida 2-raqam (0.01). Bu darslikda «punkt» ham aynan shu."
+  "short": "narx o'zgarishining standart birligi. Odatda verguldan keyingi 4-raqam (0.0001), iyena juftliklarida 2-raqam (0.01). Bu darslikda «punkt» ham aynan shu."
  },
  {
-  "term": "Engulfing",
-  "short": "shamli patterni: ikkinchi shamning tanasi birinchisini to'liq qoplaydi."
+  "term": "Pips",
+  "short": "narx o'zgarishining standart birligi. Odatda verguldan keyingi 4-raqam (0.0001), iyena juftliklarida 2-raqam (0.01). Bu darslikda «punkt» ham aynan shu."
  },
  {
-  "term": "Yutuvchi",
-  "short": "shamli patterni: ikkinchi shamning tanasi birinchisini to'liq qoplaydi."
- },
- {
-  "term": "Support",
-  "short": "narx yuqoriga qaytib turgan daraja."
- },
- {
-  "term": "Qo'llab-quvvatlash",
-  "short": "narx yuqoriga qaytib turgan daraja."
- },
- {
-  "term": "Profit Factor",
-  "short": "daromadlar yig'indisi / zararlar yig'indisi. Yaxshi: ≥ 1.5."
- },
- {
-  "term": "Breakout",
-  "short": "qarshilik yoki qo'llab-quvvatlash darajasini yorib o'tish."
- },
- {
-  "term": "Qo'shilma",
-  "short": "maksimumdan balansning kamayishi."
- },
- {
-  "term": "Profit",
-  "short": "daromad."
+  "term": "Pipetka",
+  "short": "pipning 1/10 qismi: verguldan keyingi 5-raqam, iyena juftliklarida 3-raqam. MT5 da point so'zi aynan pipetkani bildiradi: 100 point = 10 pip."
  },
  {
   "term": "Pipette",
-  "short": "pipning 1/10 qismi: verguldan keyin 5-raqam, iyena juftliklarida 3-raqam. MT5 da point so'zi aynan shuni bildiradi: 100 point = 10 pip."
+  "short": "pipning 1/10 qismi: verguldan keyingi 5-raqam, iyena juftliklarida 3-raqam. MT5 da point so'zi aynan pipetkani bildiradi: 100 point = 10 pip."
  },
  {
   "term": "Point",
-  "short": "pipning 1/10 qismi: verguldan keyin 5-raqam, iyena juftliklarida 3-raqam. MT5 da point so'zi aynan shuni bildiradi: 100 point = 10 pip."
+  "short": "pipning 1/10 qismi: verguldan keyingi 5-raqam, iyena juftliklarida 3-raqam. MT5 da point so'zi aynan pipetkani bildiradi: 100 point = 10 pip."
+ },
+ {
+  "term": "Profit",
+  "short": "foyda, savdoning musbat natijasi."
+ },
+ {
+  "term": "Profit Factor",
+  "short": "foydalar yig'indisi / zararlar yig'indisi. Yaxshi: ≥ 1.5."
  },
  {
   "term": "Punkt",
-  "short": "pip bilan bir xil: 0.0001, iyena juftliklarida 0.01. Ehtiyot bo'ling: MT5 dagi point — punkt emas, undan 10 barobar kichik pipetka."
+  "short": "pip bilan bir xil: 0.0001, iyena juftliklarida 0.01. Ehtiyot bo'ling: MT5 dagi point — punkt emas, undan 10 marta kichik pipetka."
  },
  {
-  "term": "Reversal",
-  "short": "trend yo'nalishining o'zgarishi."
+  "term": "Qamrab olish",
+  "short": "sham patterni: ikkinchi shamning tanasi birinchisining tanasini to'liq qoplaydi."
+ },
+ {
+  "term": "Engulfing",
+  "short": "sham patterni: ikkinchi shamning tanasi birinchisining tanasini to'liq qoplaydi."
+ },
+ {
+  "term": "Qarshilik",
+  "short": "narx yetib borib, pastga qaytgan daraja."
+ },
+ {
+  "term": "Resistance",
+  "short": "narx yetib borib, pastga qaytgan daraja."
+ },
+ {
+  "term": "Qo'llab-quvvatlash",
+  "short": "narx tushib borib, yuqoriga qaytgan daraja."
+ },
+ {
+  "term": "Support",
+  "short": "narx tushib borib, yuqoriga qaytgan daraja."
  },
  {
   "term": "Retest",
-  "short": "tasdiqlash uchun yorilgan darajaga narxning qaytishi."
+  "short": "yorib o'tilgan darajani tasdiqlash uchun narxning unga qaytishi."
  },
  {
   "term": "Risk/Reward",
-  "short": "savdodagi risk va daromad nisbati. R:R 1:2 = $1 risk uchun $2 daromad mo'ljallanadi."
+  "short": "savdodagi xavf bilan foyda nisbati. R:R 1:2 = $1 xavf evaziga $2 foyda mo'ljallanadi."
  },
  {
   "term": "R:R",
-  "short": "savdodagi risk va daromad nisbati. R:R 1:2 = $1 risk uchun $2 daromad mo'ljallanadi."
- },
- {
-  "term": "Risk-management",
-  "short": "risk boshqaruvi: pozitsiya hajmi, stoplar, diversifikatsiya."
+  "short": "savdodagi xavf bilan foyda nisbati. R:R 1:2 = $1 xavf evaziga $2 foyda mo'ljallanadi."
  },
  {
   "term": "RSI",
-  "short": "0–100 osillyator. Ortiqcha sotib olinganlik/ortiqcha sotilganlik."
+  "short": "0–100 oralig'idagi ossillyator. Ortiqcha sotib olingan va ortiqcha sotilgan holatlarni ko'rsatadi."
  },
  {
   "term": "Relative Strength Index",
-  "short": "0–100 osillyator. Ortiqcha sotib olinganlik/ortiqcha sotilganlik."
+  "short": "0–100 oralig'idagi ossillyator. Ortiqcha sotib olingan va ortiqcha sotilgan holatlarni ko'rsatadi."
  },
  {
-  "term": "Candles",
-  "short": "narxning grafik ko'rinishi: tana + soyalar."
+  "term": "Savdo jurnali",
+  "short": "har bir savdo yoziladigan majburiy hujjat: kirish, chiqish, sabab, natija, xatolar."
  },
  {
-  "term": "Shamlar",
-  "short": "narxning grafik ko'rinishi: tana + soyalar."
- },
- {
-  "term": "Swing",
-  "short": "grafikdagi mahalliy ekstremal."
- },
- {
-  "term": "Swap",
-  "short": "pozitsiyani kechaga ko'chirishning komissiyasi. Musbat va manfiy bo'lishi mumkin."
+  "term": "Trading Journal",
+  "short": "har bir savdo yoziladigan majburiy hujjat: kirish, chiqish, sabab, natija, xatolar."
  },
  {
   "term": "Setup",
-  "short": "strategiya qoidalariga javob beradigan muayyan savdo holati."
+  "short": "strategiya qoidalariga mos keladigan aniq savdo vaziyati."
  },
  {
   "term": "Signal",
   "short": "strategiya qoidalari bo'yicha kirish nuqtasi."
  },
  {
+  "term": "Skalping",
+  "short": "daqiqalik taymfreymlarda kichik foyda uchun savdo qilish."
+ },
+ {
   "term": "Scalping",
-  "short": "daqiqali taymfreymlarda, kichik daromadlar bilan savdo."
+  "short": "daqiqalik taymfreymlarda kichik foyda uchun savdo qilish."
  },
  {
-  "term": "Moving Average",
-  "short": "N so'nggi davr uchun silliqlangan narx. SMA, EMA."
- },
- {
-  "term": "Skol'zyashchaya o'rtacha",
-  "short": "N so'nggi davr uchun silliqlangan narx. SMA, EMA."
- },
- {
-  "term": "Drain",
-  "short": "depozitning to'liq yo'qolishi."
- },
- {
-  "term": "Blow up",
-  "short": "depozitning to'liq yo'qolishi."
- },
- {
-  "term": "Resistance",
-  "short": "narx pastga qaytib turgan daraja."
- },
- {
-  "term": "Qarshilik",
-  "short": "narx pastga qaytib turgan daraja."
+  "term": "Spred",
+  "short": "Ask va Bid orasidagi farq. Brokerga to'lov."
  },
  {
   "term": "Spread",
@@ -513,219 +601,243 @@
  },
  {
   "term": "Stop Loss",
-  "short": "belgilangan zararda savdoni avtomatik yopuvchi order."
+  "short": "zarar belgilangan miqdorga yetganda savdoni avtomatik yopadigan order."
  },
  {
   "term": "SL",
-  "short": "belgilangan zararda savdoni avtomatik yopuvchi order."
+  "short": "zarar belgilangan miqdorga yetganda savdoni avtomatik yopadigan order."
  },
  {
   "term": "Stop Out",
-  "short": "kritik marjin darajasida broker tomonidan majburiy pozitsiyani yopish."
+  "short": "marja kritik darajaga tushganda broker pozitsiyani majburan yopishi."
+ },
+ {
+  "term": "Sving",
+  "short": "grafikdagi mahalliy ekstremum (cho'qqi yoki tub)."
+ },
+ {
+  "term": "Swing",
+  "short": "grafikdagi mahalliy ekstremum (cho'qqi yoki tub)."
+ },
+ {
+  "term": "Sving-treyding",
+  "short": "bir necha soatdan bir necha kungacha davom etadigan savdo."
  },
  {
   "term": "Swing trading",
-  "short": "bir necha soatdan bir necha kungacha savdo."
+  "short": "bir necha soatdan bir necha kungacha davom etadigan savdo."
  },
  {
-  "term": "Timeframe",
-  "short": "shamning masshtabi: M1, M5, M15, H1, H4, D1, W1, MN."
+  "term": "Svop",
+  "short": "pozitsiyani kechasi ochiq qoldirganlik uchun to'lov. Musbat ham, manfiy ham bo'lishi mumkin."
  },
  {
-  "term": "TF",
-  "short": "shamning masshtabi: M1, M5, M15, H1, H4, D1, W1, MN."
+  "term": "Swap",
+  "short": "pozitsiyani kechasi ochiq qoldirganlik uchun to'lov. Musbat ham, manfiy ham bo'lishi mumkin."
  },
  {
   "term": "Take Profit",
-  "short": "belgilangan daromadga yetganda savdoni avtomatik yopuvchi order."
+  "short": "belgilangan foydaga yetganda savdoni avtomatik yopadigan order."
  },
  {
   "term": "TP",
-  "short": "belgilangan daromadga yetganda savdoni avtomatik yopuvchi order."
+  "short": "belgilangan foydaga yetganda savdoni avtomatik yopadigan order."
  },
  {
-  "term": "Candle body",
-  "short": "Open va Close orasidagi to'rtburchak."
+  "term": "Taymfreym",
+  "short": "bitta sham qamrab oladigan vaqt: M1, M5, M15, H1, H4, D1, W1, MN."
  },
  {
-  "term": "Sham tanasi",
-  "short": "Open va Close orasidagi to'rtburchak."
+  "term": "Timeframe",
+  "short": "bitta sham qamrab oladigan vaqt: M1, M5, M15, H1, H4, D1, W1, MN."
  },
  {
-  "term": "Wick",
-  "short": "tanadan yuqoriga va pastga High va Low gacha bo'lgan chiziqlar."
- },
- {
-  "term": "Shadow",
-  "short": "tanadan yuqoriga va pastga High va Low gacha bo'lgan chiziqlar."
- },
- {
-  "term": "Sham soyasi",
-  "short": "tanadan yuqoriga va pastga High va Low gacha bo'lgan chiziqlar."
+  "term": "TF",
+  "short": "bitta sham qamrab oladigan vaqt: M1, M5, M15, H1, H4, D1, W1, MN."
  },
  {
   "term": "Tilt",
-  "short": "zarardan keyingi psixologik holat: g'azab, o'chib ketish istagi, impulsiv savdolar."
+  "short": "zarardan keyingi ruhiy holat: g'azab, yo'qotganini qaytarib olish istagi, o'ylamay ochilgan savdolar."
  },
  {
   "term": "Trend",
   "short": "narxning barqaror yo'nalishi: yuqoriga, pastga yoki yon tomonga."
  },
  {
+  "term": "Trend bo'yicha savdo",
+  "short": "trend yo'nalishida savdo qilish uslubi."
+ },
+ {
   "term": "Trend following",
-  "short": "trend yo'nalishi bo'yicha savdo uslubi."
+  "short": "trend yo'nalishida savdo qilish uslubi."
  },
  {
-  "term": "Level",
-  "short": "tarixan reversal bo'lib kelgan gorizontal narx."
+  "term": "Tushuvchi yulduz",
+  "short": "pastga burilish patterni: pastida kichik tana, tepasida uzun soya."
  },
  {
-  "term": "Daraja",
-  "short": "tarixan reversal bo'lib kelgan gorizontal narx."
+  "term": "Shooting Star",
+  "short": "pastga burilish patterni: pastida kichik tana, tepasida uzun soya."
  },
  {
-  "term": "Averaging down",
-  "short": "reversalni umid qilib zarar pozitsiyasini oshirish. Xavfli usul, yangi boshlovchilarga taqiqlanadi."
+  "term": "Uzoq muddat",
+  "short": "bir necha haftadan bir necha yilgacha bo'lgan davr."
  },
  {
-  "term": "Fibonacci",
-  "short": "23.6%, 38.2%, 50%, 61.8%, 78.6% pullback darajalari."
+  "term": "Long-term",
+  "short": "bir necha haftadan bir necha yilgacha bo'lgan davr."
  },
  {
-  "term": "Flag",
-  "short": "trend davom etish patterni: kuchli impuls + qisqa konsolidatsiya."
+  "term": "Valyuta juftligi",
+  "short": "bir-biriga nisbatan narxlanadigan ikki valyuta: EUR/USD, GBP/JPY va boshqalar."
  },
  {
-  "term": "Bayroq",
-  "short": "trend davom etish patterni: kuchli impuls + qisqa konsolidatsiya."
+  "term": "Currency pair",
+  "short": "bir-biriga nisbatan narxlanadigan ikki valyuta: EUR/USD, GBP/JPY va boshqalar."
  },
  {
-  "term": "Flat",
-  "short": "aniq trend bo'lmagan yon harakat."
+  "term": "Volatillik",
+  "short": "narx tebranishlarining kattaligi. Yuqori volatillik = qisqa vaqtda katta harakatlar."
  },
  {
-  "term": "Range",
-  "short": "aniq trend bo'lmagan yon harakat."
+  "term": "Volatility",
+  "short": "narx tebranishlarining kattaligi. Yuqori volatillik = qisqa vaqtda katta harakatlar."
  },
  {
-  "term": "FOMO",
-  "short": "harakatni o'tkazib yuborish qo'rquvi. Signalsiz kirishga majbur qiladi."
+  "term": "Win rate",
+  "short": "foydali savdolar foizi. Yaxshi: R:R 1:2 bo'lganda ≥ 40%."
  },
  {
-  "term": "Fear of Missing Out",
-  "short": "harakatni o'tkazib yuborish qo'rquvi. Signalsiz kirishga majbur qiladi."
+  "term": "Winrate",
+  "short": "foydali savdolar foizi. Yaxshi: R:R 1:2 bo'lganda ≥ 40%."
  },
  {
-  "term": "Forex",
-  "short": "xorijiy valyutalarni almashtirish bozori."
+  "term": "Xavfni boshqarish",
+  "short": "pozitsiya hajmi, stoplar, diversifikatsiya orqali zararni cheklash."
  },
  {
-  "term": "FX",
-  "short": "xorijiy valyutalarni almashtirish bozori."
+  "term": "Risk management",
+  "short": "pozitsiya hajmi, stoplar, diversifikatsiya orqali zararni cheklash."
  },
  {
-  "term": "Fundamental Analysis",
-  "short": "makroiqtisodiy omillarni tahlil qilish: markaziy bank stavkasi, inflyatsiya, bandlik, YaIM."
- },
- {
-  "term": "FA",
-  "short": "makroiqtisodiy omillarni tahlil qilish: markaziy bank stavkasi, inflyatsiya, bandlik, YaIM."
- },
- {
-  "term": "Hedging",
-  "short": "riskdan himoya uchun qarama-qarshi pozitsiyani ochish."
- },
- {
-  "term": "Xedjlash",
-  "short": "riskdan himoya uchun qarama-qarshi pozitsiyani ochish."
- },
- {
-  "term": "Harami",
-  "short": "shamli patterni: katta sham ichida kichik sham."
+  "term": "Xedj-fond",
+  "short": "murakkab strategiyalar qo'llaydigan institutsional investor."
  },
  {
   "term": "Hedge fund",
-  "short": "murakkab strategiyalardan foydalanadigan institutsional investor."
+  "short": "murakkab strategiyalar qo'llaydigan institutsional investor."
  },
  {
-  "term": "Target",
-  "short": "take-profit darajasi."
+  "term": "Xedjlash",
+  "short": "xavfdan himoyalanish uchun qarama-qarshi pozitsiya ochish."
  },
  {
-  "term": "Maqsad",
-  "short": "take-profit darajasi."
+  "term": "Hedging",
+  "short": "xavfdan himoyalanish uchun qarama-qarshi pozitsiya ochish."
  },
  {
-  "term": "Entry price",
-  "short": "pozitsiya ochildan narx."
+  "term": "Yopilish",
+  "short": "shamning oxirgi narxi / pozitsiyani yopish."
  },
  {
-  "term": "Kirish narxi",
-  "short": "pozitsiya ochildan narx."
+  "term": "Close",
+  "short": "shamning oxirgi narxi / pozitsiyani yopish."
  },
  {
-  "term": "Exit price",
-  "short": "pozitsiya yopildagi narx."
+  "term": "Yorib o'tish",
+  "short": "narxning qarshilik yoki qo'llab-quvvatlash darajasidan o'tib ketishi."
  },
  {
-  "term": "Chiqish narxi",
-  "short": "pozitsiya yopildagi narx."
+  "term": "Breakout",
+  "short": "narxning qarshilik yoki qo'llab-quvvatlash darajasidan o'tib ketishi."
  },
  {
-  "term": "Checklist",
-  "short": "savdoni ochishdan oldin majburiy shartlar ro'yxati."
+  "term": "Zararsizlik",
+  "short": "savdoni nolga yopish (komissiyani hisobga olgan holda). «Stopni zararsizlikka ko'chirish» = narx 1R yurgach, SL ni kirish narxiga surish."
+ },
+ {
+  "term": "Break-even",
+  "short": "savdoni nolga yopish (komissiyani hisobga olgan holda). «Stopni zararsizlikka ko'chirish» = narx 1R yurgach, SL ni kirish narxiga surish."
+ },
+ {
+  "term": "O'rtalashtirish",
+  "short": "narx burilishiga umid qilib, zarardagi pozitsiyani kattalashtirish. Xavfli usul, yangi boshlovchilarga taqiqlanadi."
+ },
+ {
+  "term": "Averaging down",
+  "short": "narx burilishiga umid qilib, zarardagi pozitsiyani kattalashtirish. Xavfli usul, yangi boshlovchilarga taqiqlanadi."
+ },
+ {
+  "term": "Sham soyasi",
+  "short": "tanadan tepaga (High) va pastga (Low) chiqqan chiziqlar."
+ },
+ {
+  "term": "Wick",
+  "short": "tanadan tepaga (High) va pastga (Low) chiqqan chiziqlar."
+ },
+ {
+  "term": "Shadow",
+  "short": "tanadan tepaga (High) va pastga (Low) chiqqan chiziqlar."
+ },
+ {
+  "term": "Sham tanasi",
+  "short": "Open va Close orasidagi to'rtburchak."
+ },
+ {
+  "term": "Body",
+  "short": "Open va Close orasidagi to'rtburchak."
+ },
+ {
+  "term": "Shamlar",
+  "short": "narxning grafikdagi ko'rinishi: tana + soyalar."
+ },
+ {
+  "term": "Candles",
+  "short": "narxning grafikdagi ko'rinishi: tana + soyalar."
  },
  {
   "term": "Short",
   "short": "sotish. Narx tushishiga tikish."
  },
  {
-  "term": "Noise",
-  "short": "ma'lumot tashimaydigan tasodifiy narx tebranishlari."
- },
- {
   "term": "Shovqin",
-  "short": "ma'lumot tashimaydigan tasodifiy narx tebranishlari."
+  "short": "narxning hech qanday ma'lumot bermaydigan tasodifiy tebranishlari."
  },
  {
-  "term": "Expiry",
-  "short": "optsionlar va fyucherslar uchun: muddati tugash sanasi."
+  "term": "Noise",
+  "short": "narxning hech qanday ma'lumot bermaydigan tasodifiy tebranishlari."
  },
  {
-  "term": "Ekspiratsiya",
-  "short": "optsionlar va fyucherslar uchun: muddati tugash sanasi."
+  "term": "Chek-list",
+  "short": "savdo ochishdan oldin bajarilishi shart bo'lgan bandlar ro'yxati."
  },
  {
-  "term": "Exposure",
-  "short": "ochiq pozitsiyalarning umumiy hajmi."
+  "term": "Checklist",
+  "short": "savdo ochishdan oldin bajarilishi shart bo'lgan bandlar ro'yxati."
  },
  {
-  "term": "Ekspozitsiya",
-  "short": "ochiq pozitsiyalarning umumiy hajmi."
+  "term": "Chiqish narxi",
+  "short": "pozitsiya yopilgan narx."
  },
  {
-  "term": "ECN-hisob",
-  "short": "orderlari to'g'ridan-to'g'ri bozorga chiqariladigan hisob turi. Haqiqiy spreadlar + komissiya, brokersiz marjin."
+  "term": "Exit price",
+  "short": "pozitsiya yopilgan narx."
  },
  {
-  "term": "Equity",
-  "short": "hisob joriy balansi + ochiq savdolarning suzuvchi natijasi."
+  "term": "Cho'kish",
+  "short": "balansning eng yuqori nuqtasidan pasayishi."
  },
  {
-  "term": "Equity curve",
-  "short": "ekvitining vaqt bo'yicha o'zgarish grafigi."
- },
- {
-  "term": "Expectancy",
-  "short": "bitta savdoning kutilgan natijasi: (Win rate × O'rtacha G'alaba) − (Yutqazish darajasi × O'rtacha Zarar)."
+  "term": "Drawdown",
+  "short": "balansning eng yuqori nuqtasidan pasayishi."
  },
  {
   "term": "Hisob balansi",
-  "short": "Balance — Yopilgan savdolardan keyingi hisobdagi pul."
+  "short": "Balance — Yopilgan savdolar natijasi hisobga olingan pul."
  },
  {
   "term": "Hisob kapitali",
-  "short": "Equity — Balans va ochiq savdolarning joriy natijasi."
+  "short": "Equity — Balans + ochiq savdolarning joriy foyda yoki zarari."
  },
  {
   "term": "Ochiq pozitsiya",
@@ -733,15 +845,15 @@
  },
  {
   "term": "Yopiq pozitsiya",
-  "short": "Closed position — Natijasi balansga yozilgan tugallangan savdo."
+  "short": "Closed position — Tugagan, natijasi balansga yozilgan savdo."
  },
  {
   "term": "Xarid narxi",
-  "short": "Ask — Valyutani sotib oladigan narx."
+  "short": "Ask — Siz valyutani sotib oladigan narx."
  },
  {
   "term": "Sotuv narxi",
-  "short": "Bid — Valyutani sotadigan narx."
+  "short": "Bid — Siz valyutani sotadigan narx."
  },
  {
   "term": "Narx farqi",
@@ -757,35 +869,31 @@
  },
  {
   "term": "Xavf miqdori",
-  "short": "Risk amount — Stop ishlasa yo'qotilishi mumkin bo'lgan summa."
+  "short": "Risk amount — Stop ishlasa yo'qotadigan summangiz."
  },
  {
   "term": "Savdo hajmi",
   "short": "Position size — Pozitsiyaning lot yoki birlikdagi kattaligi."
  },
  {
-  "term": "Kredit yelkasi",
-  "short": "Leverage — Kichik kapital bilan katta pozitsiyani boshqarish nisbati."
- },
- {
   "term": "Marja talabi",
-  "short": "Margin requirement — Pozitsiyani ochish uchun bloklanadigan mablag'."
+  "short": "Margin requirement — Pozitsiya ochish uchun band qilinadigan mablag'."
  },
  {
   "term": "Erkin marja",
   "short": "Free margin — Yangi pozitsiyalar uchun qolgan mablag'."
  },
  {
-  "term": "Marja chaqiruvi",
+  "term": "Marja ogohlantirishi",
   "short": "Margin Call — Marja xavfli darajaga tushgani haqidagi ogohlantirish."
  },
  {
   "term": "Majburiy yopilish",
-  "short": "Stop Out — Marja yetmaganda broker pozitsiyani avtomatik yopishi."
+  "short": "Stop Out — Marja yetmay qolganda broker pozitsiyani o'zi yopishi."
  },
  {
   "term": "Narx sirpanishi",
-  "short": "Slippage — So'ralgan va amalda bajarilgan narx orasidagi farq."
+  "short": "Slippage — Siz so'ragan narx bilan order bajarilgan narx orasidagi farq."
  },
  {
   "term": "Qayta kotirovka",
@@ -793,7 +901,7 @@
  },
  {
   "term": "Bozor likvidligi",
-  "short": "Market liquidity — Aktivni narxga kuchli ta'sirsiz sotib olish yoki sotish osonligi."
+  "short": "Market liquidity — Narxga sezilarli ta'sir qilmasdan sotib olish yoki sotish osonligi."
  },
  {
   "term": "Narx o'zgaruvchanligi",
@@ -809,31 +917,31 @@
  },
  {
   "term": "DD",
-  "short": "Drawdown — Qo'shilma"
+  "short": "Drawdown — Cho'kish"
  },
  {
   "term": "EA",
-  "short": "Expert Advisor — Savdo maslahatchi (bot) MT4/MT5"
+  "short": "Expert Advisor — MT4/MT5 dagi savdo roboti (bot)"
  },
  {
   "term": "FOMC",
-  "short": "Federal Open Market Committee — FRS stavkalari bo'yicha qo'mita"
+  "short": "Federal Open Market Committee — FRS ning stavka belgilaydigan qo'mitasi"
  },
  {
   "term": "MA",
-  "short": "Moving Average — Skol'zyashchaya o'rtacha"
+  "short": "Moving Average — Harakatlanuvchi o'rtacha"
  },
  {
   "term": "MM",
-  "short": "Money Management — Kapital boshqaruvi"
+  "short": "Money Management — Kapitalni boshqarish"
  },
  {
   "term": "MTF",
-  "short": "Multi-Timeframe — Ko'p taymfreymli tahlil"
+  "short": "Multi-Timeframe — Bir nechta taymfreymda tahlil"
  },
  {
   "term": "P&L",
-  "short": "Profit and Loss — Daromad va zarar"
+  "short": "Profit and Loss — Foyda va zarar"
  },
  {
   "term": "PF",
@@ -841,15 +949,15 @@
  },
  {
   "term": "R",
-  "short": "Risk unit — Risk birligi"
+  "short": "Risk unit — Xavf birligi"
  },
  {
   "term": "RR",
-  "short": "Risk/Reward — Risk/daromad nisbati"
+  "short": "Risk/Reward — Xavf va foyda nisbati"
  },
  {
   "term": "SMA",
-  "short": "Simple Moving Average — Oddiy skol'zyashchaya o'rtacha"
+  "short": "Simple Moving Average — Oddiy harakatlanuvchi o'rtacha"
  },
  {
   "term": "TA",
@@ -857,6 +965,6 @@
  },
  {
   "term": "WR",
-  "short": "Win Rate — Winrate"
+  "short": "Win Rate — Foydali savdolar foizi"
  }
 ]

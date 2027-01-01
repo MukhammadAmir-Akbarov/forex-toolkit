@@ -5,6 +5,8 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 
+from forex_toolkit.fx_math import normalize_pair
+
 CORRELATIONS: dict[tuple[str, str], float] = {
     ("EURUSD", "GBPUSD"): 0.85,
     ("EURUSD", "AUDUSD"): 0.75,
@@ -20,8 +22,8 @@ CORRELATIONS: dict[tuple[str, str], float] = {
 }
 
 
-def normalize_pair(pair: str) -> str:
-    value = pair.upper().replace("/", "").replace(" ", "")
+def _valid_pair(pair: str) -> str:
+    value = normalize_pair(pair)
     if len(value) != 6 or not value.isalpha():
         raise ValueError("pair must contain two three-letter currency codes")
     return value
@@ -29,7 +31,7 @@ def normalize_pair(pair: str) -> str:
 
 def get_correlation(pair_a: str, pair_b: str) -> float | None:
     """Корреляция из таблицы; ``None`` — данных нет, а не «связи нет»."""
-    a, b = normalize_pair(pair_a), normalize_pair(pair_b)
+    a, b = _valid_pair(pair_a), _valid_pair(pair_b)
     if a == b:
         return 1.0
     return CORRELATIONS.get((a, b), CORRELATIONS.get((b, a)))
@@ -42,7 +44,7 @@ class Position:
     risk_usd: float
 
     def __post_init__(self) -> None:
-        object.__setattr__(self, "pair", normalize_pair(self.pair))
+        object.__setattr__(self, "pair", _valid_pair(self.pair))
         direction = self.direction.lower()
         if direction not in {"long", "short"}:
             raise ValueError("direction must be long or short")
@@ -95,14 +97,6 @@ def allocate_risk(
         total_weight = sum(weights)
         return [total_risk_usd * weight / total_weight for weight in weights]
     raise ValueError("method must be equal or weighted")
-
-
-def lot_size(risk_usd: float, stop_pips: float, pip_value: float = 10.0) -> float:
-    if risk_usd < 0 or stop_pips <= 0 or pip_value <= 0:
-        raise ValueError(
-            "risk must be non-negative; stop and pip value must be positive"
-        )
-    return risk_usd / (stop_pips * pip_value)
 
 
 def risk_summary(

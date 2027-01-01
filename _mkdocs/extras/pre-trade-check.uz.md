@@ -198,65 +198,65 @@
 <div class="pretrade-widget">
 
 <div id="pt-item-0" class="pretrade-item" onclick="ptToggle(0)">
-  <input type="checkbox" id="pt-cb-0" onclick="event.stopPropagation(); ptSync(0)">
+  <input type="checkbox" id="pt-cb-0" aria-labelledby="pt-title-0" onclick="event.stopPropagation(); ptSync(0)">
   <div class="pretrade-item-text">
-    <div class="pretrade-item-title">🛑 Stop-loss o'rnatilgan</div>
+    <div class="pretrade-item-title" id="pt-title-0">🛑 Stop-loss o'rnatilgan</div>
     <div class="pretrade-item-hint">SL darajasi kirishdan oldin aniqlanib, terminald o'rnatilgan — «xayolda» emas</div>
   </div>
 </div>
 
 <div id="pt-item-1" class="pretrade-item" onclick="ptToggle(1)">
-  <input type="checkbox" id="pt-cb-1" onclick="event.stopPropagation(); ptSync(1)">
+  <input type="checkbox" id="pt-cb-1" aria-labelledby="pt-title-1" onclick="event.stopPropagation(); ptSync(1)">
   <div class="pretrade-item-text">
-    <div class="pretrade-item-title">💰 Xavf ≤ depozitning 1%</div>
+    <div class="pretrade-item-title" id="pt-title-1">💰 Xavf ≤ depozitning 1%</div>
     <div class="pretrade-item-hint">Lot hajmi shunday hisoblanganki, bu savdodagi zarar hisobning 1% ini oshirmaydi</div>
   </div>
 </div>
 
 <div id="pt-item-2" class="pretrade-item" onclick="ptToggle(2)">
-  <input type="checkbox" id="pt-cb-2" onclick="event.stopPropagation(); ptSync(2)">
+  <input type="checkbox" id="pt-cb-2" aria-labelledby="pt-title-2" onclick="event.stopPropagation(); ptSync(2)">
   <div class="pretrade-item-text">
-    <div class="pretrade-item-title">🧮 Pozitsiya hajmi kalkulyator bilan hisoblangan</div>
+    <div class="pretrade-item-title" id="pt-title-2">🧮 Pozitsiya hajmi kalkulyator bilan hisoblangan</div>
     <div class="pretrade-item-hint">Lot kalkulyatordan olingan — «ko'z bilan» yoki «odatdagidek» emas</div>
   </div>
 </div>
 
 <div id="pt-item-3" class="pretrade-item" onclick="ptToggle(3)">
-  <input type="checkbox" id="pt-cb-3" onclick="event.stopPropagation(); ptSync(3)">
+  <input type="checkbox" id="pt-cb-3" aria-labelledby="pt-title-3" onclick="event.stopPropagation(); ptSync(3)">
   <div class="pretrade-item-text">
-    <div class="pretrade-item-title">😤 Bu qaytarib olish savdosi (revenge trade) emas</div>
+    <div class="pretrade-item-title" id="pt-title-3">😤 Bu qaytarib olish savdosi (revenge trade) emas</div>
     <div class="pretrade-item-hint">Men hozirgina stop oldim va «pulni qaytarib olmoqchiman» degan sababdan kirmayman</div>
   </div>
 </div>
 
 <div id="pt-item-4" class="pretrade-item" onclick="ptToggle(4)">
-  <input type="checkbox" id="pt-cb-4" onclick="event.stopPropagation(); ptSync(4)">
+  <input type="checkbox" id="pt-cb-4" aria-labelledby="pt-title-4" onclick="event.stopPropagation(); ptSync(4)">
   <div class="pretrade-item-text">
-    <div class="pretrade-item-title">📅 Iqtisodiy kalendar tekshirilgan</div>
+    <div class="pretrade-item-title" id="pt-title-4">📅 Iqtisodiy taqvim tekshirilgan</div>
     <div class="pretrade-item-hint">Yaqin 30 daqiqada muhim yangiliklar yo'q va oxirgisidan keyin 30 daqiqa o'tgan (NFP, foiz stavkasi qarori, CPI va h.k.)</div>
   </div>
 </div>
 
 <div id="pt-item-5" class="pretrade-item" onclick="ptToggle(5)">
-  <input type="checkbox" id="pt-cb-5" onclick="event.stopPropagation(); ptSync(5)">
+  <input type="checkbox" id="pt-cb-5" aria-labelledby="pt-title-5" onclick="event.stopPropagation(); ptSync(5)">
   <div class="pretrade-item-text">
-    <div class="pretrade-item-title">📋 Setu savdo rejasiga mos keladi</div>
+    <div class="pretrade-item-title" id="pt-title-5">📋 Setu savdo rejasiga mos keladi</div>
     <div class="pretrade-item-hint">Bu kirish mening treyding-rejamda tasvirlangan. Men «yangi g'oya»ni shoshilinch savdoga solmayman</div>
   </div>
 </div>
 
 <div id="pt-item-6" class="pretrade-item" onclick="ptToggle(6)">
-  <input type="checkbox" id="pt-cb-6" onclick="event.stopPropagation(); ptSync(6)">
+  <input type="checkbox" id="pt-cb-6" aria-labelledby="pt-title-6" onclick="event.stopPropagation(); ptSync(6)">
   <div class="pretrade-item-text">
-    <div class="pretrade-item-title">📐 RR ≥ 1.5 (potensial foyda xavfdan 1.5× va undan ko'p)</div>
+    <div class="pretrade-item-title" id="pt-title-6">📐 RR ≥ 1.5 (potensial foyda xavfdan 1.5× va undan ko'p)</div>
     <div class="pretrade-item-hint">TP gacha masofa SL gacha masofadan kamida 1.5 marta uzun, maqsad — 2 marta</div>
   </div>
 </div>
 
 <div id="pt-item-7" class="pretrade-item" onclick="ptToggle(7)">
-  <input type="checkbox" id="pt-cb-7" onclick="event.stopPropagation(); ptSync(7)">
+  <input type="checkbox" id="pt-cb-7" aria-labelledby="pt-title-7" onclick="event.stopPropagation(); ptSync(7)">
   <div class="pretrade-item-text">
-    <div class="pretrade-item-title">🔢 Kunlik savdolar limiti oshirilmagan</div>
+    <div class="pretrade-item-title" id="pt-title-7">🔢 Kunlik savdolar limiti oshirilmagan</div>
     <div class="pretrade-item-hint">Bugun kunlik maksimal savdolar soniga hali yetganim yo'q (odatda kuniga 2–3 ta maksimum)</div>
   </div>
 </div>
@@ -328,7 +328,7 @@
       'Xavf ≤ depozitning 1%',
       'Pozitsiya hajmi kalkulyator bilan hisoblangan',
       'Bu qaytarib olish savdosi (revenge trade) emas',
-      'Iqtisodiy kalendar tekshirilgan',
+      'Iqtisodiy taqvim tekshirilgan',
       'Setu savdo rejasiga mos keladi',
       'RR ≥ 1.5',
       'Kunlik savdolar limiti oshirilmagan'
@@ -426,7 +426,7 @@ Ketma-ket 10 ta zarar (kamdan-kam, lekin bo'ladi) bo'lsa depozitning ~10% ini yo
 
 Stop oldingiz — «pulni hoziroq qaytarib olish» istagi paydo bo'ldimi? Bu **revenge trade**. Bunday savdolar statistik jihatdan zararli: siz mantiq emas, his-tuyg'ular bilan kirasiz. [Anti-Tilt protokoli](anti-tilt-protocol.md) — sizning qurolingiz.
 
-### 5. Iqtisodiy kalendar
+### 5. Iqtisodiy taqvim
 
 NFP, FRS qarori, CPI — bu «yadroviy» yangiliklar. Chiqish paytida spred kengayadi, stoplar sirpanadi. Shuning uchun yirik yangiliklardan **30 daqiqa oldin va 30 daqiqa keyin yangi savdo ochmang**.
 

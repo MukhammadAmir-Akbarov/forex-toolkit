@@ -2,6 +2,10 @@
 
 from __future__ import annotations
 
+import subprocess
+import sys
+from pathlib import Path
+
 import pytest
 from risk_profile import QUESTIONS, category_analysis, interpret_score
 
@@ -92,6 +96,21 @@ def test_scoring_matches_the_cli_verdict() -> None:
     analysis = category_analysis(cli_scores)
     for weak in result["weak_categories"]:
         assert weak in analysis or "СЛАБЫЕ ЗОНЫ" in analysis
+
+
+@pytest.mark.parametrize("typed", ["", "\n1\n"])
+def test_closed_input_stops_the_questionnaire(typed: str) -> None:
+    """После Ctrl-D анкета бесконечно повторяла один вопрос."""
+    script = Path(__file__).resolve().parent.parent / "tools" / "risk_profile.py"
+    done = subprocess.run(
+        [sys.executable, str(script)],
+        input=typed,
+        capture_output=True,
+        encoding="utf-8",
+        timeout=20,
+    )
+    assert done.returncode == 1
+    assert done.stderr.strip() == "Анкета прервана — результат не посчитан."
 
 
 def test_answers_must_cover_every_question() -> None:

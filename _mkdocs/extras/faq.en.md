@@ -117,7 +117,7 @@ Open MT5 → right-click on the trade → Close Order → confirm. But **by your
 
 ### 21. I had a series of 5 consecutive losses. Is the strategy bad?
 
-**Not necessarily.** With a 50% win rate and R:R 1:2, the probability of 5 consecutive losses = 3.1%. This happens roughly once every 32 trades. That is normal.
+**Not necessarily.** With a 50% win rate, the probability that the next 5 trades all lose is 3.1% (0.5⁵). Over the long run such a streak arrives on average once every 62 trades, and within 100 trades about 8 traders out of 10 will see at least one. That is normal.
 
 The strategy has a problem if:
 - The win rate dropped by **20+%** relative to the backtest

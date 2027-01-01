@@ -29,7 +29,7 @@ Sabab: BullEng
 1. Telegramni oching, **@BotFather** kontaktini toping
 2. `/newbot` yozing
 3. BotFather **bot nomi**ni so'raydi — masalan: «Forex Signals My Bot»
-4. Keyin **username** so'raydi — `bot` bilan tugashi kerak, masalan: `forex_signals_amir_bot`
+4. Keyin **username** so'raydi — `bot` bilan tugashi kerak, masalan: `my_forex_signals_bot`
 5. **Token** bilan xabar olasiz:
    ```
    123456789:ABCdefGHIjklMNOpqrSTUvwxYZ
@@ -47,7 +47,7 @@ Bu sizning shaxsiy ID'ingiz — bot kimga yozishini bilishi uchun kerak.
 3. Sizning **ID** bilan xabar keladi, masalan:
    ```
    👤 Id: 123456789
-   First name: Amir
+   First name: Ali
    ```
 
    Bu sizning `TELEGRAM_CHAT_ID`.
@@ -57,29 +57,41 @@ Bu sizning shaxsiy ID'ingiz — bot kimga yozishini bilishi uchun kerak.
 1. Yaratilgan botga Telegramda **biror narsa** yozing (istalgan xabar, masalan «salom»)
 2. Brauzerda oching:
    ```
-   https://api.telegram.org/bot<TWOI_TOKEN>/getUpdates
+   https://api.telegram.org/bot<TOKEN>/getUpdates
    ```
-   (`<TWOI_TOKEN>` o'rniga 1-qadamdagi tokenni kiriting)
+   (`<TOKEN>` o'rniga 1-qadamdagi tokenni kiriting)
 3. JSON-javobda `"chat":{"id":123456789,...}` ni toping — bu sizning chat_id
 
-## 3-qadam: Muhit o'zgaruvchilarini sozlash
+## 3-qadam: Tokenlarni `.env` fayliga yozish
 
-Loyiha terminalini oching:
+Loyiha hali kompyuteringizda yo'qmi? [Uni yuklab oling va kutubxonalarni o'rnating](../КАК-ПОЛЬЗОВАТЬСЯ.md) — 5-bo'lim, bir marta qilinadi.
+
+Terminalni oching va loyiha papkasida faqat egasi o'qiy oladigan fayl yarating:
 
 ```bash
-cd /Users/mukhammadamir/Sites/WORK/trading
-
-# O'z qiymatlaringizni kiriting
-export TELEGRAM_BOT_TOKEN="123456789:ABCdef..."
-export TELEGRAM_CHAT_ID="123456789"
+cd ~/forex-toolkit
+touch .env && chmod 600 .env
+nano .env
 ```
 
-O'zgaruvchilar sessiyalar orasida saqlanishi uchun — `~/.zshrc` ga qo'shing:
+Unga o'z qiymatlaringizni yozing:
+
+```ini
+TELEGRAM_BOT_TOKEN=123456789:ABCdef...
+TELEGRAM_CHAT_ID=123456789
+```
+
+Ularni terminalga yuklang (har bir yangi oynada qaytadan):
 
 ```bash
-echo 'export TELEGRAM_BOT_TOKEN="123456789:ABCdef..."' >> ~/.zshrc
-echo 'export TELEGRAM_CHAT_ID="123456789"' >> ~/.zshrc
-source ~/.zshrc
+set -a; . ./.env; set +a
+```
+
+**Windows (PowerShell):** fayl o'rniga o'zgaruvchilarni shu oynaning o'zida bering, quyidagi buyruqlarda esa `.venv/bin/python` o'rniga `.venv\Scripts\python` yozing:
+
+```powershell
+$env:TELEGRAM_BOT_TOKEN = "123456789:ABCdef..."
+$env:TELEGRAM_CHAT_ID = "123456789"
 ```
 
 ## 4-qadam: Sinov ishga tushirish
@@ -110,21 +122,16 @@ crontab -e
 
 Qatorni qo'shing:
 ```cron
-0 * * * * cd /Users/mukhammadamir/Sites/WORK/trading && /Users/mukhammadamir/Sites/WORK/trading/.venv/bin/python advanced/telegram_alerts.py >> /tmp/telegram_alerts.log 2>&1
+5 * * * * cd ~/forex-toolkit && set -a && . ./.env && .venv/bin/python advanced/telegram_alerts.py >> /tmp/telegram_alerts.log 2>&1
 ```
 
-Bu qator skriptni **har soat boshida** ishga tushiradi. Loglar `/tmp/telegram_alerts.log` ga saqlanadi.
+Bu qator skriptni **har soatning 5-daqiqasida** ishga tushiradi — bu paytda soatlik sham allaqachon yopilgan bo'ladi. Loglar `/tmp/telegram_alerts.log` ga saqlanadi.
 
-⚠️ Cronda muhit o'zgaruvchilari mavjud emas! Ularni buyruqqa qo'shing:
-```cron
-0 * * * * cd /Users/mukhammadamir/Sites/WORK/trading && TELEGRAM_BOT_TOKEN="123..." TELEGRAM_CHAT_ID="123..." /Users/mukhammadamir/Sites/WORK/trading/.venv/bin/python advanced/telegram_alerts.py >> /tmp/telegram_alerts.log 2>&1
-```
-
-Yoki `.env` faylidan foydalaning (quyida ko'ring).
+Cronda o'zgaruvchilaringiz yo'q, shuning uchun qatorning o'zi 3-qadamdagi `.env` faylini o'qiydi.
 
 ### B-variant: launchd (macOS, to'g'riroq usul)
 
-`~/Library/LaunchAgents/com.amir.forex-alerts.plist` faylini yarating:
+`~/Library/LaunchAgents/local.forex-alerts.plist` faylini yarating:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -133,19 +140,13 @@ Yoki `.env` faylidan foydalaning (quyida ko'ring).
 <plist version="1.0">
 <dict>
   <key>Label</key>
-  <string>com.amir.forex-alerts</string>
+  <string>local.forex-alerts</string>
   <key>ProgramArguments</key>
   <array>
-    <string>/Users/mukhammadamir/Sites/WORK/trading/.venv/bin/python</string>
-    <string>/Users/mukhammadamir/Sites/WORK/trading/advanced/telegram_alerts.py</string>
+    <string>/bin/sh</string>
+    <string>-c</string>
+    <string>cd ~/forex-toolkit; set -a; . ./.env; exec .venv/bin/python advanced/telegram_alerts.py</string>
   </array>
-  <key>EnvironmentVariables</key>
-  <dict>
-    <key>TELEGRAM_BOT_TOKEN</key>
-    <string>123456789:ABCdef...</string>
-    <key>TELEGRAM_CHAT_ID</key>
-    <string>123456789</string>
-  </dict>
   <key>StartCalendarInterval</key>
   <dict>
     <key>Minute</key>
@@ -161,50 +162,32 @@ Yoki `.env` faylidan foydalaning (quyida ko'ring).
 
 Ishga tushiring:
 ```bash
-launchctl load ~/Library/LaunchAgents/com.amir.forex-alerts.plist
+launchctl load ~/Library/LaunchAgents/local.forex-alerts.plist
 ```
 
 Har soatda 5-daqiqada ishga tushadi.
 
 To'xtatish:
 ```bash
-launchctl unload ~/Library/LaunchAgents/com.amir.forex-alerts.plist
+launchctl unload ~/Library/LaunchAgents/local.forex-alerts.plist
 ```
 
 ### V-variant: bulutli server (doimiy ishlash uchun)
 
-Quyidagilarda joylashtirish mumkin:
-- **Heroku** (bepul tarif — 550 soat/oy)
-- **PythonAnywhere** (bepul, oddiy cron sozlash)
-- **Render** (bepul tarif)
-- **VPS-dagi konteyner** (agar mavjud bo'lsa)
+Bunda kompyuterni yoqib qo'yish shart emas. Windows'da ham eng oson yo'l shu.
 
-Hozircha mahalliy ishga tushirishni o'zlashtirib oling — chuqurroq kirmaymiz.
+- **GitHub Actions** — bepul, server kerak emas
+- **VPS** (o'z serveringiz) — oyiga $4–6 dan
+
+Ikkala usul ham [server qo'llanmasida](SETUP-vps-deployment.md) qadam-baqadam yozilgan. Lekin avval o'z kompyuteringizda ishga tushirib ko'ring.
 
 ## 6-qadam: Tokenni xavfsiz saqlash
 
-**⚠️ Tokenni hech qachon Git'ga pushmang!**
+**⚠️ Tokenni hech qachon Git'ga yuklamang!**
 
-Ildizda `.env` faylini yarating:
-
-```bash
-TELEGRAM_BOT_TOKEN=123456789:ABCdef...
-TELEGRAM_CHAT_ID=123456789
-```
-
-`.env` allaqachon `.gitignore` da mavjud.
-
-[python-dotenv](https://pypi.org/project/python-dotenv/) orqali yuklang:
-
-```bash
-.venv/bin/pip install python-dotenv
-```
-
-`telegram_alerts.py` boshiga (qo'shish mumkin):
-```python
-from dotenv import load_dotenv
-load_dotenv()
-```
+- Token faqat `600` huquqli `.env` faylida turadi. Bu fayl allaqachon `.gitignore` da bor.
+- Tokenni kodga, cron qatoriga va `~/.zshrc` ga yozmang: bunday fayllar ko'pincha nusxalanadi va boshqalarga ko'rsatiladi.
+- Tokenni begona odam ko'rib qoldimi? @BotFather ga `/revoke` buyrug'ini yuboring — eski token ishlamay qoladi, yangisini olasiz.
 
 ## 7-qadam: Funksionallikni kengaytirish
 
@@ -231,7 +214,7 @@ Bu `python-telegram-bot` kutubxonasini talab qiladi:
 ### Do'stlar bilan signal guruhi
 1. Telegramda guruh yarating
 2. Botingizni guruhga qo'shing
-3. Botni **admin** qiling (@BotFather orqali)
+3. Guruh sozlamalarida («Administratorlar» bo'limi) botni **admin** qiling
 4. Guruh chat_id ni oling (`/getUpdates` orqali, JSON da manfiy ID bo'ladi)
 5. Bu ID ni `TELEGRAM_CHAT_ID` sifatida ishlating
 
@@ -246,16 +229,16 @@ Savdoni ochishdan oldin:
 4. ✅ Ochishdan OLDIN rejalashtirilgan parametrlarni jurnalga yozing
 5. ✅ SL va TP bilan savdoni oching
 
-**Hech qachon signaldan darhol tekshiruvsiz savdo oching.**
+**Signal kelishi bilan uni tekshirmasdan hech qachon savdo ochmang.**
 
 ## Muammolarni bartaraf etish
 
 ### Bot /start ga javob bermayapti
-- Ehtimol, token noto'g'ri
-- Bot bloklanmaganligini tekshiring
+- Bu normal: skript faqat xabar yuboradi, buyruqlarga javob bermaydi
 
 ### Xabarlar kelmayapti
-- chat_id ni tekshiring — bu **sizning** ID'ingiz bo'lishi kerak, username emas
+- Botga `/start` yozing: suhbatni siz boshlamaguningizcha bot sizga yoza olmaydi
+- Token va chat_id ni tekshiring — bu **sizning** ID'ingiz bo'lishi kerak, username emas
 - `--dry-run` bilan ishga tushiring — signallar umuman generatsiya qilinayotganligini ko'rasiz
 
 ### yfinance ishlamay qoldi

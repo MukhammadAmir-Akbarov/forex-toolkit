@@ -109,10 +109,11 @@ def print_summary(r: dict) -> None:
 def plot_results(r: dict, out_path: Path, title_suffix: str = "") -> None:
     fig, axes = plt.subplots(2, 2, figsize=(14, 9))
 
-    # 1. Equity curves (показываем 100 случайных)
+    # 1. Equity curves (показываем до 100 случайных)
     ax = axes[0, 0]
     histories = r["histories"]
-    idx = np.random.default_rng(0).choice(len(histories), 100, replace=False)
+    shown = min(100, len(histories))
+    idx = np.random.default_rng(0).choice(len(histories), shown, replace=False)
     for i in idx:
         ax.plot(histories[i], alpha=0.15, color="#3b82f6", linewidth=0.5)
     median_curve = np.median(np.array(histories), axis=0)
@@ -121,7 +122,7 @@ def plot_results(r: dict, out_path: Path, title_suffix: str = "") -> None:
     ax.set_xlabel("Номер сделки")
     ax.set_ylabel("Equity (множитель)")
     ax.set_title(
-        f"100 случайных equity curves {title_suffix}", fontsize=11, weight="bold"
+        f"{shown} случайных equity curves {title_suffix}", fontsize=11, weight="bold"
     )
     ax.legend()
     ax.grid(True, alpha=0.3)
@@ -209,6 +210,8 @@ def main() -> int:
         "--seed", type=int, default=None, help="Seed для воспроизводимости"
     )
     args = parser.parse_args()
+    if args.simulations < 1:
+        parser.error("--simulations: нужна хотя бы одна симуляция")
 
     print(f"Запускаю {args.simulations:,} симуляций × {args.trades} сделок каждая...")
     print(f"  Win rate: {args.winrate * 100:.0f}%")

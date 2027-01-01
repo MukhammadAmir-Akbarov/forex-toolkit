@@ -297,7 +297,7 @@
   </div>
 
   <div class="ftk-empty" id="ftk-empty" style="display:none">
-    All cards in this topic are learned! Choose another topic or reset progress.
+    All cards in this topic are learned! Choose another topic or keep reviewing so you don't forget.
   </div>
 
 </div>
@@ -452,6 +452,14 @@
     try { localStorage.setItem('ftk-flash-session', JSON.stringify(obj)); } catch(e) {}
   }
 
+  // Local date: in UTC the new day in Tashkent would only start at 5 am.
+  function localDay(shift) {
+    var d = new Date();
+    d.setDate(d.getDate() + shift);
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' +
+      String(d.getDate()).padStart(2, '0');
+  }
+
   function getStreak() {
     var streak = 0;
     var lastDay = '';
@@ -459,15 +467,16 @@
       streak = parseInt(localStorage.getItem('ftk-flash-streak') || '0', 10);
       lastDay = localStorage.getItem('ftk-flash-lastday') || '';
     } catch(e) {}
+    // The streak is alive if the last day was today or yesterday.
+    if (lastDay !== localDay(0) && lastDay !== localDay(-1)) streak = 0;
     return {streak: streak, lastDay: lastDay};
   }
 
   function touchStreak() {
-    var today = new Date().toISOString().slice(0, 10);
+    var today = localDay(0);
     var s = getStreak();
     if (s.lastDay === today) return; // уже отметились сегодня
-    var yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
-    var newStreak = (s.lastDay === yesterday) ? s.streak + 1 : 1;
+    var newStreak = s.streak + 1;
     try {
       localStorage.setItem('ftk-flash-streak', String(newStreak));
       localStorage.setItem('ftk-flash-lastday', today);
@@ -544,6 +553,7 @@
   });
 
   var tagSelect = document.getElementById('ftk-tag-select');
+  tagSelect.options[0].textContent = tagSelect.options[0].textContent.replace(/\d+/, CARDS.length);
   Object.keys(tagSet).sort().forEach(function(t) {
     var count = CARDS.filter(function(c){ return c.tags.indexOf(t) !== -1; }).length;
     var opt = document.createElement('option');
@@ -575,7 +585,6 @@
   var elKnewBtn     = document.getElementById('ftk-knew-btn');
   var elDidntBtn    = document.getElementById('ftk-didnt-btn');
   var elEmpty       = document.getElementById('ftk-empty');
-  var elCardArea    = document.getElementById('ftk-card-area');
   var elLearnedCount= document.getElementById('ftk-learned-count');
   var elTotalCount  = document.getElementById('ftk-total-count');
   var elPct         = document.getElementById('ftk-pct');
@@ -614,6 +623,8 @@
       return getState(i).streak >= LEARNED_THRESHOLD;
     }).length;
     elRemaining.textContent = activeIndices.length - activeLearnedCount;
+    // The deck is learned: say so, but keep the cards for review.
+    elEmpty.style.display = activeLearnedCount === activeIndices.length ? 'block' : 'none';
 
     var s = getStreak();
     elStreakNum.textContent = s.streak;
@@ -623,17 +634,6 @@
 
   /* ─────────── показать карточку ─────────── */
   function showCard(idx) {
-    if (idx < 0) {
-      // пустой результат (все выучены в этой теме)
-      elCardArea.style.display = 'none';
-      document.getElementById('ftk-btn-row').style.display = 'none';
-      elEmpty.style.display = 'block';
-      return;
-    }
-    elCardArea.style.display = '';
-    document.getElementById('ftk-btn-row').style.display = '';
-    elEmpty.style.display = 'none';
-
     var card = CARDS[idx];
     var tagLabel = card.tags.map(function(t){ return tagLabelMap[t] || t; }).join(' · ');
     var s = getState(idx);

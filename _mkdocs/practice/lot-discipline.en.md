@@ -134,7 +134,7 @@ Check yourself before every trade:
     "q": "The main reason most traders lose, per the chapter's statistics:",
     "options": [
       "Bad entry points",
-      "Slow internet",
+      "Trading too often",
       "Oversized lots",
       "The wrong broker"
     ],
@@ -144,21 +144,21 @@ Check yourself before every trade:
   {
     "q": "Deposit $100, gold 0.1 lot, 50-pip stop. What is the loss if stopped?",
     "options": [
-      "$1",
-      "$50 — half the deposit",
-      "$5",
-      "$10"
+      "$1 — 1% of the deposit",
+      "$5 — 5% of the deposit",
+      "$10 — 10% of the deposit",
+      "$50 — 50% of the deposit"
     ],
-    "answer": 1,
+    "answer": 3,
     "explain": "For 0.1 lot of gold a pip is ≈ $1: 50 pips = $50 = 50% of the deposit in a single trade. That's a lottery, not trading."
   },
   {
     "q": "What should position size be calculated from, per the project rule?",
     "options": [
-      "From the balance",
-      "From confidence in the signal",
-      "From the money risk and the stop size",
-      "From the number of signals per week"
+      "From the balance: bigger account, bigger lot",
+      "From confidence in the signal and the trend",
+      "From the money at risk and the stop size",
+      "From free margin and available leverage"
     ],
     "answer": 2,
     "explain": "risk ($) = lot × stop (pips) × pip value. The 'lot vs balance' table is only an upper cap after the risk-based calculation."

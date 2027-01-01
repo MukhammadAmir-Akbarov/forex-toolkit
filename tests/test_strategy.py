@@ -6,6 +6,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from backtest import generate_synthetic_data
 from strategy import (
     Direction,
     detect_signals,
@@ -138,6 +139,17 @@ class TestDetectSignals:
         """Пустой / короткий df → нет сигналов."""
         df = pd.DataFrame({"open": [], "high": [], "low": [], "close": []})
         assert detect_signals(df) == []
+
+    def test_no_signals_until_ema200_is_ready(self):
+        """Первые 200 свечей EMA200 помнит цену старта, а не тренд."""
+        bars = [
+            signal.bar_index
+            for seed in range(5)
+            for signal in detect_signals(
+                prepare_dataframe(generate_synthetic_data(500, seed))
+            )
+        ]
+        assert bars and min(bars) >= 199
 
     def test_signals_have_correct_structure(self, synthetic_ohlc):
         df = prepare_dataframe(synthetic_ohlc)

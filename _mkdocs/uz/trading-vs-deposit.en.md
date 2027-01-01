@@ -44,7 +44,7 @@ below is compared against it.
 |---|---|---|
 | after 1 year | +213% | ~31 M soum |
 | after 2 years | +885% | ~98 M soum |
-| after 3 years | +2986% | ~309 M soum |
+| after 3 years | +2991% | ~309 M soum |
 
 **Nobody** in the world achieves this on a stable, ongoing basis. The best
 hedge funds return 20–30% **per year**. Warren Buffett — a legend of

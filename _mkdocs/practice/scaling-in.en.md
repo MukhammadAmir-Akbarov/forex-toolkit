@@ -223,10 +223,10 @@ The order is: **profit → safe → scale in**. Not the other way around.
   {
     "q": "Scaling in is:",
     "options": [
-      "Adding to a losing position to average the price",
-      "Adding to a profitable position after the stop is moved to breakeven",
-      "Opening an opposite trade",
-      "Partially closing profit"
+      "Adding to a loser to improve the average price",
+      "Adding to a winner with its stop at breakeven",
+      "Opening an opposite trade as protection",
+      "Closing part of the profit as price moves"
     ],
     "answer": 1,
     "explain": "You add only to a position with no risk left: the base stop is already at breakeven. Adding to a loss is averaging — it kills accounts."
@@ -237,7 +237,7 @@ The order is: **profit → safe → scale in**. Not the other way around.
       "Twice as big",
       "The maximum available",
       "Equal or smaller",
-      "Whatever feels right"
+      "Bigger if the trend is strong"
     ],
     "answer": 2,
     "explain": "Never increase the lot on an add-on: 'I'm sure, I'll go bigger' is the classic big mistake."
@@ -245,10 +245,10 @@ The order is: **profit → safe → scale in**. Not the other way around.
   {
     "q": "Where is adding correct?",
     "options": [
-      "On intuition",
-      "On a counter-trend pullback without confirmation",
-      "In the middle of the day",
-      "On a break of a structural level: HH for BUY, LL for SELL"
+      "During a pullback that has not ended yet",
+      "Every 10 pips as the price keeps moving",
+      "As soon as the trade is slightly in profit",
+      "On a structure break: a new HH or LL"
     ],
     "answer": 3,
     "explain": "Adds follow structure, not feelings: wait for fresh confirmation (a break of the previous extreme)."

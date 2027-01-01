@@ -64,6 +64,18 @@ def test_daily_card_is_marked_only_after_it_was_sent() -> None:
 
 
 def test_every_source_of_the_site_starts_the_deploy() -> None:
-    """Правка только в hooks/ меняла сайт, но выкладку не вызывала."""
-    for source in ("_mkdocs/**", "hooks/**", "overrides/**", "mkdocs.yml"):
+    """Правка только в hooks/ меняла сайт, но выкладку не вызывала.
+
+    includes/ — словарь подсказок, forex_toolkit/ — расчёт чисел на страницах
+    (hooks/page_numbers.py).
+    """
+    folders = ("_mkdocs", "hooks", "overrides", "includes", "forex_toolkit")
+    for source in (*(f"{folder}/**" for folder in folders), "mkdocs.yml"):
         assert f'\n      - "{source}"\n' in DEPLOY, source
+
+
+def test_codeql_checks_one_language_per_job() -> None:
+    """Опечатка «language» молча включала оба языка в каждом из двух заданий."""
+    codeql = (WORKFLOWS / "codeql.yml").read_text(encoding="utf-8")
+    init = codeql.split("codeql-action/init@", 1)[1].split("- name:", 1)[0]
+    assert "\n          languages: ${{ matrix.language }}\n" in init

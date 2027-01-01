@@ -1,6 +1,6 @@
 # O'z-o'zini yozish uchun video-skriptlar
 
-> 10 ta tayyor video stsenariysi — har biri 5–15 daqiqa. Ularni **o'zing** telefoningga yoz — bu materialni **yodda saqlashning** va **tushunishni sinashning** eng yaxshi usuli. Bir yildan so'ng o'z videolaringni qayta tomosha qilasan — qanchalik o'sganing ko'rinadi.
+> 10 ta tayyor video ssenariysi — har biri 5–15 daqiqa. Ularni **o'zing** telefoningga yoz — bu materialni **yodda saqlashning** va **tushunishni sinashning** eng yaxshi usuli. Bir yildan so'ng o'z videolaringni qayta tomosha qilasan — qanchalik o'sganing ko'rinadi.
 
 ## Qanday foydalanish
 
@@ -24,14 +24,14 @@
 > «Salom, mening ismim [ism]. Men forex ni allaqachon [N] hafta/oy o'rganmoqdaman. Bugun bu nima ekanligini va nima uchun ko'pchilik bu yerda pul yo'qotishini tushuntiraman.»
 
 **Forex nima (2 daqiqa):**
-- Bozor hajmi: kuniga $7.5 trillion
-- Kim savdo qiladi: banklar, fondlar, korporatsiyalar va... biz (5%)
+- Bozor hajmi: kuniga $9.6 trillion (BIS so'rovi, 2025-yil aprel)
+- Kim savdo qiladi: banklar, fondlar, korporatsiyalar va... biz (5% dan kam)
 - Qanday daromad olishadi: valyuta kurslarining farqi
 - EUR/USD grafigini ko'rsat va «sotib olish» va «sotish» nimani anglatishini tushuntir
 
 **Nima uchun ko'pchilik yo'qotadi (3 daqiqa):**
 - Hissiyotlar
-- Yuqori richag
+- Yuqori kredit yelkasi
 - Risk-menejment yo'q
 - Telegramdagi «guru»larni tinglamoqda
 - Tez pul xohlaydi
@@ -121,8 +121,8 @@ Oxirida:
 ### Tuzilma
 
 EUR/USD H1 grafigini och. Tushuntir:
-- Shamcha nima (OHLC)
-- Qanday patternlarni bilaman (bolg'a, yutib olish, doji)
+- Sham nima (OHLC)
+- Qanday patternlarni bilaman (bolg'a, qamrab olish, doji)
 - Trend nima
 - Qo'llab-quvvatlash/qarshilik nima
 - EMA 50 / EMA 200 — ular nimani ko'rsatadi
@@ -140,7 +140,7 @@ EUR/USD H1 grafigini och. Tushuntir:
 
 Tushuntira olmasang — demak o'zing ham tushunmaysan.
 
-> «Mening strategiyam — buzilish/qaytish/davriy o'rtacha.»
+> «Mening strategiyam — yorib o'tish/orqaga qaytish/o'rtachaga qaytish.»
 
 Gapirib ber:
 - Qachon long ochaman

@@ -119,7 +119,7 @@
       },
       lesson:
         "Agar har bir juftlikning o'z «eng yaxshi» parametrlari bo'lsa, «eng yaxshi» — " +
-        "strategiyaning emas, tanlanmaning xossasi. Bu o'sha qayta o'qitish, boshqa o'qda.",
+        "strategiyaning emas, tanlanmaning xossasi. Bu ham tarixga moslashib qolish (overfitting), faqat davr bo'yicha emas, juftlik bo'yicha.",
       again: "Qayta javob berish",
     },
   });

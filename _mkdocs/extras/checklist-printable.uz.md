@@ -17,7 +17,7 @@
 
 ```
 ☐  H1: narx EMA50 ga qaytdi (10 pip ichida)
-☐  Kerakli tomonga shamdon patterni:
+☐  Kerakli tomonga sham patterni:
    ☐ bolg'a / qamrab olish (LONG)
    ☐ qulab tushayotgan yulduz / qamrab olish (SHORT)
 ☐  RSI(14) ekstremal zonada EMAS (long uchun 40–65, short uchun 35–60)

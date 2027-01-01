@@ -210,10 +210,10 @@ This way most of your money is in the broad market, and only what you can afford
   {
     "q": "The essence of Dollar Cost Averaging (DCA):",
     "options": [
-      "Buy a fixed amount once a month without trying to forecast the market",
-      "Buy only when the market falls",
-      "Invest the whole sum at the bottom",
-      "Sell on every 10% rise"
+      "Buying for the same amount every month",
+      "Buying more each time the price drops 10%",
+      "Investing it all at once at the market low",
+      "Doubling the purchase after every price drop"
     ],
     "answer": 0,
     "explain": "Entry price averaging through regularity; nobody consistently 'catches the bottom'."
@@ -221,10 +221,10 @@ This way most of your money is in the broad market, and only what you can afford
   {
     "q": "Why does the guide tell beginners to start with ETFs rather than single stocks?",
     "options": [
-      "ETFs grow faster than any stock",
-      "ETFs have no fees",
-      "Instant diversification: one purchase — hundreds of companies, fewer emotions",
-      "ETFs are government-insured"
+      "ETFs grow faster than individual stocks do",
+      "ETFs charge no fees and attract no taxes",
+      "One purchase gives you hundreds of companies",
+      "ETFs cannot fall: the state insures them"
     ],
     "answer": 2,
     "explain": "VOO is the 500 largest US companies in one click; 80% of active traders lose to the S&P 500."
@@ -232,10 +232,10 @@ This way most of your money is in the broad market, and only what you can afford
   {
     "q": "How does the guide suggest most people split their money?",
     "options": [
-      "All into forex — the highest returns are there",
-      "50/50 forex and ETFs",
-      "All into crypto",
-      "80% ETFs, 15% cushion, 5% for active trading you can afford to lose"
+      "50% ETFs, 50% trading, no cushion",
+      "5% ETFs, 15% cushion, 80% trading",
+      "100% trading until the account grows",
+      "80% ETFs, 15% cushion, 5% trading"
     ],
     "answer": 3,
     "explain": "Most of the money is in the broad market, and the risk of active trading is capped at 5%. Nobody guarantees growth, though."

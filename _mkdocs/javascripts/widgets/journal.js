@@ -39,9 +39,9 @@
       habitsMonth: "Месяц:",
       habitsNote: "Считается по всем сделкам журнала за выбранный месяц. Стоимость — это разница со своей же нормой: как ты торгуешь без этой привычки. Связь наблюдаемая, а не доказанная: на маленькой выборке разница может быть просто шумом, поэтому рядом стоит число сделок.",
       habitsNone: function (n) {
-        return n < 5
+        return n < 6
           ? "За этот месяц " + n + " сделок — слишком мало, чтобы говорить о привычках."
-          : "Дорогих привычек не нашлось: ни одна группа сделок не хуже остальных. Хороший месяц.";
+          : "Дорогих привычек не видно: либо ни одна группа от 3 сделок не хуже остальных, либо сравнивать не с чем — остальных сделок меньше трёх.";
       },
       habitDetail: function (n, withAvg, withoutAvg) {
         return n + " сделок · в среднем " + withAvg + " против " + withoutAvg + " без этого";
@@ -147,9 +147,9 @@
       habitsMonth: "Month:",
       habitsNote: "Calculated over every journal trade in the chosen month. The cost is the gap against your own norm — how you trade without the habit. The link is observed, not proven: on a small sample the gap can be noise, which is why the trade count sits next to it.",
       habitsNone: function (n) {
-        return n < 5
+        return n < 6
           ? "Only " + n + " trades this month — too few to talk about habits."
-          : "No expensive habits found: no group of trades did worse than the rest. A good month.";
+          : "No expensive habits found: either no group of 3+ trades did worse than the rest, or there is nothing to compare with — fewer than three other trades.";
       },
       habitDetail: function (n, withAvg, withoutAvg) {
         return n + " trades · " + withAvg + " on average against " + withoutAvg + " without it";
@@ -240,7 +240,7 @@
       trades: "Savdolar",
       pnl: "P&L",
       rTotal: "Jami R",
-      drawdown: "Maks. pasayish",
+      drawdown: "Maks. cho'kish",
       discipline: "Intizom",
       following: "Qoidaga rioya",
       violating: "Qoida buzilgan",
@@ -255,9 +255,9 @@
       habitsMonth: "Oy:",
       habitsNote: "Tanlangan oydagi barcha jurnal savdolari bo'yicha hisoblanadi. Narx — bu o'z me'yoringizdan farq: bu odatsiz qanday savdo qilasiz. Bog'liqlik kuzatilgan, isbotlangan emas: kichik tanlanmada farq shunchaki shovqin bo'lishi mumkin, shuning uchun yonida savdolar soni turadi.",
       habitsNone: function (n) {
-        return n < 5
+        return n < 6
           ? "Bu oyda " + n + " ta savdo — odatlar haqida gapirish uchun juda kam."
-          : "Qimmat odatlar topilmadi: hech bir savdo guruhi qolganlaridan yomon emas. Yaxshi oy.";
+          : "Qimmat odatlar topilmadi: yo 3 va undan ko'p savdoli guruhlarning hech biri qolganlaridan yomon emas, yo solishtirish uchun savdo yetarli emas — qolgan savdolar uchtadan kam.";
       },
       habitDetail: function (n, withAvg, withoutAvg) {
         return n + " ta savdo · o'rtacha " + withAvg + ", busiz esa " + withoutAvg;
@@ -271,7 +271,7 @@
       withdrawHint: "Bu foyda hali kartada emas: yechish komissiyasi va konvertatsiya uni kamaytiradi.",
       withdrawLink: function (year) { return year + " yil yechishini hisoblash"; },
       taxTitle: "🧾 Deklaratsiya uchun yillik yakun",
-      taxIntro: "Deklaratsiya qilinadigan narsa — sof yillik natija, ya'ni kalendar yil davomidagi foyda minus zarar, har bir savdo alohida emas. Topshirish muddati — keyingi yilning 1-apreligacha.",
+      taxIntro: "Deklaratsiya qilinadigan narsa — sof yillik natija, ya'ni taqvim yili davomidagi foyda minus zarar, har bir savdo alohida emas. Topshirish muddati — keyingi yilning 1-apreligacha.",
       taxYear: "Yil", taxTrades: "Savdolar", taxProfit: "Foyda",
       taxLoss: "Zarar", taxNet: "Sof natija", taxDue: "JShDS 12%",
       taxOpen: "Kalkulyatorda ochish",
@@ -291,7 +291,7 @@
       exportReady: "Hisobot eksport qilindi.",
       plansTitle: "Rejalar va ochiq savdolar",
       plansEmpty: "Hozircha reja yo'q. Birinchi rejani «Savdodan oldin» ekranida yarating.",
-      statusPlan: "Plan", statusOpen: "Ochiq", statusClosed: "Yopiq",
+      statusPlan: "Reja", statusOpen: "Ochiq", statusClosed: "Yopiq",
       openTrade: "Ochiq deb belgilash", closeTrade: "Savdoni yopish", cancel: "Bekor qilish",
       originalReason: "Dastlabki sabab", resultUsd: "Komissiyadan oldingi natija, USD",
       commission: "Komissiya, USD", emotion: "Hissiyot", rulesKept: "Dastlabki rejaga amal qilindimi?",
@@ -467,7 +467,8 @@
       if (amount === null) return;
       (matches(row) ? withHabit : without).push(amount);
     });
-    if (withHabit.length < HABIT_MIN_TRADES || !without.length) return null;
+    // Норма из одной-двух сделок раздула бы цену привычки в разы.
+    if (withHabit.length < HABIT_MIN_TRADES || without.length < HABIT_MIN_TRADES) return null;
     var sum = function (list) {
       return list.reduce(function (a, b) { return a + b; }, 0);
     };
@@ -492,25 +493,24 @@
     var sum = function (list) {
       return list.reduce(function (a, b) { return a + b; }, 0);
     };
-    var candidates = names.filter(function (n) { return groups[n].length >= HABIT_MIN_TRADES; });
-    if (names.length < 2 || !candidates.length) return null;
-
-    var worst = candidates.reduce(function (best, n) {
-      return sum(groups[n]) < sum(groups[best]) ? n : best;
-    }, candidates[0]);
-    var inside = groups[worst];
-    var outside = [];
-    names.forEach(function (n) { if (n !== worst) outside = outside.concat(groups[n]); });
-    if (!outside.length) return null;
-
-    var avgWith = sum(inside) / inside.length;
-    var avgWithout = sum(outside) / outside.length;
-    var cost = (avgWith - avgWithout) * inside.length;
-    if (cost >= 0) return null;
-    return {
-      key: field + ":" + worst, trades: inside.length, total: sum(inside),
-      avg_with: avgWith, avg_without: avgWithout, cost: cost
-    };
+    // Худшая — по цене относительно остальных сделок, а не по сумме группы.
+    var worst = null;
+    names.forEach(function (name) {
+      var inside = groups[name];
+      var outside = [];
+      names.forEach(function (n) { if (n !== name) outside = outside.concat(groups[n]); });
+      if (inside.length < HABIT_MIN_TRADES || outside.length < HABIT_MIN_TRADES) return;
+      var avgWith = sum(inside) / inside.length;
+      var avgWithout = sum(outside) / outside.length;
+      var cost = (avgWith - avgWithout) * inside.length;
+      if (cost < (worst ? worst.cost : 0)) {
+        worst = {
+          key: field + ":" + name, trades: inside.length, total: sum(inside),
+          avg_with: avgWith, avg_without: avgWithout, cost: cost
+        };
+      }
+    });
+    return worst;
   }
 
   function expensiveHabits(rows, limit) {
@@ -555,6 +555,7 @@
     return expensiveHabits(rows || [], limit);
   };
   window.__fxMonths = function (rows) { return monthsIn(rows || []); };
+  window.__fxOutcome = normalizeOutcome;
 
   function detectDelimiter(line) {
     var options = [",", ";", "\t"];
@@ -759,13 +760,14 @@
     return !isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
   }
 
-  function normalizeOutcome(value, pnl) {
+  // result = null — результата нет: сделка ещё открыта, а не закрыта в ноль.
+  function normalizeOutcome(value, result) {
     var v = String(value || "").trim().toLowerCase();
     if (["win", "profit", "winner"].indexOf(v) >= 0) return "win";
     if (["loss", "lose", "loser"].indexOf(v) >= 0) return "loss";
     if (["be", "breakeven", "break-even"].indexOf(v) >= 0) return "be";
-    if (["open", "opened"].indexOf(v) >= 0) return "open";
-    return pnl > 0 ? "win" : pnl < 0 ? "loss" : "be";
+    if (result === null || ["open", "opened"].indexOf(v) >= 0) return "open";
+    return result > 0 ? "win" : result < 0 ? "loss" : "be";
   }
 
   function normalizeRules(value) {
@@ -813,7 +815,7 @@
         rValid: rValid,
         qualityIssues: issues,
         sourceIndex: index + 1,
-        outcome: normalizeOutcome(first(row, ["outcome", "result"]), pnl),
+        outcome: normalizeOutcome(first(row, ["outcome", "result"]), parsedPnl === null ? parsedR : parsedPnl),
         rules: normalizeRules(first(row, ["followed_rules", "rules"])),
       };
     }).filter(function (row) {
@@ -898,7 +900,7 @@
       var closed = plan.closed_at ? new Date(plan.closed_at) : null;
       return {
         id: plan.id,
-        date: plan.date || (closed ? closed.toISOString().slice(0, 10) : ""),
+        date: plan.date || (closed && !isNaN(closed.getTime()) ? isoDate(closed) : ""),
         time: closed ? closed.toTimeString().slice(0, 5) : "",
         close_time: closed && !isNaN(closed.getTime()) ? isoDate(closed) : "",
         timestamp: closed && !isNaN(closed.getTime()) ? closed.getTime() : index,

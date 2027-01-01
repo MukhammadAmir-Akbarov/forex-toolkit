@@ -12,7 +12,7 @@ widgets: [chapter-quiz]
 
 Ko'plab brokerlar **svop-siz** (shuningdek «islomiy», «halal») hisoblarni taklif
 qiladi — pozitsiyani kechasi saqlaganda svop undirilmaydi. Bu «qo'shimcha
-komissiyasiz savdo» kabi eshitiladi, va foiz (riba)dan qochmoqchi bo'lgan
+komissiyasiz savdo» kabi eshitiladi, va foiz (ribo)dan qochmoqchi bo'lgan
 treyderlar uchun bu muhim variant. Lekin «svop-siz» **«bepul» degani emas**.
 Xarajatlar qayerda yashiringanini ko'rib chiqamiz.
 
@@ -55,7 +55,7 @@ sabablarga ko'ra foiz bilan ishlamoqchi bo'lmagan treyderlar uchun qilingan.
           qanday to'lov boshlanadi («administration fee», «holding fee»).
     - [ ] **Oddiy va islomiy hisob spredini solishtir** o'zingizga kerakli
           juftlar bo'yicha.
-    - [ ] **O'z stsenariyingizning to'liq xarajatini hisobla** (bitimlar
+    - [ ] **O'z ssenariyingizning to'liq xarajatini hisobla** (bitimlar
           chastotasi, o'rtacha ushlab turish muddati)
           [bitim xarajati kalkulyatorida](../tools/cost-calculator.md):
           «svop = 0» va «svop = 0, lekin spred/komissiya yuqori» variantlarini
@@ -70,7 +70,7 @@ sabablarga ko'ra foiz bilan ishlamoqchi bo'lmagan treyderlar uchun qilingan.
 
 ## Svop-siz qachon mantiqli
 
-- Siz uchun **foizning yo'qligi muhim** (riba) — u holda bu yagona to'g'ri
+- Siz uchun **foizning yo'qligi muhim** (ribo) — u holda bu yagona to'g'ri
   variant, va faqat **minimal qoplaydigan komissiyali** hisobni tanlash masalasi
   qoladi.
 - Siz **pozitsiyalarni uzoq ushlab turasiz** (swing/pozitsion savdo) va odatdagi
@@ -110,10 +110,10 @@ spredli «islomiy» hisob faqat **qimmatroq** bo'ladi.
   {
     "q": "Swap nima?",
     "options": [
-      "Bitim ochish komissiyasi",
-      "Pozitsiyani tunda ushlab qolish to'lovi/yetishuvi (juftlik stavkalari farqi)",
-      "Broker solig'i",
-      "Pul yechish to'lovi"
+      "Savdo ochish uchun broker komissiyasi",
+      "Tunda ushlash uchun to'lov yoki daromad",
+      "Sotib olish va sotish narxi orasidagi farq",
+      "Hisobdan pul yechganlik uchun to'lov"
     ],
     "answer": 1,
     "explain": "Swap — ikki valyutaning foiz stavkalari farqi; ochiq pozitsiyaning har bir kechasi uchun yoziladi."
@@ -121,24 +121,24 @@ spredli «islomiy» hisob faqat **qimmatroq** bo'ladi.
   {
     "q": "Swap-free (islomiy) hisob nimani anglatadi:",
     "options": [
-      "Umuman xarajatsiz savdo",
-      "Swap yo'q — lekin xarajatlar spredda yoki komissiyada yashiringan bo'lishi mumkin",
-      "Tungi pozitsiyalarga taqiq",
-      "Broker bonusi"
+      "Swap ham, spred ham, komissiya ham umuman yo'q",
+      "Pozitsiyani tunda ochiq ushlab turish mumkin emas",
+      "Swap bor, lekin u har oy qaytarib beriladi",
+      "Swap yo'q, lekin xarajat spredda bo'lishi mumkin"
     ],
-    "answer": 1,
+    "answer": 3,
     "explain": "«Swap-free» ≠ «bepul»: broker daromadni kengroq spred yoki qat'iy komissiya bilan qoplaydi — to'liq qiymatni hisoblang."
   },
   {
     "q": "Swap-free hisob foydali ekanini qanday tekshirish kerak?",
     "options": [
-      "Broker reklamasiga ishonish",
-      "Broker menejeridan so'rash",
-      "Bitim qiymati kalkulyatorida oy/yil uchun barcha xarajatlarni hisoblash",
-      "Faqat spredlarni solishtirish"
+      "Faqat ikki hisobning spredini solishtirish",
+      "Foydasini broker menejeridan so'rash",
+      "Bir oylik barcha xarajatlarni hisoblash",
+      "Swap nolga teng ekanini tekshirish"
     ],
     "answer": 2,
-    "explain": "Tarifning bitta satri emas, pozitsiyani ushlab turishning to'liq qiymati solishtiriladi."
+    "explain": "Tarifning bitta satri emas, pozitsiyani ushlab turishning to'liq qiymati solishtiriladi — buni bitim qiymati kalkulyatori qiladi."
   }
 ]
 </script>

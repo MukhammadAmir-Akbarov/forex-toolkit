@@ -29,8 +29,9 @@ Tayanch juftlik — EUR/USD, u qalin harflar bilan ajratilgan.
 ## Javob kutilganidan nozikroq chiqdi
 
 Halol aytaman: men to'liq yemirilishni kutgandim. U bo'lmadi — **{{multipair.pairs}} tadan
-{{multipair.profitable}} tasi foydada qoldi**. Lekin USD/JPY da bu ikki yilda {{multipair.USDJPY.r}}, ya'ni nol, spred
-esa hisobga kirmagan. Sezilarli foydani faqat to'rtta juftlik berdi.
+{{multipair.profitable}} tasi foydada qoldi**. Lekin USD/JPY va AUD/USD da bu ikki yilda
+{{multipair.USDJPY.r}} va {{multipair.AUDUSD.r}}, ya'ni deyarli nol, spred esa hisobga kirmagan.
+Sezilarli foydani faqat to'rtta juftlik berdi.
 
 Lekin ishoraga emas, boshqa to'rtta narsaga qarash kerak.
 

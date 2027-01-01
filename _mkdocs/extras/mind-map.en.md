@@ -24,7 +24,7 @@ mindmap
   root((Forex<br/>Trading))
     Basics
       What is forex
-        $7.5T/day market
+        $9.6T/day market
         Who trades
         Loss statistics
       Terminology
@@ -52,7 +52,7 @@ mindmap
         Employment NFP
         Geopolitics
       Sentiment
-        News Factory
+        News calendar
         COT reports
         Large player positioning
     Strategies

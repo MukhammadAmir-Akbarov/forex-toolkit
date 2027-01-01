@@ -29,9 +29,14 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "advanced"))
 sys.path.insert(0, str(ROOT / "bot"))
 
+# Пункт у иеновых пар — 0.01. Первый прогон шёл с общим 0.0001, и фильтр «в
+# пределах N пунктов от EMA» почти не срабатывал: GBP/JPY дал НОЛЬ сделок за два
+# года. Выглядело как вывод про рынок, а было ошибкой измерения.
+from forex_toolkit.fx_math import pip_size  # noqa: E402
 from parameter_sweep import evaluate  # noqa: E402
 
 GRID: dict[str, list] = {
@@ -43,17 +48,6 @@ GRID: dict[str, list] = {
 RSI_HIGH = 65
 MIN_TRADES = 20
 HOME_PAIR = "EURUSD"
-
-
-def pip_size(pair: str) -> float:
-    """Пункт: 0.01 для пар с иеной, 0.0001 для остальных.
-
-    Не мелочь. Первый прогон шёл с общим 0.0001, и на иеновых парах фильтр
-    «в пределах N пунктов от EMA» считался в стократно завышенных единицах:
-    GBP/JPY дал НОЛЬ сделок за два года, USD/JPY — четыре. Выглядело как
-    вывод про рынок, а было ошибкой измерения.
-    """
-    return 0.01 if pair.upper().endswith("JPY") else 0.0001
 
 
 def _as_dict(result) -> dict:

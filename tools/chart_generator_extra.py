@@ -3,7 +3,6 @@
   - Fibonacci retracement
   - Расширенные свечные паттерны (morning/evening star, three soldiers)
   - Time-of-day heatmap
-  - Корреляция валютных пар
   - Anatomy of a loss
 """
 
@@ -15,7 +14,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.patches import Rectangle
 
-OUT = Path(__file__).resolve().parent.parent / "docs" / "images"
+OUT = Path(__file__).resolve().parent.parent / "_mkdocs" / "docs" / "images"
 OUT.mkdir(parents=True, exist_ok=True)
 
 plt.rcParams.update(
@@ -216,70 +215,6 @@ def chart_time_heatmap():
     plt.close()
 
 
-# ---------- Корреляция валютных пар ----------
-def chart_correlation_matrix():
-    pairs = [
-        "EURUSD",
-        "GBPUSD",
-        "AUDUSD",
-        "NZDUSD",
-        "USDJPY",
-        "USDCHF",
-        "USDCAD",
-        "EURJPY",
-        "GBPJPY",
-    ]
-
-    # Реалистичные исторические корреляции
-    corr = np.array(
-        [
-            [1.00, 0.85, 0.75, 0.70, -0.30, -0.95, -0.50, 0.55, 0.45],
-            [0.85, 1.00, 0.65, 0.60, -0.25, -0.85, -0.40, 0.50, 0.85],
-            [0.75, 0.65, 1.00, 0.90, -0.20, -0.70, 0.30, 0.40, 0.35],
-            [0.70, 0.60, 0.90, 1.00, -0.15, -0.65, 0.25, 0.35, 0.30],
-            [-0.30, -0.25, -0.20, -0.15, 1.00, 0.40, 0.45, 0.60, 0.65],
-            [-0.95, -0.85, -0.70, -0.65, 0.40, 1.00, 0.50, -0.45, -0.40],
-            [-0.50, -0.40, 0.30, 0.25, 0.45, 0.50, 1.00, -0.20, -0.10],
-            [0.55, 0.50, 0.40, 0.35, 0.60, -0.45, -0.20, 1.00, 0.85],
-            [0.45, 0.85, 0.35, 0.30, 0.65, -0.40, -0.10, 0.85, 1.00],
-        ]
-    )
-
-    fig, ax = plt.subplots(figsize=(10, 9))
-    im = ax.imshow(corr, cmap="RdBu_r", vmin=-1, vmax=1)
-
-    ax.set_xticks(range(len(pairs)))
-    ax.set_yticks(range(len(pairs)))
-    ax.set_xticklabels(pairs, rotation=45, ha="right")
-    ax.set_yticklabels(pairs)
-
-    for i in range(len(pairs)):
-        for j in range(len(pairs)):
-            color = "white" if abs(corr[i, j]) > 0.5 else "black"
-            ax.text(
-                j,
-                i,
-                f"{corr[i, j]:+.2f}",
-                ha="center",
-                va="center",
-                color=color,
-                fontsize=10,
-                weight="bold" if abs(corr[i, j]) > 0.7 else "normal",
-            )
-
-    ax.set_title(
-        "Корреляция валютных пар (исторические значения)\n"
-        "🔴 > +0.7 — двойная ставка в одну сторону   "
-        "🔵 < −0.7 — противоположные позиции компенсируются",
-        fontsize=12,
-        weight="bold",
-    )
-    fig.colorbar(im, ax=ax, label="Коэффициент корреляции")
-    plt.tight_layout()
-    plt.savefig(OUT / "correlation-matrix.png", dpi=130)
-    plt.close()
-
-
 # ---------- Anatomy of a loss ----------
 def chart_anatomy_of_loss():
     rng = np.random.default_rng(13)
@@ -369,7 +304,6 @@ if __name__ == "__main__":
     chart_fibonacci()
     chart_advanced_candles()
     chart_time_heatmap()
-    chart_correlation_matrix()
     chart_anatomy_of_loss()
     chart_monte_carlo_demo()
     print("Готово. Создано:")

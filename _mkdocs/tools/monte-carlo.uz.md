@@ -5,7 +5,7 @@ widgets: [monte-carlo]
 # Brauzerda Monte Carlo
 
 Ijobiy kutilmali strategiyada ham og'ir seriya bo'lishi mumkin. Simulyator
-natijalar diapazoni, pasayish, zarar seriyasi va kapitalning yarmini yo'qotish riskini ko'rsatadi.
+natijalar diapazoni, cho'kish, zarar seriyasi va kapitalning yarmini yo'qotish riskini ko'rsatadi.
 
 <div id="monte-carlo-widget" class="fx-tool"></div>
 

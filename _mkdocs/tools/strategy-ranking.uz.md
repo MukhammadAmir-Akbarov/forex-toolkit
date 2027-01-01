@@ -24,11 +24,13 @@ widgets: [strategy-ranking]
 {{strategies.rows}}
 
 Sirpanish hisobga olingan: narx stopdan narida ochilsa (gep), chiqish stop bo'yicha
-emas, ochilish narxi bo'yicha hisoblanadi. Spred va komissiya ayirilmagan — ular
-bilan barcha qatorlar yomonroq bo'ladi.
+emas, ochilish narxi bo'yicha hisoblanadi. Bitta sham ham stopga, ham maqsadga
+tegsa, stop deb hisoblanadi. Spred va komissiya ayirilmagan — ular bilan barcha
+qatorlar yomonroq bo'ladi.
 
-O'tmishdagi eng yaxshisi kelajakda **{{strategies.count}} tadan {{strategies.best_past_rank}}-o'rinni** oldi. O'tmishdagi eng yomoni
-**birinchi** bo'ldi. Hech bir strategiya o'z o'rnini saqlamadi. Tartib mosligi —
+O'tmishdagi eng yaxshisi kelajakda **{{strategies.count}} tadan {{strategies.best_past_rank}}-o'rinni** oldi. Birinchi
+o'ringa **o'tmishda oxiridan ikkinchi** bo'lgan strategiya chiqdi. Birorta ham
+strategiya o'z o'rnini saqlab qolmadi. Tartib mosligi —
 **{{strategies.correlation}}**.
 
 ## Bu nimani anglatadi va nimani anglatmaydi
@@ -60,14 +62,38 @@ Bu uning xossasiga o'xshardi: «strategiya signal topmaydi».
 
 Aslida `london_open.detect` avval ma'lumot indeksi vaqt indeksimi degan
 tekshiruvni qiladi va aks holda jimgina bo'sh ro'yxat qaytaradi. Xato yo'q,
-shunchaki «signal topilmadi». Tuzatishdan keyin strategiya {{strategies.london_past}} va {{strategies.london_future}} ta savdo
-berdi — va o'tmishda eng yomon, kelajakda eng yaxshi bo'lib chiqdi, ya'ni aynan
-shu sahifa mavjud bo'lgan holat.
+shunchaki «signal topilmadi». Endi strategiya {{strategies.london_past}} va {{strategies.london_future}} ta savdo beradi.
 
 Bir kunda ikkinchi marta o'sha tuzoq: **nol natija — o'lchanayotgan narsaning
 xossasidan ko'ra ko'proq o'lchovning buzilishi.**
 `test_every_strategy_actually_traded` testi endi biror strategiya kerakli
 ma'lumotni olmay qolsa yiqiladi.
+
+## Men baribir chop etgan ikki xato
+
+**Birinchisi — soatda.** London Open Range **Londonning birinchi soati** diapazoni yorib o'tilishini savdo
+qiladi, kod esa 10:00 UTC ni olgan. London mahalliy vaqt bilan 08:00 da
+ochiladi, demak bu qishda sessiyaning uchinchi, yozda to'rtinchi soati edi.
+Noto'g'ri soat bilan strategiya o'tmishda eng yomon, kelajakda eng yaxshi bo'lib
+chiqdi va sahifa uni asosiy misol qilib ko'rsatdi.
+
+Endi soat London vaqti bo'yicha hisoblanadi:
+
+| Londonning birinchi soati | UTC | Toshkent (UTC+5) |
+|---|---|---|
+| Qishda | 08:00–09:00 | 13:00–14:00 |
+| Yozda | 07:00–08:00 | 12:00–13:00 |
+
+To'g'ri soat bilan u ikkala qismda ham zararda: o'tmishda oxirgi, kelajakda
+ikkinchi. Sahifaning xulosasi saqlanib qoldi, eng ta'sirli misoli esa soatdagi
+xato bo'lib chiqdi.
+
+**Ikkinchisi — simulyatorda.** Three Soldiers to'rtinchi sham ochilishida savdoga
+kiradi, stop esa faqat beshinchi shamdan boshlab tekshirilgan. Kirish shamining
+o'zida yuz bergan zararlar hisobdan tushib qolgan va strategiya kelajakda foydada
+ko'ringan. Endi kirish shami ham hisobga olinadi, foyda esa zararga aylandi.
+
+**Chiroyli natijani ham nol natija kabi qattiq tekshiring.**
 
 ## Bu bilan nima qilish kerak
 

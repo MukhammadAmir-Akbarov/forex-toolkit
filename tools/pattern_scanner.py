@@ -263,7 +263,10 @@ def generate_synthetic(bars: int = 300, seed: int = 7) -> pd.DataFrame:
     for _ in range(bars - 1):
         closes.append(closes[-1] + rng.normal(0, 0.0012))
     closes = np.array(closes)
-    opens = np.concatenate([[closes[0]], closes[:-1]])
+    # Открытие чуть сдвинуто от прошлого закрытия, как на рынке. Без этого
+    # поглощение невозможно: оно требует открытия за телом прошлой свечи.
+    gaps = rng.normal(0, 0.0001, bars - 1)
+    opens = np.concatenate([[closes[0]], closes[:-1] + gaps])
     highs = np.maximum(opens, closes) + rng.uniform(0, 0.001, bars)
     lows = np.minimum(opens, closes) - rng.uniform(0, 0.001, bars)
     return pd.DataFrame(

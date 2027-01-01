@@ -198,65 +198,65 @@
 <div class="pretrade-widget">
 
 <div id="pt-item-0" class="pretrade-item" onclick="ptToggle(0)">
-  <input type="checkbox" id="pt-cb-0" onclick="event.stopPropagation(); ptSync(0)">
+  <input type="checkbox" id="pt-cb-0" aria-labelledby="pt-title-0" onclick="event.stopPropagation(); ptSync(0)">
   <div class="pretrade-item-text">
-    <div class="pretrade-item-title">🛑 Стоп-лосс выставлен</div>
+    <div class="pretrade-item-title" id="pt-title-0">🛑 Стоп-лосс выставлен</div>
     <div class="pretrade-item-hint">Уровень SL определён до входа и выставлен в терминале — не «в голове»</div>
   </div>
 </div>
 
 <div id="pt-item-1" class="pretrade-item" onclick="ptToggle(1)">
-  <input type="checkbox" id="pt-cb-1" onclick="event.stopPropagation(); ptSync(1)">
+  <input type="checkbox" id="pt-cb-1" aria-labelledby="pt-title-1" onclick="event.stopPropagation(); ptSync(1)">
   <div class="pretrade-item-text">
-    <div class="pretrade-item-title">💰 Риск ≤ 1% от депозита</div>
+    <div class="pretrade-item-title" id="pt-title-1">💰 Риск ≤ 1% от депозита</div>
     <div class="pretrade-item-hint">Размер лота рассчитан так, что потеря по этой сделке не превысит 1% счёта</div>
   </div>
 </div>
 
 <div id="pt-item-2" class="pretrade-item" onclick="ptToggle(2)">
-  <input type="checkbox" id="pt-cb-2" onclick="event.stopPropagation(); ptSync(2)">
+  <input type="checkbox" id="pt-cb-2" aria-labelledby="pt-title-2" onclick="event.stopPropagation(); ptSync(2)">
   <div class="pretrade-item-text">
-    <div class="pretrade-item-title">🧮 Размер позиции посчитан калькулятором</div>
+    <div class="pretrade-item-title" id="pt-title-2">🧮 Размер позиции посчитан калькулятором</div>
     <div class="pretrade-item-hint">Лот взят из калькулятора — не «на глаз» и не «как обычно»</div>
   </div>
 </div>
 
 <div id="pt-item-3" class="pretrade-item" onclick="ptToggle(3)">
-  <input type="checkbox" id="pt-cb-3" onclick="event.stopPropagation(); ptSync(3)">
+  <input type="checkbox" id="pt-cb-3" aria-labelledby="pt-title-3" onclick="event.stopPropagation(); ptSync(3)">
   <div class="pretrade-item-text">
-    <div class="pretrade-item-title">😤 Это не отыгрыш (revenge trade)</div>
+    <div class="pretrade-item-title" id="pt-title-3">😤 Это не отыгрыш (revenge trade)</div>
     <div class="pretrade-item-hint">Я не вхожу потому что только что получил стоп и хочу «вернуть деньги»</div>
   </div>
 </div>
 
 <div id="pt-item-4" class="pretrade-item" onclick="ptToggle(4)">
-  <input type="checkbox" id="pt-cb-4" onclick="event.stopPropagation(); ptSync(4)">
+  <input type="checkbox" id="pt-cb-4" aria-labelledby="pt-title-4" onclick="event.stopPropagation(); ptSync(4)">
   <div class="pretrade-item-text">
-    <div class="pretrade-item-title">📅 Проверен экономический календарь</div>
+    <div class="pretrade-item-title" id="pt-title-4">📅 Проверен экономический календарь</div>
     <div class="pretrade-item-hint">В ближайшие 30 минут нет важных новостей, и после последней прошло 30 минут (NFP, решение по ставке, CPI и т.д.)</div>
   </div>
 </div>
 
 <div id="pt-item-5" class="pretrade-item" onclick="ptToggle(5)">
-  <input type="checkbox" id="pt-cb-5" onclick="event.stopPropagation(); ptSync(5)">
+  <input type="checkbox" id="pt-cb-5" aria-labelledby="pt-title-5" onclick="event.stopPropagation(); ptSync(5)">
   <div class="pretrade-item-text">
-    <div class="pretrade-item-title">📋 Сетап соответствует торговому плану</div>
+    <div class="pretrade-item-title" id="pt-title-5">📋 Сетап соответствует торговому плану</div>
     <div class="pretrade-item-hint">Этот вход описан в моём трейдинг-плане. Я не торгую «новую идею» с ходу</div>
   </div>
 </div>
 
 <div id="pt-item-6" class="pretrade-item" onclick="ptToggle(6)">
-  <input type="checkbox" id="pt-cb-6" onclick="event.stopPropagation(); ptSync(6)">
+  <input type="checkbox" id="pt-cb-6" aria-labelledby="pt-title-6" onclick="event.stopPropagation(); ptSync(6)">
   <div class="pretrade-item-text">
-    <div class="pretrade-item-title">📐 RR ≥ 1.5 (потенциальная прибыль в 1.5× и более от риска)</div>
+    <div class="pretrade-item-title" id="pt-title-6">📐 RR ≥ 1.5 (потенциальная прибыль в 1.5× и более от риска)</div>
     <div class="pretrade-item-hint">Расстояние до TP как минимум в 1.5 раза больше расстояния до SL, цель — в 2 раза</div>
   </div>
 </div>
 
 <div id="pt-item-7" class="pretrade-item" onclick="ptToggle(7)">
-  <input type="checkbox" id="pt-cb-7" onclick="event.stopPropagation(); ptSync(7)">
+  <input type="checkbox" id="pt-cb-7" aria-labelledby="pt-title-7" onclick="event.stopPropagation(); ptSync(7)">
   <div class="pretrade-item-text">
-    <div class="pretrade-item-title">🔢 Дневной лимит сделок не превышен</div>
+    <div class="pretrade-item-title" id="pt-title-7">🔢 Дневной лимит сделок не превышен</div>
     <div class="pretrade-item-hint">Сегодня я ещё не достиг своего максимума сделок за день (обычно 2–3 максимум)</div>
   </div>
 </div>

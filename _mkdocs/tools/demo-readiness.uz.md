@@ -19,7 +19,7 @@ widgets: [readiness]
 <div class="calc-row"><label>Yopilgan savdolar soni</label><input type="number" id="rd-trades" min="0" step="1" value="20"></div>
 <div class="calc-row"><label>Winrate (foydali savdolar ulushi)</label><input type="number" id="rd-winrate" min="0" max="100" step="1" value="45"><span>%</span></div>
 <div class="calc-row"><label>O'rtacha RR (o'rtacha foyda / o'rtacha zarar)</label><input type="number" id="rd-rr" min="0.1" step="0.1" value="1.5"></div>
-<div class="calc-row"><label>Demo hisobining maksimal tushishi</label><input type="number" id="rd-dd" min="0" max="100" step="1" value="12"><span>%</span></div>
+<div class="calc-row"><label>Demo hisobining maksimal cho'kishi</label><input type="number" id="rd-dd" min="0" max="100" step="1" value="12"><span>%</span></div>
 <div class="calc-row"><label>O'z qoidalaringiz buzilgan savdolar</label><input type="number" id="rd-viol" min="0" max="100" step="1" value="10"><span>%</span></div>
 <div class="calc-row"><label><input type="checkbox" id="rd-journal"> Har bir savdo uchun jurnal yuritaman</label></div>
 <div class="calc-row"><label><input type="checkbox" id="rd-canlose"> Real uchun summani to'liq yo'qotishga tayyorman</label></div>
@@ -40,7 +40,7 @@ widgets: [readiness]
 | Savdolar soni | ≥ 50 | 10–20 savdoda statistika — shovqin |
 | Winrate | ≥ 40% | Undan past bo'lsa, yaxshi RR bilan ham stoplar seriyasi og'ir |
 | Profit Factor | ≥ 1.5 | Realdagi spred, komissiya va slippage uchun zaxira |
-| Maks. tushish | ≤ 20% | Chuqurroq bo'lsa, [tiklanish](drawdown-recovery.md) nomutanosib foyda talab qiladi |
+| Maks. cho'kish | ≤ 20% | Chuqurroq bo'lsa, [tiklanish](drawdown-recovery.md) nomutanosib foyda talab qiladi |
 | Qoida buzilishi | < 5% savdolar | Natijani improvizatsiya emas, tizim berishi kerak |
 | Jurnal + «yo'qotishga tayyorman» | ha | Jurnalsiz tuzatadigan narsa yo'q, zaxirasiz — har savdoda bosim |
 

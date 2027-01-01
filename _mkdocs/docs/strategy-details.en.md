@@ -4,10 +4,6 @@ widgets: [chapter-quiz]
 
 # "EMA50 Pullback with Trend" Strategy — In-Depth Breakdown
 
-!!! info "🌐 Translation / Перевод"
-    This is the English version of the page. The original is in Russian; switch languages using the language selector at the top of the page.
-    *Это английская версия страницы; оригинал доступен на русском.*
-
 > **This is an educational strategy, not a Holy Grail.** The goal is to show the structure of a trading approach: rules, risk management, verification. You must **test any strategy on demo for at least 100 trades** before trading real money.
 
 ## Table of Contents
@@ -239,18 +235,19 @@ A textbook example with a clear signal:
 
 **What we see:**
 
-1. **Uptrend:** price moves from 1.0820 toward 1.097+, EMA50 (blue) and EMA200 (red) diverge upward — classic trend structure.
-2. **Pullback to EMA50:** on candles 52–55 price pulled back to EMA50 after a bullish impulse.
-3. **Bullish confirmation candle** on candle 55.
-4. **Entry point:** 1.0961 (after the signal candle closes).
-5. **Stop Loss:** 1.0936 (25 pips of risk, behind the last swing low).
-6. **Take Profit:** 1.1011 (50 pips, R:R = 1:2).
+1. **Uptrend:** price rose from 1.106 to 1.115, EMA50 (blue) is rising and stays above EMA200 (red) the whole time.
+2. **Pullback to EMA50:** after the peak on candle 44, price came back to EMA50 within 11 candles.
+3. **Bullish confirmation candle** on candle 55: a hammer whose lower wick almost touches EMA50 and whose close is only 8 pips away from it (the rule allows 10 at most).
+4. **Entry point:** 1.1118 (after the signal candle closes).
+5. **Stop Loss:** 1.1106 (12 pips of risk: the pullback low minus 5 pips).
+6. **Take Profit:** 1.1142 (24 pips, R:R = 1:2).
 
-With a 0.5% risk on a $1,000 deposit (= $5) and a 25-pip stop:
+With a 0.5% risk on a $1,000 deposit (= $5) and a 12-pip stop:
 ```
-Position size = 5 / (25 × 10) = 0.02 lots
-Potential profit = 50 × 10 × 0.02 = $10
-Ratio = $5 risk / $10 profit = 1:2 ✓
+Position size = 5 / (12 × 10) = 0.0417 → 0.04 lots (round down)
+Risk = 12 × 10 × 0.04 = $4.80
+Potential profit = 24 × 10 × 0.04 = $9.60
+Ratio = $4.80 risk / $9.60 profit = 1:2 ✓
 ```
 
 ---
@@ -367,8 +364,8 @@ Sometimes the market shifts "character" — for example, a trend gives way to a 
     "options": [
       "0.2 lots",
       "0.02 lots",
-      "0.5 lots",
-      "2 lots"
+      "0.04 lots",
+      "0.5 lots"
     ],
     "answer": 1,
     "explain": "$5 risk ÷ (25 × $10) = 0.02 lots. Formula: (Balance × Risk%) / (Stop Distance × pip value)."
@@ -376,10 +373,10 @@ Sometimes the market shifts "character" — for example, a trend gives way to a 
   {
     "q": "Where does the strategy place the stop-loss?",
     "options": [
-      "At a fixed 20 pips from entry",
-      "At breakeven right after entry",
-      "Beyond the last swing extreme plus 5 pips",
-      "No stop needed if the trend is strong"
+      "Always 20 pips from entry, on any pair",
+      "Where the loss equals 1% of the account",
+      "Beyond the last swing plus 5 pips",
+      "Exactly on the EMA50 line you entered from"
     ],
     "answer": 2,
     "explain": "The stop is a technical level: breaking it means your trend hypothesis is wrong. '20 pips because I feel like it' is not a stop."
@@ -387,13 +384,13 @@ Sometimes the market shifts "character" — for example, a trend gives way to a 
   {
     "q": "Which sign tells you to pause the strategy in a range?",
     "options": [
-      "RSI above 65",
-      "Any red candle on H1",
-      "Two winning trades in a row",
-      "EMA200 on H4 runs almost flat (slope < 5°) for 2–3 days"
+      "RSI stays above 65 for several hours in a row",
+      "Two red candles in a row appear on H1",
+      "Two winning trades in a row within a week",
+      "EMA200 on H4 is almost flat for 2–3 days"
     ],
     "answer": 3,
-    "explain": "Trend-following produces a streak of false signals in a range. A flat EMA200 on H4 is the range marker."
+    "explain": "Trend-following produces a streak of false signals in a range. A flat EMA200 on H4 (slope < 5°) is the range marker."
   }
 ]
 </script>

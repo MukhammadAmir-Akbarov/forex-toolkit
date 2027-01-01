@@ -1,9 +1,5 @@
 # 📅 Haftalik hisobot shabloni
 
-!!! info "🌐 Tarjima / Перевод"
-    Bu — sahifaning o'zbekcha versiyasi. Asl nusxasi rus tilida; tilni sahifa yuqorisidagi til tanlagich orqali almashtirish mumkin.
-    *Это узбекская версия страницы; оригинал доступен на русском.*
-
 !!! abstract "Haqiqiy amaliyotdan"
     Bu shablon professional treyder hamjamiyatining 2 yillik amaliyotidan olingan. Format yuzlab haftalar davomida ommaviy hisobot berish orqali sinovdan o'tgan.
 
@@ -23,7 +19,7 @@ Har yakshanba kunda jurnalga ko'chirib to'ldiring:
 ---
 
 🗓 DUSHANBA - __.__:
- 1. PAIR buy/sell ___ pips ✅/❌  (qo'shimcha: lot, news, BU)
+ 1. PAIR buy/sell ___ pips ✅/❌  (qo'shimcha: lot, news, BE)
  2. PAIR buy/sell ___ pips ✅/❌
  3. ...
 
@@ -46,7 +42,7 @@ Har yakshanba kunda jurnalga ko'chirib to'ldiring:
 Jami savdolar: ___
 ✅ Foydali: ___ (___ %)
 ❌ Zararli: ___ (___ %)
-⚪ Bezararlikda (BU): ___
+⚪ Zararsizlikda (BE): ___
 
 📊 Win Rate: ___ %
 📊 O'rtacha RR: ___
@@ -92,7 +88,7 @@ Jami savdolar: ___
 ---
 
 🗓 DUSHANBA - 17.06:
- 1. XAUUSD sell -50 pips ❌ (stop, min xavf)
+ 1. XAUUSD sell -50 pips ❌ (stop)
  2. XAUUSD sell +160 pips ✅ (3x lot, qo'shimcha kirish)
  3. XAUUSD sell +135 pips ✅
 
@@ -109,7 +105,7 @@ Jami savdolar: ___
 
 🗓 JUMA - 21.06:
  9. XAUUSD sell +75 pips ✅
- 10. XAUUSD buy -50 pips ❌ (min risk)
+ 10. XAUUSD buy -50 pips ❌
  11. XAUUSD sell +50 pips ✅ (5x lot)
  12. XAUUSD buy -50 pips ❌
  13. XAUUSD buy +65 pips ✅
@@ -128,7 +124,8 @@ Jami savdolar: 18
 ❌ Zararli: 3 (17%)
 
 📊 Win Rate: 83%
-📊 O'rtacha RR: 1.7
+📊 O'rtacha RR: 2.3 (116 / 50)
+📊 Profit Factor: 11.6 (1740 / 150)
 
 💰 Total Win pips: +1740
 💰 Total Loss pips: -150
@@ -136,8 +133,8 @@ Jami savdolar: 18
 
 💵 Depozit:
  Haftaning boshi: $1000
- Haftaning oxiri: $1240
- Hafta uchun ROI: +24%
+ Haftaning oxiri: $1211
+ Hafta uchun ROI: +21%
 
 ---
 
@@ -145,21 +142,28 @@ Jami savdolar: 18
 
 ✅ Nima ishladi:
  - Chorshanba kuni oltinda kuchli trend — uzoq pozitsiya 250 pips berdi
- - 5x lot bir marta qo'lladim, ishonchim komil edi — ishladi
- - Juma: bir qator stoplardan so'ng to'xtadim, skalping'ga o'tdim — omon qoldim
+ - Juma: ikkinchi stopdan keyin tanaffus qildim va rejaga qaytdim
 
 ❌ Nima ISHLAMADI:
  - Dushanbada juda erta kirdim, London ochilishidan oldin
- - Jumada 2 ta stop ketma-ket — his-tuyg'ularim bor edi, trend kuchini e'tiborsiz qoldirdim
+ - Jumada uchta savdoda 2 ta stop — hissiyotga berildim, trend kuchini e'tiborsiz qoldirdim
 
 📝 Men buzgan Trading Plan qoidalari:
  - 1 marta: struktura tasdiqlanmasdan savdo ochdim (ikkinchi juma savdosi)
+ - 2 marta: lotni 3 va 5 barobar oshirdim. Xavf 0.5% o'rniga 1.5% va 2.5% bo'ldi.
+   Ikkala savdo ham foydali chiqdi — bu mahorat emas, omad
 
 📝 Keyingi haftaga rejam:
  - Dushanbada London ochilguncha kirmaslik (08:00 UTC = Toshkentda 13:00, yozda bir soat oldin)
- - 2 ta stop ketma-ket bo'lsa — kamida 4 soat tanaffus
- - Lot asosiy hajmdan 3x dan oshmasin (5x chegarada edi)
+ - Bir kunda 2 ta stop bo'lsa — kamida 4 soat tanaffus
+ - Lot faqat kalkulyator bo'yicha: xavf 0.5%, eng ko'pi 1%
 ```
+
+!!! warning "+21% ga emas, hisobotning shakliga qarang"
+    Bu yerda asosiy lot 0.01: oltinda bir pips $0.10, 50 pipslik stop $5, ya'ni
+    $1000 ning 0.5% i. Bunday hafta kamdan-kam bo'ladi, 18 ta savdo esa hech narsani
+    isbotlamaydi. Bir haftada Profit Factor 3 dan yuqori chiqsa, lotni oshirmang,
+    yozuvlarni qayta tekshiring. 3x va 5x lotli savdolarni takrorlamang: xavf 1% dan yuqori.
 
 ---
 
@@ -168,10 +172,12 @@ Jami savdolar: 18
 ### Win Rate
 
 ```
-Win Rate = (Foydali savdolar soni / Jami savdolar soni) × 100%
+Win Rate = Foydali / (Foydali + Zararli) × 100%
 ```
 
-**Bezararlikdagi (BU) savdolar na foydali, na zararli hisoblanadi.** Ular neytral.
+**Zararsizlikdagi (BE) savdolar na foydali, na zararli hisoblanadi.** Ular neytral.
+
+Masalan, 10 ta savdo: 4 tasi foydali, 4 tasi zararli, 2 tasi bezararlikda. Win Rate = 4 / (4 + 4) = 50%, 40% emas.
 
 ### Profit Factor
 
@@ -193,16 +199,16 @@ Profit Factor = Foyda yig'indisi / Zarar yig'indisi (mutlaq qiymatda)
 O'rtacha RR = O'rtacha foydali savdo hajmi / O'rtacha zararli savdo hajmi
 ```
 
-Masalan, o'rtacha 80 pips yutib, 40 pips yotsangiz — o'rtacha RR = 2.0.
+Masalan, o'rtacha 80 pips yutib, 40 pips yutqazsangiz — o'rtacha RR = 2.0.
 
 ---
 
 ## 🔄 Har yakshanba nima qilish kerak
 
 1. **Jurnalni ochish** (`tools/journal_cli.py list` yoki Excel)
-2. **Yuqoridagi shablonni ko'chirish** yangi `journal/week_NN.md` fayliga
+2. **Yuqoridagi shablonni ko'chirish** yangi `journal/personal-week-NN.md` fayliga (`personal-…` fayllar Git'ga tushmaydi)
 3. **Barcha savdolarni to'ldirish** dushanbadan jumaga qadar
-4. **Statistikani hisoblash** (yoki `tools/journal_analyzer.py` ni ishga tushurish)
+4. **Statistikani hisoblash** (yoki `tools/journal_analyzer.py` ni ishga tushirish)
 5. **Insaytlarni yozish** — nima ishladi, nima ishlamadi
 6. **Insaytlar asosida keyingi hafta rejasini tuzish**
 
@@ -218,14 +224,17 @@ Masalan, o'rtacha 80 pips yutib, 40 pips yotsangiz — o'rtacha RR = 2.0.
 Loyihada jurnal tahlili uchun tayyor CLI mavjud:
 
 ```bash
-# Hafta davomidagi barcha savdolar
-.venv/bin/python tools/journal_cli.py list --since 7d
+# Oxirgi 20 ta savdo
+.venv/bin/python tools/journal_cli.py list
 
 # Savdolar statistikasi
 .venv/bin/python tools/journal_analyzer.py
 
+# Butun jurnal bo'yicha HTML-panel
+.venv/bin/python tools/journal_dashboard.py
+
 # HTML formatida oylik hisobot
-.venv/bin/python tools/journal_dashboard.py --month
+.venv/bin/python journal/monthly_report.py --month 2026-05
 ```
 
 ---
@@ -240,9 +249,9 @@ Loyihada jurnal tahlili uchun tayyor CLI mavjud:
 
 Eng qimmatli ma'lumotlar — **zararli savdolarda**. Ularni yashirmang.
 
-### ❌ BU dagi savdolarni hisoblamaslik
+### ❌ Zararsizlikdagi savdolarni hisoblamaslik
 
-BU dagi savdo — bu **ham ish** (setup topdingiz, kirdingiz, himoya qildingiz, kutdingiz). Ularni umumiy sonda hisoblang, lekin Win Rate'ga kiritmaslik kerak.
+Zararsizlikdagi savdo — bu **ham ish** (setup topdingiz, kirdingiz, himoya qildingiz, kutdingiz). Ularni umumiy sonda hisoblang, lekin Win Rate'ga kiritmaslik kerak.
 
 ### ❌ Haftalarni o'tkazib yuborish
 

@@ -223,10 +223,10 @@ If you want to **actively trade crypto** — master forex first. Discipline and 
   {
     "q": "Which of these suits a beginner for crypto trading?",
     "options": [
-      "Meme coins (DOGE, SHIB) — fast growth",
-      "Futures with 1:50 leverage",
-      "Only BTC/USDT and ETH/USDT — liquidity and tight spreads",
-      "Freshly listed coins"
+      "Meme coins (DOGE, SHIB): they grow fast",
+      "Leveraged futures: you need little capital",
+      "BTC/USDT and ETH/USDT: tight spreads",
+      "New listings: you get in before the crowd"
     ],
     "answer": 2,
     "explain": "Maximum liquidity and the fewest manipulations. Meme coins and fresh listings are a lottery; leverage is a fast way to blow up for a beginner."
@@ -234,10 +234,10 @@ If you want to **actively trade crypto** — master forex first. Discipline and 
   {
     "q": "What risk per trade does the guide recommend for crypto, and why?",
     "options": [
-      "0.5% — tighter than forex because of higher volatility",
-      "5% — crypto grows fast",
-      "10% — to cover the fees",
-      "Risk does not matter, only the stop does"
+      "0.5%: volatility is higher than in forex",
+      "1%: the risk rule is the same for all markets",
+      "3%: crypto grows faster than currency pairs",
+      "5%: exchange fees eat up any smaller risk"
     ],
     "answer": 0,
     "explain": "Daily swings of 5–15% are normal in crypto, so risk is tighter than the 1% forex rule."
@@ -245,12 +245,12 @@ If you want to **actively trade crypto** — master forex first. Discipline and 
   {
     "q": "'Not your keys, not your coins' means:",
     "options": [
-      "You must memorize your exchange password",
-      "Coins on an exchange are formally not yours until withdrawn to your own wallet",
-      "The seed phrase should be stored in the cloud",
-      "Exchanges are always safer than wallets"
+      "Without the password the exchange won't restore access",
+      "Without a cloud copy of the seed phrase coins are lost",
+      "Coins you bought cannot be passed on to others",
+      "The exchange, not you, controls coins held on it"
     ],
-    "answer": 1,
+    "answer": 3,
     "explain": "An exchange can freeze your account, go bankrupt or get hacked; large sums belong in a cold wallet."
   }
 ]

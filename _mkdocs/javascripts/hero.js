@@ -74,11 +74,11 @@
     ];
     var L = {
       ru: { sydney: "Сидней", tokyo: "Токио", london: "Лондон", newyork: "Нью-Йорк",
-            weekend: "Выходные — рынок закрыт", pause: "Азиатская пауза" },
+            weekend: "Выходные — рынок закрыт", pause: "Пауза между сессиями" },
       en: { sydney: "Sydney", tokyo: "Tokyo", london: "London", newyork: "New York",
-            weekend: "Weekend — market closed", pause: "Asian pause" },
+            weekend: "Weekend — market closed", pause: "Pause between sessions" },
       uz: { sydney: "Sidney", tokyo: "Tokio", london: "London", newyork: "Nyu-York",
-            weekend: "Dam olish — bozor yopiq", pause: "Osiyo tanaffusi" },
+            weekend: "Dam olish — bozor yopiq", pause: "Sessiyalar orasidagi tanaffus" },
     };
     var lang = (document.documentElement.lang || "ru").split("-")[0];
     var t = L[lang] || L.ru;

@@ -1,6 +1,6 @@
-# Loyiha mind map — Forex bitta rasmda
+# Loyiha mind map'i — butun forex bitta rasmda
 
-Tushunchalarning to'liq xaritasi. «Miyamdagi mundarija» sifatida foydalanish mumkin.
+Barcha tushunchalarning to'liq xaritasi. Undan «miyadagi mundarija» sifatida foydalaning.
 
 ## Matn tuzilmasi
 
@@ -14,31 +14,31 @@ Tushunchalarning to'liq xaritasi. «Miyamdagi mundarija» sifatida foydalanish m
   ┌─────┼─────┐         ┌─────┼─────┐         ┌─────┼─────┐
   │     │     │         │     │     │         │     │     │
 Forex Termi- Broker  Tex.  Fund. Sentim.   Stra-  Risk- Psixo-
-nima  nolo-         tahlil tahl. tahl.     tegiya menjm. logiya
+nima  nolo-         tahlil tahl. tahl.     tegiya menej. logiya
       giya
 ```
 
-## Mermaid-diagramma (GitHub / VSCode preview da ko'rinadi)
+## Mermaid-diagramma (GitHub va VSCode'da ham ko'rinadi)
 
 ```mermaid
 mindmap
   root((Forex<br/>Trading))
     Asoslar
       Forex nima
-        Kuniga $7.5T bozor
+        Kuniga $9.6T aylanma
         Kim savdo qiladi
-        Zarar statistikasi
+        Yo'qotishlar statistikasi
       Terminologiya
-        Juft / Bazis / Kotirovka
+        Juftlik / Asosiy valyuta / Kotirovka
         Pip / Lot / Spread
         Bid / Ask
         Long / Short
-        Leverage / Margin
+        Kredit yelkasi / Marja
       Broker
         Tartibga solish FCA CySEC ASIC
         Hisob turlari
-        To'lovlar
-        Qizil bayroqlar
+        To'lov usullari
+        Xavf belgilari
     Tahlil
       Texnik
         Shamlar va patternlar
@@ -53,7 +53,7 @@ mindmap
         Bandlik NFP
         Geopolitika
       Sentiment
-        News Factory
+        Yangiliklar taqvimi
         COT hisobotlari
         Yirik o'yinchilar pozitsiyasi
     Strategiyalar
@@ -68,20 +68,20 @@ mindmap
         London Open
       Carry Trade
         Yuqori stavka vs past stavka
-    Risk menejment
+    Xavfni boshqarish
       Pozitsiya hajmi
         1% qoidasi
         Kalkulyator
       Stop Loss
         Texnik
-        Always set
+        Har doim qo'yiladi
       Risk Reward
         Minimum 1 ga 1.5
         Maqsad 1 ga 2
-      Drawdown
+      Cho'kish
         Maksimum 15%
-        Bankrotlik matematikasi
-      Hafta kunlari limiti
+        Barbod bo'lish matematikasi
+      Kunlik va haftalik limit
     Psixologiya
       Hissiyotlar
         Qo'rquv
@@ -103,7 +103,7 @@ mindmap
         cTrader
       Vositalar
         Pozitsiya kalkulyatori
-        Bektexter
+        Bektester
         News scanner
         Telegram alerts
       Jurnal
@@ -125,31 +125,31 @@ mindmap
         Bektest
 ```
 
-## Mind mapdan qanday foydalanish
+## Mind map'dan qanday foydalanish
 
-1. **O'zingizning «zaif shoxingizni» toping** — eng yomon tushunadigan narsa
-2. **Shu shoxga e'tiboringizni qarating** — kelgusi haftaga
-3. **Shoxlar o'rtasida sakramang** — bu amalda rivojlanishsiz rivojlanayotgandek his qildiradi
+1. **«Zaif shoxingizni» toping** — eng kam tushunadigan mavzuingizni
+2. **Kelasi hafta davomida** e'tiborni shu shoxga qarating
+3. **Shoxdan shoxga sakramang** — shunda oldinga siljiyotgandek tuyuladi, aslida esa siljish bo'lmaydi
 
 ## Shoxlar bo'yicha ustuvorliklar (yangi boshlovchi uchun)
 
 | Ustuvorlik | Shox | Nima uchun |
 |---|---|---|
-| 🔴 MUHIM | Risk-menejment | Usiz depozit bir oyda tugaydi |
-| 🔴 MUHIM | Psixologiya | Uzoq muddatda asosiy halokat omili |
-| 🟡 ZARUR | Asoslar (terminologiya, broker) | Ularsiz savdo qilish mumkin emas |
-| 🟡 ZARUR | Tex. tahlil (bazis) | Shamlar, trendlar, EMA, darajalar |
-| 🟢 FOYDALI | Strategiyalar | Asoslar o'zlashtirilgandan keyin |
-| 🟢 FOYDALI | Infratuzilma | Zarurat bo'lganda |
+| 🔴 O'TA MUHIM | Xavfni boshqarish | Usiz depozit bir oyda tugaydi |
+| 🔴 O'TA MUHIM | Psixologiya | Uzoq muddatda hisoblarni eng ko'p shu yo'q qiladi |
+| 🟡 MUHIM | Asoslar (terminologiya, broker) | Ularsiz savdoni boshlab bo'lmaydi |
+| 🟡 MUHIM | Texnik tahlil (asosi) | Shamlar, trendlar, EMA, darajalar |
+| 🟢 FOYDALI | Strategiyalar | Asoslar o'zlashtirilgach |
+| 🟢 FOYDALI | Infratuzilma | Zarurat tug'ilganda |
 | 🔵 IXTIYORIY | Fundamental | Bir yillik amaliyotdan keyin |
-| 🔵 IXTIYORIY | Ilg'or vositalar | Barqarorlikka erishgandan keyin |
+| 🔵 IXTIYORIY | Ilg'or vositalar | Natija barqarorlashgach |
 
 ## Shoxlar o'rtasidagi bog'liqliklar
 
-- **Psixologiya ← Risk-menejment**: kichik xavf = sokin psixologiya
-- **Strategiya ← Texnik tahlil**: strategiya — bu TA qoidalari to'plami
-- **Infratuzilma ← Jurnal**: jurnal qulay bo'lganda yaxshiroq ishlaydi
-- **Barcha shoxlar → Intizom**: intizom bo'lmasa hammasi befoyda
+- **Psixologiya ← Xavfni boshqarish**: xavf kichik bo'lsa, ruhiyat ham xotirjam
+- **Strategiya ← Texnik tahlil**: strategiya — texnik tahlil qoidalari to'plami
+- **Infratuzilma ← Jurnal**: qulay jurnalni yuritish osonroq
+- **Barcha shoxlar → Intizom**: intizomsiz bularning hammasi befoyda
 
 ---
 

@@ -79,7 +79,7 @@
       },
     },
     uz: {
-      bad: "Barcha raqamlarni kiriting: winrate 0–100%, RR 0 dan katta, tushish va buzilishlar 0–100%.",
+      bad: "Barcha raqamlarni kiriting: winrate 0–100%, RR 0 dan katta, cho'kish va buzilishlar 0–100%.",
       ready: "🟢 Kichik real hisobga tayyor",
       readyNote: "Barcha bandlar bajarilgan. Sent hisobida $100–300 va har savdoda 0.5% risk bilan boshlang, birinchi haftalarda realni demo bilan solishtiring — haqiqiy pulda psixologiya boshqacha.",
       early: "🔴 Hali erta. Quyidagi bandlarni yaxshilang",
@@ -90,7 +90,7 @@
         trades: ["≥ " + L.trades + " savdo", "Savdolar kam: statistika hozircha natija emas, shovqin."],
         winrate: ["Winrate ≥ " + L.winrate + "%", "Qayerda yutqazayotganingizni toping: signaldan oldin kirish, juda yaqin stop?"],
         pf: ["Profit Factor ≥ " + L.pf, "Foyda zararni zo'rg'a qoplaydi — realda spred va slippage buni yeb qo'yadi."],
-        maxDD: ["Maks. tushish ≤ " + L.maxDD + "%", "Savdo riskini kamaytiring: realda bunday chuqurlik psixikani buzadi."],
+        maxDD: ["Maks. cho'kish ≤ " + L.maxDD + "%", "Savdo riskini kamaytiring: realda bunday chuqurlik psixikani buzadi."],
         violations: ["Qoida buzilishi < " + L.violations + "% savdolar", "Avval intizom: buziladigan qoida — qoida emas."],
         journal: ["Har bir savdo uchun jurnal", "Jurnalsiz nimani tuzatish kerakligi ko'rinmaydi."],
         canLose: ["Summani to'liq yo'qotishga tayyorman", "Hayotingiz bog'liq pul bilan realni boshlamang."],

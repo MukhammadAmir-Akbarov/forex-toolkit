@@ -4,10 +4,6 @@ widgets: [chapter-quiz]
 
 # Texnik tahlil — kengaytirilgan qo'llanma
 
-!!! info "🌐 Tarjima / Перевод"
-    Bu — sahifaning oʻzbekcha versiyasi. Asl nusxasi rus tilida; tilni sahifa yuqorisidagi til tanlagich orqali almashtirish mumkin.
-    *Это узбекская версия страницы; оригинал доступен на русском.*
-
 > **O'quv materiali.** Barcha grafiklar — tushunchalarni tasvirlash uchun sintetik ma'lumotlar. Bu haqiqiy bozorning signallari yoki prognozlari emas.
 
 ## Mundarija
@@ -159,21 +155,21 @@ Bu bozor «eslab qoladigan» **narxning gorizontal darajalari**. Psixologik jiha
 
 ### Rol almashish printsipi
 
-> **Proboydan keyin qo'llab-quvvatlash qarshilikka aylanadi va aksincha.**
+> **Yorib o'tilgach, qo'llab-quvvatlash qarshilikka aylanadi va aksincha.**
 
 Agar narx 1.0810 qo'llab-quvvatlashni pastga yorib o'tsa — 1.0810 endi qaytishda qarshilik sifatida ishlaydi.
 
 ### Darajalardan qanday savdo qilish
 
-**1-variant: otisib ketish (rebound)**
+**1-variant: otilib qaytish (rebound)**
 - Narx kuchli darajaga yaqinlashmoqda
 - Kichik taymfreymda — reversal sham patterni
 - Darajadan narigi tomonda kichik stop bilan kirish
 
-**2-variant: yorilish (breakout)**
+**2-variant: yorib o'tish (breakout)**
 - Narx darajani kuchli sham bilan yorib o'tadi (katta tana, katta hajm)
 - **Retestni** kutish — darajaga pastdan/yuqoridan qaytish
-- Yorilish yo'nalishida retestdan otib ketishda kirish
+- Yorib o'tish yo'nalishida retestdan otib ketishda kirish
 
 ---
 
@@ -336,7 +332,7 @@ Amalda **shamlarning taxminan 90 foizi tasmalar orasida yopiladi**.
 **2. Squeeze dan chiqish**
 - Tasmalar maksimal darajada torayladi
 - Tasmalardan birini yorib o'tadigan keskin shamni kutamiz
-- Yorilish yo'nalishida kiramiz
+- Yorib o'tish yo'nalishida kiramiz
 - Stop — qarama-qarshi tasma orqasida
 
 **3. «Tasma bo'ylab yurish» (walking the band)**
@@ -356,24 +352,24 @@ Bu narxning oy davomida ishtirokchilar psixologiyasi asosida grafikda chizadigan
 **Reversal** cho'qqi patterni:
 - Chap yelka → orqaga qaytish → bosh (yuqoriroq) → orqaga qaytish → o'ng yelka (taxminan chap yelka darajasida)
 - **Bo'yin chizig'i** (neckline) — yelkalar ostidagi qo'llab-quvvatlash
-- Bo'yin chizig'ini pastga yorish = short signali
+- Bo'yin chizig'ini pastga yorib o'tish = short signali
 - **Maqsad** = bosh cho'qqisidan bo'yingacha bo'lgan masofa, bo'yndan pastga o'lchangan
 
 Ko'zgu patterni — **teskari bosh va yelkalar** (pastda, o'sishdan oldin).
 
 ### Ikki cho'qqi / ikki tub
 **Reversal**:
-- Narx ikki marta darajani yorishga urinadi, uddasidan chiqa olmaydi
-- Ikki cho'qqi = bo'yin chizig'ini yorishdan keyin short signali
+- Narx ikki marta darajani yorib o'tishga urinadi, uddasidan chiqa olmaydi
+- Ikki cho'qqi = bo'yin chizig'ini yorib o'tishdan keyin short signali
 - Ikki tub = long signali
 
 Cho'qqilar/tublar orasidagi vaqt masofasi qanchalik katta bo'lsa, pattern shunchalik kuchli.
 
 ### Uchburchaklar
 **Trend davomi:**
-- **Yuqoriga uchburchak** — yuqorida gorizontal qarshilik, pastda yuqoriga yo'nalgan qo'llab-quvvatlash. Ko'pincha yuqoriga yorish.
-- **Pastga uchburchak** — gorizontal qo'llab-quvvatlash, pastga yo'nalgan qarshilik. Ko'pincha pastga yorish.
-- **Simmetrik uchburchak** — ikki tomon yaqinlashadi. Har qaysi tomonga yorish, yo'nalish oldindan aniqlanmaydi.
+- **Yuqoriga uchburchak** — yuqorida gorizontal qarshilik, pastda yuqoriga yo'nalgan qo'llab-quvvatlash. Ko'pincha yuqoriga yorib o'tadi.
+- **Pastga uchburchak** — gorizontal qo'llab-quvvatlash, pastga yo'nalgan qarshilik. Ko'pincha pastga yorib o'tadi.
+- **Simmetrik uchburchak** — ikki tomon yaqinlashadi. Har qaysi tomonga yorib o'tishi mumkin, yo'nalish oldindan aniqlanmaydi.
 
 ### Bayroq / vimpel
 **Trend davomi:**
@@ -384,9 +380,9 @@ Cho'qqilar/tublar orasidagi vaqt masofasi qanchalik katta bo'lsa, pattern shunch
 
 ⚠️ **Patternlar sub'ektivdir.** Bir xil grafikni 5 treyder har xil ko'radi. Shuning uchun:
 
-1. **Daraja yorilishi** bilan tasdiqlang («shakllanayotgan» patternga ishonmang)
+1. **Daraja yorib o'tilishi** bilan tasdiqlang («shakllanayotgan» patternga ishonmang)
 2. Stopni **patternning qarama-qarshi tomoniga** qo'ying
-3. Maqsad sifatida **pattern balandligini** yorilish nuqtasidan o'lchang
+3. Maqsad sifatida **pattern balandligini** yorib o'tish nuqtasidan o'lchang
 4. Chiziqlarni cho'zmang — agar pattern aniq ko'rinmasa, u yo'q, degan ma'no
 
 ---
@@ -493,8 +489,8 @@ Bu ro'yxatni chop etib, savdoning birinchi 6 oyi davomida kompyuter yoniga ilib 
     "options": [
       "Higher highs va higher lows ketma-ketligi",
       "Lower highs va lower lows ketma-ketligi",
-      "Darajalar orasidagi gorizontal koridor",
-      "Kun davomidagi har qanday narx o'sishi"
+      "Ikki daraja orasidagi gorizontal koridor",
+      "Kunning oldingi kun ochilishidan yuqori yopilishi"
     ],
     "answer": 0,
     "explain": "HH + HL — o'suvchi trend; LH + LL — pasayuvchi. Struktura buzilmaguncha faqat trend bo'yicha ishlaymiz."
@@ -502,10 +498,10 @@ Bu ro'yxatni chop etib, savdoning birinchi 6 oyi davomida kompyuter yoniga ilib 
   {
     "q": "Kuchli o'suvchi trendda RSI 70 dan oshdi. Nima qilamiz?",
     "options": [
-      "Darhol sotamiz — bozor qayta sotib olingan",
-      "Short ochmaymiz: kuchli trendda RSI haftalab 70 dan yuqori turishi mumkin",
-      "Ko'proq sotib olamiz — qayta sotib olish kuchni tasdiqlaydi",
-      "Kun ichida kafolatlangan burilishni kutamiz"
+      "Darhol sotish: bozor haddan tashqari ko'p sotib olingan",
+      "Short ochmaslik: RSI uzoq 70 dan yuqori turishi mumkin",
+      "Yana sotib olish: bu holat trend kuchini tasdiqlaydi",
+      "Burilishni kutish: u bir kun ichida albatta keladi"
     ],
     "answer": 1,
     "explain": "Kuchli trendda «RSI > 70 — sotamiz» deyarli aniq mag'lubiyat. RSI qizish filtri va divergensiya qidirish uchun foydali."
@@ -513,7 +509,7 @@ Bu ro'yxatni chop etib, savdoning birinchi 6 oyi davomida kompyuter yoniga ilib 
   {
     "q": "Bobdagi MTF yondashuvi bo'yicha savdo qachon ochiladi?",
     "options": [
-      "H1 da svecha patterni paydo bo'lishi bilanoq",
+      "H1 da sham patterni paydo bo'lishi bilanoq",
       "M5 va M1 yo'nalishi mos kelganda",
       "D1, H4 va H1 bir xil gapirganda",
       "D1 H1 ga qarshi bo'lganda — kichik taymfreymda kiramiz"

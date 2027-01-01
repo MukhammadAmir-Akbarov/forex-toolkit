@@ -2,103 +2,104 @@
 verified: 2026-12-23
 ---
 
-# Forex nima? Yangi boshlovchilar uchun oddiy tilda (O'zbekiston)
+# Forex nima? O'zbekistonlik yangi boshlovchilar uchun oddiy tilda
 
 > ⚠️ O'quv materiali, moliyaviy maslahat emas. Tekshirilgan: **2026-12-23**.
-> Ushbu sahifa yangi boshlovchilarning birinchi savollariga («Forex nima?»,
-> «forex halolmi?», «bu qonuniymi?») toʻgʻridan-toʻgʻri javob beradi — oson
-> pul vaʼdalarsiz.
+> Bu sahifa yangi boshlovchining eng birinchi savollariga («Forex nima?»,
+> «forex halolmi?», «bu qonuniymi?») to'g'ridan-to'g'ri javob beradi va oson pul
+> va'da qilmaydi.
 
-Agar siz «Forex nima?» yoki «forex nima narsa» deb qidirsangiz — natijalar
-odatda brokerlar va «mentorlar» reklamalari bilan toʻliq. Bu yerda reklama
-yoʻq: bu nima ekanligi, undan pul ishlash mumkinligi va toʻgʻri boshlash
-yo'li haqida **halol** maʼlumot.
+«Forex nima?» yoki «forex nima degani» deb qidirsangiz, ko'pincha brokerlar va
+«ustozlar» reklamasi chiqadi. Bu yerda reklama yo'q: forex aslida nima, unda pul
+ishlab bo'ladimi va **to'g'ri** boshlash uchun nima qilish kerak — shuni aytamiz.
 
-## Forex — bu nima, oddiy tilda
+## Forex — oddiy so'z bilan nima
 
-**Forex (Forex, FX)** — bu dunyo miqyosidagi valyuta almashuv bozori. Bankda
-dollarni so'mga almashtirsangiz — valyuta operatsiyasini bajargan bo'lasiz.
-Foreksda ham xuddi shunday narsa butun dunyo bo'ylab banklar, fondlar va
-treyderlar o'rtasida ulkan ko'lamda sodir bo'ladi, valyuta kurslari esa
-doimo o'zgarib turadi.
+**Forex (Forex, FX)** — bu valyuta ayirboshlanadigan jahon bozori. Bankda
+dollarni so'mga almashtirganingizda siz allaqachon valyuta operatsiyasini
+qilgansiz. Foreksda ham xuddi shu ish butun dunyodagi banklar, fondlar va
+treyderlar o'rtasida ulkan hajmda bo'ladi, valyuta narxi esa doim o'zgarib turadi.
 
-Treyder **kurs o'zgarishidan daromad topishga** harakat qiladi: masalan,
-evro oldi arzonroq, sotdi qimmatroq. Farq — foyda (yoki agar kurs aksincha
+Treyder **kurs o'zgarishidan foyda olishga** urinadi: masalan, yevroni dollarga
+arzonroq sotib olib, qimmatroq sotadi. Oradagi farq — foyda (kurs teskari tomonga
 ketsa — zarar).
 
-!!! info "Darhol tushunib olish kerak bo'lgan asosiy narsa"
-    Forex — bu **«internet ishi» yoki «passiv daromad» emas**. Bu yuqori
-    xavf-xatarli bozor: ESMA ma'lumotlariga ko'ra, CFD savdosida **chakana
-    hisoblarning 74–89%i pul yo'qotadi**. Pul ishlash mumkin, lekin bu yillar davomida
-    o'zlashtirilgan mahorat, Telegram «signallari» bo'yicha bir haftada emas.
+!!! info "Darrov tushunib olish kerak bo'lgan asosiy narsa"
+    Forex — **«internetdagi ish» ham, «passiv daromad» ham emas**. Bu xavfi
+    yuqori bozor: ESMA ma'lumotlariga ko'ra, CFD savdosida **chakana
+    hisoblarning 74–89% i pul yo'qotadi**.
+    Pul ishlash mumkin, lekin bu ko'nikma «Telegram signallari» bilan bir haftada
+    emas, **yillar davomida** o'rganiladi.
 
 ## Forex halolmi?
 
-Bu tez-tez beriladigan va muhim savol. Halol javob: **diniy bahoni sayt ham,
-broker ham bermaydi** — buning uchun vakolatli kishiga murojaat qilish kerak.
+Bu ko'p beriladigan va muhim savol. Ochig'ini aytamiz: **diniy bahoni sayt ham,
+broker ham bera olmaydi**. Buning uchun shu sohani biladigan olimga murojaat
+qilgan ma'qul.
 
-Texnik jihatdan faqat **mexanikani** tushuntira olamiz: oddiy hisobda
-pozitsiyani kechaga ko'chirganda **svop** (foiz, riba) hisoblanadi. Foizdan
-qochuvchilar uchun brokerlar **svop-fri (islomiy) hisoblar** taklif qiladi —
-lekin u yerda ham komissiyalar bo'yicha o'ziga xos nuanslar bor. Batafsil
-tahlil — [Svop-fri (islomiy) hisoblar](swap-free.md) sahifasida.
+Biz faqat **mexanikasini** tushuntira olamiz: oddiy hisobda pozitsiyani kechasi
+ochiq qoldirsangiz, **svop** (foiz, ribo) hisoblanadi. Foizdan saqlanadiganlarga
+brokerlar **svopsiz (islomiy) hisob** taklif qiladi, lekin u yerda ham komissiya
+bilan bog'liq o'z nozik joylari bor. Batafsil:
+[Svopsiz (islomiy) hisoblar](swap-free.md).
 
 ## O'zbekistonda forex bilan savdo qilish qonuniymi?
 
-Qisqacha: **xorijiy tartibga solinadigan broker** orqali jismoniy shaxs
-sifatida savdo qilish bevosita taqiqlanmagan, lekin alohida o'zbek
-forex-regulatori yo'q, **kripto** esa qat'iy tartibga solingan (P2P qonundan
-tashqari). Daromad **deklaratsiya qilinishi** shart (soliq 12%).
+Qisqasi: jismoniy shaxsning **litsenziyaga ega xorijiy broker** orqali savdo
+qilishi to'g'ridan-to'g'ri taqiqlanmagan, lekin O'zbekistonda foreks bo'yicha
+alohida regulator yo'q, **kripto** esa qattiq tartibga solinadi (P2P qonunga
+zid). Daromadni **deklaratsiya qilish** kerak (daromad solig'i 12%).
 
-Manbalari bilan to'liq tahlil — [O'zbekistonda qonun va forex](law-faq.md).
+Manbalari bilan to'liq tahlil: [O'zbekistonda qonun va forex](law-faq.md).
 
-## Haqiqatan ham pul ishlash mumkinmi?
+## Haqiqatan ham pul ishlab bo'ladimi?
 
-Mumkin — lekin kutilmalarni halol belgilab olamiz:
+Bo'ladi, lekin nimani kutish mumkinligini ochiq aytaylik:
 
-- Bu **xavf**, kafolatlangan daromad emas. Har qanday «foyda kafolati» — aldov.
-- Hatto professionallar uchun ham real mo'ljal — yiliga o'nlab foiz
-  (tushishlar bilan), «oyiga 10%» emas. Nima uchun «oyiga 10%» = piramida
-  ekanligini [Treyding vs 20% omonat](trading-vs-deposit.md) sahifasida
-  ko'rsatilgan.
-- O'zbekistonda **xavfsiz bank omonati** o'rtacha ~18% yillik beradi
-  ([Markaziy bank](https://cbu.uz/uz/statistics/rates/): 2026-yil oktabrda 18,4%). Har qanday
-  strategiya buni **xavfni hisobga olgan holda** yengib o'tishi kerak,
-  aks holda xavf olishning ma'nosi yo'q.
+- Bu kafolatlangan daromad emas, **xavf**. «Foyda kafolatlanadi» degan har qanday
+  gap — aldov.
+- Hatto professional uchun ham real natija — **yiliga** o'nlab foiz (cho'kishlari
+  bilan), «oyiga 10%» emas. «Oyiga 10%» nega piramida ekani
+  [Treyding va 20% lik omonat](trading-vs-deposit.md) sahifasida ko'rsatilgan.
+- O'zbekistonda **xavfsiz bank omonati** yiliga o'rtacha ~18% beradi
+  ([Markaziy bank](https://cbu.uz/uz/statistics/rates/): 2026-yil oktabrda 18,4%).
+  Har qanday strategiya **xavfni hisobga olganda ham** bundan ko'p berishi kerak,
+  aks holda tavakkal qilishning ma'nosi yo'q.
 
-## To'g'ri boshlash (depozitni yo'qotmaslik uchun)
+## To'g'ri boshlash tartibi (depozitni kuydirmaslik uchun)
 
-1. **Avval nazariya.** Asoslarni o'tkazing — pips, lot, leverage, stop-loss
-   nima. [Asosiy darslik](../forex-guide.md) va
-   [o'qish yo'l xaritasi](../roadmap.md) bilan boshlang.
-2. **Demo hisob.** Strategiya barqaror bo'lmaguncha virtual pul bilan
-   savdo qiling. Haqiqiy pul — keyinroq.
-3. **Risk-menejment birinchi kundan.** Bir savdoga depozitning ~1%idan
-   ko'p emas. Pozitsiya hajmini [kalkulyatorda](../tools/position-calculator.md)
-   hisoblang.
-4. **Faqat bo'sh pul.** Kredit emas, oxirgi pul emas, «uy-joy puli» emas.
+1. **Avval nazariya.** Asoslarini o'rganing: pips, lot, kredit yelkasi, stop-loss nima.
+   [Asosiy darslik](../forex-guide.md) va
+   [o'quv yo'l xaritasidan](../roadmap.md) boshlang.
+2. **Demo-hisob.** Strategiyangiz barqaror natija bermaguncha virtual pul bilan
+   savdo qiling. Haqiqiy pul — keyin.
+3. **Birinchi kundan xavfni boshqarish.** Bitta savdoda depozitning ko'pi bilan
+   ~1% ini xavfga qo'ying. Pozitsiya hajmini
+   [kalkulyatorda](../tools/position-calculator.md) hisoblang.
+4. **Faqat bo'sh pul.** Kredit ham, oxirgi pulingiz ham, «uy-joyga atalgan pul»
+   ham bo'lmasin.
 
-## Ehtiyot bo'ling: yangi boshlovchilardan firibgarlar pul topadi
+## Ehtiyot bo'ling: firibgarlar aynan yangilardan pul ishlaydi
 
-O'zbekistonda foreksga yangi kelganlar oqimi katta — bu holdan firibgarlar
-foydalanadi. Kimgadir pul to'lashdan oldin [Firibgarlikdan himoya](scam-protection.md)
+O'zbekistonda foreksga yangi qiziqqanlar ko'p, firibgarlar shundan foydalanadi.
+Kimgadir pul to'lashdan oldin [Firibgarlikdan himoya](scam-protection.md)
 sahifasini o'qing:
 
-- «Kafolatlangan daromad», «ishonchli boshqaruv», shaxsiy kartaga
-  o'tkazma — qizil bayroqlar.
-- Foyda skrinshotlari va Lamborghini bilan «mentor» — deyarli har doim
-  hamkorlik yoki firibgarlik.
+- «Kafolatlangan daromad», «pulingizni o'zimiz boshqaramiz», shaxsiy kartaga pul
+  o'tkazish — xavf belgilari.
+- Foyda skrinshotlari va Lamborghini ko'rsatadigan «ustoz» — deyarli har doim
+  brokerdan foiz oladigan reklamachi yoki firibgar.
 
 Bunday odam bilan allaqachon gaplashyapsizmi?
-[Va'dalarini tekshiring](scam-protection.md#mentor-check): nima deganini belgilang
-va xulosani darhol ko'ring.
+[Va'dalarini tekshiring](scam-protection.md#mentor-check): nima deganini belgilang,
+natijani darrov ko'rasiz.
 
 ---
 
-**Hoziroq boshlash uchun:**
+**Hozirning o'zida nimadan boshlash mumkin:**
 
-- 📘 [Noldan forex asosiy darsligi](../forex-guide.md)
-- 🗺️ [O'qish yo'l xaritasi](../roadmap.md)
+- 📘 [Forex darsligi: noldan boshlab](../forex-guide.md)
+- 🗺️ [O'quv yo'l xaritasi](../roadmap.md)
 - 🧮 [Pozitsiya hajmi kalkulyatori](../tools/position-calculator.md)
 - 🚨 [Firibgarlikdan himoya](scam-protection.md)
 - ⚖️ [O'zbekistonda qonun va forex](law-faq.md)

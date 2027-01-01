@@ -230,8 +230,9 @@ Every trade is essentially **a coin flip with 50/50 odds** (roughly). But at R:R
 
 100 flips of such a coin:
 - Expected profit: +$50
-- But **you might get** 60 heads in a row → +$120
-- Or **you might get** 10 tails in a row at the start → −$10 for the series
+- But **you might get** 60 heads out of 100 → +$80 (60 × $2 − 40 × $1)
+- Or **you might get** 40 heads out of 100 → only +$20
+- Or **you might get** 10 tails in a row right at the start → −$10 for the series
 
 **You don't know where in the distribution you are.**
 

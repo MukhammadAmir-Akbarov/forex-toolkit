@@ -114,7 +114,7 @@ def test_quiz_renders_in_all_locales(pw_page, site_url):
     for prefix, needle in (
         ("", "Проверь себя"),
         ("en/", "Check yourself"),
-        ("uz/", "O'zingni sinash"),
+        ("uz/", "O'zingizni sinang"),
     ):
         page.goto(f"{site_url}/{prefix}docs/real-analysis/")
         page.wait_for_selector("#cq-start-btn")

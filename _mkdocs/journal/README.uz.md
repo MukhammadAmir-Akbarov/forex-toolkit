@@ -9,10 +9,10 @@ Shablonning ikki formati:
 
 ### 1-variant: Google Sheets (boshlovchilar uchun tavsiya etiladi)
 
-1. [sheets.google.com](https://sheets.google.com) ni oching
+1. [sheets.google.com](https://sheets.google.com) ni oching, jadval yarating va **Fayl → Sozlamalar** bo'limida mintaqa sifatida AQShni tanlang — aks holda nuqtali sonlar (`1.0852`) matnga aylanib, quyidagi formulalar ishlamaydi
 2. Fayl → Import → Yuklash → `trading-journal-template.csv` ni tanlang
-3. Import turi: «Varaqni almashtirish»
-4. Ikkinchi varaqda tahlil uchun formula sarlavhalarini yarating:
+3. Import turi: «Varaqni almashtirish». Keyin shu varaq nomini `Trades` ga o'zgartiring — formulalar uni shu nom bilan qidiradi
+4. Ikkinchi varaqqa tahlil formulalarini yozing (`//` dan keyingi izohlarsiz):
 
 ```
 B2: =COUNTIF(Trades!U:U,"Win")                 // g'alabalar soni
@@ -77,7 +77,7 @@ Google Sheets ni oching va hisoblang:
 | Profit Factor | ≥ 1.5 |
 | Avg Win / Avg Loss | ≥ 2.0 |
 | Sof P&L | > 0 |
-| Haftadagi maks. drawdown | < 6% depozit |
+| Haftadagi maks. cho'kish | < 6% depozit |
 | Qoidalarga rioya qilingan savdolar | ≥ 95% |
 
 Agar **qoidalarga rioya qilingan savdolar < 95%** bo'lsa — muammo **strategiyada emas, intizomda**. Birinchi navbatda shuni tuzating.

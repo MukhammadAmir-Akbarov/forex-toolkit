@@ -149,13 +149,10 @@ def main() -> int:
     if stale:
         n, m = len(stale), args.max_age_months
         print(f"\n⚠️  Протухших страниц: {n} (старше {m} мес.) — перепроверь факты.")
-    if args.fail and (
-        stale or sensitive_without or showcase_stale or showcase_unstamped
-    ):
-        return 1
-    else:
-        print("\n✅ Все verified-страницы и витрины свежие.")
+    if stale or sensitive_without or showcase_stale or showcase_unstamped:
+        return 1 if args.fail else 0
 
+    print("\n✅ Все verified-страницы и витрины свежие.")
     return 0
 
 

@@ -4,8 +4,8 @@ widgets: [chapter-quiz]
 
 # 📈 Qo'shimcha kirish (Scaling-in) — pozitsiyaga qachon qo'shish kerak
 
-!!! abstract "Amaliyotdan (arxivda 229 ta eslatma)"
-    «Dolivka» (Qo'shimcha kirish) — **allaqachon foydali** pozitsiyani kattalashtirish uchun unga qo'shimcha kirish.
+!!! abstract "Amaliyotdan (arxivda 229 marta tilga olingan)"
+    Qo'shimcha kirish (scaling-in, treyderlar tilida «dolivka») — foydani oshirish uchun **allaqachon foydali** pozitsiyaga qo'shilish.
 
     Muhim: bu **zarardagi pozitsiyani o'rtalashtirish emas** (o'sha usul depozitlarni yo'q qiladi).
 
@@ -18,7 +18,7 @@ widgets: [chapter-quiz]
 ```
 BUY 0.01 @ 1.0850   ← ochildi
 Narx PASTGA 1.0820 ga boradi (minus 30 pips)
-BUY 0.02 @ 1.0820   ← "o'rtacha yaxshilash uchun" qo'shildi
+BUY 0.02 @ 1.0820   ← "o'rtacha narxni yaxshilash uchun" qo'shildi
 Narx 1.0790 ga boradi (yana minus 30)
 BUY 0.04 @ 1.0790   ← yana qo'shildi
 ...
@@ -30,11 +30,11 @@ Bu kazino, savdo emas.
 ### ✅ TO'G'RI (foydaga qo'shimcha kirish)
 
 ```
-BUY 0.01 @ 1.0850   ← ochildi, depozitning 1% xavfi
+BUY 0.01 @ 1.0850   ← ochildi, risk — depozitning 1% i
 Narx YUQORIGA 1.0875 ga boradi (+25 pip foyda)
-SL avval BU ga ko'chiriladi ("Seyf" ga qarang)
+SL avval zararsizlikka ko'chiriladi ("Seyf" ga qarang)
 Endi asosiy pozitsiya xavfi ≈ 0 (gep va sirpanish qoladi)
-BUY 0.01 @ 1.0875   ← 1-qo'shimcha HH parbozida
+BUY 0.01 @ 1.0875   ← 1-qo'shimcha: HH yorib o'tilganda
 Ikkalasining SL darhol 1.0865 ga: asosiy +15, qo'shimcha −10 → g'oya zararda emas
 
 Narx 1.0900 ga yetadi
@@ -50,14 +50,14 @@ Trend to'xtaganda — to'liq yopiladi.
 
 ### 1-qoida: Avval «Seyf», keyin qo'shimcha kirish
 
-**Hali zarari bo'lgan pozitsiyaga qo'shimcha kirmang.**
+**Hali zarar keltirishi mumkin bo'lgan pozitsiyaga qo'shimcha kirmang.**
 
 Avval:
-1. Asosiy pozitsiyaning SL ni BU ga ko'chiring
-2. Harakat tasdiqlangach kuting (yangi HH / LL)
+1. Asosiy pozitsiyaning SL ni zararsizlikka ko'chiring
+2. Harakat tasdiqlanishini kuting (yangi HH / LL)
 3. Shundagina — qo'shimcha kirish
 
-**Butun g'oya bo'yicha xavf — asosiy pozitsiya va barcha qo'shimchalar birga — depozitning 1% idan oshmasin.** Asosiy pozitsiyaning BU da turishi qo'shimcha xavfini yo'q qilmaydi: uning o'z stopi va o'z ehtimoliy zarari bor.
+**Butun g'oya bo'yicha xavf — asosiy pozitsiya va barcha qo'shimchalar birga — depozitning 1% idan oshmasin.** Asosiy pozitsiyaning zararsizlikda turishi qo'shimcha xavfini yo'q qilmaydi: uning o'z stopi va o'z ehtimoliy zarari bor.
 
 ### 2-qoida: Qo'shimcha kirish loti = birinchi pozitsiya loti (yoki undan kam)
 
@@ -71,11 +71,11 @@ Asosiy: 0.01
 
 Broker 0.005 lot bermasa (minimal lot odatda 0.01) — yuqoriga yaxlitlamang, ikkinchi qo'shimchani o'tkazib yuboring.
 
-### 3-qoida: Faqat daraja parbozida qo'shimcha kirish
+### 3-qoida: Qo'shimcha kirish faqat daraja yorib o'tilganda
 
 «His-tuyg'u bilan» emas, **struktura bo'yicha**:
-- BUY uchun: oldingi HH (Higher High) parbozi
-- SELL uchun: oldingi LL (Lower Low) parbozi
+- BUY uchun: oldingi HH (Higher High) yorib o'tilganda
+- SELL uchun: oldingi LL (Lower Low) yorib o'tilganda
 
 ### 4-qoida: 2 ta qo'shimcha kirishdan ko'p emas
 
@@ -85,33 +85,33 @@ Asosiy pozitsiya → 1-qo'shimcha → 2-qo'shimcha → TO'XTASH
 
 Agar bir to'lqinda 3 ta va undan ko'p qo'shimcha kirish qilsangiz — bu **kibr va ochko'zlik**, strategiya emas.
 
-### 5-qoida: Oxirgi qo'shimcha kirishda SL oldingi ostiga tortiladi
+### 5-qoida: Oxirgi qo'shimcha kirishda SL oldingisining ostiga tortiladi
 
 ```
-Asosiy @ 1.0850 → SL 1.0850 (BU)
+Asosiy @ 1.0850 → SL 1.0850 (zararsizlik)
 1-qo'shimcha @ 1.0875 → ikkalasining SL 1.0865 (asosiy +15 pip, 1-qo'shimcha −10)
 2-qo'shimcha @ 1.0900 → barchasining SL 1.0885 (asosiy +35, 1-qo'shimcha +10, 2-qo'shimcha −15)
 ```
 
 ---
 
-## 🎯 Qachon qo'shimcha kirish, qachon YO'Q
+## 🎯 Qachon qo'shimcha kirish kerak, qachon YO'Q
 
-### ✅ Qo'shimcha kirishning MANTIQLI bo'lgan holatlari:
+### ✅ Qo'shimcha kirish MANTIQLI bo'lgan holatlar:
 
 - Kuchli trend kuni (FOMC dan keyin — faqat bozor tinchlanib, spred odatdagi holatga qaytganda)
-- Tasdiqlangan kalit daraja parbozi
-- Swing da (H4+) konsolidatsiyadan keyin
-- Asosiy pozitsiya allaqachon BU da
+- Muhim daraja tasdiq bilan yorib o'tilganda
+- Svingda (H4+), konsolidatsiyadan keyin
+- Asosiy pozitsiya allaqachon zararsizlikda
 
-### ❌ Qo'shimcha kirishning MANTIQSIZ bo'lgan holatlari:
+### ❌ Qo'shimcha kirish MANTIQSIZ bo'lgan holatlar:
 
-- Flatsda, yonbosh bozorda
-- Juma kechqurunida (pozitsiya yaqinda yopiladi)
-- Asosiy pozitsiya hali BU da bo'lmasa
+- Fletda, yon tomonga yurayotgan bozorda
+- Juma kuni kechqurun (pozitsiya yaqinda yopiladi)
+- Asosiy pozitsiya hali zararsizlikda bo'lmasa
 - Qizil yangilikdan 30 daqiqa oldin va keyin
-- **Yangilik vaqtida** (oltin, EUR/USD): spred kengayadi, stop yomonroq narxda ishlashi mumkin — xavf rejadagidan katta chiqadi
-- Eyforiyadasiz va «hamma narsani tushunaman» deb o'ylasangiz
+- **Yangilik vaqtida** (oltin, EUR/USD): spred kengayadi, stop yomonroq narxda ishlashi mumkin — zarar rejadagidan katta chiqadi
+- Eyforiyada bo'lsangiz va «hammasini tushunib turibman» deb o'ylasangiz
 
 ---
 
@@ -122,7 +122,7 @@ Asosiy @ 1.0850 → SL 1.0850 (BU)
 ```
 1 pozitsiya, lot 0.01
 Harakat: +100 pip
-Foyda: $10 (1 pip = $0.10 uchun)
+Foyda: $10 (1 pip = $0.10)
 ```
 
 ### To'g'ri qo'shimcha kirish bilan:
@@ -148,20 +148,20 @@ Narx yana -80 ga, 1.0710 gacha boradi → barchasi bo'yicha STOP:
   ikkinchi -110 pip = -$22
   uchinchi  -80 pip = -$32
 
-JAMI: bitta savdoda -$68, holbuki xavf $3 bo'lishi kerak edi.
+JAMI: bitta savdoda -$68, holbuki risk $3 bo'lishi kerak edi.
 ```
 
 ---
 
 ## ⚠️ Qo'shimcha kirishning asosiy xatolari
 
-### ❌ «Ishonchim komil, ulkan qo'shimcha qo'yaman»
+### ❌ «Ishonchim komil, juda katta hajm qo'shaman»
 
-Bu hissiy qaror. Qo'shimcha kirish loti **qat'iy ≤** asosiy lotga teng.
+Bu hissiy qaror. Qo'shimcha kirish loti asosiy lotdan **hech qachon katta bo'lmaydi** (≤).
 
 ### ❌ SL ko'chirmasdan qo'shimcha kirish
 
-Eng xavfli xato: qo'shildi, SL ni tortmadi, bozor buruldi — bir vaqtning o'zida ikki pozitsiyani yo'qotasiz.
+Eng xavfli xato: qo'shildingiz, SL ni tortmadingiz, bozor burildi — birdaniga ikki pozitsiyada yo'qotasiz.
 
 ### ❌ «Xedjlash uchun» teskari tomonga qo'shimcha kirish
 
@@ -180,36 +180,36 @@ Bu boshda tartibsizlik yaratadi. Xedj istasangiz — pozitsiyani yoping va teska
 
 | Usul | Bu nima | Xavfsizmi? |
 |---|---|---|
-| **Qo'shimcha kirish (to'g'ri)** | Himoyalangan asos bilan foydaga qo'shish | ⚠️ Faqat butun g'oya bo'yicha xavf ≤ 1% bo'lsa |
+| **Qo'shimcha kirish (to'g'ri)** | Asosiy pozitsiya himoyalangan holda foydaga qo'shilish | ⚠️ Faqat butun g'oya bo'yicha risk ≤ 1% bo'lsa |
 | **Pyramiding** | Treyder adabiyotida qo'shimcha kirish bilan bir xil | ⚠️ Xuddi shu shart |
 | **Martingale** | Zarardan keyin lotni ikkilantirish | ❌ Depozitning kafolatlangan o'limi |
-| **O'rtalashtirish** | Zarariga qo'shish | ❌ Depozitlarni yo'q qiladi |
+| **O'rtalashtirish** | Zararga qo'shish | ❌ Depozitlarni yo'q qiladi |
 | **Hedge-grid** | Ikki tomonga ham orderlar to'ri | ⚠️ Yangi boshlovchi uchun juda xavfli |
 
-**Yangi boshlovchi uchun: FAQAT himoyalangan asos bilan foydaga qo'shimcha kirish. Nuqta.**
+**Yangi boshlovchi uchun: FAQAT asosiy pozitsiya himoyalangan holda foydaga qo'shimcha kirish. Vassalom.**
 
 ---
 
-## ✅ To'g'ri qo'shimcha kirishning nazorat ro'yxati
+## ✅ To'g'ri qo'shimcha kirish chek-listi
 
 Har bir qo'shimcha kirishdan oldin:
 
-- [ ] Asosiy pozitsiya allaqachon BU da (SL = kirish)
+- [ ] Asosiy pozitsiya allaqachon zararsizlikda (SL = kirish)
 - [ ] Qo'shimcha kirish loti ≤ asosiy lot
-- [ ] Bu daraja parbozida qo'shimcha kirish (HH / LL), «his bilan» emas
-- [ ] Men 3+ qo'shimcha kirishda emasman (maksimum 2)
+- [ ] Daraja yorib o'tilgani uchun qo'shilyapman (HH / LL), «sezgi bilan» emas
+- [ ] Bu 3+ qo'shimcha kirish emas (ko'pi bilan 2)
 - [ ] Qizil yangilikkacha 30 daqiqadan ko'p vaqt bor va oxirgisidan keyin 30 daqiqadan ko'p o'tgan
 - [ ] Qo'shimcha kirishdan keyin darhol ikki pozitsiyaning ham SL ni tortaman
 - [ ] Butun g'oya bo'yicha xavf (asosiy + barcha qo'shimchalar) depozitning 1% idan oshmaydi
 
 ---
 
-## 💬 Amaliyotchi iqtibosi
+## 💬 Amaliyotchidan iqtibos
 
 !!! quote
     *«ТП1 +30 пипс ✅✅ сейф киламиз ... доливка @ 1965.»*
 
-    **Tarjima:** «Take Profit 1 +30 pip ga yetdi ✅✅ seyf qilamiz ... @ 1965 da qo'shimcha kirish.»
+    **Tarjima:** «Take Profit 1 +30 pip ga yetdi ✅✅ seyf qilamiz ... 1965 da qo'shimcha kirish.»
 
 Tartib: **foyda → seyf → qo'shimcha kirish**. Aksincha emas.
 
@@ -221,44 +221,44 @@ Tartib: **foyda → seyf → qo'shimcha kirish**. Aksincha emas.
 <script type="application/json" id="chapter-quiz-questions">
 [
   {
-    "q": "Dolivka (scaling-in) — bu:",
+    "q": "Qo'shimcha kirish (scaling-in) — bu:",
     "options": [
-      "Narxni o'rtachalash uchun zarardagi pozitsiyaga qo'shish",
-      "Stop zararsizlikka o'tkazilgandan keyin foydali pozitsiyaga qo'shish",
-      "Qarama-qarshi bitim ochish",
-      "Foydani qisman yopish"
+      "O'rtacha narx uchun zarardagi savdoga qo'shish",
+      "Stopi zararsizlikdagi foydali savdoga qo'shish",
+      "Himoya uchun qarama-qarshi savdo ochish",
+      "Harakat davomida foydaning bir qismini yopish"
     ],
     "answer": 1,
-    "explain": "Qo'shish faqat riski qolmagan pozitsiyaga amalga oshiriladi: bazaviy stop allaqachon zararsizlikda. Minusga qo'shish — o'rtachalash, u depozitlarni yo'q qiladi."
+    "explain": "Faqat riski qolmagan pozitsiyaga qo'shiladi: asosiy pozitsiyaning stopi allaqachon zararsizlikda. Minusga qo'shish — o'rtalashtirish, u depozitlarni yo'q qiladi."
   },
   {
-    "q": "Dolivka loti bazaviy pozitsiyaga nisbatan qanday bo'lishi kerak?",
+    "q": "Qo'shimcha kirish loti asosiy pozitsiyaga nisbatan qanday bo'lishi kerak?",
     "options": [
       "Ikki baravar katta",
-      "Mavjud maksimal",
+      "Mavjud eng katta lot",
       "Teng yoki kichikroq",
-      "Kayfiyatga qarab ixtiyoriy"
+      "Trend kuchli bo'lsa, kattaroq"
     ],
     "answer": 2,
-    "explain": "Dolivkada lotni hech qachon oshirma: «ishonchim komil, kattaroq qo'yaman» — tipik katta xato."
+    "explain": "Qo'shimcha kirishda lotni hech qachon oshirmang: «ishonchim komil, kattaroq qo'yaman» — tipik katta xato."
   },
   {
-    "q": "Qayerda qo'shish to'g'ri?",
+    "q": "Qayerda qo'shimcha kirish to'g'ri?",
     "options": [
-      "Intuitsiya bo'yicha",
-      "Tasdiqlanmagan trendga qarshi korreksiyada",
-      "Kun o'rtasida",
-      "Strukturaviy daraja proboyida: BUY uchun HH, SELL uchun LL"
+      "Hali tugamagan korreksiya paytida",
+      "Narx harakatida har 10 pipsdan keyin",
+      "Savdo ozgina foydaga chiqishi bilanoq",
+      "Struktura yorib o'tilganda: yangi HH yoki LL"
     ],
     "answer": 3,
-    "explain": "Qo'shish his-tuyg'u bo'yicha emas, struktura bo'yicha: yangi tasdiqni kut (oldingi ekstremum proboyi)."
+    "explain": "His-tuyg'u bilan emas, struktura bo'yicha qo'shiladi: yangi tasdiqni kuting (oldingi ekstremum yorib o'tilishi)."
   }
 ]
 </script>
 
-## 🔗 Keyingi nima o'qish kerak
+## 🔗 Endi nimani o'qish kerak
 
-- [Seyf (Move to BE)](breakeven-protocol.md) — majburiy oldindan shart
-- [LOT-disciplina](lot-discipline.md) — barcha pozitsiyalar hajmining asosi
-- [Bozor sikllari](cycle-theory.md) — qo'shimcha kirish uchun trend qanchalik kuchli
+- [Seyf (Move to BE)](breakeven-protocol.md) — majburiy dastlabki shart
+- [LOT-intizomi](lot-discipline.md) — barcha pozitsiyalar hajmining asosi
+- [Bozor sikllari](cycle-theory.md) — trend qachon qo'shimcha kirish uchun yetarlicha kuchli
 - [Pozitsiya kalkulyatori](../tools/position-calculator.md) — umumiy xavfni hisoblash

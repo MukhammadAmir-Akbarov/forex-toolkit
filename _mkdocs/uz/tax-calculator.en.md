@@ -1,5 +1,5 @@
 ---
-verified: 2026-11-01
+verified: 2027-01-01
 widgets: [tax]
 ---
 
@@ -14,7 +14,7 @@ widgets: [tax]
     The calculation is **simplified and educational**. Rates and filing procedures change —
     always verify the current rules at [soliq.uz](https://soliq.uz) and in your personal
     account at [my.soliq.uz](https://my.soliq.uz); for large amounts consult an accountant.
-    NDFL rate 12% — verified as of 2026-11-01.
+    NDFL rate 12% — verified on 2027-01-01.
 
 ## Formula
 
@@ -174,14 +174,29 @@ In UZS          =  Amount ($) × USD→UZS rate
 
 - **Who:** a tax resident of Uzbekistan (you live in the country 183+ days per year).
 - **What:** net annual income from trading with a foreign broker (profits − losses for the calendar year).
-- **How much:** personal income tax (NDFL) **12%** of net profit (rate verified as of 2026).
-- **When:** tax return due **by April 1** of the year following the reporting year.
+- **How much:** personal income tax (NDFL) **12%** of net profit — for both 2026 and 2027.
+- **When:** tax return due **by April 1** of the year following the reporting year, tax paid **by June 1**. For 2026 that means April 1 and June 1, 2027.
 - **Where:** personal account at [my.soliq.uz](https://my.soliq.uz) or a local tax office.
 
-Official verification sources: the [Tax Committee notice for the 2025 return](https://gov.uz/ru/soliq/news/view/144996)
-and its [12% rate explanation](https://gov.uz/ru/soliq/news/view/42496).
+Sources: the [Tax Code](https://lex.uz/docs/4674893), Art. 381 (rate), 393 (foreign income), 397 (filing deadline), 398 (payment deadline),
+and the [Tax Committee notice for the 2025 return](https://gov.uz/ru/soliq/news/view/144996).
+
+## What changed in 2027
+
+For income from a foreign broker the main points stayed the same: **12%**, file by April 1, pay by June 1.
+
+- **Faster refund of overpaid tax:** 10 working days instead of 15. This is Law ZRU-1216 of 29 December 2026 ([UzDaily](https://www.uzdaily.uz/en/mirziyoyev-signs-uzbekistans-2027-tax-law-amendments/), [Zamon.uz, in Russian](https://zamon.uz/ru/2026/12/31/dlya-fizicheskih-lic-menyaetsya-nalogovyj-rezhim-nekotorye-dohody-osvobozhdayutsya-ot-nalogooblozheniya)).
+- **A check before the audit:** the tax authority analyses returns automatically and, if something does not match, sends a notice to your personal account. Reply to it or file a corrected return.
+- **Navoi and Chirchiq:** permanent residents of these cities declare all income and expenses for 2026 and 2027, with the same April 1 deadline ([Cabinet resolution No. 574 of 19.10.2026](https://lex.uz/ru/docs/8545680)). The usual tax on income from a foreign broker still applies.
+
+!!! info "What we could not confirm"
+    As of 1 January 2027 we did not find the text of ZRU-1216 on lex.uz and rely on press reports. We also found no separate
+    clarification on how to deduct losing trades with a foreign forex broker. The calculator uses the net result for the year;
+    before filing, ask the tax authority: [1198](tel:1198).
 
 ## What to keep (minimum 3 years)
+
+Three years after the end of the tax year is how long the tax authority may audit a return ([Tax Code](https://lex.uz/docs/4674893), Art. 88).
 
 - 📄 Annual broker statement showing profit/loss.
 - 📄 Confirmation of deposits and withdrawals.

@@ -353,7 +353,7 @@ def ask_question(q: Question, index: int, total: int) -> int:
             num = int(choice)
             if 1 <= num <= len(q.options):
                 return q.options[num - 1][1]
-        except (ValueError, EOFError):
+        except ValueError:
             print("Введи число 1-{}".format(len(q.options)))
             continue
         print("Неверный выбор, попробуй снова")
@@ -534,4 +534,7 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except (EOFError, KeyboardInterrupt):  # Ctrl-D, Ctrl-C или конец конвейера
+        sys.exit("\nАнкета прервана — результат не посчитан.")

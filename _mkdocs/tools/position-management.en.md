@@ -68,6 +68,9 @@ candle is unknown, so the worse case is taken. Plan triggers are checked after
 the stop — otherwise a candle that reached both breakeven and the stop would
 look like a win.
 
+If a candle opened already beyond the stop (a gap), the exit is counted at the
+opening price. Such a loss is bigger than 1R, just as on a real account.
+
 R is measured against the original risk: a partial close reduces size but does
 not rebase the arithmetic.
 

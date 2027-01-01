@@ -74,7 +74,7 @@ Minimum 0.01 lot. Agar hisoblash undan kichik natija bersa (kichik depozit + kat
 
 ## chart_generator.py
 
-Hujjatlar uchun PNG-rasmlar yaratadi. Bir marta ishlatiladi — barcha rasmlar allaqachon `docs/images/` papkasida yaratilgan. Qayta ishga tushirish faqat vizual uslubni o'zgartirmoqchi bo'lsangiz yoki yangi illyustratsiyalar qo'shmoqchi bo'lsangiz kerak bo'ladi.
+Hujjatlar uchun PNG-rasmlar yaratadi. Bir marta ishlatiladi — barcha rasmlar allaqachon `_mkdocs/docs/images/` papkasida yaratilgan. Qayta ishga tushirish faqat vizual uslubni o'zgartirmoqchi bo'lsangiz yoki yangi illyustratsiyalar qo'shmoqchi bo'lsangiz kerak bo'ladi.
 
 ```bash
 .venv/bin/python tools/chart_generator.py

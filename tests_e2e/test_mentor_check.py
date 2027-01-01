@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from datetime import date, timedelta
+
 import pytest
 
 PAGE = "uz/scam-protection/"
@@ -101,6 +103,28 @@ def test_dashboard_still_draws_its_card(pw_page, site_url):
     assert download.value.suggested_filename == "forex-toolkit-progress.png"
     image = page.locator("#sd-share-out img")
     assert image.evaluate("i => i.decode().then(() => i.naturalWidth)") == 1200
+
+
+def test_challenge_day_opens_the_week_badge(pw_page, site_url):
+    """Кнопка «выполнено» закрывает день челленджа и тут же даёт значок."""
+    page = pw_page
+    page.goto(f"{site_url}/extras/dashboard/")
+    today = date.today()
+    days = [(today - timedelta(days=i)).isoformat() for i in range(1, 7)]
+    page.evaluate(
+        "(d) => localStorage.setItem('fx-activity-v1', JSON.stringify(d))", days
+    )
+    page.reload()
+    week = page.locator(".sd-badge", has_text="Неделя подряд")
+    assert "is-on" not in week.get_attribute("class"), "шесть дней — ещё не неделя"
+
+    page.click("#sd-ch-start")
+    grid = page.locator(".sd-ch-grid")
+    assert grid.inner_text() == "🔸" + "⬜" * 29
+    page.click("#sd-ch-mark")
+    assert grid.inner_text() == "✅" + "⬜" * 29
+    assert page.locator("#sd-ch-mark").count() == 0, "день отметили бы дважды"
+    assert "is-on" in week.get_attribute("class")
 
 
 @pytest.mark.parametrize("prefix", ["", "uz/"])

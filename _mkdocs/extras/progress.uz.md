@@ -438,30 +438,32 @@ function ftkSetDone(id, val) {
 }
 
 /* ── STREAK ─────────────────────────────────────────────────── */
-function ftkGetStreak() {
-  return parseInt(ftkGet('progress-streak') || '0', 10);
+// Mahalliy sana YYYY-MM-DD: UTC bo'yicha Toshkentda yangi kun faqat soat 5 da boshlanardi.
+function ftkLocalDay(shift) {
+  var d = new Date();
+  d.setDate(d.getDate() + shift);
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' +
+    String(d.getDate()).padStart(2, '0');
 }
 function ftkGetLastDay() {
   return ftkGet('progress-lastday') || '';
 }
+// Uzilgan seriya — nol, oxirgi son emas.
+function ftkGetStreak() {
+  var last = ftkGetLastDay();
+  if (last !== ftkLocalDay(0) && last !== ftkLocalDay(-1)) return 0;
+  return parseInt(ftkGet('progress-streak') || '0', 10);
+}
 
 function ftkMarkDay() {
-  var today = new Date().toISOString().slice(0, 10); // YYYY-MM-DD
-  var last  = ftkGetLastDay();
-  var streak = ftkGetStreak();
+  var today = ftkLocalDay(0);
 
-  if (last === today) {
+  if (ftkGetLastDay() === today) {
     ftkShowToast('Bugun allaqachon belgilangan. Ertaga qayting!');
     return;
   }
 
-  var yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
-  if (last === yesterday) {
-    streak = streak + 1;
-  } else {
-    streak = 1; // streak broken or first time
-  }
-
+  var streak = ftkGetStreak() + 1;
   ftkSet('progress-streak', String(streak));
   ftkSet('progress-lastday', today);
   ftkRender();
@@ -490,23 +492,18 @@ function ftkRender() {
   document.getElementById('ftk-bar-pct-txt').textContent = done + ' / ' + FTK_TOTAL;
 
   // Streak
-  var streak = ftkGetStreak();
-  var last   = ftkGetLastDay();
-  document.getElementById('ftk-streak').textContent = streak;
+  var last = ftkGetLastDay();
+  document.getElementById('ftk-streak').textContent = ftkGetStreak();
 
-  var today = new Date().toISOString().slice(0, 10);
   var streakMsg;
-  if (last === today) {
+  if (last === ftkLocalDay(0)) {
     streakMsg = 'Bugun allaqachon belgilangan. Ajoyib ish!';
-  } else if (streak === 0) {
+  } else if (!last) {
     streakMsg = 'Strikni boshlash uchun «Kunni belgilash» tugmasini bosing.';
+  } else if (last === ftkLocalDay(-1)) {
+    streakMsg = 'Bugunni belgilashni unutmang, aks holda strik yo\'q bo\'ladi!';
   } else {
-    var yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
-    if (last === yesterday) {
-      streakMsg = 'Bugunni belgilashni unutmang, aks holda strik yo\'q bo\'ladi!';
-    } else {
-      streakMsg = 'Strik uzildi. Qaytadan boshlang — «Kunni belgilash» tugmasini bosing.';
-    }
+    streakMsg = 'Strik uzildi. Qaytadan boshlang — «Kunni belgilash» tugmasini bosing.';
   }
   document.getElementById('ftk-streak-msg').textContent = streakMsg;
 

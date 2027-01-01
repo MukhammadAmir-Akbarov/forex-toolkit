@@ -92,13 +92,13 @@ Sell Limit 1.08600 da qo'ying — narx 1.08600 ga KO'TARILGANDAGina ishga tushad
 ```
 EUR/USD hozir: 1.08463
 Buy Stop 1.08600 da qo'ying → narx 1.08600 ga KO'TARILGANda Market BUY sifatida ishga tushadi
-Mantiq: yuqoriga breakout sotib olish, harakat davom etishini kutish
+Mantiq: daraja yuqoriga yorib o'tilganda (breakout) sotib olish, harakat davom etishini kutish
 ```
 
 ### Sell Stop
 ```
 Sell Stop 1.08300 da qo'ying → narx 1.08300 ga TUSHGANda Market SELL sifatida ishga tushadi
-Mantiq: pastga breakout sotish
+Mantiq: daraja pastga yorib o'tilganda sotish
 ```
 
 !!! warning "Spred bo'yicha stop order"
@@ -136,10 +136,24 @@ MT5 da 6 turdagi kutilma orderlar mavjud:
 |---|---|---|
 | **Buy Limit** | Joriy narxdan pastda sotib olish | Pasayishda kirish |
 | **Sell Limit** | Joriy narxdan yuqorida sotish | Ko'tarilishda kirish |
-| **Buy Stop** | Joriy narxdan yuqorida sotib olish | Yuqoriga breakout sotib olish |
-| **Sell Stop** | Joriy narxdan pastda sotish | Pastga breakout sotish |
-| **Buy Stop Limit** | Yuqoriga breakout bo'lganda aktiv. Buy Limit | Breakoutdan keyin pullback da kechiktirilgan kirish |
-| **Sell Stop Limit** | Pastga breakout bo'lganda aktiv. Sell Limit | Breakdowndan keyin pullback da kechiktirilgan kirish |
+| **Buy Stop** | Joriy narxdan yuqorida sotib olish | Yuqoriga yorib o'tishda sotib olish |
+| **Sell Stop** | Joriy narxdan pastda sotish | Pastga yorib o'tishda sotish |
+| **Buy Stop Limit** | Yuqoriga yorib o'tilganda faol Buy Limit ga aylanadi | Yorib o'tishdan keyin orqaga qaytishda kirish |
+| **Sell Stop Limit** | Pastga yorib o'tilganda faol Sell Limit ga aylanadi | Yorib o'tishdan keyin orqaga qaytishda kirish |
+
+### Buy Stop Limit — murakkabroq vosita
+
+```
+EUR/USD hozir: 1.08463
+Buy Stop Limit qo'yasiz: Stop = 1.08600, Limit = 1.08560
+
+Nima bo'ladi:
+1. Narx 1.08600 gacha ko'tariladi → xarid uchun limit order faollashadi
+2. Endi order narxning 1.08560 gacha qaytishini kutadi
+3. Narx yuqoriga ketib, qaytmasa — order bajarilmaydi
+```
+
+G'oya: yorib o'tishga kirish, lekin narx qaytganda **yaxshiroq narxda**.
 
 ### MT5 da order qo'yish
 
@@ -236,8 +250,8 @@ Maslahat: TP ni eng yaqin qarshilikdan **3–5 pip pastroqqa** qo'ying (longlar 
 |---|---|
 | «Hozir kirmoqchiman» | Market |
 | «Darajaga pullback kutaman» | Limit (Buy Limit yoki Sell Limit) |
-| «Daraja breakoutini savdo qilaman» | Stop (Buy Stop yoki Sell Stop) |
-| «Breakout savdosi, yaxshiroq kirish istayman» | Stop Limit |
+| «Daraja yorib o'tilishini savdo qilaman» | Stop (Buy Stop yoki Sell Stop) |
+| «Yorib o'tish savdosi, yaxshiroq kirish istayman» | Stop Limit |
 | «Foydani avtomatik mustahkamlamoqchiman» | Trailing Stop (MT5 ochiq bo'lganda) |
 | «Aniq maqsadda chiqmoqchiman» | Take-Profit (Limit) |
 | «Zararni cheklashim kerak» | Stop-Loss (majburiy!) |
@@ -275,10 +289,10 @@ Maslahat: TP ni eng yaqin qarshilikdan **3–5 pip pastroqqa** qo'ying (longlar 
   {
     "q": "MT5 trailing stopining asosiy tuzog'i:",
     "options": [
-      "U faqat terminal ochiq bo'lganda ishlaydi — bu lokal funksiya",
-      "U har doim ko'rsatilgan narxda aniq bajariladi",
-      "Uni EUR/USD da ishlatib bo'lmaydi",
-      "U broker spredini kengaytiradi"
+      "Faqat terminal yoqilgan paytda ishlaydi",
+      "Orqaga ham siljib, zararni oshirishi mumkin",
+      "Aynan narxda bajariladi, lekin qo'shimcha haq evaziga",
+      "Faqat take-profitdan keyin ishga tushadi"
     ],
     "answer": 0,
     "explain": "MT5 ni o'chirsangiz — trailing to'xtaydi. Shovqinli bozorda esa uni ko'pincha vaqtidan oldin urib tashlaydi."

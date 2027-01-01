@@ -98,6 +98,15 @@ def test_load_journal_ignores_open_trades(tmp_path):
     assert len(load_journal(path)) == 10
 
 
+def test_open_trade_does_not_break_the_loss_streak():
+    """Открытая сделка — не безубыток: серию убытков она не прерывает."""
+    still_open = trade(11, hour=14, pair="USDJPY", pnl=0, rules="yes")
+    for row in ({"outcome": "open"}, {"outcome": "", "result_usd": ""}):
+        report = analyze_trades([*problem_journal(), {**still_open, **row}])
+        assert report.trade_count == 10
+        assert report.rules[0].code == "anti_tilt"
+
+
 def test_coach_cli_prints_exactly_three_rules(tmp_path):
     path = tmp_path / "journal.csv"
     rows = problem_journal()
@@ -125,3 +134,45 @@ def test_coach_cli_prints_exactly_three_rules(tmp_path):
     assert result.stdout.count("\n2. ") == 1
     assert result.stdout.count("\n3. ") == 1
     assert "\n4. " not in result.stdout
+
+
+def test_coach_bot_records_only_answers_to_its_questions(tmp_path, monkeypatch):
+    """Вчерашние сообщения ложились в дневник как ответы за сегодня."""
+    import time
+
+    import coach_bot
+
+    now = int(time.time())
+    queue: list[dict] = []
+
+    def say(text: str, hours_ago: float = 0) -> None:
+        message = {"chat": {"id": 7}, "text": text, "date": now - hours_ago * 3600}
+        queue.append({"update_id": say.next_id, "message": message})
+        say.next_id += 1
+
+    say.next_id = 1
+
+    def updates(_token, offset=None, wait=30):
+        # Как у Telegram: сдвиг удаляет всё, что раньше; −1 оставляет последнее.
+        if offset:
+            keep = queue[-1:] if offset < 0 else queue
+            queue[:] = [u for u in keep if offset < 0 or u["update_id"] >= offset]
+        return list(queue)
+
+    monkeypatch.setattr(coach_bot, "get_updates", updates)
+    monkeypatch.setattr(coach_bot, "send_telegram", lambda *a: True)
+    monkeypatch.setattr(coach_bot, "LOG", tmp_path / "coach-log.csv")
+
+    say("болтовня до вопросов")
+    coach_bot.cmd_send("t", "7")
+    assert queue == []
+
+    say("вчерашнее", hours_ago=20)
+    for number in range(5):
+        say(f"ответ {number}")
+    coach_bot.cmd_receive("t", "7", timeout_min=1)
+
+    with coach_bot.LOG.open(encoding="utf-8") as file:
+        answers = [row["answer"] for row in csv.DictReader(file)]
+    assert answers == [f"ответ {number}" for number in range(5)]
+    assert queue == [], "завтра эти же сообщения пришли бы снова"

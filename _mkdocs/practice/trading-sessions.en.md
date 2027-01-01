@@ -101,32 +101,32 @@ volatility on major pairs falls within that window.
   {
     "q": "Which session overlap is the main window by volume and volatility?",
     "options": [
-      "Tokyo + Sydney",
-      "London + New York (winter 13:00–17:00 UTC, summer 12:00–16:00)",
+      "Tokyo + London",
+      "London + New York",
       "Sydney + Tokyo",
       "New York + Sydney"
     ],
     "answer": 1,
-    "explain": "The London/New York overlap means maximum volume, tight spreads and the best liquidity on EUR/USD and GBP/USD."
+    "explain": "The London/New York overlap (winter 13:00–17:00 UTC, summer 12:00–16:00) means maximum volume, tight spreads and the best liquidity on EUR/USD and GBP/USD."
   },
   {
     "q": "Why do London and New York hours 'drift' by ±1 hour?",
     "options": [
       "Brokers shift the schedule themselves",
-      "Moon phases",
-      "Daylight saving time (Uzbekistan doesn't have it)",
-      "Public holidays"
+      "Tashkent changes its time zone",
+      "Because of daylight saving time",
+      "Exchanges adjust to public holidays"
     ],
     "answer": 2,
-    "explain": "Because of DST the sessions shift an hour relative to Tashkent: London opens at 13:00 in winter and at 12:00 in summer."
+    "explain": "Because of DST (Uzbekistan doesn't have it) the sessions shift an hour relative to Tashkent: London opens at 13:00 in winter and at 12:00 in summer."
   },
   {
     "q": "What characterises the Asian session?",
     "options": [
-      "A calm market, with JPY and AUD pairs active",
-      "Maximum volatility on EUR/USD",
-      "The main US news",
-      "The market is closed"
+      "A calm market, JPY and AUD pairs move",
+      "The highest volatility of the day in EUR/USD",
+      "The main US news comes out at that time",
+      "Spreads on all pairs are the day's lowest"
     ],
     "answer": 0,
     "explain": "Asia is moderate: JPY and AUD pairs move; majors in European currencies mostly sit still."

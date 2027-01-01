@@ -10,13 +10,13 @@
 - **Sana / vaqt:** 2026-05-13, 14:30 (UTC+5)
 - **Juftlik:** EUR/USD
 - **Taymfreym:** H1 (tahlil), H4 (trend)
-- **Setup:** EMA50 ga qaytish + o'yinchi shamdon yutishi (bullish engulfing)
+- **Setup:** EMA50 ga qaytish + buqali qamrab olish (bullish engulfing)
 - **Yo'nalish:** Long
 
 ### Savdo oldidan tahlil
 - **H4 trendi:** o'suvchi, narx EMA200 dan yuqori ✓
 - **H1 tuzilmasi:** higher highs, higher lows ✓
-- **Signal:** 14:00 shamdon — EMA50 da to'g'ridan-to'g'ri bullish engulfing ✓
+- **Signal:** 14:00 sham — EMA50 da to'g'ridan-to'g'ri bullish engulfing ✓
 - **RSI(14):** 52 (neytral, chegaralarda emas) ✓
 - **Yangiliklar:** kirishdan 30 daqiqa oldin va keyin qizil yangilik yo'q ✓
 - **Chek-list:** barcha 5 ta ☑
@@ -46,7 +46,7 @@
 - **Savdo oldidagi his-tuyg'ular:** xotirjam
 - **Savdo davomidagi his-tuyg'ular:** −10 pips ga qaytishda ozgina hayajon, stopni qimirlatmadim
 - **Savdodan keyingi his-tuyg'ular:** qoniqish
-- **Yaxshi qilgan narsam:** signal shamdonining yopilishini kutdim, shakllanayotganda kirmadam
+- **Yaxshi qilgan narsam:** signal shamining yopilishini kutdim, shakllanayotganda kirmadam
 - **Xatolar:** yo'q
 - **Xulosa:** intizom + sabr = rejalashtirilgan foyda. Takrorlash kerak.
 

@@ -2,8 +2,9 @@
 
 Подсказки терминов (`abbr` + `content.tooltips`) — это чистое совпадение по
 тексту и они не знают про язык страницы. Поэтому к каждой странице мы добавляем
-определения именно на её языке: определяем локаль по URL (`en/…`, `uz/…`, иначе
-`ru`) и дописываем содержимое `includes/abbreviations.<lang>.md`.
+определения именно на её языке: определяем локаль по имени исходника
+(`page.en.md`, `page.uz.md`, иначе `ru`) и дописываем содержимое
+`includes/abbreviations.<lang>.md`.
 
 Так одни и те же аббревиатуры (RSI, MACD, SL…) получают подсказку на нужном
 языке: на русской странице — по-русски, на английской — по-английски и т.д.
@@ -15,13 +16,14 @@ from pathlib import Path
 
 # includes/ лежит рядом с репозиторием (hooks/ и includes/ — соседи).
 _INCLUDES = Path(__file__).resolve().parent.parent / "includes"
-_SUPPORTED = ("ru", "en", "uz")
 
 
-def _locale_from_url(url: str) -> str:
-    """Локаль страницы из её URL (mkdocs-static-i18n кладёт EN в en/, UZ в uz/)."""
-    head = url.split("/", 1)[0]
-    return head if head in ("en", "uz") else "ru"
+def _locale(src_uri: str) -> str:
+    """Локаль по суффиксу исходника. По URL нельзя: uz/ — ещё и русский раздел."""
+    for lang in ("en", "uz"):
+        if src_uri.endswith(f".{lang}.md"):
+            return lang
+    return "ru"
 
 
 def _definitions(lang: str) -> str:
@@ -33,8 +35,7 @@ def _definitions(lang: str) -> str:
 
 
 def on_page_markdown(markdown: str, *, page, config, files) -> str:  # noqa: ARG001
-    lang = _locale_from_url(page.url)
-    defs = _definitions(lang)
+    defs = _definitions(_locale(page.file.src_uri))
     if not defs:
         return markdown
     return f"{markdown}\n\n{defs}"

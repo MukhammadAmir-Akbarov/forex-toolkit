@@ -67,12 +67,12 @@
 - [ ] Chop etib, imzolash
 
 ### 13-kun
-- [ ] `tools/position_calculator.py` ishga tushirish
+- [ ] [Pozitsiya kalkulyatorini](../tools/position-calculator.md) ochish
 - [ ] Mashq qilish: «$1000 va 0.5% xavf bilan, 25 pip stopda EUR/USD uchun necha lot?»
 
 ### 14-kun (dam olish kuni)
 - [ ] O'zingizning Trading Planini qayta o'qish
-- [ ] Anki o'rnatish, `extras/anki-cards.csv` import qilish
+- [ ] [Atamalar kartochkalarini](../tools/flashcards.md) ochib, birinchi 10 tasini o'tish. Anki ishlatsangiz, kolodani o'sha yerda kartochka ostidagi tugma bilan yuklab oling
 
 ---
 
@@ -81,7 +81,7 @@
 ### 15–21-kunlar
 - [ ] `docs/technical-analysis.md` ni to'liq o'qish
 - [ ] Grafiklarni **diqqat bilan** o'rganish
-- [ ] Har kuni 15 daqiqa Anki kartochkalari
+- [ ] Har kuni 15 daqiqa kartochkalarni takrorlash
 
 ### 22-kun
 - [ ] `docs/strategy-details.md` ni o'qish
@@ -109,8 +109,8 @@
 **Har kuni:**
 1. MT5 ni ishga tushirish
 2. EUR/USD da H4 va H1 ko'rish
-3. Forex Factory kalendarini tekshirish (`tools/news_scraper.py`)
-4. Setap bor bo'lsa → **ček-list** → kalkulator → savdo
+3. [Forex Factory](https://www.forexfactory.com/calendar) saytida yangiliklar taqvimini tekshirish
+4. Setap bor bo'lsa → **chek-list** → kalkulyator → savdo
 5. Yo'q bo'lsa — **savdo qilmaslik**
 6. Har bir yopilgan savdodan keyin — jurnal
 7. Kun oxirida — qisqacha ko'rib chiqish: nima yaxshi, nima yomon edi
@@ -131,7 +131,7 @@
 
 ### 51–57-kunlar
 - [ ] **Bir hafta savdo qilmaslik.** Tahlil.
-- [ ] `tools/journal_dashboard.py` ishga tushirish — ko'rsatkichlarni ko'rish
+- [ ] Jurnalni [veb-jurnalga](../journal/web-journal.md) yuklash — ko'rsatkichlarni ko'rish
 - [ ] `journal/mistakes-log.md` ochish — **5 ta asosiy xatoni** yozib chiqish
 - [ ] Har bir xato uchun — **tizimli yechim** («harakat qilaman» emas)
 - [ ] `extras/psychology.md` ni yana bir bor o'qish — qaysi naqshlarni taniyapman?
@@ -169,13 +169,16 @@
 
 ## 🎓 13-hafta: Yakuniy tahlil + kengaytirish
 
+> Quyidagi buyruqlar [loyihani kompyuteriga o'rnatganlar](../КАК-ПОЛЬЗОВАТЬСЯ.md) (5-bo'lim) uchun. O'rnatmagan bo'lsangiz, veb-jurnalning o'zi yetarli.
+
 ### 85–91-kunlar
-- [ ] `journal/monthly_report.py` ishga tushirish — hisobotni ko'rish
+- [ ] Oylik hisobot tuzish: `.venv/bin/python journal/monthly_report.py --month 2026-05` (o'z oyingizni qo'ying)
 - [ ] Dastlabki 30 savdo bilan solishtirish — rivojlanish bormi?
 - [ ] `journal/demo-vs-real-comparison.md` o'qish (realga tayyorgarlik)
 
 ### 92–95-kunlar
-- [ ] `bot/backtest.py --csv data/EURUSD_1h.csv` ishga tushirish — real ma'lumotlardagi bektestni ko'rish
+- [ ] Tarixni yuklab olish: `.venv/bin/python advanced/data_downloader.py --symbol EURUSD`
+- [ ] Haqiqiy ma'lumotlardagi bektestni ko'rish: `.venv/bin/python bot/backtest.py --csv data/EURUSD_1h.csv --spread-pips 2`
 - [ ] Mening natijalarim bilan **solishtirish** — yaxshimi yoki yomonmi?
 - [ ] Bektest dan yomonroq bo'lsa — nega?
 

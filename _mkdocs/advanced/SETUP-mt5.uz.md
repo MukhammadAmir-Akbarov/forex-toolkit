@@ -18,18 +18,18 @@
 
 MetaTrader 5 Mac uchun ikki variantda mavjud:
 
-**A variant: mahalliy (tavsiya etiladi)**
+**A variant: broker saytidan (tavsiya etiladi)**
 
 1. Broker saytini oching → **«MT5 yuklab olish»** → **Mac**
 2. `.dmg` fayl yuklanadi (~60 MB)
 3. Oching → MT5 ni Applications ga sudrab tashlang
 4. Ishga tushiring → macOS bloklasa Tizim sozlamalarida ruxsat bering
 
-**B variant: WINE orqali (mahalliy ishlamasa)**
+**B variant: MetaTrader saytidan (brokerda Mac versiyasi bo'lmasa)**
 
-1. metaquotes.net saytidan **MetaTrader 5** ni yuklab oling
-2. Wine o'rnating: `brew install --cask wine-stable`
-3. .exe faylni Wine orqali oching
+1. [metatrader5.com](https://www.metatrader5.com/en/download) ni oching → **macOS** versiyasini yuklab oling
+2. O'rnatuvchini ishga tushiring — kerakli hamma narsani, jumladan Wine'ni ham, o'zi o'rnatadi
+3. Dasturda brokeringizni emaildagi server nomi bo'yicha tanlang
 
 ### Windows
 
@@ -156,7 +156,7 @@ Bu tarixni **parallel** ravishda o'z Markdown/CSV jurnalingizga ko'chirish tavsi
 | **Ctrl+T** | Pastki terminal |
 | **Ctrl+N** | Navigator oynasi |
 | **+** / **-** | Zoom in / out |
-| **PageDown** | So'nggi shamlar ga o'tish |
+| **End** | So'nggi shamlarga o'tish |
 
 ## 10-qadam: Expert Advisor o'rnatish
 

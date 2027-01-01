@@ -6,7 +6,7 @@ widgets: [seasonality]
 
 !!! abstract "Bu nima"
     8 juftlik × 12 oy xaritasi: qaysi oylarda juftlik **tarixan** tez-tez va
-    kuchliroq o'sgan yoki pasaygan. Kunlik shamchalardan skript hisoblaydi —
+    kuchliroq o'sgan yoki pasaygan. Kunlik shamlardan skript hisoblaydi —
     har bir katakta o'rtacha xod, mediana va ijobiy yillar ulushi.
 
 <div id="seasonality" data-src="../../../data/seasonality.json"></div>
@@ -34,7 +34,7 @@ katak fon bo'la oladi; yolg'iz yorug' katak deyarli har doim bitta tasodifiy yil
   «albatta short»ga emas.
 - ✅ **Ma'lumotga savol.** Kuchli katak — o'sha oylarda qanday hodisalar
   bo'lganini tekshirishga sabab (CPI, stavkalar), o'ziyoq signal emas.
-- ❌ **Kalendar bo'yicha kirish yo'q.** 5–20 yillik o'rtacha bu oyga va'da
+- ❌ **Taqvimga qarab savdoga kirilmaydi.** 5–20 yillik o'rtacha bu oyga va'da
   bermaydi. «Mavsumiy pattern»larning yarmi keyingi o'n yillikda yashamaydi.
 
 ## Yangilash
@@ -49,7 +49,7 @@ python tools/fetch_quotes.py && python tools/build_seasonality.py
 
 - [Volatillik va korrelyatsiyalar](market-analytics.md) — juftliklar kun ichida qachon yuradi.
 - [Bozorda hafta](weekly-review.md) — o'tgan hafta aslida nima bo'ldi.
-- [Iqtisodiy kalendar](../extras/market-data-sources.md) — kuchli oylarning sabablarini qayerdan izlash.
+- [Iqtisodiy taqvim](../extras/market-data-sources.md) — kuchli oylarning sabablarini qayerdan izlash.
 
 !!! danger "Moliyaviy maslahat emas"
     Mavsumiylik — o'tganning statistikasi, kelajakning jadvali emas. 5 yildan

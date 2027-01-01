@@ -2,14 +2,13 @@
 Breakout v2 — расширенная версия с улучшениями:
 
 Что добавлено относительно basic breakout.py:
-  1. Volume confirmation — для входа нужен импульс выше среднего
-  2. ATR filter — пробои на низкой волатильности игнорируются
-  3. Retest mode — вместо входа сразу на пробое, ждём ретеста уровня
-  4. Trend filter — пробои только в направлении глобального тренда
-  5. False breakout protection — отмена сигнала, если цена вернулась за уровень
+  1. ATR filter — пробои на низкой волатильности игнорируются
+  2. Retest mode — вместо входа сразу на пробое, ждём ретеста уровня
+  3. Trend filter — пробои только в направлении глобального тренда
+  4. Weak breakout filter — закрытие чуть за уровнем (меньше 10% стопа) не в счёт
 
-Backtest на synthetic + сравнение с базовой версией показывает,
-что v2 даёт меньше сигналов, но лучше PF.
+Фильтры дают меньше сигналов. Лучше ли результат — видно по замеру на реальных
+котировках (tools/strategy_scan.py), а не по числу фильтров.
 """
 from __future__ import annotations
 
@@ -25,7 +24,6 @@ def detect(
     pip_size: float = 0.0001,
     atr_period: int = 14,
     atr_stop_multiplier: float = 1.5,
-    use_volume_filter: bool = False,
     use_retest: bool = False,
     use_trend_filter: bool = True,
     use_atr_minimum: bool = True,
@@ -35,7 +33,7 @@ def detect(
     Расширенная breakout стратегия с фильтрами.
 
     Args:
-        use_trend_filter: вход только в направлении EMA200 H4
+        use_trend_filter: вход только в направлении EMA200 текущего таймфрейма
         use_atr_minimum: пробой только при достаточной волатильности
         use_retest: вместо импульсного входа — ждать возврата к уровню
         min_atr_pips: минимальный ATR для торговли (пипсов)
@@ -47,7 +45,8 @@ def detect(
     rolling_high = df["high"].rolling(lookback).max().shift(1)
     rolling_low = df["low"].rolling(lookback).min().shift(1)
     a = atr(df, atr_period)
-    ema_200 = ema(df["close"], 200) if use_trend_filter else None
+    # Пока EMA200 пуста (первые 200 свечей), сравнение с ней ложно — входа нет.
+    ema_200 = ema(df["close"], 200, min_periods=200) if use_trend_filter else None
 
     # Для retest mode — отслеживаем недавние пробои
     pending_long_retest = None  # (level, deadline_idx)

@@ -55,6 +55,13 @@ transliterate_html = translit_cyrl.transliterate_html
         ("Rasm, Risk, Real", "Расм, Риск, Реал"),
         ("xato", "хато"),  # x → х (не sw с h)
         ("hisob", "ҳисоб"),  # h → ҳ
+        # ts: в заимствованиях — ц, на стыке с узбекским окончанием — тс.
+        ("litsenziya, Protsent", "лицензия, Процент"),
+        ("matritsa, INVESTITSIYA", "матрица, ИНВЕСТИЦИЯ"),
+        ("ketsa, qaytsa, yo'qotsangiz", "кетса, қайтса, йўқотсангиз"),
+        ("aytsin, ishlatsinlar", "айтсин, ишлатсинлар"),
+        ("sifatsiz, davlatshunos", "сифатсиз, давлатшунос"),
+        ("meditsina, tsikl", "медицина, цикл"),
     ],
 )
 def test_to_cyrillic_parity(latin: str, cyrillic: str) -> None:
@@ -134,13 +141,17 @@ def test_only_uzbek_pages_are_copied_and_listed_in_sitemap(tmp_path: Path) -> No
         page = tmp_path / path / "index.html"
         page.parent.mkdir(parents=True)
         page.write_text(
-            f'<html lang="{lang}"><body><p>Salom</p>'
+            f'<html lang="{lang}"><head>'
+            + ('<link rel="alternate" href="./" hreflang="uz">' if lang == "uz" else "")
+            + "</head><body><p>Salom</p>"
             f'<a href="{russian[path]}" hreflang="ru">RU</a></body></html>',
             encoding="utf-8",
         )
         blocks += (
             f"<url><loc>{base}{quote(path)}</loc>"
-            f'<xhtml:link rel="alternate" hreflang="ru" href="{base}uz/scam/"/></url>'
+            f'<xhtml:link rel="alternate" hreflang="ru" href="{base}uz/scam/"/>'
+            f'<xhtml:link rel="alternate" hreflang="uz" href="{base}uz/uz/scam/"/>'
+            "</url>"
         )
     sitemap = tmp_path / "sitemap.xml"
     sitemap.write_text(
@@ -164,9 +175,17 @@ def test_only_uzbek_pages_are_copied_and_listed_in_sitemap(tmp_path: Path) -> No
     assert 'href="../../../uz/scam/"' in copies["uz-cyrl/uz/scam/index.html"]
     assert 'href="../../КАК/"' in copies["uz-cyrl/КАК/index.html"]
 
+    # Метка «uz» ведёт с копии на латиницу, «uz-Cyrl» — на саму копию.
+    scam = copies["uz-cyrl/uz/scam/index.html"]
+    assert 'href="../../../uz/uz/scam/" hreflang="uz"' in scam
+    assert 'href="./" hreflang="uz-Cyrl"' in scam
+
     text = sitemap.read_text(encoding="utf-8")
+    # Копию называет каждая языковая версия страницы — метки взаимны.
+    cyrl = f'hreflang="uz-Cyrl" href="{base}uz-cyrl/uz/scam/"'
+    assert text.count(cyrl) == text.count("<url>")
     # Ссылки на другие языки в новых блоках остаются настоящими адресами.
-    assert re.findall(r"[^<>\"]*uz-cyrl[^<>\"]*", text) == [
+    assert re.findall(r"<loc>([^<]*uz-cyrl[^<]*)</loc>", text) == [
         f"{base}uz-cyrl/uz/scam/",
         f"{base}uz-cyrl/{quote('КАК')}/",
     ]

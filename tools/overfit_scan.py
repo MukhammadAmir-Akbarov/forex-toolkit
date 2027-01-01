@@ -11,8 +11,8 @@
 Файл содержит и параметры прогона, чтобы число нельзя было выдать за «вообще
 так бывает»: конкретная пара, таймфрейм и период.
 
-Симуляцию сделок НЕ переписываем: берём `advanced/parameter_sweep.evaluate` —
-в проекте уже четыре копии этой логики, пятая не нужна.
+Симуляцию сделок НЕ переписываем: берём `advanced/parameter_sweep.evaluate`,
+а тот — общий `simulate` из `bot/backtest.py`.
 
 Запуск:
     python tools/overfit_scan.py --csv data/EURUSD_1h.csv --out _mkdocs/data/overfitting.json
@@ -29,9 +29,11 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "advanced"))
 sys.path.insert(0, str(ROOT / "bot"))
 
+from forex_toolkit.fx_math import pip_size  # noqa: E402
 from parameter_sweep import evaluate  # noqa: E402
 
 # Сетка намеренно небольшая: 3×3×3×2 = 54 комбинации. Дело не в размере сетки —
@@ -69,12 +71,14 @@ def _as_dict(result) -> dict:
 def scan(csv: Path, ratio: float = 0.6) -> dict:
     df = pd.read_csv(csv)
     in_sample, out_sample = _split(df, ratio)
+    pair = csv.stem.split("_")[0]
+    pip = pip_size(pair)
 
     keys = list(GRID)
     rows = []
     combos = list(itertools.product(*[GRID[k] for k in keys]))
     for i, combo in enumerate(combos, 1):
-        params = dict(zip(keys, combo)) | {"rsi_high": RSI_HIGH}
+        params = dict(zip(keys, combo)) | {"rsi_high": RSI_HIGH, "pip_size": pip}
         rows.append(
             {
                 "params": {k: params[k] for k in keys},
@@ -88,7 +92,7 @@ def scan(csv: Path, ratio: float = 0.6) -> dict:
     return {
         "meta": {
             "source": csv.name,
-            "pair": csv.stem.split("_")[0],
+            "pair": pair,
             "timeframe": csv.stem.split("_")[-1],
             "bars_total": len(df),
             "bars_in": len(in_sample),

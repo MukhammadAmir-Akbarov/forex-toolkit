@@ -76,9 +76,9 @@
         return "Risk $" + riskUsd + " ÷ (" + stop + " pips × $10) = " + lot + " lot";
       },
       next: "Keyingi",
-      verdictGreat: "10 dan 9–10 — sayzing barmoqlaringizda. Bozorda shoshilinchda xato qilmaslik qoladi, xolos.",
-      verdictOk: "10 dan 6–8 — formula bor, tezlik yo'q. Yana bir seriya: lot terminal ochilganidan tezroq hisoblanishi kerak.",
-      verdictBad: "10 dan 6 dan kam — hozircha siz emas, kalkulyator o'ylayapti. Vidjet ostidagi formulani o'qing va qayting.",
+      verdictGreat: "10 tadan 9–10 — lotni hisoblash sizga odat bo'lib qolgan. Endi bozorda shoshib xato qilmaslik qoldi, xolos.",
+      verdictOk: "10 tadan 6–8 — formula bor, tezlik yo'q. Yana bir seriya: lot terminal ochilganidan tezroq hisoblanishi kerak.",
+      verdictBad: "10 tadan 6 tadan kam — hozircha siz emas, kalkulyator o'ylayapti. Vidjet ostidagi formulani o'qing va qayting.",
       score: function (hits, done) { return done + " tadan " + hits + " ball"; },
       best: function (v) { return "🏆 Eng yaxshi seriya: 10 tadan " + v; },
       again: "↻ Yangi seriya",
@@ -130,40 +130,35 @@
     return Math.floor(riskUsd / (stop * 10) * 100 + 1e-9) / 100;
   }
 
-  function shuffle(arr) {
-    for (var i = arr.length - 1; i > 0; i--) {
-      var j = Math.floor(Math.random() * (i + 1));
-      var tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
-    }
-    return arr;
+  // Три неверных ответа — типовые ошибки: перепутан множитель, удвоен риск.
+  function wrongLots(lot, factors) {
+    var seen = [0, lot];
+    return factors.map(function (factor) {
+      return Math.round(lot * factor * 100) / 100;
+    }).filter(function (value) {
+      return seen.indexOf(value) < 0 && seen.push(value);
+    });
   }
 
   function makeProblem() {
-    var dep, risk, stop, riskUsd, lot;
+    // Место верного ответа выбираем заранее и поровну: когда рядом всегда стояли
+    // «вдвое меньше» и «вдвое больше», он почти всегда оказывался в середине.
+    var place = pick([0, 1, 2, 3]);
+    var dep, risk, stop, riskUsd, lot, lower;
     do { // на $500 и 0.5% с широким стопом даже 0.01 лота — перебор: такую задачу не задаём
       dep = pick([500, 1000, 2000, 2500, 5000, 10000]);
-      risk = pick([0.5, 1, 1.5, 2]);
+      risk = pick([0.25, 0.5, 0.75, 1]); // больше 1% на сделку сайт не советует
       stop = pick([10, 15, 20, 25, 30, 40, 50]);
       riskUsd = dep * risk / 100;
       lot = correctLot(riskUsd, stop);
-    } while (lot < 0.01);
-    var options = {};
-    options[lot] = true;
-    // Перемешиваем ошибки, чтобы верный ответ не стоял всегда на одном месте.
-    shuffle([lot * 10, lot / 10, lot * 2, lot / 2]).forEach(function (v) {
-      var rounded = Math.round(v * 100) / 100;
-      if (rounded > 0 && Object.keys(options).length < 4) options[rounded] = true;
-    });
-    // Добиваем до четырёх вариантов правдоподобными соседями.
-    var extra = lot;
-    while (Object.keys(options).length < 4) {
-      extra = Math.round((extra + 0.05) * 100) / 100;
-      options[extra] = true;
-    }
+      lower = wrongLots(lot, [1 / 2, 1 / 10, 1 / 5]);
+    } while (lot < 0.01 || lower.length < place);
     return {
       dep: dep, risk: risk, stop: stop, riskUsd: riskUsd,
       lot: lot,
-      options: Object.keys(options).map(Number).sort(function (a, b) { return a - b; }),
+      options: lower.slice(0, place)
+        .concat(lot, wrongLots(lot, [2, 10, 5]).slice(0, 3 - place))
+        .sort(function (x, y) { return x - y; }),
     };
   }
   window.__fxDrillProblems = function (n) {

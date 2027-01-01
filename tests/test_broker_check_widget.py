@@ -12,7 +12,13 @@ import shutil
 from pathlib import Path
 
 import pytest
-from broker_check import KNOWN_BROKERS, REGULATORS, check_known, looks_like_known
+from broker_check import (
+    KNOWN_BROKERS,
+    REGULATORS,
+    check_known,
+    looks_like_known,
+    print_report,
+)
 from tests.test_widget_logic import call
 
 WIDGET = (
@@ -38,6 +44,16 @@ def test_search_urls_match_the_cli() -> None:
     source = widget_source()
     for regulator_id, data in REGULATORS.items():
         assert data["search_url"] in source, f"{regulator_id}: ссылка разошлась с CLI"
+
+
+def test_cli_says_where_the_name_must_be_typed(capsys) -> None:
+    """NFA и FINMA не берут название из ссылки — человек думал, что брокера нет."""
+    print_report("OANDA", {})
+    lines = capsys.readouterr().out.splitlines()
+    for data in REGULATORS.values():
+        url = data["search_url"].format(name="OANDA")
+        hint = "введи «OANDA» в поиск" in lines[lines.index(f"    {url}") + 1]
+        assert hint == ("OANDA" not in url), url
 
 
 def test_widget_knows_the_same_brokers() -> None:

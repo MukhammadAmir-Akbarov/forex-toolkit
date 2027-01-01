@@ -5,7 +5,6 @@ from forex_toolkit.risk_exposure import (
     allocate_risk,
     currency_exposure,
     effective_risk,
-    lot_size,
     risk_summary,
 )
 
@@ -20,6 +19,12 @@ def test_opposite_direction_reduces_correlated_risk() -> None:
     assert effective_risk(positions) == pytest.approx(5.477226, rel=1e-6)
 
 
+@pytest.mark.parametrize("written", ["EUR/USD", "eur-usd", "EUR USD"])
+def test_pair_is_read_like_in_other_calculators(written: str) -> None:
+    """«EUR-USD» понимали все расчёты, кроме совокупного риска."""
+    assert Position(written, "long", 10).pair == "EURUSD"
+
+
 def test_currency_exposure_respects_base_quote_and_direction() -> None:
     result = currency_exposure(
         [
@@ -30,10 +35,9 @@ def test_currency_exposure_respects_base_quote_and_direction() -> None:
     assert result == {"EUR": 10, "USD": -15, "JPY": 5}
 
 
-def test_allocation_lots_and_summary() -> None:
+def test_allocation_and_summary() -> None:
     allocations = allocate_risk(20, [20, 40])
     assert allocations == [10, 10]
-    assert lot_size(10, 20, 10) == pytest.approx(0.05)
     summary = risk_summary(1000, 2, [Position("EURUSD", "long", 10)])
     assert summary["remaining_usd"] == 10
     assert summary["nominal_percent"] == 1

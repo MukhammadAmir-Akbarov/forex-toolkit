@@ -120,10 +120,10 @@ ESMA (retail trader loss statistics), [gazeta.uz](https://www.gazeta.uz/ru/2025/
   {
     "q": "The main sign of a trading scam?",
     "options": [
-      "A promise of guaranteed returns ('10% a month, risk-free')",
-      "Having a mobile app",
-      "A slick presentation",
-      "Fast registration"
+      "A promise of guaranteed returns",
+      "Leverage of 1:500 and above",
+      "Ads on social media and with bloggers",
+      "A commission on every trade you open"
     ],
     "answer": 0,
     "explain": "Guaranteed returns are impossible by definition: 74–89% of retail traders lose money. A guarantee = a scheme to take your money."
@@ -131,10 +131,10 @@ ESMA (retail trader loss statistics), [gazeta.uz](https://www.gazeta.uz/ru/2025/
   {
     "q": "What should you do BEFORE depositing with a new broker?",
     "options": [
-      "Deposit the minimum and test a withdrawal",
-      "Check the licence in regulator registers (FCA, CySEC, ASIC etc.)",
-      "Read reviews in a Telegram chat",
-      "Nothing — brokers are honest by default"
+      "Deposit the minimum and try a withdrawal",
+      "Check the licence in the regulator's register",
+      "Ask the broker's manager for a licence number",
+      "Read the reviews in Telegram trading chats"
     ],
     "answer": 1,
     "explain": "A licence is verified only in official regulator registers; the Broker Check page builds direct links to them."

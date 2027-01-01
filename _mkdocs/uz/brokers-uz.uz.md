@@ -25,7 +25,7 @@ O'zbekistonda **maxsus forex-regulyator yo'q**. Mahalliy banklar to'g'ridan-to'g
 | **CBCS** | Kyurasao | 🔴 Past (tezkor ro'yxatdan o'tish) |
 | **SVG FSA** | Sent-Vinsent | ⛔ Haqiqiy regulyatsiya hisoblanmaydi |
 
-**Qoida**: regulyator qanchalik qattiq bo'lsa, hisob ochishda tekshiruv shuncha ko'p va leverage shuncha past — lekin skamga tushish ehtimoli ham shuncha kam.
+**Qoida**: regulyator qanchalik qattiq bo'lsa, hisob ochishda tekshiruv shuncha ko'p va kredit yelkasi (leverage) shuncha past — lekin skamga tushish ehtimoli ham shuncha kam.
 
 ## Taniqli brokerlar (verifikatsiya talab etiladi)
 
@@ -41,7 +41,7 @@ O'zbekistonda **maxsus forex-regulyator yo'q**. Mahalliy banklar to'g'ridan-to'g
 
 - **FCA/ASIC litsenziyali global ECN-brokerlar**: IC Markets, Pepperstone, FP Markets
 - **CySEC litsenziyali market-meykerlar**: XM, Exness, FxPro, HF Markets
-- **Arzon offshorlar**: yuqori leverage taklif etadi, lekin mablag' himoyasi minimal
+- **Arzon offshorlar**: yuqori kredit yelkasi taklif etadi, lekin mablag' himoyasi minimal
 
 ## O'zbekiston uchun xususiyatlar
 
@@ -53,7 +53,7 @@ Qisqacha:
 - **Visa/Mastercard**: ikki tomonlama ishlaydi, komissiya 1-3%
 - **USDT (Tether)**: tez, lekin har doim ham eng arzon emas; so'mga faqat NAPP litsenziyalangan provayderlar orqali almashtiring ([pul yechish qo'llanmasi](withdrawal-guide.md)ga qarang), P2P noqonuniy
 - **Wise / Payeer**: vositachi, limitlar bor
-- **SWIFT-o'tkazma**: faqat katta summalar uchun ($5000+)
+- **SWIFT-o'tkazma**: komissiya summaga bog'liq emas (odatda $30-75), shuning uchun taxminan $2 600 dan foydali — [hisob-kitob](withdrawal-guide.md#2-usul-swift-ozbekiston-bankiga)
 
 ### Soliqqa tortish
 

@@ -2,13 +2,16 @@
 
 from __future__ import annotations
 
-import numpy as np
 import pandas as pd
 
 
-def ema(s: pd.Series, period: int) -> pd.Series:
-    """Exponential Moving Average."""
-    return s.ewm(span=period, adjust=False).mean()
+def ema(s: pd.Series, period: int, min_periods: int = 0) -> pd.Series:
+    """Exponential Moving Average.
+
+    ``min_periods`` — сколько свечей нужно для первого значения, раньше NaN.
+    Без разгона EMA200 в начале ряда показывает не тренд, а первую цену.
+    """
+    return s.ewm(span=period, adjust=False, min_periods=min_periods).mean()
 
 
 def sma(s: pd.Series, period: int) -> pd.Series:
@@ -17,13 +20,16 @@ def sma(s: pd.Series, period: int) -> pd.Series:
 
 
 def rsi(s: pd.Series, period: int = 14) -> pd.Series:
-    """Relative Strength Index (Wilder)."""
+    """Relative Strength Index (Wilder).
+
+    Не было убытков — 100, не было прибылей — 0, цена не двигалась — 50.
+    """
     delta = s.diff()
     gain = delta.clip(lower=0)
     loss = -delta.clip(upper=0)
     avg_gain = gain.ewm(alpha=1 / period, adjust=False).mean()
     avg_loss = loss.ewm(alpha=1 / period, adjust=False).mean()
-    rs = avg_gain / avg_loss.replace(0, np.nan)
+    rs = avg_gain / avg_loss  # без убытков — inf, совсем без движения — NaN
     return (100 - 100 / (1 + rs)).fillna(50)
 
 

@@ -23,11 +23,13 @@ widgets: [strategy-ranking]
 {{strategies.rows}}
 
 Slippage is included: if price opened beyond the stop (a gap), the exit is counted
-at the open, not at the stop. Spread and commission are not deducted, and they
-would make every row worse.
+at the open, not at the stop. If one candle touched both the stop and the target,
+it counts as a stop. Spread and commission are not deducted, and they would make
+every row worse.
 
-The best of the past **ranked {{strategies.best_past_rank}} out of {{strategies.count}}** on the future. The worst of the past became
-**first**. Not one strategy kept its place. Order agreement: **{{strategies.correlation}}**.
+The best of the past **ranked {{strategies.best_past_rank}} out of {{strategies.count}}** on the future. First place
+went to the one that was **second to last on the past**. Not one strategy kept
+its place. Order agreement: **{{strategies.correlation}}**.
 
 ## What this means and what it does not
 
@@ -57,14 +59,38 @@ looked like a property of the strategy: "it finds no signals."
 
 In fact `london_open.detect` first checks that the data index is a datetime
 index and silently returns an empty list otherwise. No error — just "no signals
-found". After the fix the strategy produced {{strategies.london_past}} and {{strategies.london_future}} trades — and turned out
-to be the worst of the past and the best of the future, exactly the case this
-page exists for.
+found". It now produces {{strategies.london_past}} and {{strategies.london_future}} trades.
 
 The same trap twice in one day: **a zero result is more often a broken
 measurement than a property of the thing measured.** The test
 `test_every_strategy_actually_traded` now fails if a strategy stops receiving
 the data it needs.
+
+## Two mistakes I did publish
+
+**The first was in the clock.** London Open Range trades the breakout of **London's first hour**, but the code
+used 10:00 UTC. London opens at 08:00 local time, so that was the third hour of
+the session in winter and the fourth in summer. With the wrong hour the strategy
+came out worst on the past and best on the future, and this page used it as its
+main example.
+
+The hour now follows London time:
+
+| London's first hour | UTC | Tashkent (UTC+5) |
+|---|---|---|
+| Winter | 08:00–09:00 | 13:00–14:00 |
+| Summer | 07:00–08:00 | 12:00–13:00 |
+
+With the right hour it loses on both parts: last on the past, second on the
+future. The page's conclusion held, but its most striking example was a clock
+error.
+
+**The second was in the simulator.** Three Soldiers enters at the open of the
+fourth candle, but the stop was checked only from the fifth. Losses that happened
+right on the entry candle disappeared, and on the future the strategy was in
+profit. Now the entry candle counts, and the profit has turned into a loss.
+
+**Check a beautiful result as strictly as a zero one.**
 
 ## What to do about it
 

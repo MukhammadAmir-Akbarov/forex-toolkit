@@ -22,7 +22,10 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "bot"))
+import backtest  # noqa: E402
 from strategy import detect_signals, prepare_dataframe  # noqa: E402
+
+from forex_toolkit.fx_math import pip_size as pair_pip_size  # noqa: E402
 
 
 @dataclass
@@ -36,43 +39,8 @@ class SweepResult:
 
 
 def simulate(df: pd.DataFrame, signals, max_bars: int = 30) -> list[float]:
-    """Возвращает список R-результатов сделок."""
-    results = []
-    busy = -1
-    for s in signals:
-        if s.bar_index <= busy:
-            continue
-        risk = abs(s.entry - s.stop)
-        if risk == 0:
-            continue
-        end = min(s.bar_index + max_bars, len(df) - 1)
-        exit_price = df.iloc[end]["close"]
-        outcome = "timeout"
-        exit_idx = end
-        for j in range(s.bar_index + 1, end + 1):
-            high, low = df.iloc[j]["high"], df.iloc[j]["low"]
-            bar_open = df.iloc[j]["open"]  # гэп за стоп: исполнение по открытию
-            if s.direction.value == "long":
-                if low <= s.stop:
-                    exit_idx, exit_price, outcome = j, min(s.stop, bar_open), "loss"
-                    break
-                if high >= s.take:
-                    exit_idx, exit_price, outcome = j, s.take, "win"
-                    break
-            else:
-                if high >= s.stop:
-                    exit_idx, exit_price, outcome = j, max(s.stop, bar_open), "loss"
-                    break
-                if low <= s.take:
-                    exit_idx, exit_price, outcome = j, s.take, "win"
-                    break
-        if s.direction.value == "long":
-            pnl = (exit_price - s.entry) / risk
-        else:
-            pnl = (s.entry - exit_price) / risk
-        results.append(pnl)
-        busy = exit_idx
-    return results
+    """Список R-результатов сделок из общего симулятора `bot/backtest.py`."""
+    return [t.pnl_r for t in backtest.simulate(df, signals, max_bars)]
 
 
 def evaluate(df: pd.DataFrame, params: dict) -> SweepResult:
@@ -85,39 +53,25 @@ def evaluate(df: pd.DataFrame, params: dict) -> SweepResult:
     на GBP/JPY — ноль. Это выглядело как «стратегия не работает на иене», хотя
     было ошибкой измерения.
     """
+    pip_size = params.get("pip_size", 0.0001)
     df_prep = prepare_dataframe(df)
     signals = detect_signals(
         df_prep,
         rr=params["rr"],
         stop_buffer_pips=params["stop_buffer"],
         ema_distance_pips=params["ema_dist"],
-        pip_size=params.get("pip_size", 0.0001),
+        pip_size=pip_size,
         rsi_long_range=(params["rsi_low"], params["rsi_high"]),
         rsi_short_range=(35, 60),
     )
-    pnls = simulate(df, signals)
-    if not pnls:
-        return SweepResult(params, 0, 0, 0, 0, 0)
-
-    wins = [p for p in pnls if p > 0]
-    losses = [p for p in pnls if p < 0]
-    pf = sum(wins) / -sum(losses) if losses else (99 if wins else 0)
-    win_rate = len(wins) / len(pnls) * 100
-
-    equity = np.cumsum(pnls)
-    peak = 0.0  # от стартового баланса
-    max_dd = 0
-    for e in equity:
-        peak = max(peak, e)
-        max_dd = max(max_dd, peak - e)
-
+    numbers = backtest.stats(backtest.simulate(df, signals, pip_size=pip_size))
     return SweepResult(
         params=params,
-        total_r=sum(pnls),
-        win_rate=win_rate,
-        profit_factor=pf,
-        n_trades=len(pnls),
-        max_dd=max_dd,
+        total_r=numbers["total_r"],
+        win_rate=numbers["win_rate"] * 100,
+        profit_factor=min(numbers["profit_factor"], 99),
+        n_trades=numbers["total"],
+        max_dd=numbers["max_drawdown_r"],
     )
 
 
@@ -233,6 +187,7 @@ def main() -> int:
         "ema_dist": [5, 10, 15, 20],
         "rsi_low": [35, 40, 45],
         "rsi_high": [60, 65, 70],
+        "pip_size": [pair_pip_size(args.csv.stem)],
     }
 
     print(f"\nСетка параметров:")

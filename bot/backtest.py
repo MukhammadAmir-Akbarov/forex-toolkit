@@ -20,11 +20,12 @@ import argparse
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
-import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
 from strategy import Direction, Signal, detect_signals, prepare_dataframe
+
+from forex_toolkit.fx_math import pip_size as pair_pip_size
 
 
 @dataclass
@@ -124,28 +125,41 @@ def _stop_fill(stop: float, bar_open: float, direction: Direction) -> float:
 def simulate(
     df: pd.DataFrame,
     signals: list[Signal],
-    max_bars_in_trade: int = 24,
+    max_bars_in_trade: int = 30,
     pip_size: float = 0.0001,
     spread_pips: float = 0.0,
     risk_guardian: RiskGuardian | None = None,
 ) -> list[Trade]:
     """
-    Прогон сделок по сигналам.
-    Правило: сделка закрывается по SL, TP, или после max_bars_in_trade свечей.
-    Симулятор НЕ открывает новую сделку, пока есть открытая.
+    Единственный симулятор сделок в проекте: его зовут бэктестер, сравнение
+    стратегий, перебор параметров, walk-forward, Streamlit и витрины сайта.
+
+    Правила:
+      • вход — по закрытию свечи sig.bar_index, стоп и цель проверяются
+        начиная со следующей, первой же свечи после входа;
+      • свеча задела и стоп, и цель — считаем стоп: что было раньше, по OHLC
+        не узнать;
+      • свеча открылась за стопом (гэп) — выход по открытию, это хуже 1R;
+      • ни стопа, ни цели за max_bars_in_trade свечей — выход по закрытию;
+      • пока сделка открыта, новые сигналы пропускаются.
 
     Аргументы реализма:
-      spread_pips   — суммарный спред (в пипсах), вычитается из PnL каждой
-                      сделки. 0 = идеальная цена (по умолчанию для совместимости).
+      spread_pips   — спред в пипсах, вычитается из результата каждой сделки.
+                      0 = не учитывать. Размер пипса задаёт pip_size.
       risk_guardian — экземпляр RiskGuardian для anti-tilt защиты.
                       None = ограничений нет (по умолчанию).
     """
+    opens, highs, lows, closes = (
+        df[name].to_numpy() for name in ("open", "high", "low", "close")
+    )
     trades: list[Trade] = []
     open_until_idx = -1
 
     for sig in signals:
         if sig.bar_index <= open_until_idx:
             continue  # пропускаем — позиция ещё открыта
+        if sig.bar_index + 1 >= len(df):
+            continue  # свечей после входа нет, проверять не на чем
 
         if risk_guardian is not None and risk_guardian.should_block(sig.timestamp):
             continue  # anti-tilt: пропускаем сигнал
@@ -154,50 +168,22 @@ def simulate(
         if risk_per_unit == 0:
             continue
 
-        # Прогоняем последующие свечи
-        end_idx = min(sig.bar_index + max_bars_in_trade, len(df) - 1)
-        exit_idx = end_idx
-        exit_price = df.iloc[end_idx]["close"]
+        is_long = sig.direction == Direction.LONG
+        exit_idx = min(sig.bar_index + max_bars_in_trade, len(df) - 1)
+        exit_price = closes[exit_idx]
         outcome = "timeout"
 
-        for j in range(sig.bar_index + 1, end_idx + 1):
-            high = df.iloc[j]["high"]
-            low = df.iloc[j]["low"]
-            stop_fill = _stop_fill(sig.stop, df.iloc[j]["open"], sig.direction)
+        for j in range(sig.bar_index + 1, exit_idx + 1):
+            if lows[j] <= sig.stop if is_long else highs[j] >= sig.stop:
+                exit_price = _stop_fill(sig.stop, opens[j], sig.direction)
+                exit_idx, outcome = j, "loss"
+                break
+            if highs[j] >= sig.take if is_long else lows[j] <= sig.take:
+                exit_idx, exit_price, outcome = j, sig.take, "win"
+                break
 
-            if sig.direction == Direction.LONG:
-                # На свече касается стопа или тейка? Считаем приоритетом стоп
-                hit_stop = low <= sig.stop
-                hit_take = high >= sig.take
-                if hit_stop and hit_take:
-                    # Консервативно: считаем, что стоп сработал первым
-                    exit_idx, exit_price, outcome = j, stop_fill, "loss"
-                    break
-                if hit_stop:
-                    exit_idx, exit_price, outcome = j, stop_fill, "loss"
-                    break
-                if hit_take:
-                    exit_idx, exit_price, outcome = j, sig.take, "win"
-                    break
-            else:  # SHORT
-                hit_stop = high >= sig.stop
-                hit_take = low <= sig.take
-                if hit_stop and hit_take:
-                    exit_idx, exit_price, outcome = j, stop_fill, "loss"
-                    break
-                if hit_stop:
-                    exit_idx, exit_price, outcome = j, stop_fill, "loss"
-                    break
-                if hit_take:
-                    exit_idx, exit_price, outcome = j, sig.take, "win"
-                    break
-
-        # PnL (с учётом спреда: вычитаем стоимость спреда из движения цены)
-        if sig.direction == Direction.LONG:
-            pnl_pips = (exit_price - sig.entry) / pip_size - spread_pips
-        else:
-            pnl_pips = (sig.entry - exit_price) / pip_size - spread_pips
-
+        move = exit_price - sig.entry if is_long else sig.entry - exit_price
+        pnl_pips = move / pip_size - spread_pips
         pnl_r = pnl_pips / (risk_per_unit / pip_size)
 
         trade = Trade(
@@ -224,37 +210,33 @@ def simulate(
 
 
 def stats(trades: list[Trade]) -> dict:
-    """Считает основные метрики стратегии."""
-    if not trades:
-        return {"total": 0}
+    """Считает основные метрики стратегии.
 
-    wins = [t for t in trades if t.outcome == "win"]
-    losses = [t for t in trades if t.outcome == "loss"]
-    timeouts = [t for t in trades if t.outcome == "timeout"]
+    Прибыльная сделка — та, что закрылась в плюс, как бы она ни закрылась: по
+    цели или по времени. Так же считают журнал и остальные инструменты.
+    """
+    pnls = [t.pnl_r for t in trades]
+    wins = [r for r in pnls if r > 0]
+    losses = [r for r in pnls if r < 0]
+    total, total_r = len(trades), sum(pnls)
 
-    total_r = sum(t.pnl_r for t in trades)
-    gross_win = sum(t.pnl_r for t in trades if t.pnl_r > 0)
-    gross_loss = -sum(t.pnl_r for t in trades if t.pnl_r < 0)
-
-    # Equity curve в R
-    equity = np.cumsum([t.pnl_r for t in trades])
-    drawdowns = []
-    peak = 0.0  # от стартового баланса: первый же убыток — уже просадка
-    for e in equity:
-        peak = max(peak, e)
-        drawdowns.append(peak - e)
-    max_dd = max(drawdowns) if drawdowns else 0
+    peak = max_dd = 0.0  # от стартового баланса: первый же убыток — уже просадка
+    for equity in np.cumsum(pnls):
+        peak = max(peak, equity)
+        max_dd = max(max_dd, peak - equity)
 
     return {
-        "total": len(trades),
+        "total": total,
         "wins": len(wins),
         "losses": len(losses),
-        "timeouts": len(timeouts),
-        "win_rate": len(wins) / len(trades) if trades else 0,
-        "avg_win_r": np.mean([t.pnl_r for t in wins]) if wins else 0,
-        "avg_loss_r": np.mean([t.pnl_r for t in losses]) if losses else 0,
-        "profit_factor": gross_win / gross_loss if gross_loss > 0 else float("inf"),
-        "expectancy_r": total_r / len(trades),
+        "timeouts": sum(t.outcome == "timeout" for t in trades),
+        "win_rate": len(wins) / total if total else 0.0,
+        "avg_win_r": np.mean(wins) if wins else 0.0,
+        "avg_loss_r": np.mean(losses) if losses else 0.0,
+        "profit_factor": (
+            sum(wins) / -sum(losses) if losses else float("inf") if wins else 0.0
+        ),
+        "expectancy_r": total_r / total if total else 0.0,
         "total_r": total_r,
         "max_drawdown_r": max_dd,
     }
@@ -270,9 +252,9 @@ def print_report(s: dict) -> None:
         print("Сделок нет.")
         return
     print(f"  Всего сделок:         {s['total']}")
-    print(f"  Прибыльных (win):     {s['wins']}")
-    print(f"  Убыточных (loss):     {s['losses']}")
-    print(f"  Закрытых по времени:  {s['timeouts']}")
+    print(f"  Прибыльных:           {s['wins']}")
+    print(f"  Убыточных:            {s['losses']}")
+    print(f"  Из них по времени:    {s['timeouts']}")
     print()
     print(f"  Win rate:             {s['win_rate']*100:.1f}%")
     print(f"  Средний win:          {s['avg_win_r']:+.2f}R")
@@ -288,8 +270,11 @@ def print_report(s: dict) -> None:
         print("  ✅ Profit Factor ≥ 1.5 — статистика подходящая для дальнейшего теста.")
     elif pf >= 1.2:
         print("  ⚠️  Profit Factor 1.2–1.5 — стратегия на грани, нужна доработка.")
+    elif pf >= 1.0:
+        print("  ⚠️  Profit Factor 1.0–1.2 — небольшой плюс без запаса: "
+              "его съедят издержки или одна серия убытков.")
     else:
-        print("  ❌ Profit Factor < 1.2 — стратегия в текущем виде убыточна.")
+        print("  ❌ Profit Factor < 1.0 — стратегия в текущем виде убыточна.")
     print()
 
 
@@ -300,6 +285,9 @@ def plot_equity(trades: list[Trade], out_path: Path) -> None:
     pnl_r = [t.pnl_r for t in trades]
     equity = np.cumsum(pnl_r)
     times = [t.exit_time for t in trades]
+
+    # Здесь, а не сверху: симулятор нужен и панели Streamlit, где matplotlib нет.
+    import matplotlib.pyplot as plt
 
     fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(12, 8),
                                     gridspec_kw={"height_ratios": [2, 1]},
@@ -352,7 +340,10 @@ def generate_synthetic_data(
         closes.append(closes[-1] + rng.normal(drift, 0.0008))
 
     closes = np.array(closes)
-    opens = np.concatenate([[closes[0]], closes[:-1]])
+    # Открытие чуть сдвинуто от прошлого закрытия, как на рынке. Без этого
+    # поглощение невозможно: оно требует открытия за телом прошлой свечи.
+    gaps = rng.normal(0, 0.0001, bars - 1)
+    opens = np.concatenate([[closes[0]], closes[:-1] + gaps])
     highs = np.maximum(opens, closes) + rng.uniform(0.0001, 0.001, bars)
     lows = np.minimum(opens, closes) - rng.uniform(0.0001, 0.001, bars)
 
@@ -386,6 +377,9 @@ def main() -> int:
     parser.add_argument("--csv", type=Path,
                         help="CSV с OHLC данными (опц.). "
                              "Без него — синтетические данные.")
+    parser.add_argument("--pair",
+                        help="Пара, если её нет в имени файла: USDJPY. "
+                             "От неё зависит размер пипса.")
     parser.add_argument("--rr", type=float, default=2.0,
                         help="Risk/Reward соотношение (по умолч. 2.0)")
     parser.add_argument("--out", type=Path,
@@ -396,9 +390,9 @@ def main() -> int:
     parser.add_argument("--trades-csv", type=Path,
                         help="Сохранить список сделок в CSV")
     parser.add_argument("--spread-pips", type=float, default=0.0,
-                        help="Спред брокера в пипсах (вычитается из PnL "
-                             "каждой сделки). Реалистично: 1-3 для EUR/USD "
-                             "на ECN, 2-5 на маркет-мейкере.")
+                        help="Спред брокера в пипсах (вычитается из "
+                             "результата каждой сделки). Для EUR/USD: до 0.5 "
+                             "на ECN плюс комиссия, 1-2 на обычном счёте.")
     parser.add_argument("--max-consecutive-losses", type=int, default=0,
                         help="Anti-tilt: остановить торговлю после N "
                              "убытков подряд. 0 = выкл. (по умолч.). "
@@ -419,7 +413,8 @@ def main() -> int:
     df = prepare_dataframe(df)
 
     print("Сканирую сигналы…")
-    signals = detect_signals(df, rr=args.rr)
+    pip = pair_pip_size(args.pair or (args.csv.stem if args.csv else "EURUSD"))
+    signals = detect_signals(df, rr=args.rr, pip_size=pip)
     print(f"  Найдено сигналов: {len(signals)}")
 
     guardian: RiskGuardian | None = None
@@ -449,6 +444,7 @@ def main() -> int:
     trades = simulate(
         df,
         signals,
+        pip_size=pip,
         spread_pips=args.spread_pips,
         risk_guardian=guardian,
     )

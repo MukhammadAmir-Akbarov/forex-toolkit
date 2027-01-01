@@ -52,6 +52,8 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "bot"))
 from strategy import detect_signals, prepare_dataframe  # noqa: E402
 
+from forex_toolkit.fx_math import pip_size  # noqa: E402
+
 
 def connect(login: int | None = None, password: str | None = None,
             server: str | None = None) -> bool:
@@ -88,7 +90,8 @@ def connect(login: int | None = None, password: str | None = None,
 
 def fetch_ohlc(symbol: str = "EURUSD", timeframe: int = mt5.TIMEFRAME_H1,
                n_bars: int = 500) -> pd.DataFrame:
-    rates = mt5.copy_rates_from_pos(symbol, timeframe, 0, n_bars)
+    # Позиция 0 — текущая свеча, она ещё не закрыта. Берём с последней закрытой.
+    rates = mt5.copy_rates_from_pos(symbol, timeframe, 1, n_bars)
     if rates is None or len(rates) == 0:
         raise RuntimeError(f"Не удалось получить данные {symbol}")
     df = pd.DataFrame(rates)
@@ -104,8 +107,7 @@ def scan_signals(symbol: str = "EURUSD") -> None:
     print(f"\n📊 Сканирую {symbol}…")
     df = fetch_ohlc(symbol)
     df = prepare_dataframe(df)
-    pip_size = 0.01 if "JPY" in symbol.upper() else 0.0001
-    signals = detect_signals(df, pip_size=pip_size)
+    signals = detect_signals(df, pip_size=pip_size(symbol))
 
     print(f"  Свечей: {len(df)}")
     print(f"  Сигналов всего за период: {len(signals)}")

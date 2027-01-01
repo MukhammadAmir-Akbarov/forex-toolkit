@@ -17,7 +17,7 @@ from matplotlib.patches import Rectangle
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
-OUT = ROOT / "docs" / "images" / "real"
+OUT = ROOT / "_mkdocs" / "docs" / "images" / "real"
 OUT.mkdir(parents=True, exist_ok=True)
 
 plt.rcParams.update(
@@ -98,7 +98,7 @@ def chart_real_rsi():
     loss = -delta.clip(upper=0)
     avg_g = gain.ewm(alpha=1 / 14, adjust=False).mean()
     avg_l = loss.ewm(alpha=1 / 14, adjust=False).mean()
-    rs = avg_g / avg_l.replace(0, np.nan)
+    rs = avg_g / avg_l
     df["rsi"] = (100 - 100 / (1 + rs)).fillna(50)
 
     fig, (ax1, ax2) = plt.subplots(
@@ -217,7 +217,7 @@ def chart_real_equity():
 
     sys.path.insert(0, str(ROOT / "bot"))
     from strategy import detect_signals, prepare_dataframe
-    from multi_pair_backtest import simulate
+    from backtest import simulate
 
     for pair, color in zip(PAIRS, colors):
         df = load_pair(pair, "1h")
@@ -228,7 +228,7 @@ def chart_real_equity():
         trades = simulate(df, signals)
         if not trades:
             continue
-        equity = np.cumsum([t["pnl_r"] for t in trades])
+        equity = np.cumsum([t.pnl_r for t in trades])
         ax.plot(
             range(len(equity)),
             equity,

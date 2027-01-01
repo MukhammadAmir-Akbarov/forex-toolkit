@@ -34,7 +34,7 @@
       review: "Повторить сейчас",
       later: "Позже",
       notifTitle: "Карточки дня ждут",
-      notifBody: "5 минут повторения — и серия не прервётся.",
+      notifBody: "5 минут — и карточки на сегодня повторены.",
     },
     en: {
       enable: "🔔 Remind me to review",
@@ -45,23 +45,35 @@
       review: "Review now",
       later: "Later",
       notifTitle: "Cards of the day are waiting",
-      notifBody: "5 minutes of review — and the streak survives.",
+      notifBody: "5 minutes and today's review is done.",
     },
     uz: {
-      enable: "🔔 Takrorlashni eslat",
+      enable: "🔔 Takrorlashni eslatib turing",
       enabled: "🔔 Eslatmalar yoqilgan — o'chirish",
       denied: "Brauzer bildirishnomalarni taqiqladi — faqat saytdagi banner qoladi.",
       due: "Bugun kartochkalar hali takrorlanmadi.",
-      dueStreak: function (n) { return n + " kunlik seriya — uzma."; },
+      dueStreak: function (n) { return n + " kunlik seriya — uzib qo'ymang."; },
       review: "Hozir takrorlash",
       later: "Keyin",
       notifTitle: "Kunning kartochkalari kutmoqda",
-      notifBody: "5 daqiqa takrorlash — va seriya uzulmaydi.",
+      notifBody: "5 daqiqa — va bugungi takrorlash bajarildi.",
     },
   }[LANG];
 
+  // Местная дата, как в тренажёре карточек: по UTC день в Ташкенте начался бы в 5 утра.
+  function day(shift) {
+    var d = new Date();
+    d.setDate(d.getDate() + shift);
+    return d.toLocaleDateString("sv-SE"); // ГГГГ-ММ-ДД
+  }
+
   function today() {
-    return new Date().toISOString().slice(0, 10);
+    return day(0);
+  }
+
+  // Хвалим только живую серию: она заканчивается вчера (сегодня ещё не повторяли).
+  function liveStreak() {
+    return read(KEY_LASTDAY) === day(-1) ? parseInt(read(KEY_STREAK) || "0", 10) : 0;
   }
 
   function store(key, value) {
@@ -124,8 +136,15 @@
     if (!("Notification" in window)) return;
     if (Notification.permission !== "granted") return;
     if (read(KEY_NOTIFIED) === today()) return;
-    store(KEY_NOTIFIED, today());
-    new Notification(T.notifTitle, { body: T.notifBody });
+    if (!navigator.serviceWorker) return;
+    // Android не даёт странице вызвать new Notification — только через service worker.
+    navigator.serviceWorker.getRegistration().then(function (worker) {
+      return worker.showNotification(T.notifTitle, {
+        body: T.notifBody, data: { url: flashcardsUrl() }
+      });
+    }).then(function () {
+      store(KEY_NOTIFIED, today());
+    }).catch(function () {}); // не вышло — повторим на следующей странице, баннер уже есть
   }
 
   function maybeBanner() {
@@ -134,7 +153,7 @@
     if (read(KEY_SNOOZE) === today()) return;
     if (document.getElementById("ftk-remind-banner")) return;
 
-    var streak = parseInt(read(KEY_STREAK) || "0", 10);
+    var streak = liveStreak();
     var banner = document.createElement("div");
     banner.id = "ftk-remind-banner";
     banner.style.cssText =

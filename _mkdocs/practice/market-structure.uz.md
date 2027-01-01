@@ -5,13 +5,13 @@ widgets: [chapter-quiz]
 # 🏛️ Forex bozor tuzilmasi — narxlarni kim boshqaradi
 
 !!! abstract "Nima uchun buni bilish muhim"
-    Ko'pchilik yangi boshlovchilar shunday o'ylaydi: «Men brokerda pozitsiya ochaman, bozor bir joyda reaksiya beradi, narx o'zgaradi».
+    Ko'pchilik yangi boshlovchilar shunday o'ylaydi: «Men brokerda pozitsiya ochaman, bozor qayerdadir bunga javob beradi, narx o'zgaradi».
 
-    Aslida bu jarayon murakkabroq: siz — dunyoning eng yirik banklaridan boshlanadigan zanjirning **oxirgi bo'g'inisiz**. Bu zanjirni tushunish quyidagilarni tushuntiradi:
+    Aslida hammasi murakkabroq: siz dunyoning eng yirik banklaridan boshlanadigan zanjirning **oxirgi bo'g'inisiz**. Shu zanjirni bilsangiz, quyidagilar tushunarli bo'ladi:
 
     - Nima uchun turli brokerlarda **narxlar har xil**
     - **Spred** qayerdan kelib chiqadi
-    - **ECN** va **Market Maker** broker nima farq qiladi
+    - **ECN** broker **Market Maker** brokerdan nimasi bilan farq qiladi
     - Nima uchun **slippage** (sirpanish) muqarrar
     - Nima uchun **katta harakatlar** grafikda «sababsiz» boshlanadi
 
@@ -38,40 +38,40 @@ graph TD
 
 ---
 
-## 1️⃣ Markaziy banklar — asosiy «tortuvchi kuchlar»
+## 1️⃣ Markaziy banklar — asosiy «tortish kuchi»
 
-Ular **har daqiqa savdo qilmaydi**, lekin ularning qarorlari butun bozorni harakatlantiradi:
+Ular **har daqiqada savdo qilmaydi**, lekin ularning qarorlari butun bozorni harakatga keltiradi:
 
 | Bank | Valyuta | Asosiy qurol |
 |---|---|---|
 | **Federal Reserve (FRS)** | USD | Federal fondlar stavkasi, FOMC majlislari |
 | **European Central Bank (ECB)** | EUR | Refinansirlash stavkasi, QE |
-| **Bank of Japan (BoJ)** | JPY | YCC (Yield Curve Control), intervensiyalar |
+| **Bank of Japan (BoJ)** | JPY | Stavka, intervensiyalar (daromadlilik egri chizig'i nazorati, YCC, [2024-yil martda bekor qilingan](https://www.boj.or.jp/en/mopo/mpmdeci/state_2024/k240319a.htm)) |
 | **Bank of England (BoE)** | GBP | Stavka, inflyatsiya maqsadi |
 | **Swiss National Bank (SNB)** | CHF | To'g'ridan-to'g'ri intervensiyalar |
-| **Xitoy Xalq banki (PBoC)** | CNY | Belgilangan kurs |
+| **Xitoy Xalq banki (PBoC)** | CNY | Yuanning har kungi tayanch kursi va uning atrofidagi tor koridor |
 
-!!! warning "Markaziy bank gaplashganda — bozor eshitadi"
-    Agar FRS kutilmagan stavka o'zgarishini e'lon qilsa — **1 soniya ichida** oltin narxi 300+ pip sakrashi mumkin. **Hech qanday stop-loss slippagesiz ishga tushishga ulgurmaydi.**
+!!! warning "Markaziy bank gapirsa — bozor quloq soladi"
+    Agar FRS kutilmagan stavka o'zgarishini e'lon qilsa — **1 soniya ichida** oltin narxi 300+ pip sakrashi mumkin. **Hech qanday stop-loss sirpanishsiz ishga tusha olmaydi.**
 
-    Aynan shuning uchun FOMC/ECB majlislaridan **30 daqiqa oldin va 30 daqiqa keyin yangi savdo ochmang**, allaqachon ochiqlarini esa **oldindan yoping** yoki xedj qiling.
+    Aynan shuning uchun FOMC/ECB majlislaridan **30 daqiqa oldin va 30 daqiqa keyin yangi savdo ochmang**, allaqachon ochiqlarini esa **oldindan yoping** yoki xedjlang.
 
 ---
 
 ## 2️⃣ Interbank — asosiy «dvigatel»
 
-Bu yerda yirik banklar **bir-biri bilan real vaqt rejimida savdo qiladi**. Hajmlar ulkan: forex orqali **kuniga $7+ trillion** o'tadi.
+Bu yerda yirik banklar **bir-biri bilan real vaqt rejimida savdo qiladi**. Hajmlar ulkan: forex orqali **kuniga taxminan $9.6 trillion** o'tadi.
 
 ### Interbankda kim hukmron (2024-2026 ma'lumotlar):
 
 | Bank | Bozor ulushi | Ixtisoslik |
 |---|---|---|
-| JPMorgan Chase | ~12% | All majors |
-| UBS | ~9% | EUR/CHF, USD juftlari |
-| Deutsche Bank | ~7% | EUR juftlari |
-| Citi | ~6% | USD juftlari, rivojlanayotgan bozorlar |
-| HSBC | ~5% | Osiyo juftlari |
-| Goldman Sachs | ~4% | Barcha juftlar |
+| JPMorgan Chase | ~12% | Barcha major juftliklar |
+| UBS | ~9% | EUR/CHF, USD juftliklari |
+| Deutsche Bank | ~7% | EUR juftliklari |
+| Citi | ~6% | USD juftliklari, rivojlanayotgan bozorlar |
+| HSBC | ~5% | Osiyo juftliklari |
+| Goldman Sachs | ~4% | Barcha juftliklar |
 | State Street | ~3% | Custody flows |
 | Barclays | ~3% | GBP, EUR |
 
@@ -81,8 +81,6 @@ Bu yerda yirik banklar **bir-biri bilan real vaqt rejimida savdo qiladi**. Hajml
 
 !!! quote
     *«Sxemasi shunday: Interbank bozor (banklar) → Likvidlik provayder → Broker → Siz (treyder). Yirik banklar (masalan, JPMorgan, Citi, HSBC) Interbank bozorda o'zaro valyuta savdosi qilib, real narxlarni belgilaydi.»*
-
-    **Перевод:** «Схема такова: Интербанк (банки) → Поставщик ликвидности → Брокер → Ты (трейдер). Крупные банки (JPMorgan, Citi, HSBC) на интербанке торгуют валютой друг с другом и устанавливают реальные цены.»
 
 ---
 
@@ -98,7 +96,7 @@ Bu interbank va brokerlar o'rtasidagi **vositachilar**. Ular banklardan narxlarn
 - **Currenex** — ko'p bankli platforma
 - **Integral** — LP uchun texnologiyalar
 
-LP lar **bir nechta bankdan** kotirovkalarni agregatsiya qilib, brokerga **mavjud eng yaxshi narxni** beradi.
+LP lar **bir nechta bankning** kotirovkalarini yig'ib, brokerga **shu paytdagi eng yaxshi narxni** beradi.
 
 ---
 
@@ -112,7 +110,7 @@ Sizning savdongiz → Broker → LP → Interbank
          Brokerning daromadi = SPRED + komissiya
 ```
 
-- Broker sizning savdongizni **keyinga uzatadi**
+- Broker sizning savdongizni **yuqoriga, LP ga uzatadi**
 - Sizning yutqazishingizdan manfaatdor emas
 - Shaffofroq, lekin **qimmatroq** (komissiyalar)
 - Misollar: IC Markets, Pepperstone, ICM Capital
@@ -138,7 +136,7 @@ Ko'pchilik brokerlar **gibrid modeldan** foydalanadi:
 - **Foydali mijozlar** → A-Book (LP ga uzatiladi)
 - **Zararli mijozlar** → B-Book (ichida ushlab qolinadi)
 
-Bu **qonuniy**, lekin aynan shuning uchun siz **pul ishlashni** bilishingiz kerak — shunda siz avtomatik ravishda A-Book ga o'tkazilasiz.
+Bu **qonuniy**, lekin aynan shuning uchun siz **pul ishlashni** bilishingiz kerak — shunda broker sizni o'zi A-Book ga o'tkazadi.
 
 ---
 
@@ -151,10 +149,10 @@ Bu **qonuniy**, lekin aynan shuning uchun siz **pul ishlashni** bilishingiz kera
 | Parametr | Smart Money | Chakana treyder |
 |---|---|---|
 | Kapital | $100M-$10B | $100-$100K |
-| Yangiliklarga kirish | Nashrdan bir necha soniya oldin (pullik) | Nashrdan keyin |
+| Yangiliklarga kirish | O'sha lahzaning o'zida: e'lonni dasturlar bir zumda o'qiydi | Bir necha soniyadan keyin, narx allaqachon siljiganda |
 | Spred | Mikro (0.0-0.1 pip) | 1-3+ pip |
 | Slippage | Minimal | Tez-tez |
-| Tahlil | Quant modellari, AI, insaydlar | TA, OAV yangiliklari |
+| Tahlil | Quant modellari, AI, o'z ma'lumotlari | TA, OAV yangiliklari |
 | Savdo maqsadi | Katta hajmni taqsimlangan ijro etish | Harakatni ushlash |
 
 ### Asosiy tushuncha
@@ -176,7 +174,7 @@ graph LR
 **Bu quyidagilarni tushuntiradi:**
 - Stopingiz ishga tushdi va 5 daqiqadan keyin narx qaytdi
 - Grafikda «fitillar» (wicks) ko'rinadi — bu likvidlik yig'ish
-- Katta harakatlar ko'pincha «aniq sabab ko'rsatmay» boshlanadi
+- Katta harakatlar ko'pincha «ko'rinadigan sababsiz» boshlanadi
 
 ---
 
@@ -186,7 +184,7 @@ graph LR
 
 Stopni 1.0800 (yumaloq raqam) ga yoki oxirgi low ning aynan ostiga qo'ymang.
 
-**Yaxshisi:** darajadan 5-10 pip **chuqurroqqa** yoki **tasdiqlangan yorilishdan** keyin.
+**Yaxshisi:** darajadan 5-10 pip **chuqurroqqa** yoki **tasdiqlangan yorib o'tishdan** keyin.
 
 ### 2. **Past likvidlik** vaqtida savdo qilmang
 
@@ -211,10 +209,10 @@ Batafsil: [Order Flow / Volume Profile](../growth/order-flow-volume-profile.md)
 ## ✅ «Bozor tuzilmasini tushunamanmi?» tekshiruv ro'yxati
 
 - [ ] Mening brokerim — **bozorning o'zi emas**, balki vositachi ekanini bilaman
-- [ ] **Spred — brokerga to'lov emas**, balki interbankdagi real harakatning aksi ekanini tushunaman
+- [ ] **Spred** nimadan iborat ekanini tushunaman: asosi interbankdan keladi, ustiga broker o'z ustamasini qo'shadi — uning daromadi shu
 - [ ] **FOMC dan 30 daqiqa oldin** qo'lda savdo qilish juda xavfli ekanini bilaman
 - [ ] **Ko'zga ko'ringan darajadan pastdagi stop** ko'pincha Smart Money tuzoqida ishga tushishini tushunaman
-- [ ] **Past likvidlik** = yuqori risk (yakshanbalar, kechasi, bayramlar) ekanini bilaman
+- [ ] **Past likvidlik** = yuqori xavf (yakshanbalar, kechasi, bayramlar) ekanini bilaman
 
 ---
 
@@ -226,32 +224,32 @@ Batafsil: [Order Flow / Volume Profile](../growth/order-flow-volume-profile.md)
   {
     "q": "Narx sizga qanday zanjir orqali yetib keladi?",
     "options": [
-      "Siz → broker → interbank",
-      "Markaziy banklar → interbank → likvidlik yetkazuvchilar → broker → siz",
-      "Broker → markaziy bank → siz",
-      "Siz → markaziy bankga to'g'ridan-to'g'ri"
+      "Birja → markaziy bank → broker → siz",
+      "Interbank → likvidlik yetkazuvchi → broker → siz",
+      "Broker → likvidlik yetkazuvchi → interbank → siz",
+      "Markaziy bank → broker → interbank → siz"
     ],
     "answer": 1,
-    "explain": "Chakana treyder — oxirgi bo'g'in: MB yo'nalish belgilaydi, interbank (kuniga $7+ trln) narxni harakatlantiradi, LP kotirovkalarni brokerga uzatadi."
+    "explain": "Chakana treyder — oxirgi bo'g'in: MB yo'nalish belgilaydi, interbank (kuniga taxminan $9.6 trln) narxni harakatlantiradi, LP kotirovkalarni brokerga uzatadi."
   },
   {
     "q": "Nega FOMC/ECB yig'ilishlaridan 30 daqiqa oldin/keyin pozitsiyalarni yopgan ma'qul?",
     "options": [
-      "Brokerlar serverlarni o'chiradi",
-      "Narx bir soniyada yuzlab pips sakrashi mumkin — stop slippage bilan bajariladi",
-      "Bu vaqtda savdo qonun bilan taqiqlangan",
-      "Spredlar yo'qoladi"
+      "Brokerlar bu paytda stop-losslarni o'chirib qo'yadi",
+      "Bozor qotib qoladi va savdo bekorga turadi",
+      "Bu paytda pozitsiyalarni brokerning o'zi yopadi",
+      "Narx sakraydi va stop yomonroq narxda bajariladi"
     ],
-    "answer": 1,
+    "answer": 3,
     "explain": "MBning kutilmagan qarorida narx bir zumda sakraydi; stop-loss bajariladi, lekin yomonroq narxda — slippage muqarrar."
   },
   {
     "q": "Slippage (narx siljishi) nima?",
     "options": [
-      "Orderning so'ralgandan yomonroq narxda bajarilishi",
-      "Brokerning orderni bekor qilishi",
-      "Komissiya qaytarilishi",
-      "Pozitsiyaning ikki marta ochilishi"
+      "So'ralgandan yomonroq narxda bajarilish",
+      "Marja yetmagani uchun orderning rad etilishi",
+      "Yangilikda spredning keskin kengayishi",
+      "Yomon aloqa tufayli grafik kechikishi"
     ],
     "answer": 0,
     "explain": "Yangilik paytida likvidlik yo'qoladi va market-order kutilganidan 5–30 pips yomonroq narxda bajariladi."
@@ -259,7 +257,7 @@ Batafsil: [Order Flow / Volume Profile](../growth/order-flow-volume-profile.md)
 ]
 </script>
 
-## 🔗 Keyingi nima o'qish kerak
+## 🔗 Endi nimani o'qish kerak
 
 - [Texnik tahlil](../docs/technical-analysis.md) — qo'llab-quvvatlash/qarshilik darajalarini aniqlash
 - [Order Flow / Volume Profile](../growth/order-flow-volume-profile.md) — Smart Money bilan rivojlangan ishlash

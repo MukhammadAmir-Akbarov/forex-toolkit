@@ -69,7 +69,7 @@
 - ❌ Har qanday egzotikalar (TRY, ZAR, MXN)
 - ❌ USD siz krosslar (hali tajribasiz)
 
-**Vaqt oralig'i (taymlfreym):**
+**Vaqt oralig'i (taymfreym):**
 - ✅ H4 — trend aniqlash uchun
 - ✅ H1 — kirish uchun
 - ❌ M1-M15 (hech qachon, skalping halokatli)
@@ -115,7 +115,7 @@ Savdoni **FAQAT HAMMASI bajarilganda** ochaman:
 ```
 ☐  H4 da trend aniq belgilangan
 ☐  H1 da narx dinamik qo'llab-quvvatlash/qarshilik yonida (EMA50)
-☐  Kerakli tomonga shamdon patterni bor
+☐  Kerakli tomonga sham patterni bor
 ☐  RSI(14) ekstremal zonada emas (long uchun 40-65, short uchun 35-60)
 ☐  Stop texnik jihatdan asoslangan (sving ortida + bufer)
 ☐  R:R ≥ 1:1.5 (maqsad 1:2)

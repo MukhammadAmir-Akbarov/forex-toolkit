@@ -18,8 +18,8 @@ def detect(
     stop_buffer_pips: float = 5,
 ) -> list[Signal]:
     """
-    Long: цена касается нижней полосы + RSI < 30 + бычья свеча
-    Short: цена касается верхней полосы + RSI > 70 + медвежья свеча
+    Long: цена касается нижней полосы + RSI < 35 + бычья свеча
+    Short: цена касается верхней полосы + RSI > 65 + медвежья свеча
     """
     signals: list[Signal] = []
     if len(df) < 30:
@@ -32,7 +32,6 @@ def detect(
         if pd.isna(upper.iloc[i]) or pd.isna(lower.iloc[i]):
             continue
         curr = df.iloc[i]
-        prev = df.iloc[i - 1]
 
         # LONG: коснулась нижней + RSI перепродан + бычья свеча
         touched_lower = curr["low"] <= lower.iloc[i]

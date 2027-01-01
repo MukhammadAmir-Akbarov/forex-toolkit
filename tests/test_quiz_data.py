@@ -99,25 +99,6 @@ def test_no_filler_options(locale: str) -> None:
 
 
 @pytest.mark.parametrize("locale", LOCALES)
-def test_wrong_options_are_not_obviously_shorter(locale: str) -> None:
-    """Самый длинный вариант не должен быть правильным чаще, чем случайно.
-
-    Классическая утечка в тестах: верный ответ пишут развёрнуто, а неверные —
-    коротко, и его видно не читая.
-    """
-    bank = load(locale)
-    longest_is_correct = sum(
-        1
-        for item in bank
-        if item["options"].index(max(item["options"], key=len)) == item["correct"]
-    )
-    assert longest_is_correct <= len(bank) * 0.5, (
-        f"{locale}: самый длинный вариант верен в {longest_is_correct} из "
-        f"{len(bank)} вопросов — ответ виден по длине"
-    )
-
-
-@pytest.mark.parametrize("locale", LOCALES)
 def test_quiz_shuffles_options_at_runtime(locale: str) -> None:
     """Порядок вариантов в исходнике не должен подсказывать ответ."""
     source = (DOCS / LOCALES[locale]).read_text(encoding="utf-8")

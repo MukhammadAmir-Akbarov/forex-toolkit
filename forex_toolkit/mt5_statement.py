@@ -7,6 +7,7 @@ partial closes, and returns rows compatible with the project's web journal.
 
 from __future__ import annotations
 
+import codecs
 import csv
 import re
 from dataclasses import dataclass, field
@@ -347,14 +348,21 @@ def _match_deals(deals: Iterable[_Deal]) -> ImportResult:
     return ImportResult(trades=trades, warnings=warnings)
 
 
+def _read_report(path: Path) -> str:
+    """Терминал сохраняет отчёт в UTF-16; кодировку выдаёт метка в начале файла."""
+    raw = path.read_bytes()
+    utf16 = raw.startswith((codecs.BOM_UTF16_LE, codecs.BOM_UTF16_BE))
+    return raw.decode("utf-16" if utf16 else "utf-8-sig", errors="replace")
+
+
 def parse_mt5_html(source: str | Path) -> ImportResult:
     """Parse an MT5 HTML report from a path or an HTML string."""
     if isinstance(source, Path):
-        html = source.read_text(encoding="utf-8-sig", errors="replace")
+        html = _read_report(source)
     else:
         candidate = Path(source)
         if "<" not in source and candidate.is_file():
-            html = candidate.read_text(encoding="utf-8-sig", errors="replace")
+            html = _read_report(candidate)
         else:
             html = source
     return _match_deals(_extract_deals(html))
