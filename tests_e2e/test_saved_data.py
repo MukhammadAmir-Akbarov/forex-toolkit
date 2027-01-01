@@ -309,7 +309,7 @@ def test_reading_counter_can_reach_the_end(pw_page, site_url):
 
 # Safari с «Блокировать все cookie»: любое обращение к хранилищу — исключение.
 NO_STORAGE = """Object.defineProperty(window, 'localStorage', {
-  get() { throw new DOMException('denied', 'SecurityError'); } });"""
+  get() { throw new Error('denied'); } });"""
 
 
 def test_checks_answer_without_browser_storage(pw_page, site_url):
