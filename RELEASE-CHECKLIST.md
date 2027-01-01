@@ -1,7 +1,9 @@
 # Release checklist
 
 The repository can build and publish `forex-toolkit`, but publishing is an
-owner action. Never create a release tag until every item below is complete.
+owner action. Never create a release tag without the owner's go-ahead and the
+checks below. PyPI is optional: until Trusted Publisher is set up, that step
+fails on its own and the GitHub Release with the books still goes out.
 
 ## One-time PyPI setup
 
@@ -26,17 +28,21 @@ git status --short
 Install the wheel in a fresh virtual environment and run `--help` for all eight
 commands listed in `pyproject.toml`. Inspect wheel and sdist contents before tagging.
 
-The tag must exactly match the version, for example version `0.1.0` uses tag
-`v0.1.0`. The release workflow now rejects a mismatch before publishing.
+The tag must exactly match the version, for example version `0.2.0` uses tag
+`v0.2.0`. The release workflow now rejects a mismatch before publishing.
+
+Rename `[Unreleased]` in `CHANGELOG.md` to the version: that section becomes the
+release notes. Then run the workflow by hand (Actions → Release → Run workflow).
+A manual run publishes nothing and keeps the books as the `books` artifact.
 
 ## Owner action
 
-Only after the checks and Trusted Publisher setup:
+Only after the checks:
 
 ```bash
-git tag -s v0.1.0 -m "forex-toolkit 0.1.0"
-git push origin v0.1.0
+git tag -a v0.2.0 -m "forex-toolkit 0.2.0"
+git push origin v0.2.0
 ```
 
-That push publishes to PyPI and creates the GitHub Release. It is intentionally
-not performed by routine project automation.
+That push creates the GitHub Release and, once Trusted Publisher is set up,
+publishes to PyPI. It is intentionally not performed by routine project automation.

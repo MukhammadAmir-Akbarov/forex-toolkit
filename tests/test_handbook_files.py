@@ -215,3 +215,33 @@ def test_release_carries_every_book_file() -> None:
     for builder in (build_pdf, build_docx, build_epub):
         for name in builder.FILES.values():
             assert f" {name} " in attached, name
+
+
+def test_download_links_point_at_files_the_release_publishes() -> None:
+    """README звал за узбекским PDF, которого в релизе не было: читатель видел 404."""
+    root = Path(__file__).resolve().parent.parent
+    workflow = (root / ".github/workflows/release.yml").read_text(encoding="utf-8")
+    published = set(re.findall(r"^ +(forex-[\w-]+\.\w+) \\$", workflow, re.M))
+    assert len(published) == 9
+
+    pages = [root / "README.md", *SRC.glob("index*.md")]
+    linked = {
+        name
+        for page in pages
+        for name in re.findall(
+            r"releases/latest/download/([\w.-]+)", page.read_text(encoding="utf-8")
+        )
+    }
+    assert linked == published
+
+
+def test_changelog_has_notes_for_the_current_version() -> None:
+    """Текст релиза берётся из CHANGELOG: без раздела версии выпуск остановится."""
+    root = Path(__file__).resolve().parent.parent
+    version = re.search(
+        r'^version = "(.+)"$', (root / "pyproject.toml").read_text("utf-8"), re.M
+    ).group(1)
+    assert f"## [{version}]" in (root / "CHANGELOG.md").read_text("utf-8")
+    assert f'__version__ = "{version}"' in (
+        root / "forex_toolkit/__init__.py"
+    ).read_text("utf-8")

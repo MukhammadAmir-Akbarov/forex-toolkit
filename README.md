@@ -15,7 +15,8 @@
 - 📕 [PDF-учебник (RU)](https://github.com/MukhammadAmir-Akbarov/forex-toolkit/releases/latest/download/forex-handbook.pdf) — 14 глав, для печати
 - 📗 [PDF handbook (EN)](https://github.com/MukhammadAmir-Akbarov/forex-toolkit/releases/latest/download/forex-handbook-en.pdf) — те же 14 глав
 - 📘 [PDF qo'llanma (UZ)](https://github.com/MukhammadAmir-Akbarov/forex-toolkit/releases/latest/download/forex-handbook-uz.pdf) — o'sha 14 bob
-- 📄 [Word-версия](https://github.com/MukhammadAmir-Akbarov/forex-toolkit/releases/latest/download/forex-guide-rus.docx) (962 KB)
+- 📱 EPUB для телефона: [RU](https://github.com/MukhammadAmir-Akbarov/forex-toolkit/releases/latest/download/forex-handbook.epub) · [EN](https://github.com/MukhammadAmir-Akbarov/forex-toolkit/releases/latest/download/forex-handbook-en.epub) · [UZ](https://github.com/MukhammadAmir-Akbarov/forex-toolkit/releases/latest/download/forex-handbook-uz.epub)
+- 📄 Word-версия: [RU](https://github.com/MukhammadAmir-Akbarov/forex-toolkit/releases/latest/download/forex-guide-rus.docx) · [EN](https://github.com/MukhammadAmir-Akbarov/forex-toolkit/releases/latest/download/forex-guide-en.docx) · [UZ](https://github.com/MukhammadAmir-Akbarov/forex-toolkit/releases/latest/download/forex-guide-uz.docx)
 - 🌐 [Онлайн-сайт](https://mukhammadamir-akbarov.github.io/forex-toolkit/) — учебник в браузере с поиском и тёмной темой
 
 ## 🗂️ Полная структура

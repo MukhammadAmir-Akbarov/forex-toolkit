@@ -5,7 +5,7 @@
 
 from __future__ import annotations
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 # Re-export ключевых функций
 from forex_toolkit.position_calculator import calculate_position, PositionResult
