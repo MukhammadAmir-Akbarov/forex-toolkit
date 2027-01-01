@@ -231,6 +231,54 @@ Before opening a trade:
 
 **Never open a trade immediately on a signal without verification.**
 
+## Step 9: A channel with the card of the day
+
+Every morning the site can send one term card, in Uzbek, to a channel by itself. GitHub
+Actions does the sending, so you need neither your own computer nor a server.
+
+1. Create a **public** channel in Telegram. Its address looks like `@my_channel`.
+2. Add the bot from step 1 to the channel **administrators** and let it post messages.
+3. In your GitHub repository open **Settings → Secrets and variables → Actions** and create
+   two secrets: `TELEGRAM_BOT_TOKEN` (the bot token) and `TELEGRAM_CHAT_ID` (the channel
+   address with the `@`). The token lives only here: do not paste it into the code,
+   `mkdocs.yml` or a chat.
+4. Check it: **Actions → Daily card → Run workflow**. The card should arrive in the channel.
+5. In `mkdocs.yml` put the channel address in the line `telegram_channel: "@my_channel"`.
+   After the next deploy the icon in the site footer leads to the channel instead of GitHub
+   Discussions.
+
+Using an `@address` instead of a chat number is described in the [Bot API docs](https://core.telegram.org/bots/api#sendmessage).
+
+## Step 10: The mini app in your bot
+
+The [mini app](../tools/mini-app.md) is a page of this site that opens right inside
+Telegram: lot size plus a short pre-trade check. You need neither a server nor the token
+here; everything is set up in a chat with **@BotFather**.
+
+1. Send @BotFather `/setmenubutton` and pick the bot. The same place in the menu: `/mybots` →
+   your bot → **Bot Settings → Menu Button**.
+2. Send the address of the page in the language you need:
+
+    | Language | Address |
+    |---|---|
+    | Uzbek | `https://mukhammadamir-akbarov.github.io/forex-toolkit/uz/tools/mini-app/` |
+    | Russian | `https://mukhammadamir-akbarov.github.io/forex-toolkit/tools/mini-app/` |
+    | English | `https://mukhammadamir-akbarov.github.io/forex-toolkit/en/tools/mini-app/` |
+
+3. Send the button text, for example `Lot`.
+4. Open the chat with the bot on your phone: the button sits next to the message field. Tap
+   it and check that the theme matches Telegram and the “Close” button works.
+5. If you like, turn on the launch button in the bot profile: `/mybots` → your bot → **Bot
+   Settings → Configure Mini App → Enable Mini App**, same address. After that the link
+   `https://t.me/bot_username?startapp` works, and you can pin it in the channel.
+
+The menu names were checked against the [Telegram docs](https://core.telegram.org/bots/webapps).
+
+!!! note "What the page knows about a person"
+    Nothing. Telegram passes the user's name and ID to mini apps (`initData`), but the page
+    does not read them or send them anywhere. The numbers stay in Telegram's memory on the
+    phone and do not move to the browser.
+
 ## Troubleshooting
 
 ### Bot does not respond to /start

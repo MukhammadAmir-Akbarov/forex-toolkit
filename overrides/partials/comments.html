@@ -1,4 +1,18 @@
 {#-
+  «Отправить в Telegram» — обычная ссылка t.me/share/url, без скриптов. Стоит
+  здесь, потому что Material кладёт этот партиал последним на каждой странице.
+  На главной, служебных и личных страницах ссылки нет: делиться там нечем.
+-#}
+{% set slug = page.url.strip("/").split("/") | last %}
+{% if page.canonical_url and slug not in ["", "en", "uz", "about", "offline", "privacy", "dashboard", "progress", "web-journal"] %}
+  <p class="fx-share">
+    <a class="md-button" target="_blank" rel="noopener" href="https://t.me/share/url?url={{ page.canonical_url | urlencode }}&amp;text={{ page.title | d("", true) | striptags | urlencode }}">
+      <span class="twemoji">{% include ".icons/fontawesome/brands/telegram.svg" %}</span>
+      {{ {"en": "Send via Telegram", "uz": "Telegramda yuborish"}.get(config.theme.language, "Отправить в Telegram") }}
+    </a>
+  </p>
+{% endif %}
+{#-
   Комментарии giscus (поверх GitHub Discussions). Рендерятся, только когда в
   mkdocs.yml задан блок extra.giscus. Тема giscus синхронизируется с палитрой
   Material (slate/default). mapping=pathname → у каждой страницы (и каждой

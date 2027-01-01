@@ -231,6 +231,53 @@ Savdoni ochishdan oldin:
 
 **Signal kelishi bilan uni tekshirmasdan hech qachon savdo ochmang.**
 
+## 9-qadam: Kun kartochkasi chiqadigan kanal
+
+Sayt har kuni ertalab kanalga o'zbekcha bitta atama kartochkasini o'zi yuborishi mumkin. Uni GitHub
+Actions yuboradi: kompyuteringiz ham, server ham kerak emas.
+
+1. Telegramda **ochiq** kanal yarating. Uning manzili `@my_channel` ko'rinishida bo'ladi.
+2. 1-qadamdagi botni kanal **administratorlariga** qo'shing va xabar chiqarishga ruxsat bering.
+3. GitHub'dagi repozitoriyingizda **Settings → Secrets and variables → Actions** bo'limini
+   ochib, ikkita sir yarating: `TELEGRAM_BOT_TOKEN` (bot tokeni) va `TELEGRAM_CHAT_ID`
+   (kanal manzili, `@` bilan). Token faqat shu yerda turadi: uni kodga, `mkdocs.yml` ga va
+   chatga qo'ymang.
+4. Tekshiring: **Actions → Daily card → Run workflow**. Kartochka kanalga kelishi kerak.
+5. `mkdocs.yml` faylida kanal manzilini `telegram_channel: "@my_channel"` qatoriga yozing.
+   Sayt yangilangach, pastdagi belgi GitHub Discussions o'rniga kanalga olib boradi.
+
+Chat raqami o'rniga `@manzil` yozish haqida — [Bot API hujjatlarida](https://core.telegram.org/bots/api#sendmessage).
+
+## 10-qadam: Botdagi mini-ilova
+
+[Mini-ilova](../tools/mini-app.md) — saytning Telegram ichida ochiladigan sahifasi: lot hisobi
+va savdodan oldingi qisqa tekshiruv. Bunda server ham, token ham kerak emas, hammasi
+**@BotFather** bilan yozishmada sozlanadi.
+
+1. @BotFather ga `/setmenubutton` yozing va botni tanlang. Menyuda ham shu joy bor: `/mybots` →
+   bot → **Bot Settings → Menu Button**.
+2. Kerakli tildagi sahifa manzilini yuboring:
+
+    | Til | Manzil |
+    |---|---|
+    | O'zbekcha | `https://mukhammadamir-akbarov.github.io/forex-toolkit/uz/tools/mini-app/` |
+    | Ruscha | `https://mukhammadamir-akbarov.github.io/forex-toolkit/tools/mini-app/` |
+    | Inglizcha | `https://mukhammadamir-akbarov.github.io/forex-toolkit/en/tools/mini-app/` |
+
+3. Tugma yozuvini yuboring, masalan `Lot`.
+4. Telefonda bot bilan chatni oching: tugma xabar yozish maydoni yonida turadi. Uni bosing va
+   sahifa ko'rinishi Telegram mavzusiga mosligini, «Yopish» tugmasi ishlashini tekshiring.
+5. Xohlasangiz, bot profilida ishga tushirish tugmasini yoqing: `/mybots` → bot → **Bot
+   Settings → Configure Mini App → Enable Mini App**, manzil o'sha. Shundan keyin
+   `https://t.me/bot_nomi?startapp` havolasi ishlaydi: uni kanalga qadab qo'yish mumkin.
+
+Menyu nomlari [Telegram hujjatlari](https://core.telegram.org/bots/webapps) bilan solishtirilgan.
+
+!!! note "Sahifa odam haqida nimani biladi"
+    Hech narsani. Telegram mini-ilovalarga foydalanuvchining ismi va raqamini (`initData`)
+    beradi, lekin sahifa ularni o'qimaydi va hech qayerga yubormaydi. Raqamlar telefondagi
+    Telegram xotirasida turadi va brauzerga o'tmaydi.
+
 ## Muammolarni bartaraf etish
 
 ### Bot /start ga javob bermayapti
