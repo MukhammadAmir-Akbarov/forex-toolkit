@@ -18,6 +18,7 @@ import json
 import re
 import sys
 import types
+from datetime import date
 from functools import lru_cache
 from math import sqrt
 from pathlib import Path
@@ -33,6 +34,7 @@ DATA = ROOT / "_mkdocs" / "data"
 TOKEN = re.compile(r"\{\{([a-z]+(?:\.\w+)+)\}\}")
 
 _PACKAGE = "_fx_without_pandas"
+SPREAD = 1.5  # пипсов: обычный счёт по EUR/USD, для примеров на страницах
 _CONTEXT = 30  # свечей до решения, как в виджете position-management.js
 
 
@@ -96,7 +98,12 @@ def _multipair() -> dict[str, object]:
 
 
 def _strategies() -> dict[str, object]:
-    summary = _module("strategy_ranking").summarize(_load("strategies"))
+    document = _load("strategies")
+    ranking = _module("strategy_ranking")
+    summary = ranking.summarize(document)
+    paid = ranking.summarize(document, spread=SPREAD).results
+    breakout = next(s for s in document["strategies"] if s["name"] == "Breakout")
+    halves = (breakout["past"], breakout["future"])
     results = summary.results
     past = sorted(results, key=lambda s: -s.past_r)
     future = sorted(results, key=lambda s: -s.future_r)
@@ -111,6 +118,10 @@ def _strategies() -> dict[str, object]:
             f"| {s.name} | {before} | {after} | {place} → {future.index(s) + 1} |"
         )
     london = next(s for s in results if s.name.startswith("London"))
+
+    def zero(spread: float | None) -> str:
+        return "—" if spread is None else f"{spread:.1f}"
+
     return {
         "rows": "\n".join(rows),
         "count": summary.considered,
@@ -118,7 +129,58 @@ def _strategies() -> dict[str, object]:
         "correlation": _signed(summary.rank_correlation, 2),
         "london_past": london.past_trades,
         "london_future": london.future_trades,
+        "spread": SPREAD,
+        "zero.rows": "\n".join(
+            f"| {s.name} | {zero(s.past_zero)} | {zero(s.future_zero)} |" for s in past
+        ),
+        "paid.past": sum(s.past_r > 0 for s in paid),
+        "paid.future": sum(s.future_r > 0 for s in paid),
+        "breakout.trades": sum(half["trades"] for half in halves),
+        "breakout.cost": f"{SPREAD * sum(half['r_per_pip'] for half in halves):.1f}R",
     }
+
+
+def _history() -> dict[str, object]:
+    document = _load("long-history")
+    spread = document["meta"]["spread_pips"]
+    years = {row["period"]: row for row in document["years"]}
+    march = document["march_2020"]
+    drawdown, no_high = document["drawdown"], document["no_high"]
+    since, until = (date.fromisoformat(no_high[key]) for key in ("from", "to"))
+    values: dict[str, object] = {
+        "rows": "\n".join(
+            f"| {year} | {row['trades']} | {_r(row['total_r'])} | {row['day_range']:.0f} |"
+            for year, row in years.items()
+        ),
+        "from": document["meta"]["from"][:4],
+        "to": document["meta"]["to"][:4],
+        "trades": document["trades"],
+        "year_min": min(row["trades"] for row in years.values()),
+        "year_max": max(row["trades"] for row in years.values()),
+        "worst": _r(min(row["worst_r"] for row in years.values())),
+        "total": _r(document["total_r"]),
+        "spread": spread,
+        "stop": f"{document['median_stop']:.0f}",
+        "cost": f"{spread * document['r_per_pip']:.1f}R",
+        "nights": f"{document['nights_avg']:.0f}",
+        "swap_half": f"{0.5 * document['r_per_night_pip']:.1f}R",
+        "drawdown": f"{drawdown['r']:.1f}R",
+        "drawdown.from": drawdown["from"][:7],
+        "drawdown.to": drawdown["to"][:7],
+        "drawdown.half": f"{drawdown['r'] * 0.5:.0f}%",
+        "no_high.from": no_high["from"][:7],
+        "no_high.years": f"{(until - since).days / 365.25:.0f}",
+        "march.trades": march["trades"],
+        "march.r": _r(march["total_r"]),
+        "march.worst": _r(march["worst_r"]),
+        "march.range": f"{march['day_range']:.0f}",
+        "fall.open": f"{years['2022']['open']:.2f}",
+        "fall.low": f"{years['2022']['low']:.2f}",
+    }
+    for year, row in years.items():
+        values[f"y{year}.r"] = _r(row["total_r"])
+        values[f"y{year}.range"] = f"{row['day_range']:.0f}"
+    return values
 
 
 def _overfitting() -> dict[str, object]:
@@ -242,6 +304,7 @@ def _analytics() -> dict[str, object]:
 _GROUPS = {
     "multipair": _multipair,
     "strategies": _strategies,
+    "history": _history,
     "overfitting": _overfitting,
     "archive": _archive,
     "analytics": _analytics,

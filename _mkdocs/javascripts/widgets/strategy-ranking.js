@@ -4,6 +4,7 @@
  * Третий вопрос той же семьи: переобучение во времени, перенос между парами и
  * вот это — устойчивость самого рейтинга. Читатель видит результаты шести
  * стратегий на первой половине истории и выбирает, кто будет первым на второй.
+ * После выбора появляется ползунок спреда: видно, у кого и когда кончается плюс.
  *
  * Числа посчитаны на реальных котировках (tools/strategy_scan.py) и
  * зафиксированы в data/strategies.json. Сводка — зеркало
@@ -30,6 +31,16 @@
       colTrades: "Сделок",
       colFuture: "Будущее, R",
       colPlace: "Место: прошлое → будущее",
+      colZero: "Ноль при спреде",
+      spread: "Спред, пипсов",
+      spreadNote: function (spread, past, future, total) {
+        return (spread ? "При спреде " + spread.toFixed(1) + " пипса" : "Без спреда") +
+          " в плюсе: на прошлом " + past + " из " + total +
+          ", на будущем " + future + " из " + total + ".";
+      },
+      zeroNote:
+        "Последний столбец — спред, при котором прибыль кончается: прошлое / " +
+        "будущее. Прочерк — минус и без спреда.",
       pick: "Выбрать",
       right: "Угадал.",
       wrong: function (name) { return "Первой оказалась не она, а " + name + "."; },
@@ -66,6 +77,16 @@
       colTrades: "Trades",
       colFuture: "Future, R",
       colPlace: "Place: past → future",
+      colZero: "Zero at spread",
+      spread: "Spread, pips",
+      spreadNote: function (spread, past, future, total) {
+        return (spread ? "At a spread of " + spread.toFixed(1) + " pips" : "With no spread") +
+          ", in profit: " + past + " out of " + total + " on the past, " +
+          future + " out of " + total + " on the future.";
+      },
+      zeroNote:
+        "The last column is the spread at which the profit runs out: past / " +
+        "future. A dash means a loss even with no spread.",
       pick: "Pick",
       right: "Correct.",
       wrong: function (name) { return "It was not that one, it was " + name + "."; },
@@ -102,6 +123,16 @@
       colTrades: "Savdolar",
       colFuture: "Kelajak, R",
       colPlace: "O'rin: o'tmish → kelajak",
+      colZero: "Nol bo'ladigan spred",
+      spread: "Spred, pips",
+      spreadNote: function (spread, past, future, total) {
+        return (spread ? "Spred " + spread.toFixed(1) + " pips bo'lganda" : "Spredsiz") +
+          " foydada: o'tmishda " + total + " tadan " + past +
+          " tasi, kelajakda " + total + " tadan " + future + " tasi.";
+      },
+      zeroNote:
+        "Oxirgi ustun — foyda tugaydigan spred: o'tmish / kelajak. Chiziqcha — " +
+        "spredsiz ham zarar.",
       pick: "Tanlash",
       right: "To'g'ri topdingiz.",
       wrong: function (name) { return "U emas, " + name + " birinchi bo'ldi."; },
@@ -161,8 +192,19 @@
     return cov / Math.sqrt(vx * vy);
   }
 
-  function summarize(document_, minTrades) {
+  function afterSpread(half, spread) {
+    return (Number(half.total_r) || 0) - spread * (Number(half.r_per_pip) || 0);
+  }
+
+  function zeroSpread(half) {
+    var total = Number(half.total_r) || 0, cost = Number(half.r_per_pip) || 0;
+    return total > 0 && cost > 0 ? total / cost : null;
+  }
+
+  // Спред вычитается из каждой сделки: сумма 1/стоп по сделкам — r_per_pip.
+  function summarize(document_, minTrades, spread) {
     var limit = minTrades == null ? MIN_TRADES : minTrades;
+    spread = spread || 0;
     var results = [], skipped = 0;
     ((document_ || {}).strategies || []).forEach(function (entry) {
       var past = entry.past || {}, future = entry.future || {};
@@ -171,10 +213,12 @@
       if (pastTrades < limit || futureTrades < limit) { skipped++; return; }
       results.push({
         name: String(entry.name || "?"),
-        past_r: Number(past.total_r) || 0,
+        past_r: afterSpread(past, spread),
         past_trades: pastTrades,
-        future_r: Number(future.total_r) || 0,
+        future_r: afterSpread(future, spread),
         future_trades: futureTrades,
+        past_zero: zeroSpread(past),
+        future_zero: zeroSpread(future),
       });
     });
     if (results.length < 2) return null;
@@ -240,8 +284,11 @@
     return (value >= 0 ? "+" : "") + value.toFixed(1) + "R";
   }
 
-  function render() {
-    var meta = data.meta || {};
+  function zero(value) {
+    return value === null ? "—" : value.toFixed(1);
+  }
+
+  function table() {
     var order = summary.results
       .map(function (item, i) { return i; })
       .sort(function (a, b) {
@@ -251,34 +298,59 @@
     var rows = order
       .map(function (i) {
         var item = summary.results[i];
+        var trades = '<td class="sr-num">' + item.past_trades + "</td>";
         return (
           "<tr><td>" + F.escape(item.name) + "</td>" +
           '<td class="sr-num">' + r(item.past_r) + "</td>" +
-          '<td class="sr-num">' + item.past_trades + "</td>" +
+          // После выбора «Будущее» встаёт рядом с «Прошлым»: на телефоне оба видны.
           (picked === null
-            ? '<td><button type="button" class="sr-pick" data-i="' + i + '">' +
+            ? trades + '<td><button type="button" class="sr-pick" data-i="' + i + '">' +
               F.escape(T.pick) + "</button></td>"
             : '<td class="sr-num ' + (item.future_r < 0 ? "sr-bad" : "sr-good") +
               '">' + r(item.future_r) + "</td>" +
               '<td class="sr-num">' + summary.past_ranks[i] + " → " +
-              summary.future_ranks[i] + "</td>")
+              summary.future_ranks[i] + "</td>" + trades +
+              '<td class="sr-num">' + zero(item.past_zero) + " / " +
+              zero(item.future_zero) + "</td>")
           + "</tr>"
         );
       })
       .join("");
 
+    return (
+      '<table class="sr-table"><thead><tr><th>' +
+      F.escape(T.colName) + "</th><th>" + F.escape(T.colPast) + "</th><th>" +
+      (picked === null
+        ? [T.colTrades, T.task]
+        : [T.colFuture, T.colPlace, T.colTrades, T.colZero]
+      ).map(F.escape).join("</th><th>") +
+      "</th></tr></thead><tbody>" + rows + "</tbody></table>"
+    );
+  }
+
+  function note(spread) {
+    function inProfit(key) {
+      return summary.results.filter(function (item) { return item[key] > 0; }).length;
+    }
+    return T.spreadNote(
+      spread, inProfit("past_r"), inProfit("future_r"), summary.considered
+    );
+  }
+
+  function render() {
+    var meta = data.meta || {};
     root.innerHTML =
       "<p>" +
       F.escape(T.intro(summary.considered, meta.pair || "", meta.timeframe || "")) +
       "</p>" +
-      (picked === null ? "<p><strong>" + F.escape(T.task) + "</strong></p>" : "") +
-      '<div class="sr-scroll"><table class="sr-table"><thead><tr><th>' +
-      F.escape(T.colName) + "</th><th>" + F.escape(T.colPast) + "</th><th>" +
-      F.escape(T.colTrades) + "</th><th>" +
       (picked === null
-        ? F.escape(T.task)
-        : F.escape(T.colFuture) + "</th><th>" + F.escape(T.colPlace)) +
-      "</th></tr></thead><tbody>" + rows + "</tbody></table></div>" +
+        ? "<p><strong>" + F.escape(T.task) + "</strong></p>"
+        : '<div class="sr-spread"><label for="sr-spread">' + F.escape(T.spread) +
+          ': <output id="sr-spread-value" for="sr-spread">0.0</output></label>' +
+          '<input type="range" id="sr-spread" min="0" max="3" step="0.1" value="0"></div>' +
+          '<p id="sr-spread-note" role="status">' + F.escape(note(0)) + "</p>") +
+      '<div class="sr-scroll">' + table() + "</div>" +
+      (picked === null ? "" : "<p><small>" + F.escape(T.zeroNote) + "</small></p>") +
       '<div id="sr-verdict" role="status" aria-live="polite"></div>';
 
     root.querySelectorAll(".sr-pick").forEach(function (button) {
@@ -286,7 +358,21 @@
         picked = summary.results[parseInt(button.getAttribute("data-i"), 10)];
         render();
         verdict();
+        if (window.fxTrack) window.fxTrack("strategy_ranking_revealed", { once: false });
       });
+    });
+    if (picked === null) return;
+
+    var slider = document.getElementById("sr-spread");
+    slider.addEventListener("input", function () {
+      var spread = parseFloat(slider.value);
+      summary = summarize(data, meta.min_trades, spread);
+      document.getElementById("sr-spread-value").textContent = spread.toFixed(1);
+      document.getElementById("sr-spread-note").textContent = note(spread);
+      root.querySelector(".sr-scroll").innerHTML = table();
+      // Итог ниже пересчитываем, но вслух читаем только строку под ползунком.
+      document.getElementById("sr-verdict").setAttribute("aria-live", "off");
+      verdict();
     });
   }
 
@@ -321,8 +407,8 @@
     box.innerHTML = lines.join("");
     document.getElementById("sr-again").addEventListener("click", function () {
       picked = null;
+      summary = summarize(data, (data.meta || {}).min_trades);
       render();
     });
-    if (window.fxTrack) window.fxTrack("strategy_ranking_revealed", { once: false });
   }
 })();

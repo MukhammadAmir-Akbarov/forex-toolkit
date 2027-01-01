@@ -25,13 +25,37 @@ widgets: [strategy-ranking]
 
 Sirpanish hisobga olingan: narx stopdan narida ochilsa (gep), chiqish stop bo'yicha
 emas, ochilish narxi bo'yicha hisoblanadi. Bitta sham ham stopga, ham maqsadga
-tegsa, stop deb hisoblanadi. Spred va komissiya ayirilmagan — ular bilan barcha
-qatorlar yomonroq bo'ladi.
+tegsa, stop deb hisoblanadi. Bu jadvalda spred va komissiya ayirilmagan.
 
 O'tmishdagi eng yaxshisi kelajakda **{{strategies.count}} tadan {{strategies.best_past_rank}}-o'rinni** oldi. Birinchi
 o'ringa **o'tmishda oxiridan ikkinchi** bo'lgan strategiya chiqdi. Birorta ham
 strategiya o'z o'rnini saqlab qolmadi. Tartib mosligi —
 **{{strategies.correlation}}**.
+
+## Endi spredni qo'shing
+
+Sahifa boshida strategiyani tanlang — jadval tepasida surgich paydo bo'ladi. Uni
+surib, natija va o'rinlar qanday o'zgarishini kuzating.
+
+Quyida strategiyaning foydasi tugaydigan spred ko'rsatilgan. Chiziqcha — u spredsiz
+ham zararda degani.
+
+| Strategiya | O'tmish, pips | Kelajak, pips |
+|---|---|---|
+{{strategies.zero.rows}}
+
+Spred {{strategies.spread}} pips bo'lsa, o'tmishda {{strategies.count}} tadan {{strategies.paid.past}} tasi foydada qoladi, **kelajakda esa
+birortasi ham qolmaydi**. Komissiyasiz oddiy hisobda EUR/USD bemalol shuncha turishi
+mumkin.
+
+**Savdo qancha ko'p va stop qancha yaqin bo'lsa, spred shuncha qimmat.** Stop 15 pips
+bo'lganda {{strategies.spread}} pipslik spred riskning o'ndan birini oladi: foydali savdodan ham, zararli
+savdodan ham. Breakout **eng ko'p savdo** ochgan — {{strategies.breakout.trades}} ta, bunday spred undan
+{{strategies.breakout.cost}} olgan bo'lardi. O'z spredingizni
+[xarajatlar kalkulyatorida](cost-calculator.md) hisoblang.
+
+Surgich hayotni soddalashtiradi: unda spred doim bir xil. Aslida u kechasi va
+yangiliklar paytida kengayadi. Keng spred stopga ham ko'proq tegadi, hisobda bu yo'q.
 
 ## Bu nimani anglatadi va nimani anglatmaydi
 
@@ -107,6 +131,7 @@ ko'ringan. Endi kirish shami ham hisobga olinadi, foyda esa zararga aylandi.
 
 ## Keyingi qadam
 
+- [O'n yil va ikki inqiroz](long-history.md) — 2017-yildan beri kunlik shamlarda Breakout.
 - [Bektest nega yolg'on gapiradi](overfitting.md) — parametrlardagi o'sha tuzoq.
 - [Boshqa juftliklarga ko'chirish](multipair.md) — bozorlardagi o'shanisi.
 - [Mahorat yoki omad](monte-carlo.md) — o'z seriyangizni tekshirish.

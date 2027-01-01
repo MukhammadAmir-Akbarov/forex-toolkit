@@ -78,6 +78,21 @@ def test_picking_reveals_places_and_the_caveat(pw_page, site_url):
     assert str(expected.best_past_rank_future) in verdict
 
 
+def test_spread_slider_recounts_the_table(pw_page, site_url):
+    page = pw_page
+    _open(page, site_url, "")
+    assert page.locator("#sr-spread").count() == 0, "до выбора ползунка нет"
+
+    page.locator(".sr-pick").first.click()
+    page.locator("#sr-spread").fill("1.5")
+
+    paid = summarize(_document(), spread=1.5)
+    assert page.locator(".sr-good").count() == sum(r.future_r > 0 for r in paid.results)
+    table = page.text_content(".sr-table")
+    assert all(f"{r.future_r:+.1f}R" in table for r in paid.results)
+    assert "1.5" in page.text_content("#sr-spread-note")
+
+
 def test_browser_summary_matches_python(pw_page, site_url):
     page = pw_page
     _open(page, site_url, "")

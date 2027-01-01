@@ -79,13 +79,18 @@ def _half(df: pd.DataFrame, ratio: float) -> tuple[pd.DataFrame, pd.DataFrame]:
 
 
 def _measure(df: pd.DataFrame, detect, pip: float) -> dict:
-    numbers = stats(simulate(df, detect(df, pip_size=pip), pip_size=pip))
+    trades = simulate(df, detect(df, pip_size=pip), pip_size=pip)
+    numbers = stats(trades)
     return {
         "total_r": round(float(numbers["total_r"]), 3),
         "trades": int(numbers["total"]),
         "win_rate": round(float(numbers["win_rate"]) * 100, 2),
         "profit_factor": round(min(float(numbers["profit_factor"]), 99), 3),
         "max_dd": round(float(numbers["max_drawdown_r"]), 3),
+        # Сколько R забирает каждый пипс спреда. Спред не двигает ни вход, ни
+        # стоп, ни цель: simulate вычитает его из готового результата, поэтому
+        # итог при любом спреде — total_r − спред × r_per_pip, и с гэпами тоже.
+        "r_per_pip": round(sum(pip / abs(t.entry - t.stop) for t in trades), 3),
     }
 
 
