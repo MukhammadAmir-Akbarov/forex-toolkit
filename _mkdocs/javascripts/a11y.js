@@ -32,8 +32,9 @@
 
   function run() {
     labelSearchDialog();
-    // Обёртку вокруг таблиц тема ставит сама, уже после нас.
-    setTimeout(focusWideTables, 300);
+    focusWideTables();
+    // Со своим шрифтом таблица шире.
+    document.fonts.ready.then(focusWideTables);
   }
 
   // document$ создаёт сама тема; событие приходит и при мгновенных переходах.
