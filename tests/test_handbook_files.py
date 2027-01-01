@@ -1,13 +1,15 @@
-"""Книга (PDF и DOCX): таблицы настоящие, разметка markdown в текст не протекает."""
+"""Книга (PDF, DOCX, EPUB): таблицы настоящие, разметка markdown не протекает."""
 
 from __future__ import annotations
 
 import re
+import zipfile
 from pathlib import Path
+from xml.etree import ElementTree
 
 import handbook_markdown
 import pytest
-from handbook_chapters import SRC
+from handbook_chapters import COVERS, SRC, chapters
 
 SAMPLE = """---
 widgets: [chapter-quiz]
@@ -139,3 +141,77 @@ def test_docx_has_tables_and_no_markup(chapter) -> None:
     text = [p.text for p in doc.paragraphs if p.style.name != "Code"]
     found = MESS.search("\n".join([*text, *cells]))
     assert not found, found
+
+
+@pytest.mark.parametrize("lang", COVERS)
+def test_epub_opens_and_has_every_chapter(lang: str, tmp_path) -> None:
+    """Читалка отвергает книгу из-за одной незакрытой метки или битой ссылки."""
+    import build_epub
+
+    with zipfile.ZipFile(build_epub.build(lang, tmp_path)) as book:
+        names = book.namelist()
+        first = book.infolist()[0]
+        assert (first.filename, first.compress_type) == ("mimetype", 0)
+        assert book.read(first) == b"application/epub+zip"
+        trees = {
+            name.removeprefix("EPUB/"): ElementTree.fromstring(book.read(name))
+            for name in names
+            if name.endswith((".xhtml", ".opf", ".ncx", ".xml"))
+        }
+
+    ids = {
+        name: {e.get("id") for e in tree.iter() if e.get("id")}
+        for name, tree in trees.items()
+    }
+    items = {e.get("id"): e for e in trees["book.opf"].iter() if e.get("href")}
+    assert all(re.match("[A-Za-z]", item) for item in items), "id с цифры — не XML"
+    inside = {name.removeprefix("EPUB/") for name in names if name.startswith("EPUB/")}
+    assert {item.get("href") for item in items.values()} == inside - {"book.opf"}
+    spine = [e.get("idref") for e in trees["book.opf"].iter() if e.get("idref")]
+    assert set(spine) < set(items)
+
+    links = [e.get("href") or e.get("src") for t in trees.values() for e in t.iter()]
+    for link in filter(None, links):
+        name, _, anchor = link.partition("#")
+        assert name in inside, link
+        assert not anchor or anchor in ids[name], link
+
+    assert all(t.get("lang", lang) == lang for t in trees.values())
+    titles = ["".join(a.itertext()) for a in trees["nav.xhtml"].iter() if a.get("href")]
+    assert [name for name, _ in chapters(lang) if name not in titles] == []
+    pictures = [n for n in inside if n.startswith("img")]
+    wanted = {
+        block.path
+        for _, path in chapters(lang)
+        for block in handbook_markdown.blocks(path)
+        if block.kind == "image"
+    }
+    assert len(pictures) == len(wanted) > 0
+
+
+def test_epub_has_tables_and_no_markup(chapter) -> None:
+    import build_epub
+
+    blocks, tables = chapter
+    body, _ = build_epub.xhtml(blocks, {})
+    tree = ElementTree.fromstring(f"<body>{body}</body>")
+    assert len(tree.findall("table")) == tables
+    lines = ["".join(e.itertext()) for e in tree if e.tag not in ("pre", "table")]
+    cells = ["".join(e.itertext()) for e in tree.iter() if e.tag in ("td", "th")]
+    found = MESS.search("\n".join([*lines, *cells]))
+    assert not found, found
+
+
+def test_release_carries_every_book_file() -> None:
+    """Собранный, но не приложенный файл молча не доходит до читателя."""
+    pytest.importorskip("docx")
+    pytest.importorskip("reportlab")
+    import build_docx
+    import build_epub
+    import build_pdf
+
+    release = SRC.parent / ".github" / "workflows" / "release.yml"
+    attached = release.read_text(encoding="utf-8").split("gh release create", 1)[1]
+    for builder in (build_pdf, build_docx, build_epub):
+        for name in builder.FILES.values():
+            assert f" {name} " in attached, name

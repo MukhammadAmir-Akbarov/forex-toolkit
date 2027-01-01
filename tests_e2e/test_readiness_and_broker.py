@@ -7,7 +7,7 @@ import re
 from pathlib import Path
 
 import pytest
-from broker_check import REGULATORS
+from broker_check import REGULATORS, WARNING_LISTS
 
 from forex_toolkit.risk_profile import score_profile
 
@@ -89,11 +89,16 @@ def test_broker_check_builds_official_registry_links(pw_page, site_url):
     assert links.count() == len(REGULATORS)
     hrefs = [links.nth(i).get_attribute("href") for i in range(links.count())]
     assert any("register.fca.org.uk" in href for href in hrefs)
-    # У FINMA и NFA поиск по имени через адрес не работает — ведём на сам реестр.
-    by_hand = ("finma.ch", "nfa.futures.org")
+    # Здесь поиск по имени через адрес не работает — ведём на сам реестр.
+    by_hand = ("cysec.gov.cy", "finma.ch", "nfa.futures.org")
     assert all("IC%20Markets" in h or any(r in h for r in by_hand) for h in hrefs)
     # Известный брокер: показываем исторические номера лицензий.
     assert "335692" in result.inner_text()
+
+    warnings = result.locator(".broker-check__warnings a")
+    assert warnings.count() == len(WARNING_LISTS)
+    assert "Keywords=IC%20Markets" in warnings.first.get_attribute("href")
+    assert "ещё не значит безопасно" in result.inner_text()
 
 
 def test_broker_check_escalates_with_red_flags(pw_page, site_url):

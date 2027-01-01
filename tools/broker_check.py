@@ -32,7 +32,7 @@ REGULATORS = {
     },
     "CySEC": {
         "name": "Cyprus Securities and Exchange Commission",
-        "search_url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/?searchTerm={name}",
+        "search_url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/",
         "verify_url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/",
         "country": "🇨🇾 Кипр",
     },
@@ -53,6 +53,37 @@ REGULATORS = {
         "search_url": "https://www.finma.ch/en/finma-public/authorised-institutions-individuals-and-products/",
         "verify_url": "https://www.finma.ch/en/finma-public/",
         "country": "🇨🇭 Швейцария",
+    },
+}
+
+# Кого регуляторы уже назвали: фирмы без разрешения и подделки под чужое имя.
+# {name} стоит только там, где сайт правда ищет по имени из адреса. Проверено
+# 2027-01-01: IOSCO, FSMA и CFTC ищут, у CySEC фильтр только на самой странице.
+WARNING_LISTS = {
+    "IOSCO I-SCAN": {
+        "name": "предупреждения регуляторов разных стран",
+        "search_url": "https://www.iosco.org/i-scan/?Keywords={name}",
+        "country": "🌍 Мир",
+    },
+    "FCA Warning List": {
+        "name": "фирмы без разрешения и клоны",
+        "search_url": "https://www.fca.org.uk/consumers/warning-list-unauthorised-firms",
+        "country": "🇬🇧 Великобритания",
+    },
+    "CySEC Non Approved Domains": {
+        "name": "адреса сайтов, а не названия",
+        "search_url": "https://www.cysec.gov.cy/en-GB/investor-protection/non-approved-domains/",
+        "country": "🇨🇾 Кипр",
+    },
+    "FSMA Warnings": {
+        "name": "мошеннические торговые платформы",
+        "search_url": "https://www.fsma.be/en/warnings/companies-operating-unlawfully-in-belgium?field_ct_company_name_value={name}",
+        "country": "🇧🇪 Бельгия",
+    },
+    "CFTC RED List": {
+        "name": "иностранные фирмы без регистрации в США",
+        "search_url": "https://www.cftc.gov/LearnAndProtect/Resources/Check/redlist.htm?combine={name}",
+        "country": "🇺🇸 США",
     },
 }
 
@@ -128,6 +159,15 @@ def looks_like_known(broker_name: str) -> str | None:
     return next((name for name in KNOWN_BROKERS if _squeeze(name) in key), None)
 
 
+def print_links(sites: dict, broker: str) -> None:
+    for site_id, site in sites.items():
+        print(f"  {site['country']} {site_id} ({site['name']}):")
+        print(f"    {site['search_url'].format(name=quote(broker))}")
+        if "{name}" not in site["search_url"]:
+            print(f"    ↑ ссылка без названия: введи «{broker}» в поиск на странице")
+        print()
+
+
 def print_report(broker: str, results: dict, open_urls: bool = False) -> None:
     print()
     print("=" * 70)
@@ -150,25 +190,22 @@ def print_report(broker: str, results: dict, open_urls: bool = False) -> None:
     else:
         print("⚠️  Брокер не в нашей базе. Проверь вручную ниже.\n")
 
-    print("🔍 ССЫЛКИ ДЛЯ РУЧНОЙ ПРОВЕРКИ:\n")
-    for reg_id, reg in REGULATORS.items():
-        url = reg["search_url"].format(name=quote(broker))
-        print(f"  {reg['country']} {reg_id} ({reg['name']}):")
-        print(f"    {url}")
-        if "{name}" not in reg["search_url"]:
-            print(f"    ↑ ссылка без названия: введи «{broker}» в поиск на странице")
-        print()
+    print("🚨 СПИСКИ ПРЕДУПРЕЖДЕНИЙ (нет в списке — ещё не значит безопасно):\n")
+    print_links(WARNING_LISTS, broker)
+    print("🔍 РЕЕСТРЫ ЛИЦЕНЗИЙ ДЛЯ РУЧНОЙ ПРОВЕРКИ:\n")
+    print_links(REGULATORS, broker)
 
     if open_urls:
         print("Открываю в браузере...")
-        for reg_id, reg in REGULATORS.items():
-            url = reg["search_url"].format(name=quote(broker))
-            webbrowser.open(url)
+        for site in (*WARNING_LISTS.values(), *REGULATORS.values()):
+            webbrowser.open(site["search_url"].format(name=quote(broker)))
 
     print("=" * 70)
     print("⚠️  ВАЖНО:")
     print("  • Лицензии меняются. Информация может устареть.")
     print("  • Всегда проверяй на ОФИЦИАЛЬНОМ сайте регулятора.")
+    print("  • Нашёл фирму в списке предупреждений — сверь адрес сайта:")
+    print("    там бывают и подделки под честные компании.")
     print("  • Многие брокеры имеют несколько юрлиц:")
     print("    - Регулируемое (для ЕС/UK) — строгое")
     print("    - Офшорное (для клиентов из СНГ) — слабее")

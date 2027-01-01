@@ -1,31 +1,42 @@
 #!/usr/bin/env python3
-"""Воронка маршрута по экспорту GoatCounter.
+"""Воронка маршрута по экспорту GoatCounter и недельный отчёт из его API.
 
 Зачем: правило проекта — «неделя метрик, затем чиним первый провал». События
 собираются, но прочитать их как воронку было нечем, поэтому правило нельзя
 было исполнить. Скрипт печатает шаги, конверсию и самый большой обрыв.
 
-Как получить данные:
+Из выгрузки:
   GoatCounter -> Dashboard -> Export -> CSV. Подходит и экспорт хитов
   (колонка ``Path``), и любая сводка вида ``path,count``.
 
-Запуск:
   python tools/funnel_report.py export.csv
   python tools/funnel_report.py export.csv --json
   python tools/funnel_report.py export.csv --stages first15_completed,exam_completed
 
-Скрипт ничего не скачивает: у GoatCounter нет открытого API без токена, а
-хранить токен в репозитории не нужно. Выгружаешь CSV руками — читаешь отчёт.
+Из API (https://www.goatcounter.com/help/api), за последние 7 полных дней:
+  GOATCOUNTER_TOKEN=… python tools/funnel_report.py --week
+
+Раз в неделю это делает .github/workflows/weekly-report.yml. Токен — только
+переменная окружения: GoatCounter -> имя пользователя -> API, право
+«Read statistics». Отчёт уходит владельцу в Telegram, если заданы
+TELEGRAM_BOT_TOKEN и TELEGRAM_OWNER_CHAT_ID (номер личного чата, не канал).
 """
 
 from __future__ import annotations
 
 import argparse
 import csv
+import datetime as dt
+import html
 import json
+import os
+import re
 import sys
 from dataclasses import dataclass
 from pathlib import Path
+from urllib.parse import unquote
+
+API = "https://forex-toolkit.goatcounter.com/api/v0"
 
 # Шаги маршрута «от первого визита до разбора сделки». Порядок важен: конверсия
 # считается от первого шага, обрыв — от предыдущего.
@@ -155,9 +166,133 @@ def read_csv(path: Path) -> tuple[list[dict], list[str]]:
     return rows, header
 
 
+def fetch(path: str, token: str, **params: str | int) -> dict:
+    """Один запрос к API GoatCounter. Токен идёт в заголовке, а не в адресе."""
+    import requests
+
+    try:
+        response = requests.get(
+            f"{API}/{path}",
+            params=params,
+            headers={"Authorization": f"Bearer {token}"},
+            timeout=30,
+        )
+    except requests.RequestException as error:
+        raise RuntimeError(f"GoatCounter недоступен: {type(error).__name__}") from None
+    if not response.ok:
+        hint = {401: ": токен неверный", 403: ": у токена нет Read statistics"}
+        code = response.status_code
+        raise RuntimeError(f"GoatCounter ответил {code}{hint.get(code, '')}")
+    return response.json()
+
+
+def events_from_api(payload: dict) -> dict[str, int]:
+    """Ответ ``/stats/hits`` -> «адрес или событие -> сколько раз»."""
+    return {hit["path"]: hit["count"] for hit in payload["hits"]}
+
+
+def top_pages(payload: dict, limit: int = 10) -> list[tuple[str, int]]:
+    """Самые посещаемые страницы без событий.
+
+    Адрес страницы присылает браузер, подделать его может кто угодно: оставляем
+    только буквы, цифры и ``/.-``, чтобы чужая разметка не попала в отчёт.
+    """
+    pages = [hit for hit in payload["hits"] if not hit.get("event")]
+    return [
+        (re.sub(r"[^\w/.-]", "?", unquote(hit["path"]))[:80], hit["count"])
+        for hit in pages[:limit]
+    ]
+
+
+def page_visits(total: dict) -> int:
+    """Посещения страниц: в общем числе GoatCounter сидят и события."""
+    return total["total"] - total["total_events"]
+
+
+def weekly_report(token: str, today: dt.date) -> str:
+    """Отчёт за семь полных дней до ``today``: строки короткие, под телефон."""
+
+    def days(start: dt.date) -> dict[str, str]:
+        end = start + dt.timedelta(days=6)
+        return {"start": f"{start}T00:00:00Z", "end": f"{end}T23:59:59Z"}
+
+    first = today - dt.timedelta(days=7)
+    week, before = days(first), days(first - dt.timedelta(days=7))
+    total = fetch("stats/total", token, **week)
+    visits = page_visits(total)
+    previous = page_visits(fetch("stats/total", token, **before))
+    pages = top_pages(fetch("stats/hits", token, limit=100, **week))
+    # События спрашиваем по именам: в первую сотню адресов они могут не попасть.
+    names = ",".join(event for event, _ in DEFAULT_STAGES)
+    hits = fetch(
+        "stats/hits", token, limit=100, path_by_name="true", include_paths=names, **week
+    )
+    steps = build_funnel(events_from_api(hits))
+
+    change = f", {(visits - previous) / previous:+.0%}" if previous else ""
+    lines = [
+        f"Сайт за неделю: {first:%d.%m} – {today - dt.timedelta(days=1):%d.%m.%Y} (UTC)",
+        "",
+        f"Посещений страниц: {visits} (неделей раньше {previous}{change})",
+        f"Действий в инструментах: {total['total_events']}",
+        "",
+        "Что открывали чаще:",
+        *(f"{count} — {path}" for path, count in pages),
+        "",
+        "Путь новичка:",
+    ]
+    for step in steps:
+        drop = f" (-{step.drop_from_previous:.0f}%)" if step.drop_from_previous else ""
+        lines.append(f"{step.count} — {step.label}{drop}")
+    weakest = worst_drop(steps)
+    if weakest:
+        lines += ["", f"Чинить первым: «{weakest.label}»."]
+    return "\n".join(lines) + "\n"
+
+
+def publish(text: str) -> None:
+    """Отчёт — владельцу в Telegram, на своём компьютере — на экран.
+
+    Репозиторий открыт: вывод Actions видят все, поэтому чисел там нет.
+    """
+    if not os.environ.get("GITHUB_ACTIONS"):
+        print(text)
+
+    bot = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    chat = os.environ.get("TELEGRAM_OWNER_CHAT_ID", "").strip()
+    if not bot or not chat:
+        print(
+            "::notice::В Telegram отчёт не ушёл: "
+            "нет TELEGRAM_BOT_TOKEN или TELEGRAM_OWNER_CHAT_ID."
+        )
+        return
+    # «@имя» и «-100…» — это канал или группа: статистику увидели бы подписчики.
+    if not chat.isdigit():
+        raise RuntimeError("TELEGRAM_OWNER_CHAT_ID — номер личного чата, одни цифры")
+
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from daily_card import send_message
+
+    send_message(html.escape(text, quote=False), bot, chat)
+
+
+def run_week() -> int:
+    token = os.environ.get("GOATCOUNTER_TOKEN", "").strip()
+    if not token:
+        print("::notice::Отчёта нет: не задан секрет GOATCOUNTER_TOKEN.")
+        return 0
+    try:
+        publish(weekly_report(token, dt.datetime.now(dt.timezone.utc).date()))
+    except RuntimeError as error:
+        print(f"❌ {error}", file=sys.stderr)
+        return 1
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Воронка по экспорту GoatCounter")
-    parser.add_argument("csv", type=Path, help="CSV-экспорт из GoatCounter")
+    parser = argparse.ArgumentParser(description="Воронка по данным GoatCounter")
+    parser.add_argument("csv", type=Path, nargs="?", help="CSV-экспорт из GoatCounter")
+    parser.add_argument("--week", action="store_true", help="Отчёт за неделю из API")
     parser.add_argument("--json", action="store_true", help="Машинный вывод")
     parser.add_argument(
         "--stages",
@@ -165,6 +300,10 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
 
+    if args.week:
+        return run_week()
+    if args.csv is None:
+        parser.error("нужен CSV-экспорт или --week")
     if not args.csv.exists():
         print(f"Файл не найден: {args.csv}", file=sys.stderr)
         return 1

@@ -15,6 +15,7 @@ import pytest
 from broker_check import (
     KNOWN_BROKERS,
     REGULATORS,
+    WARNING_LISTS,
     check_known,
     looks_like_known,
     print_report,
@@ -34,23 +35,20 @@ def widget_source() -> str:
     return WIDGET.read_text(encoding="utf-8")
 
 
-def test_widget_covers_every_regulator() -> None:
-    source = widget_source()
-    for regulator_id in REGULATORS:
-        assert f'id: "{regulator_id}"' in source, f"нет регулятора {regulator_id}"
-
-
-def test_search_urls_match_the_cli() -> None:
-    source = widget_source()
-    for regulator_id, data in REGULATORS.items():
-        assert data["search_url"] in source, f"{regulator_id}: ссылка разошлась с CLI"
+def test_links_match_the_cli() -> None:
+    """И реестры, и списки предупреждений: то же имя ведёт на тот же адрес."""
+    links = re.findall(
+        r'id: "([^"]+)", flag: "[^"]+", search: "([^"]+)"', widget_source()
+    )
+    sites = {**WARNING_LISTS, **REGULATORS}
+    assert sorted(links) == sorted((k, v["search_url"]) for k, v in sites.items())
 
 
 def test_cli_says_where_the_name_must_be_typed(capsys) -> None:
-    """NFA и FINMA не берут название из ссылки — человек думал, что брокера нет."""
+    """Сайт не взял название из ссылки — человек думал, что брокера там нет."""
     print_report("OANDA", {})
     lines = capsys.readouterr().out.splitlines()
-    for data in REGULATORS.values():
+    for data in (*WARNING_LISTS.values(), *REGULATORS.values()):
         url = data["search_url"].format(name="OANDA")
         hint = "введи «OANDA» в поиск" in lines[lines.index(f"    {url}") + 1]
         assert hint == ("OANDA" not in url), url

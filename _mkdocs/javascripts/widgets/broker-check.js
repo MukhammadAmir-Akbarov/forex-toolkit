@@ -5,7 +5,7 @@
  * которых нельзя вывести средства. CLI-версия умела строить ссылки на реестры
  * регуляторов, но жила за установкой Python.
  *
- * Ссылки на реестры и историческая база лицензий обязаны совпадать с
+ * Ссылки на списки предупреждений, реестры и историческая база лицензий обязаны совпадать с
  * tools/broker_check.py — это проверяет tests/test_broker_check_widget.py.
  * Сам HTTP-запрос к регулятору из браузера невозможен (CORS) и не нужен:
  * решение принимает человек, открыв официальный реестр.
@@ -21,10 +21,19 @@
   // Ключи и URL — копия REGULATORS из tools/broker_check.py.
   var REGULATORS = [
     { id: "FCA", flag: "🇬🇧", search: "https://register.fca.org.uk/s/search?q={name}&type=Companies" },
-    { id: "CySEC", flag: "🇨🇾", search: "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/?searchTerm={name}" },
+    { id: "CySEC", flag: "🇨🇾", search: "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/" },
     { id: "ASIC", flag: "🇦🇺", search: "https://connectonline.asic.gov.au/RegistrySearch/faces/landing/SearchRegisters.jspx?searchText={name}" },
     { id: "NFA", flag: "🇺🇸", search: "https://www.nfa.futures.org/BasicNet/" },
     { id: "FINMA", flag: "🇨🇭", search: "https://www.finma.ch/en/finma-public/authorised-institutions-individuals-and-products/" }
+  ];
+
+  // Копия WARNING_LISTS. {name} стоит только там, где сайт ищет по имени из адреса.
+  var WARNINGS = [
+    { id: "IOSCO I-SCAN", flag: "🌍", search: "https://www.iosco.org/i-scan/?Keywords={name}" },
+    { id: "FCA Warning List", flag: "🇬🇧", search: "https://www.fca.org.uk/consumers/warning-list-unauthorised-firms" },
+    { id: "CySEC Non Approved Domains", flag: "🇨🇾", search: "https://www.cysec.gov.cy/en-GB/investor-protection/non-approved-domains/" },
+    { id: "FSMA Warnings", flag: "🇧🇪", search: "https://www.fsma.be/en/warnings/companies-operating-unlawfully-in-belgium?field_ct_company_name_value={name}" },
+    { id: "CFTC RED List", flag: "🇺🇸", search: "https://www.cftc.gov/LearnAndProtect/Resources/Check/redlist.htm?combine={name}" }
   ];
 
   // Копия KNOWN_BROKERS: исторические ориентиры, а не текущий статус.
@@ -41,7 +50,14 @@
     ru: {
       label: "Название брокера", placeholder: "например, IC Markets",
       check: "Проверить", need: "Введи название брокера.",
-      registries: "Открой реестры и найди брокера сам",
+      warnTitle: "Сначала — списки предупреждений",
+      warnIntro: "Сюда регуляторы вносят фирмы, которые работают без разрешения или притворяются другими. Нажми кнопку — откроется официальный сайт.",
+      warnPaste: "FCA и CySEC не берут название из ссылки: скопируй его и вставь в поиск на странице. У CySEC в списке адреса сайтов, а не названия.",
+      copy: "Скопировать название", copied: "Скопировано", copyFail: "Не вышло. Введи название сам",
+      warnFound: "Нашёл фирму — сверь адрес сайта: в списки попадают и подделки под честные компании. Адрес совпал — деньги не вноси.",
+      warnAbsent: "Нет в списке — ещё не значит безопасно. Мошенники меняют имена быстрее, чем списки обновляются. Попробуй другие написания и адрес сайта, потом проверь лицензию ниже.",
+      warnPrivate: "Название остаётся на этой странице. Регулятор увидит его, только когда ты откроешь ссылку.",
+      registries: "Теперь открой реестры и найди брокера сам",
       typeName: " — название введи в поиск на странице",
       knownTitle: "Есть в справочнике проекта",
       knownNote: "Это исторические ориентиры, а не текущий статус. Лицензию могли отозвать — проверь по ссылкам выше.",
@@ -82,7 +98,14 @@
     en: {
       label: "Broker name", placeholder: "for example, IC Markets",
       check: "Check", need: "Enter the broker name.",
-      registries: "Open the registries and look the broker up yourself",
+      warnTitle: "First, the warning lists",
+      warnIntro: "Regulators put firms here that work without permission or pretend to be someone else. Press a button to open the official site.",
+      warnPaste: "FCA and CySEC do not take the name from the link: copy it and paste it into the search on the page. CySEC lists website addresses, not names.",
+      copy: "Copy the name", copied: "Copied", copyFail: "That failed. Type the name yourself",
+      warnFound: "Found the firm? Compare the website address: the lists also contain fakes of honest companies. If the address matches, do not deposit.",
+      warnAbsent: "Not on a list does not mean safe. Scammers change names faster than the lists are updated. Try other spellings and the website address, then check the licence below.",
+      warnPrivate: "The name stays on this page. A regulator sees it only when you open the link.",
+      registries: "Now open the registries and look the broker up yourself",
       typeName: " — type the name into the search on the page",
       knownTitle: "Listed in the project reference",
       knownNote: "These are historical reference points, not current status. A licence can be withdrawn — check the links above.",
@@ -123,7 +146,14 @@
     uz: {
       label: "Broker nomi", placeholder: "masalan, IC Markets",
       check: "Tekshirish", need: "Broker nomini kiriting.",
-      registries: "Reyestrlarni oching va brokerni o'zingiz qidiring",
+      warnTitle: "Avval — ogohlantirish ro'yxatlari",
+      warnIntro: "Regulyatorlar bu yerga ruxsatsiz ishlaydigan yoki o'zini boshqa kompaniya qilib ko'rsatadigan firmalarni kiritadi. Tugmani bossangiz, rasmiy sayt ochiladi.",
+      warnPaste: "FCA va CySEC nomni havoladan olmaydi: uni nusxalab, sahifadagi qidiruvga qo'ying. CySEC ro'yxatida nomlar emas, sayt manzillari turadi.",
+      copy: "Nomni nusxalash", copied: "Nusxalandi", copyFail: "Bo'lmadi. Nomni o'zingiz yozing",
+      warnFound: "Firmani topdingizmi? Sayt manzilini solishtiring: ro'yxatlarda halol kompaniyalarning soxta nusxalari ham bor. Manzil mos kelsa, pul kiritmang.",
+      warnAbsent: "Ro'yxatda yo'qligi hali xavfsiz degani emas. Firibgarlar nomini ro'yxatlar yangilanishidan tezroq almashtiradi. Boshqa yozilishlarini va sayt manzilini ham qidirib ko'ring, keyin quyida litsenziyani tekshiring.",
+      warnPrivate: "Nom shu sahifada qoladi. Regulyator uni faqat havolani ochganingizda ko'radi.",
+      registries: "Endi reyestrlarni oching va brokerni o'zingiz qidiring",
       typeName: " — nomni sahifadagi qidiruvga kiriting",
       knownTitle: "Loyiha ma'lumotnomasida bor",
       knownNote: "Bu tarixiy ma'lumot, hozirgi holat emas. Litsenziya bekor qilingan bo'lishi mumkin — yuqoridagi havolalar orqali tekshiring.",
@@ -201,11 +231,15 @@
       return;
     }
     var encoded = encodeURIComponent(name);
+    var warnings = WARNINGS.map(function (list) {
+      return '<a class="md-button" href="' + F.escape(list.search.replace("{name}", encoded)) +
+        '" target="_blank" rel="noopener noreferrer">' + list.flag + " " + F.escape(list.id) + "</a>";
+    }).join("");
     var links = REGULATORS.map(function (regulator) {
       var url = regulator.search.replace("{name}", encoded);
       return '<li>' + regulator.flag + ' <a href="' + F.escape(url) +
         '" target="_blank" rel="noopener noreferrer">' + F.escape(regulator.id) + '</a>' +
-        // NFA и FINMA не берут название из ссылки.
+        // CySEC, NFA и FINMA не берут название из ссылки.
         (regulator.search.indexOf("{name}") < 0 ? F.escape(T.typeName) : "") + '</li>';
     }).join("");
 
@@ -225,7 +259,13 @@
 
     box.hidden = false;
     box.className = "broker-check__result";
-    box.innerHTML = '<h4>' + F.escape(T.registries) + '</h4>' +
+    box.innerHTML = '<h4>' + F.escape(T.warnTitle) + '</h4><p>' + F.escape(T.warnIntro) + '</p>' +
+      '<div class="broker-check__warnings fx-tool-actions fx-no-translit">' + warnings + '</div>' +
+      '<p>' + F.escape(T.warnPaste) + '</p>' +
+      '<button type="button" class="fx-secondary" id="bc-copy" aria-live="polite">' + F.escape(T.copy) + '</button>' +
+      '<p>' + F.escape(T.warnFound) + '</p><p><strong>' + F.escape(T.warnAbsent) + '</strong></p>' +
+      '<p class="fx-tool-note">' + F.escape(T.warnPrivate) + '</p>' +
+      '<h4>' + F.escape(T.registries) + '</h4>' +
       '<ul class="broker-check__registries">' + links + '</ul>' +
       knownBlock +
       '<h4>' + F.escape(T.flagsTitle) + '</h4>' +
@@ -234,6 +274,14 @@
       swapBlock() +
       '<h4>' + F.escape(T.askTitle) + '</h4><p>' + F.escape(T.ask) + '</p>';
 
+    document.getElementById("bc-copy").addEventListener("click", function () {
+      var button = this;
+      function say(text) { button.textContent = text; }
+      try {
+        navigator.clipboard.writeText(name).then(
+          function () { say(T.copied); }, function () { say(T.copyFail); });
+      } catch (error) { say(T.copyFail); }
+    });
     box.querySelectorAll(".bc-flag").forEach(function (input) {
       input.addEventListener("change", verdict);
     });
